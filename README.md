@@ -4,15 +4,24 @@ This repository is the public catalog of **profiles** for [SecAudit Platform](ht
 
 A profile is a versioned check package for one target type. The platform imports it, runs its audit content against hosts, and records **PASS / FAIL / SKIP / ERROR** for every rule. Remediation scripts and an Ansible compliance playbook can travel in the same package.
 
+## What's new
+
+- **Five new profiles** — Rocky Linux 9, Rocky Linux 10, Ubuntu 26.04, Apache HTTP Server 2.4, and Apache Tomcat 10, each with rules, an Ansible playbook, and a remediation script.
+- **Typed check parameters** — `variables.json` is an optional package file: name, type, default, and the rules it binds. A run supplies the chosen values, and the audit reads them as `SECAUDIT_VAR_*`.
+- **A run can execute a subset of rules** — audit and remediation scripts honour `SECAUDIT_RULES` and `SECAUDIT_REMEDIATE_RULES`; empty or unset means every rule runs.
+- **Remediation has a way back** — Linux, Services, and UNIX Platform packages ship `*_remediation_restore.sh` beside the remediation script; restore replays the on-host journal and `*.secaudit.bak`.
+
 ## What a profile is
 
 | Part | File | Purpose |
 |------|------|---------|
 | Metadata | `description.json` | Identity, version, target (`os` or `software`), rules file, optional playbook |
 | Rules | `profile_rules.json` | One record per check: id, title, severity, script, and the pattern that reads its result |
+| Variables | `variables.json` | Optional typed check parameters: name, type, default, and the rules each one binds |
 | Runtime rules | `<Name>.rules.json` | Optional data-driven payload for the audit script; no package in this catalog uses it now |
 | Audit | `*.sh`, `*.ps1`, `*.py` | Collects evidence and prints one result line per rule |
 | Remediation | `*_remediation.*` | Optional fix script, run as a separate remediation job |
+| Restore | `*_remediation_restore.sh` | Optional rollback for the remediation: replays the on-host journal and restores `*.secaudit.bak` |
 | Playbook | `*.yml` | Optional Ansible compliance template; not an audit script |
 
 A run flows through four steps:
@@ -79,6 +88,8 @@ Results are per rule. Reports export to HTML, PDF, and CSV; drift, diff, compare
 
 To fix findings, run the package's remediation script as a remediation job, then re-audit. Network remediation can instead export CLI/config for an operator to apply.
 
+Shell-based packages also ship a `*_remediation_restore.sh` rollback. It replays the remediation journal (`/var/backups/secaudit-<profile>.journal`) and restores the `*.secaudit.bak` copies it recorded. Package upgrades and a few service-side changes stay as they are.
+
 ### 5. Keep profiles current
 
 - Change the package in git and bump `version` in `description.json`.
@@ -93,9 +104,11 @@ A minimal package looks like this:
 MyProfile/
 ├── description.json
 ├── profile_rules.json
-├── MyProfile.sh                # audit; stem must match check_script
-├── MyProfile_remediation.sh    # optional
-└── MyProfile.yml               # optional compliance playbook
+├── MyProfile.sh                     # audit; stem must match check_script
+├── variables.json                   # optional check parameters
+├── MyProfile_remediation.sh         # optional fix script
+├── MyProfile_remediation_restore.sh # optional rollback for the fix script
+└── MyProfile.yml                    # optional compliance playbook
 ```
 
 ```json
@@ -113,6 +126,28 @@ MyProfile/
 ```
 
 For a service, replace `os` with a `software` block (`name`, `vendor`, `category`, `version`). At least one of the two is required.
+
+`variables.json` is optional. It names the values a run may tune, with type, default, and the rules that depend on them:
+
+```json
+{
+  "version": 1,
+  "format": "secaudit.profile_variables",
+  "variables": [
+    {
+      "name": "PASS_MAX_DAYS",
+      "type": "int",
+      "default": 365,
+      "min": 1,
+      "max": 999,
+      "description": "Maximum password age in days.",
+      "requirement_ids": ["RULE123"]
+    }
+  ]
+}
+```
+
+A shell audit reads the value with `secaudit_var PASS_MAX_DAYS 365`, which keeps the default when the run leaves it unset. The playbook passes every variable as an environment entry. Windows overrides one rule's target with `SECAUDIT_VAR_RULE<N>`.
 
 A rule binds one check to one script line:
 
@@ -136,6 +171,8 @@ RULE2= FAIL: freevxfs is loaded
 RULE3= SKIP: not a separate mount
 RULE4= ERROR: mount table unreadable
 ```
+
+Audit and remediation scripts also take `SECAUDIT_RULES` and `SECAUDIT_REMEDIATE_RULES`: a comma-separated rule list limits the run to those rules, and an empty value runs all of them.
 
 The import validator rejects a package when:
 
