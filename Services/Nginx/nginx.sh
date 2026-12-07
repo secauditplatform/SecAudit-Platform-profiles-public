@@ -428,7 +428,9 @@ secaudit_grep_live_config() {
     while IFS= read -r file; do
         [ -f "$file" ] || continue
         secaudit_is_sample_config "$file" && continue
-        grep -iE "$pattern" "$file" 2>/dev/null | grep -vE '^[[:space:]]*#' || true
+        # A trailing "# Dropping SSLv3 ..." is prose: checks must match the directive, not the comment.
+        grep -iE "$pattern" "$file" 2>/dev/null | grep -vE '^[[:space:]]*#' \
+            | sed -E 's/#.*$//; /^[[:space:]]*$/d' || true
     done < <(secaudit_indexed_config_paths)
     return 0
 }

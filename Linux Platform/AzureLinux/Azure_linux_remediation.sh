@@ -181,8 +181,8 @@ sec_audit_authselect_enable() {
     authselect apply-changes >/dev/null 2>&1 || true
 }
 
-sec_audit_remediate_skip() { sec_audit_log "REMEDIATE RULE${1}= SKIP: manual step required - ${2}"; }
-sec_audit_remediate_done() { sec_audit_log "REMEDIATE RULE${1}= applied: ${2}"; }
+sec_audit_remediate_skip() { secaudit_rule_enabled "$1" || return 0; sec_audit_log "REMEDIATE RULE${1}= SKIP: manual step required - ${2}"; }
+sec_audit_remediate_done() { secaudit_rule_enabled "$1" || return 0; sec_audit_log "REMEDIATE RULE${1}= applied: ${2}"; }
 
 sec_audit_log "starting remediation (sec_AKS_Optimized_Azure_Linux_2_v1.1.0)"
 
@@ -1064,9 +1064,10 @@ sec_audit_remediate_skip 135 "local interactive user dot files access is configu
 fi
 
 if sec_audit_have_bin dnf; then
-    timeout 300 dnf upgrade --security -y >/dev/null 2>&1 || true
+# A system-wide package upgrade belongs to no single rule: only a run without a rule selection does it.
+    [ -z "${SECAUDIT_RULES:-${SECAUDIT_REMEDIATE_RULES:-}}" ] && timeout 300 dnf upgrade --security -y >/dev/null 2>&1 || true
 elif sec_audit_have_bin yum; then
-    timeout 300 yum update --security -y >/dev/null 2>&1 || true
+    [ -z "${SECAUDIT_RULES:-${SECAUDIT_REMEDIATE_RULES:-}}" ] && timeout 300 yum update --security -y >/dev/null 2>&1 || true
 fi
 
 sec_audit_log " remediation complete (Azure_linux_remediation.sh)"

@@ -709,46 +709,72 @@ def secaudit_remediate_admin_password(num: int) -> None:
 
 
 def secaudit_run_identity_and_firmware() -> None:
-    secaudit_remediate_hostname(1)
-    secaudit_remediate_firmware(2)
+    # An unselected rule (SECAUDIT_RULES / SECAUDIT_REMEDIATE_RULES) queues nothing and prints nothing.
+    if secaudit_rule_enabled(1):
+        secaudit_remediate_hostname(1)
+    if secaudit_rule_enabled(2):
+        secaudit_remediate_firmware(2)
 
 
 def secaudit_run_wireless_core() -> None:
-    secaudit_remediate_wifi_encryption(3)
-    secaudit_remediate_wps(4)
+    if secaudit_rule_enabled(3):
+        secaudit_remediate_wifi_encryption(3)
+    if secaudit_rule_enabled(4):
+        secaudit_remediate_wps(4)
 
 
 def secaudit_run_services_mgmt_firewall() -> None:
-    secaudit_remediate_upnp(5)
-    secaudit_remediate_remote_mgmt(6)
-    secaudit_remediate_firewall(7)
-    secaudit_remediate_telnet(8)
-    secaudit_remediate_ssh(9)
+    if secaudit_rule_enabled(5):
+        secaudit_remediate_upnp(5)
+    if secaudit_rule_enabled(6):
+        secaudit_remediate_remote_mgmt(6)
+    if secaudit_rule_enabled(7):
+        secaudit_remediate_firewall(7)
+    if secaudit_rule_enabled(8):
+        secaudit_remediate_telnet(8)
+    if secaudit_rule_enabled(9):
+        secaudit_remediate_ssh(9)
 
 
 def secaudit_run_ssid_guest_dns_ntp() -> None:
-    secaudit_remediate_ssid(10)
-    secaudit_remediate_guest_network(11)
-    secaudit_remediate_guest_isolation(12)
-    secaudit_remediate_dns(13)
-    secaudit_remediate_ntp(14)
+    if secaudit_rule_enabled(10):
+        secaudit_remediate_ssid(10)
+    if secaudit_rule_enabled(11):
+        secaudit_remediate_guest_network(11)
+    if secaudit_rule_enabled(12):
+        secaudit_remediate_guest_isolation(12)
+    if secaudit_rule_enabled(13):
+        secaudit_remediate_dns(13)
+    if secaudit_rule_enabled(14):
+        secaudit_remediate_ntp(14)
 
 
 def secaudit_run_perimeter_and_lan() -> None:
-    secaudit_remediate_dmz(15)
-    secaudit_remediate_wan_ping(16)
-    secaudit_remediate_file_services(17)
-    secaudit_remediate_port_forwards(18)
-    secaudit_remediate_lan_subnet(19)
+    if secaudit_rule_enabled(15):
+        secaudit_remediate_dmz(15)
+    if secaudit_rule_enabled(16):
+        secaudit_remediate_wan_ping(16)
+    if secaudit_rule_enabled(17):
+        secaudit_remediate_file_services(17)
+    if secaudit_rule_enabled(18):
+        secaudit_remediate_port_forwards(18)
+    if secaudit_rule_enabled(19):
+        secaudit_remediate_lan_subnet(19)
 
 
 def secaudit_run_crypto_cloud_admin() -> None:
-    secaudit_remediate_weak_ciphers(20)
-    secaudit_remediate_pmf(21)
-    secaudit_remediate_cloud_remote(22)
-    secaudit_remediate_uart_debug(23)
-    secaudit_remediate_wan_input(24)
-    secaudit_remediate_admin_password(25)
+    if secaudit_rule_enabled(20):
+        secaudit_remediate_weak_ciphers(20)
+    if secaudit_rule_enabled(21):
+        secaudit_remediate_pmf(21)
+    if secaudit_rule_enabled(22):
+        secaudit_remediate_cloud_remote(22)
+    if secaudit_rule_enabled(23):
+        secaudit_remediate_uart_debug(23)
+    if secaudit_rule_enabled(24):
+        secaudit_remediate_wan_input(24)
+    if secaudit_rule_enabled(25):
+        secaudit_remediate_admin_password(25)
 
 
 def secaudit_bootstrap() -> bool:

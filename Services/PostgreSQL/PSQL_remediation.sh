@@ -90,11 +90,20 @@ secaudit_have_bin() { command -v "$1" >/dev/null 2>&1; }
 secaudit_log() { printf '[remediation] %s\n' "$*"; }
 
 secaudit_remediate_done() {
+    secaudit_rule_enabled "$1" || return 0
     printf '[remediation] REMEDIATE RULE%s= applied: %s\n' "$1" "$2"
 }
 
 secaudit_remediate_skip() {
+    secaudit_rule_enabled "$1" || return 0
     printf '[remediation] REMEDIATE RULE%s= SKIP: manual step required - %s\n' "$1" "$2"
+}
+
+# True when any of the listed rule numbers is selected (or no selection is set).
+secaudit_rules_selected() {
+    local n
+    for n in "$@"; do secaudit_rule_enabled "$n" && return 0; done
+    return 1
 }
 
 secaudit_trim() {
@@ -486,6 +495,7 @@ secaudit_ensure_ssl_material() {
 secaudit_remediate_systemd_and_cluster() {
     # RULE1
     local u enabled=0
+    if secaudit_rule_enabled 1; then
     if secaudit_have_bin systemctl; then
         for u in $(secaudit_unit_names); do
             if systemctl enable "$u" >/dev/null 2>&1; then
@@ -500,8 +510,10 @@ secaudit_remediate_systemd_and_cluster() {
     else
         secaudit_remediate_skip 1 "systemctl unavailable; enable postgresql unit on host OS"
     fi
+    fi
 
     # RULE2
+    if secaudit_rule_enabled 2; then
     if [ -n "$_PG_DATADIR" ] && [ -d "$_PG_DATADIR" ]; then
         chmod "$(secaudit_var MODE_PGDATA 700)" "$_PG_DATADIR" 2>/dev/null || true
         if getent passwd postgres >/dev/null 2>&1; then
@@ -511,8 +523,10 @@ secaudit_remediate_systemd_and_cluster() {
     else
         secaudit_remediate_skip 2 "PGDATA not found"
     fi
+    fi
 
     # RULE3
+    if secaudit_rule_enabled 3; then
     local home f
     home=$(secaudit_home_postgres)
     if [ -n "$home" ]; then
@@ -530,8 +544,10 @@ secaudit_remediate_systemd_and_cluster() {
     else
         secaudit_remediate_skip 3 "postgres OS user / home not found"
     fi
+    fi
 
     # RULE4
+    if secaudit_rule_enabled 4; then
     if getent group pg_wheel >/dev/null 2>&1; then
         if getent group pg_wheel | awk -F: '{print $4}' | tr ',' '\n' | grep -qx postgres; then
             if secaudit_have_bin gpasswd; then
@@ -548,57 +564,90 @@ secaudit_remediate_systemd_and_cluster() {
     else
         secaudit_remediate_done 4 "pg_wheel group not defined"
     fi
+    fi
 }
 
 secaudit_remediate_logging_core() {
-    mkdir -p "$_PG_LOG_DIR" 2>/dev/null || true
-    if getent passwd postgres >/dev/null 2>&1; then
-        chown postgres:postgres "$_PG_LOG_DIR" 2>/dev/null || true
-    fi
-    chmod 750 "$_PG_LOG_DIR" 2>/dev/null || true
+    secaudit_rules_selected 5 6 7 8 45 61 62 63 81 82 83 84 85 && {
+        mkdir -p "$_PG_LOG_DIR" 2>/dev/null || true
+        if getent passwd postgres >/dev/null 2>&1; then
+            chown postgres:postgres "$_PG_LOG_DIR" 2>/dev/null || true
+        fi
+        chmod 750 "$_PG_LOG_DIR" 2>/dev/null || true
+    }
 
     # RULE5,61
-    secaudit_set_guc log_destination "'stderr'" 0
+    secaudit_rules_selected 5 61 && secaudit_set_guc log_destination "'stderr'" 0
+    if secaudit_rule_enabled 5; then
     secaudit_remediate_done 5 "log_destination=stderr"
+    fi
     # RULE6,45
-    secaudit_set_guc logging_collector on 1
+    secaudit_rules_selected 6 45 && secaudit_set_guc logging_collector on 1
+    if secaudit_rule_enabled 6; then
     secaudit_remediate_done 6 "logging_collector=on (restart may be required)"
+    fi
     # RULE7,62,81
-    secaudit_set_guc log_directory "$(secaudit_sql_quote "$_PG_LOG_DIR")" 0
+    secaudit_rules_selected 7 62 81 && secaudit_set_guc log_directory "$(secaudit_sql_quote "$_PG_LOG_DIR")" 0
+    if secaudit_rule_enabled 7; then
     secaudit_remediate_done 7 "log_directory=${_PG_LOG_DIR}"
+    fi
     # RULE8,63
-    secaudit_set_guc log_file_mode "'$(secaudit_var_token LOG_FILE_MODE "0600,0640")'" 0
+    secaudit_rules_selected 8 63 && secaudit_set_guc log_file_mode "'$(secaudit_var_token LOG_FILE_MODE "0600,0640")'" 0
+    if secaudit_rule_enabled 8; then
     secaudit_remediate_done 8 "log_file_mode=$(secaudit_var_token LOG_FILE_MODE "0600,0640")"
+    fi
     # RULE9,66
-    secaudit_set_guc syslog_facility "'$(secaudit_var_token SYSLOG_FACILITY "local0,local1,local2,local3,local4,local5,local6,local7")'" 0
+    secaudit_rules_selected 9 66 && secaudit_set_guc syslog_facility "'$(secaudit_var_token SYSLOG_FACILITY "local0,local1,local2,local3,local4,local5,local6,local7")'" 0
+    if secaudit_rule_enabled 9; then
     secaudit_remediate_done 9 "syslog_facility=$(secaudit_var_token SYSLOG_FACILITY "local0,local1,local2,local3,local4,local5,local6,local7")"
+    fi
     # RULE10,70
-    secaudit_set_guc log_min_messages "'$(secaudit_var_token LOG_MIN_MESSAGES "warning,log,notice,info,debug1,debug2,debug3,debug4,debug5")'" 0
+    secaudit_rules_selected 10 70 && secaudit_set_guc log_min_messages "'$(secaudit_var_token LOG_MIN_MESSAGES "warning,log,notice,info,debug1,debug2,debug3,debug4,debug5")'" 0
+    if secaudit_rule_enabled 10; then
     secaudit_remediate_done 10 "log_min_messages=$(secaudit_var_token LOG_MIN_MESSAGES "warning,log,notice,info,debug1,debug2,debug3,debug4,debug5")"
+    fi
     # RULE11-13
+    if secaudit_rule_enabled 11; then
     secaudit_set_guc debug_print_parse off 0
     secaudit_remediate_done 11 "debug_print_parse=off"
+    fi
+    if secaudit_rule_enabled 12; then
     secaudit_set_guc debug_print_rewritten off 0
     secaudit_remediate_done 12 "debug_print_rewritten=off"
+    fi
+    if secaudit_rule_enabled 13; then
     secaudit_set_guc debug_print_plan off 0
     secaudit_remediate_done 13 "debug_print_plan=off"
+    fi
     # RULE14,15,40,41
-    secaudit_set_guc log_connections on 0
+    secaudit_rules_selected 14 40 && secaudit_set_guc log_connections on 0
+    if secaudit_rule_enabled 14; then
     secaudit_remediate_done 14 "log_connections=on"
-    secaudit_set_guc log_disconnections on 0
+    fi
+    secaudit_rules_selected 15 41 && secaudit_set_guc log_disconnections on 0
+    if secaudit_rule_enabled 15; then
     secaudit_remediate_done 15 "log_disconnections=on"
+    fi
     # RULE16,69
-    secaudit_set_guc log_error_verbosity "'default'" 0
+    secaudit_rules_selected 16 69 && secaudit_set_guc log_error_verbosity "'default'" 0
+    if secaudit_rule_enabled 16; then
     secaudit_remediate_done 16 "log_error_verbosity=default"
+    fi
     # RULE17
+    if secaudit_rule_enabled 17; then
     secaudit_set_guc log_hostname off 0
     secaudit_remediate_done 17 "log_hostname=off"
+    fi
     # RULE18,71
-    secaudit_set_guc log_statement "'ddl'" 0
+    secaudit_rules_selected 18 71 && secaudit_set_guc log_statement "'ddl'" 0
+    if secaudit_rule_enabled 18; then
     secaudit_remediate_done 18 "log_statement=ddl"
+    fi
     # RULE19,65
-    secaudit_set_guc log_timezone "'$(secaudit_var_token TIMEZONE "UTC,GMT,Etc/UTC")'" 0
+    secaudit_rules_selected 19 65 && secaudit_set_guc log_timezone "'$(secaudit_var_token TIMEZONE "UTC,GMT,Etc/UTC")'" 0
+    if secaudit_rule_enabled 19; then
     secaudit_remediate_done 19 "log_timezone=$(secaudit_var_token TIMEZONE "UTC,GMT,Etc/UTC")"
+    fi
     # RULE20
     secaudit_remediate_skip 20 "install/configure pgaudit (package + shared_preload_libraries; restart required)"
 }
@@ -606,6 +655,7 @@ secaudit_remediate_logging_core() {
 secaudit_remediate_auth_and_roles() {
     # RULE21 — audit greps sudoers files; create drop-in even if sudo package is absent
     local sudoers_d="/etc/sudoers.d" dropin
+    if secaudit_rule_enabled 21; then
     mkdir -p "$sudoers_d" 2>/dev/null || true
     if [ -d "$sudoers_d" ]; then
         if ! getent group pg_wheel >/dev/null 2>&1; then
@@ -630,6 +680,7 @@ secaudit_remediate_auth_and_roles() {
     else
         secaudit_remediate_skip 21 "create /etc/sudoers.d/99-secaudit-pg_wheel with %pg_wheel ALL=(postgres) NOPASSWD: /bin/su - postgres"
     fi
+    fi
 
     # RULE22-24 — do not auto-drop superusers / SECURITY DEFINER
     secaudit_remediate_skip 22 "review pg_authid; revoke rolsuper from non-postgres roles manually"
@@ -637,6 +688,7 @@ secaudit_remediate_auth_and_roles() {
     secaudit_remediate_skip 24 "ensure only postgres is superuser; review pg_* role grants manually"
 
     # RULE25 — local peer
+    if secaudit_rule_enabled 25; then
     if [ -n "$_PG_HBA" ] && [ -f "$_PG_HBA" ]; then
         secaudit_backup_file "$_PG_HBA"
         if ! grep -Eq '^[[:space:]]*local[[:space:]]+.*[[:space:]]peer([[:space:]]|$)' "$_PG_HBA" 2>/dev/null; then
@@ -653,8 +705,10 @@ secaudit_remediate_auth_and_roles() {
     else
         secaudit_remediate_skip 25 "pg_hba.conf not found"
     fi
+    fi
 
     # RULE26 — host scram-sha-256 (no trust/password/ident)
+    if secaudit_rule_enabled 26; then
     if [ -n "$_PG_HBA" ] && [ -f "$_PG_HBA" ]; then
         secaudit_backup_file "$_PG_HBA"
         sed -i -E \
@@ -674,42 +728,60 @@ secaudit_remediate_auth_and_roles() {
     else
         secaudit_remediate_skip 26 "pg_hba.conf not found"
     fi
+    fi
 }
 
 secaudit_remediate_runtime_bundles() {
     # RULE27/42
+    secaudit_rules_selected 27 42 && secaudit_set_guc post_auth_delay "$(secaudit_var POST_AUTH_DELAY 0)" 0
+    if secaudit_rule_enabled 27; then
     secaudit_set_guc ignore_system_indexes off 0
-    secaudit_set_guc post_auth_delay "$(secaudit_var POST_AUTH_DELAY 0)" 0
     secaudit_set_guc log_connections on 0
     secaudit_set_guc log_disconnections on 0
     secaudit_remediate_done 27 "ignore_system_indexes=off post_auth_delay=0 log_connections/disconnections=on"
+    fi
 
     # RULE28-31 informational after underlying GUCs
+    if secaudit_rule_enabled 28; then
     secaudit_remediate_done 28 "postmaster bundle settings applied via ALTER SYSTEM / auto.conf"
+    fi
+    if secaudit_rule_enabled 29; then
     secaudit_remediate_done 29 "SIGHUP logging bundle settings applied"
+    fi
+    if secaudit_rule_enabled 30; then
     secaudit_remediate_done 30 "superuser logging/statement settings applied"
+    fi
+    if secaudit_rule_enabled 31; then
     secaudit_remediate_done 31 "user session GUC bundle applied"
+    fi
 }
 
 secaudit_remediate_crypto_and_layout() {
+    local ssl_ok=0
     # RULE32
     secaudit_remediate_skip 32 "enable FIPS mode in the kernel/OpenSSL (host/OS policy)"
 
     # RULE33 + SSL files / ciphers (also covers 47-54, 77-80 except CRL)
-    if secaudit_ensure_ssl_material; then
-        secaudit_set_guc ssl on 1
-        secaudit_set_guc ssl_cert_file "$(secaudit_sql_quote "${_PG_SSL_DIR}/server.crt")" 1
-        secaudit_set_guc ssl_key_file "$(secaudit_sql_quote "${_PG_SSL_DIR}/server.key")" 1
-        secaudit_set_guc ssl_ca_file "$(secaudit_sql_quote "${_PG_SSL_DIR}/root.crt")" 1
-        secaudit_set_guc ssl_ciphers "$(secaudit_sql_quote "$_PG_STRONG_CIPHERS")" 0
-        secaudit_set_guc ssl_prefer_server_ciphers on 0
-        secaudit_set_guc ssl_ecdh_curve "'prime256v1'" 0
+    if secaudit_rules_selected 33 47 48 49 50 52 53 54 77 78 80 && secaudit_ensure_ssl_material; then
+        secaudit_rules_selected 33 47 && secaudit_set_guc ssl on 1
+        secaudit_rules_selected 33 49 78 && secaudit_set_guc ssl_cert_file "$(secaudit_sql_quote "${_PG_SSL_DIR}/server.crt")" 1
+        secaudit_rules_selected 33 53 80 && secaudit_set_guc ssl_key_file "$(secaudit_sql_quote "${_PG_SSL_DIR}/server.key")" 1
+        secaudit_rules_selected 33 48 77 && secaudit_set_guc ssl_ca_file "$(secaudit_sql_quote "${_PG_SSL_DIR}/root.crt")" 1
+        secaudit_rules_selected 33 50 && secaudit_set_guc ssl_ciphers "$(secaudit_sql_quote "$_PG_STRONG_CIPHERS")" 0
+        secaudit_rules_selected 33 54 && secaudit_set_guc ssl_prefer_server_ciphers on 0
+        secaudit_rules_selected 33 52 && secaudit_set_guc ssl_ecdh_curve "'prime256v1'" 0
+        ssl_ok=1
+    fi
+    if secaudit_rule_enabled 33; then
+    if [ "$ssl_ok" -eq 1 ]; then
         secaudit_remediate_done 33 "ssl=on with cert/key under ${_PG_SSL_DIR} (restart may be required)"
     else
         secaudit_remediate_skip 33 "generate SSL material under ${_PG_SSL_DIR} (openssl required)"
     fi
+    fi
 
     # RULE34
+    if secaudit_rule_enabled 34; then
     if [ "$_PG_LIVE" -eq 1 ]; then
         if secaudit_psql_exec "SELECT 1 FROM pg_available_extensions WHERE name='pgcrypto';" 2>/dev/null | grep -q '^1$'; then
             secaudit_psql_exec "CREATE EXTENSION IF NOT EXISTS pgcrypto;" >/dev/null 2>&1 || true
@@ -719,6 +791,7 @@ secaudit_remediate_crypto_and_layout() {
         fi
     else
         secaudit_remediate_skip 34 "no live session to CREATE EXTENSION pgcrypto"
+    fi
     fi
 
     # RULE35-36
@@ -731,14 +804,21 @@ secaudit_remediate_crypto_and_layout() {
 }
 
 secaudit_remediate_backend_detail() {
+    if secaudit_rule_enabled 40; then
     secaudit_remediate_done 40 "log_connections=on"
+    fi
+    if secaudit_rule_enabled 41; then
     secaudit_remediate_done 41 "log_disconnections=on"
+    fi
+    if secaudit_rule_enabled 42; then
     secaudit_remediate_done 42 "post_auth_delay=0"
+    fi
 }
 
 secaudit_remediate_postmaster_detail() {
     # RULE43
     local es
+    if secaudit_rule_enabled 43; then
     if [ "$_PG_LIVE" -eq 1 ]; then
         es=$(secaudit_psql_exec "SHOW event_source;" 2>/dev/null | head -1)
         es=$(secaudit_trim "$es")
@@ -751,15 +831,21 @@ secaudit_remediate_postmaster_detail() {
     else
         secaudit_remediate_done 43 "event_source already set (${es})"
     fi
+    fi
 
     # RULE44
+    if secaudit_rule_enabled 44; then
     secaudit_set_guc listen_addresses "$(secaudit_sql_quote "$_PG_LISTEN")" 1
     secaudit_remediate_done 44 "listen_addresses=${_PG_LISTEN} (set PG_REMEDIATE_LISTEN=* if Docker publish requires it; restart may be required)"
+    fi
 
     # RULE45
+    if secaudit_rule_enabled 45; then
     secaudit_remediate_done 45 "logging_collector=on (restart may be required)"
+    fi
 
     # RULE46
+    if secaudit_rule_enabled 46; then
     local port
     port=""
     if [ "$_PG_LIVE" -eq 1 ]; then
@@ -769,8 +855,10 @@ secaudit_remediate_postmaster_detail() {
     [ -z "$port" ] && port="${_PG_PORT:-5432}"
     secaudit_set_guc port "$port" 1
     secaudit_remediate_done 46 "port=${port}"
+    fi
 
     # RULE47-54 SSL (CRL SKIP)
+    if secaudit_rule_enabled 47 || secaudit_rule_enabled 48 || secaudit_rule_enabled 49 || secaudit_rule_enabled 50 || secaudit_rule_enabled 51 || secaudit_rule_enabled 52 || secaudit_rule_enabled 53 || secaudit_rule_enabled 54; then
     if [ -f "${_PG_SSL_DIR}/server.crt" ] && [ -f "${_PG_SSL_DIR}/server.key" ]; then
         secaudit_remediate_done 47 "ssl=on"
         secaudit_remediate_done 48 "ssl_ca_file=${_PG_SSL_DIR}/root.crt"
@@ -790,105 +878,171 @@ secaudit_remediate_postmaster_detail() {
         secaudit_remediate_skip 53 "set ssl_key_file"
         secaudit_remediate_skip 54 "set ssl_prefer_server_ciphers=on"
     fi
+    fi
 
     # RULE55-56
+    if secaudit_rule_enabled 55; then
     secaudit_set_guc unix_socket_group "'postgres'" 1
     secaudit_remediate_done 55 "unix_socket_group=postgres (restart may be required)"
+    fi
+    if secaudit_rule_enabled 56; then
     secaudit_set_guc unix_socket_permissions "'$(secaudit_var_token UNIX_SOCKET_MODE "0770,0700,0750")'" 1
     secaudit_remediate_done 56 "unix_socket_permissions=$(secaudit_var_token UNIX_SOCKET_MODE "0770,0700,0750") (restart may be required)"
+    fi
 }
 
 secaudit_remediate_sighup_detail() {
     # RULE57
+    if secaudit_rule_enabled 57; then
     if secaudit_major_ge 15; then
         secaudit_remediate_done 57 "db_user_namespace removed in PostgreSQL ${_PG_MAJOR} (always off)"
     else
         secaudit_set_guc db_user_namespace off 0
         secaudit_remediate_done 57 "db_user_namespace=off"
     fi
+    fi
 
     # RULE58
+    if secaudit_rule_enabled 58; then
     secaudit_set_guc krb_caseins_users off 0
     secaudit_remediate_done 58 "krb_caseins_users=off"
+    fi
 
     # RULE59
+    if secaudit_rule_enabled 59; then
     if secaudit_hba_has_gss; then
         secaudit_remediate_skip 59 "gss/sspi in pg_hba: set krb_server_keyfile to your keytab path"
     else
         secaudit_remediate_done 59 "no gss/sspi in pg_hba; krb_server_keyfile N/A"
     fi
+    fi
 
     # RULE60
+    if secaudit_rule_enabled 60; then
     secaudit_set_guc log_autovacuum_min_duration "'10min'" 0
     secaudit_remediate_done 60 "log_autovacuum_min_duration=10min"
+    fi
 
     # RULE61-67 (duplicates of earlier settings)
+    if secaudit_rule_enabled 61; then
     secaudit_remediate_done 61 "log_destination=stderr"
+    fi
+    if secaudit_rule_enabled 62; then
     secaudit_remediate_done 62 "log_directory=${_PG_LOG_DIR}"
+    fi
+    if secaudit_rule_enabled 63; then
     secaudit_remediate_done 63 "log_file_mode=$(secaudit_var_token LOG_FILE_MODE "0600,0640")"
-    secaudit_set_guc log_rotation_age "'1d'" 0
+    fi
+    secaudit_rules_selected 64 84 && secaudit_set_guc log_rotation_age "'1d'" 0
+    if secaudit_rule_enabled 64; then
     secaudit_remediate_done 64 "log_rotation_age=1d"
+    fi
+    if secaudit_rule_enabled 65; then
     secaudit_remediate_done 65 "log_timezone=UTC"
+    fi
+    if secaudit_rule_enabled 66; then
     secaudit_remediate_done 66 "syslog_facility=$(secaudit_var_token SYSLOG_FACILITY "local0,local1,local2,local3,local4,local5,local6,local7")"
-    secaudit_set_guc syslog_ident "'postgres'" 0
+    fi
+    secaudit_rules_selected 67 86 && secaudit_set_guc syslog_ident "'postgres'" 0
+    if secaudit_rule_enabled 67; then
     secaudit_remediate_done 67 "syslog_ident=postgres"
+    fi
 }
 
 secaudit_remediate_super_detail() {
+    if secaudit_rule_enabled 68; then
     secaudit_set_guc ignore_checksum_failure off 0
     secaudit_remediate_done 68 "ignore_checksum_failure=off"
+    fi
+    if secaudit_rule_enabled 69; then
     secaudit_remediate_done 69 "log_error_verbosity=default"
+    fi
+    if secaudit_rule_enabled 70; then
     secaudit_remediate_done 70 "log_min_messages=$(secaudit_var_token LOG_MIN_MESSAGES "warning,log,notice,info,debug1,debug2,debug3,debug4,debug5")"
+    fi
+    if secaudit_rule_enabled 71; then
     secaudit_remediate_done 71 "log_statement=ddl"
+    fi
 }
 
 secaudit_remediate_user_detail() {
+    if secaudit_rule_enabled 72; then
     secaudit_set_guc backslash_quote "'safe_encoding'" 0
     secaudit_remediate_done 72 "backslash_quote=safe_encoding"
+    fi
+    if secaudit_rule_enabled 73; then
     secaudit_set_guc default_transaction_isolation "'$(secaudit_var ISOLATION "read committed")'" 0
     secaudit_remediate_done 73 "default_transaction_isolation='read committed'"
+    fi
+    if secaudit_rule_enabled 74; then
     secaudit_set_guc idle_in_transaction_session_timeout "'15min'" 0
     secaudit_remediate_done 74 "idle_in_transaction_session_timeout=15min"
+    fi
+    if secaudit_rule_enabled 75; then
     secaudit_set_guc password_encryption "'$(secaudit_var_token PASSWORD_ENCRYPTION "scram-sha-256,md5,on")'" 0
     secaudit_remediate_done 75 "password_encryption=$(secaudit_var_token PASSWORD_ENCRYPTION "scram-sha-256,md5,on")"
+    fi
+    if secaudit_rule_enabled 76; then
     secaudit_set_guc tcp_keepalives_idle 60 0
     secaudit_remediate_done 76 "tcp_keepalives_idle=60"
+    fi
 }
 
 secaudit_remediate_tls_files() {
+    if secaudit_rule_enabled 77; then
     if [ -f "${_PG_SSL_DIR}/root.crt" ]; then
         secaudit_remediate_done 77 "ssl_ca_file=${_PG_SSL_DIR}/root.crt"
     else
         secaudit_remediate_skip 77 "ssl_ca_file missing under ${_PG_SSL_DIR}"
     fi
+    fi
+    if secaudit_rule_enabled 78; then
     if [ -f "${_PG_SSL_DIR}/server.crt" ]; then
         secaudit_remediate_done 78 "ssl_cert_file=${_PG_SSL_DIR}/server.crt"
     else
         secaudit_remediate_skip 78 "ssl_cert_file missing"
     fi
+    fi
     secaudit_remediate_skip 79 "ssl_crl_file: empty CRL invalid for PostgreSQL; omit or supply PKI CRL"
+    if secaudit_rule_enabled 80; then
     if [ -f "${_PG_SSL_DIR}/server.key" ]; then
         secaudit_remediate_done 80 "ssl_key_file=${_PG_SSL_DIR}/server.key"
     else
         secaudit_remediate_skip 80 "ssl_key_file missing"
     fi
+    fi
+    if secaudit_rule_enabled 81; then
     secaudit_remediate_done 81 "log_directory=${_PG_LOG_DIR}"
+    fi
 }
 
 secaudit_remediate_logging_extra() {
+    if secaudit_rule_enabled 82; then
     secaudit_set_guc log_filename "'postgresql-%Y-%m-%d_%H%M%S.log'" 0
     secaudit_remediate_done 82 "log_filename=postgresql-%Y-%m-%d_%H%M%S.log"
+    fi
+    if secaudit_rule_enabled 83; then
     secaudit_set_guc log_truncate_on_rotation on 0
     secaudit_remediate_done 83 "log_truncate_on_rotation=on"
+    fi
     # RULE84 = rotation_age (matches PSQL.sh); RULE85 = rotation_size
+    if secaudit_rule_enabled 84; then
     secaudit_remediate_done 84 "log_rotation_age=1d"
+    fi
+    if secaudit_rule_enabled 85; then
     secaudit_set_guc log_rotation_size "'100MB'" 0
     secaudit_remediate_done 85 "log_rotation_size=100MB"
+    fi
+    if secaudit_rule_enabled 86; then
     secaudit_remediate_done 86 "syslog_ident=postgres"
+    fi
+    if secaudit_rule_enabled 87; then
     secaudit_set_guc debug_pretty_print on 0
     secaudit_remediate_done 87 "debug_pretty_print=on"
+    fi
 
     # RULE88 — audit counts information_schema PUBLIC DML (incl. pg_catalog.pg_settings UPDATE)
+    if secaudit_rule_enabled 88; then
     if [ "$_PG_LIVE" -eq 1 ] || getent passwd postgres >/dev/null 2>&1; then
         secaudit_psql_exec "REVOKE INSERT, UPDATE, DELETE, TRUNCATE ON ALL TABLES IN SCHEMA public FROM PUBLIC;" >/dev/null 2>&1 || true
         secaudit_psql_exec "REVOKE ALL ON SCHEMA public FROM PUBLIC;" >/dev/null 2>&1 || true
@@ -905,8 +1059,10 @@ secaudit_remediate_logging_extra() {
     else
         secaudit_remediate_skip 88 "no live session to REVOKE PUBLIC DML privileges"
     fi
+    fi
 
     # RULE89
+    if secaudit_rule_enabled 89; then
     mkdir -p "$_PG_ARCHIVE_DIR" 2>/dev/null || true
     if getent passwd postgres >/dev/null 2>&1; then
         chown postgres:postgres "$_PG_ARCHIVE_DIR" 2>/dev/null || true
@@ -915,6 +1071,7 @@ secaudit_remediate_logging_extra() {
     secaudit_set_guc archive_mode on 1
     secaudit_set_guc archive_command "$(secaudit_sql_quote "test ! -f ${_PG_ARCHIVE_DIR}/%f && cp %p ${_PG_ARCHIVE_DIR}/%f")" 0
     secaudit_remediate_done 89 "archive_mode=on archive_command -> ${_PG_ARCHIVE_DIR} (restart may be required)"
+    fi
 }
 
 # =============================================================================

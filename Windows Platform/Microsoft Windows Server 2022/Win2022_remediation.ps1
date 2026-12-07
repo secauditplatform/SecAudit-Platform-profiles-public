@@ -1,16 +1,23 @@
-﻿# SecAudit rule allowlist — paste into audit/remediation PowerShell scripts.
+# SecAudit rule allowlist — paste into audit/remediation PowerShell scripts.
 # Unset/empty SECAUDIT_RULES and SECAUDIT_REMEDIATE_RULES => all rules enabled.
+param(
+    [switch]$DryRun
+)
+
 function Test-SecAuditRuleEnabled {
     param([Parameter(Mandatory=$true)][string]$Id)
     $raw = $env:SECAUDIT_RULES
     if ([string]::IsNullOrWhiteSpace($raw)) { $raw = $env:SECAUDIT_REMEDIATE_RULES }
     if ([string]::IsNullOrWhiteSpace($raw)) { return $true }
-    $want = $Id.Trim().ToUpperInvariant()
-    if ($want -match '^RULE0*(\d+)$') { $want = "RULE$([int]$Matches[1])" }
+    $want = ([string]$Id).Trim().ToUpperInvariant()
+    # $Matches stays null after the collectors run, and indexing it aborts the audit.
+    $ruleMatch = [regex]::Match($want, '^RULE0*(\d+)$')
+    if ($ruleMatch.Success) { $want = "RULE$([int]$ruleMatch.Groups[1].Value)" }
     foreach ($token in ($raw -split ',')) {
         $t = $token.Trim().ToUpperInvariant()
         if ([string]::IsNullOrWhiteSpace($t)) { continue }
-        if ($t -match '^RULE0*(\d+)$') { $t = "RULE$([int]$Matches[1])" }
+        $ruleMatch = [regex]::Match($t, '^RULE0*(\d+)$')
+        if ($ruleMatch.Success) { $t = "RULE$([int]$ruleMatch.Groups[1].Value)" }
         if ($t -eq $want) { return $true }
     }
     return $false
@@ -33,13 +40,10 @@ function Get-SecAuditApplyValue {
 }
 
 
-﻿# SecAudit Platform — Windows Server 2022 remediation
+# SecAudit Platform — Windows Server 2022 remediation
 # Generated from audit check_rule expectations.
 # Output: REMEDIATE RULExxx= applied|SKIP: ...
 # Usage: powershell -NoProfile -ExecutionPolicy Bypass -File .\Win2022_remediation.ps1 [-DryRun]
-param(
-    [switch]$DryRun
-)
 
 $ErrorActionPreference = 'Continue'
 $ProgressPreference = 'SilentlyContinue'
@@ -1249,180 +1253,268 @@ if (Test-SecAuditRuleEnabled -Id 'RULE892') { if (Set-SecAuditReg -RelativeKey "
 if (Test-SecAuditRuleEnabled -Id 'RULE893') { if (Set-SecAuditReg -RelativeKey "SOFTWARE\Policies\Microsoft\Windows\System" -Name "AllowCustomSSPsAPs" -Value "$(Get-SecAuditApplyValue -Id 'RULE893' -Fallback '0' -Pick raw)" -ValueType STRING) { Write-RemDone -Id RULE893 -Message "HKLM\SOFTWARE\Policies\Microsoft\Windows\System\AllowCustomSSPsAPs=$(Get-SecAuditApplyValue -Id 'RULE893' -Fallback '0' -Pick raw)" } else { Write-RemSkip -Id RULE893 -Message "failed to set HKLM\SOFTWARE\Policies\Microsoft\Windows\System\AllowCustomSSPsAPs" } }
 
 # RULE001
+if (Test-SecAuditRuleEnabled -Id 'RULE001') { 
 Queue-SecAuditSysAccess -Name "PasswordHistorySize" -Value "$(Get-SecAuditApplyValue -Id 'RULE001' -Fallback '24' -Pick raw)"
 Write-RemDone -Id RULE001 -Message "queued System Access PasswordHistorySize=$(Get-SecAuditApplyValue -Id 'RULE001' -Fallback '24' -Pick raw)"
+}
 
 # RULE002
+if (Test-SecAuditRuleEnabled -Id 'RULE002') { 
 Queue-SecAuditSysAccess -Name "MaximumPasswordAge" -Value "$(Get-SecAuditApplyValue -Id 'RULE002' -Fallback '60' -Pick high)"
 Write-RemDone -Id RULE002 -Message "queued System Access MaximumPasswordAge=$(Get-SecAuditApplyValue -Id 'RULE002' -Fallback '60' -Pick high)"
+}
 
 # RULE003
+if (Test-SecAuditRuleEnabled -Id 'RULE003') { 
 Queue-SecAuditSysAccess -Name "MinimumPasswordAge" -Value "$(Get-SecAuditApplyValue -Id 'RULE003' -Fallback '1' -Pick raw)"
 Write-RemDone -Id RULE003 -Message "queued System Access MinimumPasswordAge=$(Get-SecAuditApplyValue -Id 'RULE003' -Fallback '1' -Pick raw)"
+}
 
 # RULE004
+if (Test-SecAuditRuleEnabled -Id 'RULE004') { 
 Queue-SecAuditSysAccess -Name "MinimumPasswordLength" -Value "$(Get-SecAuditApplyValue -Id 'RULE004' -Fallback '14' -Pick raw)"
 Write-RemDone -Id RULE004 -Message "queued System Access MinimumPasswordLength=$(Get-SecAuditApplyValue -Id 'RULE004' -Fallback '14' -Pick raw)"
+}
 
 # RULE005
+if (Test-SecAuditRuleEnabled -Id 'RULE005') { 
 Queue-SecAuditSysAccess -Name "PasswordComplexity" -Value "$(Get-SecAuditApplyValue -Id 'RULE005' -Fallback '1' -Pick raw)"
 Write-RemDone -Id RULE005 -Message "queued System Access PasswordComplexity=1"
+}
 
 # RULE007
+if (Test-SecAuditRuleEnabled -Id 'RULE007') { 
 Queue-SecAuditSysAccess -Name "LockoutDuration" -Value "$(Get-SecAuditApplyValue -Id 'RULE007' -Fallback '15' -Pick raw)"
 Write-RemDone -Id RULE007 -Message "queued System Access LockoutDuration=$(Get-SecAuditApplyValue -Id 'RULE007' -Fallback '15' -Pick raw)"
+}
 
 # RULE008
+if (Test-SecAuditRuleEnabled -Id 'RULE008') { 
 Queue-SecAuditSysAccess -Name "LockoutBadCount" -Value "$(Get-SecAuditApplyValue -Id 'RULE008' -Fallback '10' -Pick high)"
 Write-RemDone -Id RULE008 -Message "queued System Access LockoutBadCount=$(Get-SecAuditApplyValue -Id 'RULE008' -Fallback '10' -Pick high)"
+}
 
 # RULE009
+if (Test-SecAuditRuleEnabled -Id 'RULE009') { 
 Queue-SecAuditSysAccess -Name "ResetLockoutCount" -Value "$(Get-SecAuditApplyValue -Id 'RULE009' -Fallback '15' -Pick raw)"
 Write-RemDone -Id RULE009 -Message "queued System Access ResetLockoutCount=$(Get-SecAuditApplyValue -Id 'RULE009' -Fallback '15' -Pick raw)"
+}
 
 # RULE010
+if (Test-SecAuditRuleEnabled -Id 'RULE010') { 
 Queue-SecAuditPrivilege -Name "SeTrustedCredManAccessPrivilege" -Value "$(Get-SecAuditApplyValue -Id 'RULE010' -Fallback '' -Pick raw)"
 Write-RemDone -Id RULE010 -Message "queued privilege SeTrustedCredManAccessPrivilege"
+}
 
 # RULE011
+if (Test-SecAuditRuleEnabled -Id 'RULE011') { 
 Queue-SecAuditPrivilege -Name "SeNetworkLogonRight" -Value "$(Get-SecAuditApplyValue -Id 'RULE011' -Fallback 'Administrators,Authenticated Users' -Pick raw)"
 Write-RemDone -Id RULE011 -Message "queued privilege SeNetworkLogonRight"
+}
 
 # RULE012
+if (Test-SecAuditRuleEnabled -Id 'RULE012') { 
 Queue-SecAuditPrivilege -Name "SeTcbPrivilege" -Value "$(Get-SecAuditApplyValue -Id 'RULE012' -Fallback '' -Pick raw)"
 Write-RemDone -Id RULE012 -Message "queued privilege SeTcbPrivilege"
+}
 
 # RULE013
+if (Test-SecAuditRuleEnabled -Id 'RULE013') { 
 Queue-SecAuditPrivilege -Name "SeIncreaseQuotaPrivilege" -Value "$(Get-SecAuditApplyValue -Id 'RULE013' -Fallback 'Administrators,LOCAL SERVICE,NETWORK SERVICE' -Pick raw)"
 Write-RemDone -Id RULE013 -Message "queued privilege SeIncreaseQuotaPrivilege"
+}
 
 # RULE014
+if (Test-SecAuditRuleEnabled -Id 'RULE014') { 
 Queue-SecAuditPrivilege -Name "SeInteractiveLogonRight" -Value "$(Get-SecAuditApplyValue -Id 'RULE014' -Fallback 'Administrators' -Pick raw)"
 Write-RemDone -Id RULE014 -Message "queued privilege SeInteractiveLogonRight"
+}
 
 # RULE015
+if (Test-SecAuditRuleEnabled -Id 'RULE015') { 
 Queue-SecAuditPrivilege -Name "SeRemoteInteractiveLogonRight" -Value "$(Get-SecAuditApplyValue -Id 'RULE015' -Fallback 'Administrators,Remote Desktop Users' -Pick raw)"
 Write-RemDone -Id RULE015 -Message "queued privilege SeRemoteInteractiveLogonRight"
+}
 
 # RULE016
+if (Test-SecAuditRuleEnabled -Id 'RULE016') { 
 Queue-SecAuditPrivilege -Name "SeBackupPrivilege" -Value "$(Get-SecAuditApplyValue -Id 'RULE016' -Fallback 'Administrators' -Pick raw)"
 Write-RemDone -Id RULE016 -Message "queued privilege SeBackupPrivilege"
+}
 
 # RULE017
+if (Test-SecAuditRuleEnabled -Id 'RULE017') { 
 Queue-SecAuditPrivilege -Name "SeSystemtimePrivilege" -Value "$(Get-SecAuditApplyValue -Id 'RULE017' -Fallback 'Administrators, LOCAL SERVICE' -Pick raw)"
 Write-RemDone -Id RULE017 -Message "queued privilege SeSystemtimePrivilege"
+}
 
 # RULE018
+if (Test-SecAuditRuleEnabled -Id 'RULE018') { 
 Queue-SecAuditPrivilege -Name "SeTimeZonePrivilege" -Value "$(Get-SecAuditApplyValue -Id 'RULE018' -Fallback 'Administrators, LOCAL SERVICE' -Pick raw)"
 Write-RemDone -Id RULE018 -Message "queued privilege SeTimeZonePrivilege"
+}
 
 # RULE019
+if (Test-SecAuditRuleEnabled -Id 'RULE019') { 
 Queue-SecAuditPrivilege -Name "SeCreatePagefilePrivilege" -Value "$(Get-SecAuditApplyValue -Id 'RULE019' -Fallback 'Administrators' -Pick raw)"
 Write-RemDone -Id RULE019 -Message "queued privilege SeCreatePagefilePrivilege"
+}
 
 # RULE020
+if (Test-SecAuditRuleEnabled -Id 'RULE020') { 
 Queue-SecAuditPrivilege -Name "SeCreateTokenPrivilege" -Value "$(Get-SecAuditApplyValue -Id 'RULE020' -Fallback '' -Pick raw)"
 Write-RemDone -Id RULE020 -Message "queued privilege SeCreateTokenPrivilege"
+}
 
 # RULE021
+if (Test-SecAuditRuleEnabled -Id 'RULE021') { 
 Queue-SecAuditPrivilege -Name "SeCreateGlobalPrivilege" -Value "$(Get-SecAuditApplyValue -Id 'RULE021' -Fallback 'Administrators,LOCAL SERVICE,NETWORK SERVICE,SERVICE' -Pick raw)"
 Write-RemDone -Id RULE021 -Message "queued privilege SeCreateGlobalPrivilege"
+}
 
 # RULE022
+if (Test-SecAuditRuleEnabled -Id 'RULE022') { 
 Queue-SecAuditPrivilege -Name "SeCreatePermanentPrivilege" -Value "$(Get-SecAuditApplyValue -Id 'RULE022' -Fallback '' -Pick raw)"
 Write-RemDone -Id RULE022 -Message "queued privilege SeCreatePermanentPrivilege"
+}
 
 # RULE023
+if (Test-SecAuditRuleEnabled -Id 'RULE023') { 
 Queue-SecAuditPrivilege -Name "SeCreateSymbolicLinkPrivilege" -Value "$(Get-SecAuditApplyValue -Id 'RULE023' -Fallback 'Administrators' -Pick raw)"
 Write-RemDone -Id RULE023 -Message "queued privilege SeCreateSymbolicLinkPrivilege"
+}
 
 # RULE024
+if (Test-SecAuditRuleEnabled -Id 'RULE024') { 
 Queue-SecAuditPrivilege -Name "SeDebugPrivilege" -Value "$(Get-SecAuditApplyValue -Id 'RULE024' -Fallback 'Administrators' -Pick raw)"
 Write-RemDone -Id RULE024 -Message "queued privilege SeDebugPrivilege"
+}
 
 # RULE025
+if (Test-SecAuditRuleEnabled -Id 'RULE025') { 
 Queue-SecAuditPrivilege -Name "SeDenyNetworkLogonRight" -Value "$(Get-SecAuditApplyValue -Id 'RULE025' -Fallback 'Guests,Local account' -Pick raw)"
 Write-RemDone -Id RULE025 -Message "queued privilege SeDenyNetworkLogonRight"
+}
 
 # RULE026
+if (Test-SecAuditRuleEnabled -Id 'RULE026') { 
 Queue-SecAuditPrivilege -Name "SeDenyBatchLogonRight" -Value "$(Get-SecAuditApplyValue -Id 'RULE026' -Fallback 'Guests' -Pick raw)"
 Write-RemDone -Id RULE026 -Message "queued privilege SeDenyBatchLogonRight"
+}
 
 # RULE027
+if (Test-SecAuditRuleEnabled -Id 'RULE027') { 
 Queue-SecAuditPrivilege -Name "SeDenyServiceLogonRight" -Value "$(Get-SecAuditApplyValue -Id 'RULE027' -Fallback 'Guests' -Pick raw)"
 Write-RemDone -Id RULE027 -Message "queued privilege SeDenyServiceLogonRight"
+}
 
 # RULE028
+if (Test-SecAuditRuleEnabled -Id 'RULE028') { 
 Queue-SecAuditPrivilege -Name "SeDenyInteractiveLogonRight" -Value "$(Get-SecAuditApplyValue -Id 'RULE028' -Fallback 'Guests' -Pick raw)"
 Write-RemDone -Id RULE028 -Message "queued privilege SeDenyInteractiveLogonRight"
+}
 
 # RULE030
+if (Test-SecAuditRuleEnabled -Id 'RULE030') { 
 Queue-SecAuditPrivilege -Name "SeEnableDelegationPrivilege" -Value "$(Get-SecAuditApplyValue -Id 'RULE030' -Fallback '' -Pick raw)"
 Write-RemDone -Id RULE030 -Message "queued privilege SeEnableDelegationPrivilege"
+}
 
 # RULE031
+if (Test-SecAuditRuleEnabled -Id 'RULE031') { 
 Queue-SecAuditPrivilege -Name "SeRemoteShutdownPrivilege" -Value "$(Get-SecAuditApplyValue -Id 'RULE031' -Fallback 'Administrators' -Pick raw)"
 Write-RemDone -Id RULE031 -Message "queued privilege SeRemoteShutdownPrivilege"
+}
 
 # RULE032
+if (Test-SecAuditRuleEnabled -Id 'RULE032') { 
 Queue-SecAuditPrivilege -Name "SeAuditPrivilege" -Value "$(Get-SecAuditApplyValue -Id 'RULE032' -Fallback 'LOCAL SERVICE,NETWORK SERVICE' -Pick raw)"
 Write-RemDone -Id RULE032 -Message "queued privilege SeAuditPrivilege"
+}
 
 # RULE033
+if (Test-SecAuditRuleEnabled -Id 'RULE033') { 
 Queue-SecAuditPrivilege -Name "SeImpersonatePrivilege" -Value "$(Get-SecAuditApplyValue -Id 'RULE033' -Fallback 'Administrators,LOCAL SERVICE,NETWORK SERVICE,SERVICE' -Pick raw)"
 Write-RemDone -Id RULE033 -Message "queued privilege SeImpersonatePrivilege"
+}
 
 # RULE034
+if (Test-SecAuditRuleEnabled -Id 'RULE034') { 
 Queue-SecAuditPrivilege -Name "SeIncreaseBasePriorityPrivilege" -Value "$(Get-SecAuditApplyValue -Id 'RULE034' -Fallback 'Administrators, Window Manager\Window Manager Group' -Pick raw)"
 Write-RemDone -Id RULE034 -Message "queued privilege SeIncreaseBasePriorityPrivilege"
+}
 
 # RULE035
+if (Test-SecAuditRuleEnabled -Id 'RULE035') { 
 Queue-SecAuditPrivilege -Name "SeLoadDriverPrivilege" -Value "$(Get-SecAuditApplyValue -Id 'RULE035' -Fallback 'Administrators' -Pick raw)"
 Write-RemDone -Id RULE035 -Message "queued privilege SeLoadDriverPrivilege"
+}
 
 # RULE036
+if (Test-SecAuditRuleEnabled -Id 'RULE036') { 
 Queue-SecAuditPrivilege -Name "SeLockMemoryPrivilege" -Value "$(Get-SecAuditApplyValue -Id 'RULE036' -Fallback '' -Pick raw)"
 Write-RemDone -Id RULE036 -Message "queued privilege SeLockMemoryPrivilege"
+}
 
 # RULE037
+if (Test-SecAuditRuleEnabled -Id 'RULE037') { 
 Queue-SecAuditPrivilege -Name "SeBatchLogonRight" -Value "$(Get-SecAuditApplyValue -Id 'RULE037' -Fallback 'Administrators' -Pick raw)"
 Write-RemDone -Id RULE037 -Message "queued privilege SeBatchLogonRight"
+}
 
 # RULE039
+if (Test-SecAuditRuleEnabled -Id 'RULE039') { 
 Queue-SecAuditPrivilege -Name "SeSecurityPrivilege" -Value "$(Get-SecAuditApplyValue -Id 'RULE039' -Fallback 'Administrators' -Pick raw)"
 Write-RemDone -Id RULE039 -Message "queued privilege SeSecurityPrivilege"
+}
 
 # RULE040
+if (Test-SecAuditRuleEnabled -Id 'RULE040') { 
 Queue-SecAuditPrivilege -Name "SeRelabelPrivilege" -Value "$(Get-SecAuditApplyValue -Id 'RULE040' -Fallback '' -Pick raw)"
 Write-RemDone -Id RULE040 -Message "queued privilege SeRelabelPrivilege"
+}
 
 # RULE041
+if (Test-SecAuditRuleEnabled -Id 'RULE041') { 
 Queue-SecAuditPrivilege -Name "SeSystemEnvironmentPrivilege" -Value "$(Get-SecAuditApplyValue -Id 'RULE041' -Fallback 'Administrators' -Pick raw)"
 Write-RemDone -Id RULE041 -Message "queued privilege SeSystemEnvironmentPrivilege"
+}
 
 # RULE042
+if (Test-SecAuditRuleEnabled -Id 'RULE042') { 
 Queue-SecAuditPrivilege -Name "SeManageVolumePrivilege" -Value "$(Get-SecAuditApplyValue -Id 'RULE042' -Fallback 'Administrators' -Pick raw)"
 Write-RemDone -Id RULE042 -Message "queued privilege SeManageVolumePrivilege"
+}
 
 # RULE043
+if (Test-SecAuditRuleEnabled -Id 'RULE043') { 
 Queue-SecAuditPrivilege -Name "SeProfileSingleProcessPrivilege" -Value "$(Get-SecAuditApplyValue -Id 'RULE043' -Fallback 'Administrators' -Pick raw)"
 Write-RemDone -Id RULE043 -Message "queued privilege SeProfileSingleProcessPrivilege"
+}
 
 # RULE045
+if (Test-SecAuditRuleEnabled -Id 'RULE045') { 
 Queue-SecAuditPrivilege -Name "SeAssignPrimaryTokenPrivilege" -Value "$(Get-SecAuditApplyValue -Id 'RULE045' -Fallback 'LOCAL SERVICE,NETWORK SERVICE' -Pick raw)"
 Write-RemDone -Id RULE045 -Message "queued privilege SeAssignPrimaryTokenPrivilege"
+}
 
 # RULE046
+if (Test-SecAuditRuleEnabled -Id 'RULE046') { 
 Queue-SecAuditPrivilege -Name "SeRestorePrivilege" -Value "$(Get-SecAuditApplyValue -Id 'RULE046' -Fallback 'Administrators' -Pick raw)"
 Write-RemDone -Id RULE046 -Message "queued privilege SeRestorePrivilege"
+}
 
 # RULE047
+if (Test-SecAuditRuleEnabled -Id 'RULE047') { 
 Queue-SecAuditPrivilege -Name "SeShutdownPrivilege" -Value "$(Get-SecAuditApplyValue -Id 'RULE047' -Fallback 'Administrators' -Pick raw)"
 Write-RemDone -Id RULE047 -Message "queued privilege SeShutdownPrivilege"
+}
 
 # RULE048
+if (Test-SecAuditRuleEnabled -Id 'RULE048') { 
 Queue-SecAuditPrivilege -Name "SeTakeOwnershipPrivilege" -Value "$(Get-SecAuditApplyValue -Id 'RULE048' -Fallback 'Administrators' -Pick raw)"
 Write-RemDone -Id RULE048 -Message "queued privilege SeTakeOwnershipPrivilege"
+}
 
 # RULE188
 # RULE188
@@ -1525,43 +1617,43 @@ if (Test-SecAuditRuleEnabled -Id 'RULE053') { if (Rename-SecAuditBuiltIn -Which 
 if (Test-SecAuditRuleEnabled -Id 'RULE054') { if (Rename-SecAuditBuiltIn -Which "LocalGuest" -NewName "SecAuditGuest") { Write-RemDone -Id RULE054 -Message "renamed LocalGuest to SecAuditGuest" } else { Write-RemSkip -Id RULE054 -Message "could not rename LocalGuest" } }
 
 # RULE465
-Write-RemSkip -Id RULE465 -Message "HKU/ScreenSaveActive is per-user; apply via default user hive or GPO manually"
+if (Test-SecAuditRuleEnabled -Id 'RULE465') { Write-RemSkip -Id RULE465 -Message "HKU/ScreenSaveActive is per-user; apply via default user hive or GPO manually" }
 
 # RULE466
-Write-RemSkip -Id RULE466 -Message "HKU/SCRNSAVE.EXE is per-user; apply via default user hive or GPO manually"
+if (Test-SecAuditRuleEnabled -Id 'RULE466') { Write-RemSkip -Id RULE466 -Message "HKU/SCRNSAVE.EXE is per-user; apply via default user hive or GPO manually" }
 
 # RULE467
-Write-RemSkip -Id RULE467 -Message "HKU/ScreenSaverIsSecure is per-user; apply via default user hive or GPO manually"
+if (Test-SecAuditRuleEnabled -Id 'RULE467') { Write-RemSkip -Id RULE467 -Message "HKU/ScreenSaverIsSecure is per-user; apply via default user hive or GPO manually" }
 
 # RULE468
-Write-RemSkip -Id RULE468 -Message "HKU/ScreenSaveTimeOut is per-user; apply via default user hive or GPO manually"
+if (Test-SecAuditRuleEnabled -Id 'RULE468') { Write-RemSkip -Id RULE468 -Message "HKU/ScreenSaveTimeOut is per-user; apply via default user hive or GPO manually" }
 
 # RULE469
-Write-RemSkip -Id RULE469 -Message "HKU/NoToastApplicationNotificationOnLockScreen is per-user; apply via default user hive or GPO manually"
+if (Test-SecAuditRuleEnabled -Id 'RULE469') { Write-RemSkip -Id RULE469 -Message "HKU/NoToastApplicationNotificationOnLockScreen is per-user; apply via default user hive or GPO manually" }
 
 # RULE470
-Write-RemSkip -Id RULE470 -Message "HKU/NoImplicitFeedback is per-user; apply via default user hive or GPO manually"
+if (Test-SecAuditRuleEnabled -Id 'RULE470') { Write-RemSkip -Id RULE470 -Message "HKU/NoImplicitFeedback is per-user; apply via default user hive or GPO manually" }
 
 # RULE471
-Write-RemSkip -Id RULE471 -Message "HKU/SaveZoneInformation is per-user; apply via default user hive or GPO manually"
+if (Test-SecAuditRuleEnabled -Id 'RULE471') { Write-RemSkip -Id RULE471 -Message "HKU/SaveZoneInformation is per-user; apply via default user hive or GPO manually" }
 
 # RULE472
-Write-RemSkip -Id RULE472 -Message "HKU/ScanWithAntiVirus is per-user; apply via default user hive or GPO manually"
+if (Test-SecAuditRuleEnabled -Id 'RULE472') { Write-RemSkip -Id RULE472 -Message "HKU/ScanWithAntiVirus is per-user; apply via default user hive or GPO manually" }
 
 # RULE473
-Write-RemSkip -Id RULE473 -Message "HKU/ConfigureWindowsSpotlight is per-user; apply via default user hive or GPO manually"
+if (Test-SecAuditRuleEnabled -Id 'RULE473') { Write-RemSkip -Id RULE473 -Message "HKU/ConfigureWindowsSpotlight is per-user; apply via default user hive or GPO manually" }
 
 # RULE474
-Write-RemSkip -Id RULE474 -Message "HKU/DisableThirdPartySuggestions is per-user; apply via default user hive or GPO manually"
+if (Test-SecAuditRuleEnabled -Id 'RULE474') { Write-RemSkip -Id RULE474 -Message "HKU/DisableThirdPartySuggestions is per-user; apply via default user hive or GPO manually" }
 
 # RULE475
-Write-RemSkip -Id RULE475 -Message "HKU/DisableWindowsSpotlightFeatures is per-user; apply via default user hive or GPO manually"
+if (Test-SecAuditRuleEnabled -Id 'RULE475') { Write-RemSkip -Id RULE475 -Message "HKU/DisableWindowsSpotlightFeatures is per-user; apply via default user hive or GPO manually" }
 
 # RULE476
-Write-RemSkip -Id RULE476 -Message "HKU/NoInplaceSharing is per-user; apply via default user hive or GPO manually"
+if (Test-SecAuditRuleEnabled -Id 'RULE476') { Write-RemSkip -Id RULE476 -Message "HKU/NoInplaceSharing is per-user; apply via default user hive or GPO manually" }
 
 # RULE478
-Write-RemSkip -Id RULE478 -Message "HKU/PreventCodecDownload is per-user; apply via default user hive or GPO manually"
+if (Test-SecAuditRuleEnabled -Id 'RULE478') { Write-RemSkip -Id RULE478 -Message "HKU/PreventCodecDownload is per-user; apply via default user hive or GPO manually" }
 
 # Apply queued secedit System Access + Privilege Rights in one pass
 if (Apply-SecAuditSecedit) {

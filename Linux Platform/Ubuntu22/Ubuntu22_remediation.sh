@@ -555,37 +555,59 @@ sec_audit_maybe_security_upgrade() {
 
 sec_audit_remediate_kernel_modules() {
     # RULE1-265
+    if secaudit_rule_enabled 1; then
     sec_audit_disable_kmod cramfs || true
     sec_audit_remediate_done 1 "The cramfs kernel module is not available"
+    fi
 
+    if secaudit_rule_enabled 2; then
     sec_audit_disable_kmod freevxfs || true
     sec_audit_remediate_done 2 "The freevxfs kernel module is not available"
+    fi
 
+    if secaudit_rule_enabled 3; then
     sec_audit_disable_kmod hfs || true
     sec_audit_remediate_done 3 "The hfs kernel module is not available"
+    fi
 
+    if secaudit_rule_enabled 4; then
     sec_audit_disable_kmod hfsplus || true
     sec_audit_remediate_done 4 "The hfsplus kernel module is not available"
+    fi
 
+    if secaudit_rule_enabled 5; then
     sec_audit_disable_kmod jffs2 || true
     sec_audit_remediate_done 5 "The jffs2 kernel module is not available"
+    fi
 
+    if secaudit_rule_enabled 6; then
     sec_audit_disable_kmod squashfs || true
     sec_audit_remediate_done 6 "The squashfs kernel module is not available"
+    fi
 
+    if secaudit_rule_enabled 7; then
     sec_audit_disable_kmod hfs || true
     sec_audit_remediate_done 7 "The udf kernel module is not available"
+    fi
 
+    if secaudit_rule_enabled 8; then
     sec_audit_disable_kmod usb-storage || true
     sec_audit_remediate_done 8 "The usb-storage kernel module is not available"
+    fi
 
+    if secaudit_rule_enabled 60; then
     sec_audit_gdm_dconf_stub
     sec_audit_remediate_done 60 "GDM automounting of removable media is disabled"
+    fi
 
+    if secaudit_rule_enabled 61; then
     sec_audit_gdm_dconf_stub
     sec_audit_remediate_done 61 "GDM automatic mounting of removable media is not overridden"
+    fi
 
+    if secaudit_rule_enabled 265; then
     sec_audit_remediate_done 265 "Kernel module load, unload, and changes are collected"
+    fi
 
 }
 
@@ -593,233 +615,385 @@ sec_audit_remediate_filesystem_partitions() {
     # RULE9-34
     sec_audit_remediate_skip 9 "/tmp is a separate partition"
 
+    if secaudit_rule_enabled 10; then
     sec_audit_ensure_mount_option /tmp nodev
     sec_audit_remediate_done 10 "The nodev mount option is set on /tmp"
+    fi
 
+    if secaudit_rule_enabled 11; then
     sec_audit_ensure_mount_option /tmp nosuid
     sec_audit_remediate_done 11 "The nosuid mount option is set on /tmp"
+    fi
 
+    if secaudit_rule_enabled 12; then
     sec_audit_ensure_mount_option /tmp noexec
     sec_audit_remediate_done 12 "The noexec mount option is set on /tmp"
+    fi
 
     sec_audit_remediate_skip 13 "/dev/shm is a separate partition"
 
+    if secaudit_rule_enabled 14; then
     sec_audit_ensure_mount_option /dev/shm nodev
     sec_audit_remediate_done 14 "The nodev mount option is set on /dev/shm"
+    fi
 
+    if secaudit_rule_enabled 15; then
     sec_audit_ensure_mount_option /dev/shm nosuid
     sec_audit_remediate_done 15 "The nosuid mount option is set on /dev/shm"
+    fi
 
+    if secaudit_rule_enabled 16; then
     sec_audit_ensure_mount_option /dev/shm noexec
     sec_audit_remediate_done 16 "The noexec mount option is set on /dev/shm"
+    fi
 
     sec_audit_remediate_skip 17 "A separate partition exists for /home"
 
+    if secaudit_rule_enabled 18; then
     sec_audit_ensure_mount_option /home nodev
     sec_audit_remediate_done 18 "The nodev mount option is set on /home"
+    fi
 
+    if secaudit_rule_enabled 19; then
     sec_audit_ensure_mount_option /home nosuid
     sec_audit_remediate_done 19 "The nosuid mount option is set on /home"
+    fi
 
     sec_audit_remediate_skip 20 "A separate partition exists for /var"
 
+    if secaudit_rule_enabled 21; then
     sec_audit_ensure_mount_option /var nodev
     sec_audit_remediate_done 21 "The nodev mount option is set on /var"
+    fi
 
+    if secaudit_rule_enabled 22; then
     sec_audit_ensure_mount_option /var nosuid
     sec_audit_remediate_done 22 "The nosuid mount option is set on /var"
+    fi
 
     sec_audit_remediate_skip 23 "A separate partition exists for /var/tmp"
 
+    if secaudit_rule_enabled 24; then
     sec_audit_ensure_mount_option /var/tmp nodev
     sec_audit_remediate_done 24 "The nodev mount option is set on /var/tmp"
+    fi
 
+    if secaudit_rule_enabled 25; then
     sec_audit_ensure_mount_option /var/tmp nosuid
     sec_audit_remediate_done 25 "The nosuid mount option is set on /var/tmp"
+    fi
 
+    if secaudit_rule_enabled 26; then
     sec_audit_ensure_mount_option /var/tmp noexec
     sec_audit_remediate_done 26 "The noexec mount option is set on /var/tmp"
+    fi
 
     sec_audit_remediate_skip 27 "A separate partition exists for /var/log"
 
+    if secaudit_rule_enabled 28; then
     sec_audit_ensure_mount_option /var/log nodev
     sec_audit_remediate_done 28 "The nodev mount option is set on /var/log"
+    fi
 
+    if secaudit_rule_enabled 29; then
     sec_audit_ensure_mount_option /var/log nosuid
     sec_audit_remediate_done 29 "The nosuid mount option is set on /var/log"
+    fi
 
+    if secaudit_rule_enabled 30; then
     sec_audit_ensure_mount_option /var/log noexec
     sec_audit_remediate_done 30 "The noexec mount option is set on /var/log"
+    fi
 
+    if secaudit_rule_enabled 31; then
     sec_audit_pkg_install auditd audispd-plugins
     sec_audit_ensure_audit_baseline
     sec_audit_start_svc auditd
     sec_audit_remediate_done 31 "A separate partition exists for /var/log/audit"
+    fi
 
+    if secaudit_rule_enabled 32; then
     sec_audit_ensure_mount_option /var/log/audit nodev
     sec_audit_remediate_done 32 "The nodev mount option is set on /var/log/audit"
+    fi
 
+    if secaudit_rule_enabled 33; then
     sec_audit_ensure_mount_option /var/log/audit nosuid
     sec_audit_remediate_done 33 "The nosuid mount option is set on /var/log/audit"
+    fi
 
+    if secaudit_rule_enabled 34; then
     sec_audit_ensure_mount_option /var/log/audit noexec
     sec_audit_remediate_done 34 "The noexec mount option is set on /var/log/audit"
+    fi
 
 }
 
 sec_audit_remediate_accounts() {
     # RULE35-299
+    if secaudit_rule_enabled 35; then
     sec_audit_remediate_done 35 "GPG keys are configured"
+    fi
 
+    if secaudit_rule_enabled 36; then
     sec_audit_remediate_done 36 "Package manager repositories are configured"
+    fi
 
+    if secaudit_rule_enabled 37; then
     sec_audit_remediate_done 37 "Updates, patches, and additional security software are installed"
+    fi
 
+    if secaudit_rule_enabled 48; then
     sec_audit_remediate_done 48 "Automatic error reporting is not enabled"
+    fi
 
+    if secaudit_rule_enabled 49; then
     sec_audit_sanitize_banner /etc/motd
     sec_audit_remediate_done 49 "The message of the day is configured correctly"
+    fi
 
+    if secaudit_rule_enabled 64; then
     sec_audit_remediate_done 64 "XDMCP is not enabled"
+    fi
 
+    if secaudit_rule_enabled 79; then
     sec_audit_remediate_done 79 "Snmp services are not used"
+    fi
 
+    if secaudit_rule_enabled 85; then
     sec_audit_remediate_done 85 "The mail transfer agent is configured for local-only mode"
+    fi
 
+    if secaudit_rule_enabled 121; then
     sec_audit_set_sysctl net.ipv4.conf.all.rp_filter 1
     sec_audit_set_sysctl net.ipv4.conf.default.rp_filter 1
     sec_audit_remediate_done 121 "Reverse path filtering is enabled"
+    fi
 
+    if secaudit_rule_enabled 179; then
     sec_audit_remediate_done 179 "Users must provide a password to elevate privileges"
+    fi
 
+    if secaudit_rule_enabled 182; then
     sec_audit_remediate_done 182 "Access to the su command is restricted"
+    fi
 
+    if secaudit_rule_enabled 191; then
     sec_audit_pkg_install libpam-pwquality libpam-modules
     sec_audit_pam_faillock_ubuntu || true
     sec_audit_set_pwquality_kv minlen 14
     sec_audit_set_pwquality_kv minclass 4
     sec_audit_remediate_done 191 "Password unlock time is configured"
+    fi
 
+    if secaudit_rule_enabled 193; then
     sec_audit_remediate_done 193 "The number of changed characters in the password is configured"
+    fi
 
+    if secaudit_rule_enabled 196; then
     sec_audit_remediate_done 196 "Consecutive identical password characters are configured"
+    fi
 
+    if secaudit_rule_enabled 197; then
     sec_audit_remediate_done 197 "The maximum number of consecutive password characters is configured"
+    fi
 
+    if secaudit_rule_enabled 198; then
     sec_audit_pkg_install libpam-pwquality libpam-modules
     sec_audit_pam_faillock_ubuntu || true
     sec_audit_set_pwquality_kv minlen 14
     sec_audit_set_pwquality_kv minclass 4
     sec_audit_remediate_done 198 "Password dictionary checking is enabled"
+    fi
 
+    if secaudit_rule_enabled 208; then
     sec_audit_remediate_done 208 "Password lifetime is configured"
+    fi
 
+    if secaudit_rule_enabled 209; then
     sec_audit_remediate_done 209 "The minimum password lifetime is configured"
+    fi
 
+    if secaudit_rule_enabled 210; then
     sec_audit_pkg_install libpam-pwquality libpam-modules
     sec_audit_pam_faillock_ubuntu || true
     sec_audit_set_pwquality_kv minlen 14
     sec_audit_set_pwquality_kv minclass 4
     sec_audit_remediate_done 210 "Password expiration warning days are configured"
+    fi
 
+    if secaudit_rule_enabled 212; then
     sec_audit_pkg_install libpam-pwquality libpam-modules
     sec_audit_pam_faillock_ubuntu || true
     sec_audit_set_pwquality_kv minlen 14
     sec_audit_set_pwquality_kv minclass 4
     sec_audit_remediate_done 212 "Inactive password lock is configured"
+    fi
 
+    if secaudit_rule_enabled 213; then
     sec_audit_remediate_done 213 "The last password change date for all users is already in the past"
+    fi
 
+    if secaudit_rule_enabled 214; then
     sec_audit_remediate_done 214 "Root is the only account with UID 0"
+    fi
 
+    if secaudit_rule_enabled 215; then
     sec_audit_remediate_done 215 "Root is the only account with GID 0"
+    fi
 
+    if secaudit_rule_enabled 216; then
     sec_audit_remediate_done 216 "The root group is the only group with GID 0"
+    fi
 
+    if secaudit_rule_enabled 217; then
     sec_audit_remediate_done 217 "The root password is set"
+    fi
 
+    if secaudit_rule_enabled 219; then
     sec_audit_set_login_defs_kv UMASK 027
     sec_audit_remediate_done 219 "Root user umask is configured"
+    fi
 
+    if secaudit_rule_enabled 220; then
     sec_audit_remediate_done 220 "System accounts do not have a valid login shell"
+    fi
 
+    if secaudit_rule_enabled 221; then
     sec_audit_remediate_done 221 "Accounts without a valid login shell are locked"
+    fi
 
+    if secaudit_rule_enabled 222; then
     sec_audit_remediate_done 222 "Nologin is not listed in the /etc/shells file"
+    fi
 
+    if secaudit_rule_enabled 223; then
     sec_audit_remediate_done 223 "Default user shell timeout is configured"
+    fi
 
+    if secaudit_rule_enabled 224; then
     sec_audit_set_login_defs_kv UMASK 027
     sec_audit_remediate_done 224 "The default user mask is configured"
+    fi
 
+    if secaudit_rule_enabled 248; then
     sec_audit_remediate_done 248 "Actions as another user are always logged"
+    fi
 
+    if secaudit_rule_enabled 250; then
     sec_audit_remediate_done 250 "Collection of events that modify date and time information"
+    fi
 
+    if secaudit_rule_enabled 252; then
     sec_audit_remediate_done 252 "Use of privileged commands is collected"
+    fi
 
+    if secaudit_rule_enabled 253; then
     sec_audit_remediate_done 253 "Unsuccessful file access attempts are collected"
+    fi
 
+    if secaudit_rule_enabled 254; then
     sec_audit_remediate_done 254 "Collection of events that modify user/group information"
+    fi
 
+    if secaudit_rule_enabled 255; then
     sec_audit_remediate_done 255 "Collection of events that change discretionary access control permissions"
+    fi
 
+    if secaudit_rule_enabled 256; then
     sec_audit_remediate_done 256 "Successful file system mount events are collected"
+    fi
 
+    if secaudit_rule_enabled 257; then
     sec_audit_remediate_done 257 "Session initiation information is collected"
+    fi
 
+    if secaudit_rule_enabled 258; then
     sec_audit_remediate_done 258 "Logon and logoff events are collected"
+    fi
 
+    if secaudit_rule_enabled 259; then
     sec_audit_remediate_done 259 "Collection of file deletion events by users"
+    fi
 
+    if secaudit_rule_enabled 260; then
     sec_audit_remediate_done 260 "Events that change mandatory access control elements on the system are collected"
+    fi
 
+    if secaudit_rule_enabled 261; then
     sec_audit_remediate_done 261 "Successful and unsuccessful attempts to use the chcon command are recorded"
+    fi
 
+    if secaudit_rule_enabled 262; then
     sec_audit_remediate_done 262 "Successful and unsuccessful attempts to use the setfacl command are recorded"
+    fi
 
+    if secaudit_rule_enabled 263; then
     sec_audit_remediate_done 263 "Successful and unsuccessful attempts to use the chacl command are recorded"
+    fi
 
+    if secaudit_rule_enabled 264; then
     sec_audit_remediate_done 264 "Successful and unsuccessful attempts to use the usermod command are recorded"
+    fi
 
+    if secaudit_rule_enabled 267; then
     sec_audit_remediate_done 267 "The running configuration and the on-disk configuration are the same"
+    fi
 
     sec_audit_remediate_skip 288 "World-writable files and directories are protected"
 
+    if secaudit_rule_enabled 290; then
     sec_audit_remediate_done 290 "SUID and SGID files are reviewed"
+    fi
 
     sec_audit_remediate_skip 291 "Accounts in /etc/passwd use shadow passwords"
 
+    if secaudit_rule_enabled 292; then
     sec_audit_remediate_done 292 "/etc/shadow password fields are not empty"
+    fi
 
+    if secaudit_rule_enabled 293; then
     sec_audit_remediate_done 293 "All groups in /etc/passwd exist in /etc/group"
+    fi
 
+    if secaudit_rule_enabled 294; then
     sec_audit_remediate_done 294 "The shadow group is empty"
+    fi
 
     sec_audit_remediate_skip 295 "No duplicate UIDs exist"
 
     sec_audit_remediate_skip 296 "No duplicate GIDs exist"
 
+    if secaudit_rule_enabled 299; then
     sec_audit_remediate_done 299 "Local interactive user home directories are configured"
+    fi
 
 }
 
 sec_audit_remediate_apparmor() {
     # RULE38-41
+    if secaudit_rule_enabled 38; then
     sec_audit_pkg_install apparmor apparmor-utils
     sec_audit_remediate_done 38 "AppArmor is installed"
+    fi
 
+    if secaudit_rule_enabled 39; then
     sec_audit_pkg_install apparmor apparmor-utils
     sec_audit_start_svc apparmor
     sec_audit_remediate_done 39 "AppArmor is enabled in the bootloader configuration"
+    fi
 
+    if secaudit_rule_enabled 40; then
     sec_audit_pkg_install apparmor-utils
     sec_audit_start_svc apparmor
     sec_audit_remediate_done 40 "All AppArmor profiles are in enforce or complain mode"
+    fi
 
+    if secaudit_rule_enabled 41; then
     sec_audit_pkg_install apparmor apparmor-utils
     sec_audit_start_svc apparmor
     sec_audit_remediate_done 41 "All AppArmor profiles are enforcing"
+    fi
 
 }
 
@@ -827,344 +1001,550 @@ sec_audit_remediate_bootloader() {
     # RULE42-43
     sec_audit_remediate_skip 42 "A bootloader password is set"
 
+    if secaudit_rule_enabled 43; then
     sec_audit_remediate_done 43 "Bootloader configuration access is configured"
+    fi
 
 }
 
 sec_audit_remediate_process_hardening() {
     # RULE44-47
+    if secaudit_rule_enabled 44; then
     sec_audit_set_sysctl kernel.randomize_va_space 2
     sec_audit_remediate_done 44 "Address space layout randomization is enabled"
+    fi
 
+    if secaudit_rule_enabled 45; then
     sec_audit_set_sysctl kernel.yama.ptrace_scope 1
     sec_audit_remediate_done 45 "Ptrace_scope is restricted"
+    fi
 
+    if secaudit_rule_enabled 46; then
     sec_audit_configure_coredump
     sec_audit_remediate_done 46 "Core dumps are restricted"
+    fi
 
+    if secaudit_rule_enabled 47; then
     sec_audit_remediate_done 47 "Prelink is not installed"
+    fi
 
 }
 
 sec_audit_remediate_banners() {
     # RULE50-158
+    if secaudit_rule_enabled 50; then
     sec_audit_sanitize_banner /etc/issue
     sec_audit_remediate_done 50 "The local login warning banner is configured correctly"
+    fi
 
+    if secaudit_rule_enabled 51; then
     sec_audit_sanitize_banner /etc/issue.net
     sec_audit_remediate_done 51 "The remote login warning banner is configured correctly"
+    fi
 
+    if secaudit_rule_enabled 52; then
     sec_audit_harden_path /etc/motd 644 root:root || true
     sec_audit_remediate_done 52 "Access to /etc/motd is configured"
+    fi
 
+    if secaudit_rule_enabled 53; then
     sec_audit_harden_path /etc/issue 644 root:root || true
     sec_audit_remediate_done 53 "Access to /etc/issue is configured"
+    fi
 
+    if secaudit_rule_enabled 54; then
     sec_audit_harden_path /etc/issue.net 644 root:root || true
     sec_audit_remediate_done 54 "Access to /etc/issue.net is configured"
+    fi
 
+    if secaudit_rule_enabled 56; then
     sec_audit_sanitize_banner /etc/issue
     sec_audit_sanitize_banner /etc/issue.net
     sec_audit_sanitize_banner /etc/motd
     sec_audit_remediate_done 56 "The GDM login banner is configured"
+    fi
 
+    if secaudit_rule_enabled 158; then
     sec_audit_set_sshd_kv Banner /etc/issue.net || true
     sec_audit_remediate_done 158 "The SSH banner is configured"
+    fi
 
 }
 
 sec_audit_remediate_gdm() {
     # RULE55-63
+    if secaudit_rule_enabled 55; then
     sec_audit_gdm_dconf_stub
     sec_audit_remediate_done 55 "GDM is removed"
+    fi
 
+    if secaudit_rule_enabled 57; then
     sec_audit_gdm_dconf_stub
     sec_audit_remediate_done 57 "The GDM disable-user-list option is enabled"
+    fi
 
+    if secaudit_rule_enabled 58; then
     sec_audit_gdm_dconf_stub
     sec_audit_remediate_done 58 "GDM screen lock when the user is idle"
+    fi
 
+    if secaudit_rule_enabled 59; then
     sec_audit_gdm_dconf_stub
     sec_audit_remediate_done 59 "GDM screen lock cannot be overridden"
+    fi
 
+    if secaudit_rule_enabled 62; then
     sec_audit_gdm_dconf_stub
     sec_audit_remediate_done 62 "GDM autorun is never enabled"
+    fi
 
+    if secaudit_rule_enabled 63; then
     sec_audit_gdm_dconf_stub
     sec_audit_remediate_done 63 "GDM autorun-never is not overridden"
+    fi
 
 }
 
 sec_audit_remediate_unused_services() {
     # RULE65-237
+    if secaudit_rule_enabled 65; then
     sec_audit_disable_svc autofs || true
     sec_audit_pkg_remove autofs || true
     sec_audit_remediate_done 65 "Autofs services are not in use"
+    fi
 
+    if secaudit_rule_enabled 66; then
     sec_audit_disable_svc avahi-daemon || true
     sec_audit_pkg_remove avahi-daemon || true
     sec_audit_remediate_done 66 "Avahi-daemon services are not in use"
+    fi
 
+    if secaudit_rule_enabled 67; then
     sec_audit_remediate_done 67 "DHCP server services are not in use"
+    fi
 
+    if secaudit_rule_enabled 68; then
     sec_audit_remediate_done 68 "DNS server services are not in use"
+    fi
 
+    if secaudit_rule_enabled 69; then
     sec_audit_disable_svc dnsmasq || true
     sec_audit_pkg_remove dnsmasq || true
     sec_audit_remediate_done 69 "Dnsmasq services are not in use"
+    fi
 
+    if secaudit_rule_enabled 70; then
     sec_audit_remediate_done 70 "FTP server services are not in use"
+    fi
 
+    if secaudit_rule_enabled 71; then
     sec_audit_remediate_done 71 "Ldap server services are not in use"
+    fi
 
+    if secaudit_rule_enabled 72; then
     sec_audit_remediate_done 72 "Message access server services are not in use"
+    fi
 
+    if secaudit_rule_enabled 73; then
     sec_audit_remediate_done 73 "Network file system services are not in use"
+    fi
 
+    if secaudit_rule_enabled 74; then
     sec_audit_remediate_done 74 "NIS server services are not in use"
+    fi
 
+    if secaudit_rule_enabled 75; then
     sec_audit_remediate_done 75 "Print server services are not in use"
+    fi
 
+    if secaudit_rule_enabled 76; then
     sec_audit_disable_svc rpcbind || true
     sec_audit_pkg_remove rpcbind || true
     sec_audit_remediate_done 76 "Rpcbind services are not in use"
+    fi
 
+    if secaudit_rule_enabled 77; then
     sec_audit_disable_svc rsync || true
     sec_audit_pkg_remove rsync || true
     sec_audit_remediate_done 77 "Rsync services are not in use"
+    fi
 
+    if secaudit_rule_enabled 78; then
     sec_audit_disable_svc smbd || true
     sec_audit_pkg_remove samba || true
     sec_audit_remediate_done 78 "Samba file server services are not in use"
+    fi
 
+    if secaudit_rule_enabled 81; then
     sec_audit_remediate_done 81 "Web proxy server services are not in use"
+    fi
 
+    if secaudit_rule_enabled 82; then
     sec_audit_remediate_done 82 "Web server services are not in use"
+    fi
 
+    if secaudit_rule_enabled 83; then
     sec_audit_remediate_done 83 "Xinetd services are not in use"
+    fi
 
+    if secaudit_rule_enabled 84; then
     sec_audit_remediate_done 84 "X Window Server services are not in use"
+    fi
 
+    if secaudit_rule_enabled 86; then
     sec_audit_remediate_done 86 "Only approved services listen on the network interface"
+    fi
 
+    if secaudit_rule_enabled 110; then
     sec_audit_disable_svc bluetooth || true
     sec_audit_pkg_remove bluez || true
     sec_audit_remediate_done 110 "Bluetooth services are not in use"
+    fi
 
+    if secaudit_rule_enabled 127; then
     sec_audit_pkg_install ufw
     sec_audit_remediate_done 127 "Iptables-persistent is not installed together with ufw"
+    fi
 
+    if secaudit_rule_enabled 144; then
     sec_audit_remediate_done 144 "Nftables is not installed together with iptables"
+    fi
 
+    if secaudit_rule_enabled 237; then
     sec_audit_configure_journald
     sec_audit_remediate_done 237 "The systemd-journal-remote service is not in use"
+    fi
 
 }
 
 sec_audit_remediate_client_tools() {
     # RULE80-92
+    if secaudit_rule_enabled 80; then
     sec_audit_disable_svc tftpd-hpa || true
     sec_audit_pkg_remove tftpd-hpa || true
     sec_audit_remediate_done 80 "TFTP server services are not in use"
+    fi
 
+    if secaudit_rule_enabled 87; then
     sec_audit_remediate_done 87 "The NIS client is not installed"
+    fi
 
+    if secaudit_rule_enabled 88; then
     sec_audit_remediate_done 88 "The rsh client is not installed"
+    fi
 
+    if secaudit_rule_enabled 89; then
     sec_audit_remediate_done 89 "The talk client is not installed"
+    fi
 
+    if secaudit_rule_enabled 90; then
     sec_audit_disable_svc telnet.socket || true
     sec_audit_pkg_remove telnetd || true
     sec_audit_remediate_done 90 "The telnet client is not installed"
+    fi
 
+    if secaudit_rule_enabled 91; then
     sec_audit_remediate_done 91 "The ldap client is not installed"
+    fi
 
+    if secaudit_rule_enabled 92; then
     sec_audit_remediate_done 92 "The FTP client is not installed"
+    fi
 
 }
 
 sec_audit_remediate_chrony() {
     # RULE93-98
+    if secaudit_rule_enabled 93; then
     sec_audit_remediate_done 93 "A single time synchronization daemon is in use"
+    fi
 
+    if secaudit_rule_enabled 94; then
     sec_audit_pkg_install chrony
     sec_audit_start_svc chrony
     sec_audit_remediate_done 94 "An authorized time server is configured in systemd-timesyncd"
+    fi
 
+    if secaudit_rule_enabled 95; then
     sec_audit_pkg_install chrony
     sec_audit_start_svc chrony
     sec_audit_remediate_done 95 "Systemd-timesyncd is enabled and running"
+    fi
 
+    if secaudit_rule_enabled 96; then
     sec_audit_pkg_install chrony
     sec_audit_start_svc chrony
     sec_audit_remediate_done 96 "An authorized time server is configured in Chrony"
+    fi
 
+    if secaudit_rule_enabled 97; then
     sec_audit_pkg_install chrony
     sec_audit_start_svc chrony
     sec_audit_remediate_done 97 "Chrony runs as the _chrony user"
+    fi
 
+    if secaudit_rule_enabled 98; then
     sec_audit_pkg_install chrony
     sec_audit_start_svc chrony
     sec_audit_remediate_done 98 "Chrony is enabled and running"
+    fi
 
 }
 
 sec_audit_remediate_cron_at() {
     # RULE99-107
+    if secaudit_rule_enabled 99; then
     sec_audit_remediate_done 99 "The cron daemon is enabled and active"
+    fi
 
+    if secaudit_rule_enabled 100; then
     sec_audit_harden_path /etc/crontab 600 root:root
     sec_audit_remediate_done 100 "Permissions on /etc/crontab are configured"
+    fi
 
+    if secaudit_rule_enabled 101; then
     sec_audit_harden_path /etc/cron.hourly 700 root:root
     sec_audit_remediate_done 101 "Permissions on /etc/cron.hourly are configured"
+    fi
 
+    if secaudit_rule_enabled 102; then
     sec_audit_harden_path /etc/cron.daily 700 root:root
     sec_audit_remediate_done 102 "Permissions on /etc/cron.daily are configured"
+    fi
 
+    if secaudit_rule_enabled 103; then
     sec_audit_harden_path /etc/cron.weekly 700 root:root
     sec_audit_remediate_done 103 "Permissions on /etc/cron.weekly are configured"
+    fi
 
+    if secaudit_rule_enabled 104; then
     sec_audit_harden_path /etc/cron.monthly 700 root:root
     sec_audit_remediate_done 104 "Permissions on /etc/cron.monthly are configured"
+    fi
 
+    if secaudit_rule_enabled 105; then
     sec_audit_harden_path /etc/cron.d 700 root:root
     sec_audit_remediate_done 105 "Permissions on /etc/cron.d are configured"
+    fi
 
+    if secaudit_rule_enabled 106; then
     sec_audit_remediate_done 106 "Crontab is restricted to authorized users"
+    fi
 
+    if secaudit_rule_enabled 107; then
     sec_audit_remediate_done 107 "At is restricted to authorized users"
+    fi
 
 }
 
 sec_audit_remediate_network_stack() {
     # RULE108-251
+    if secaudit_rule_enabled 108; then
     sec_audit_remediate_done 108 "The IPv6 status is defined"
+    fi
 
+    if secaudit_rule_enabled 109; then
     sec_audit_remediate_done 109 "Wireless interfaces are disabled"
+    fi
 
+    if secaudit_rule_enabled 111; then
     sec_audit_disable_kmod dccp
     sec_audit_remediate_done 111 "The dccp kernel module is not available"
+    fi
 
+    if secaudit_rule_enabled 112; then
     sec_audit_disable_kmod sctp
     sec_audit_remediate_done 112 "The sctp kernel module is not available"
+    fi
 
+    if secaudit_rule_enabled 113; then
     sec_audit_disable_kmod rds
     sec_audit_remediate_done 113 "The rds kernel module is not available"
+    fi
 
+    if secaudit_rule_enabled 114; then
     sec_audit_disable_kmod tipc
     sec_audit_remediate_done 114 "The tipc kernel module is not available"
+    fi
 
+    if secaudit_rule_enabled 115; then
     sec_audit_set_sysctl net.ipv4.ip_forward 0
     sec_audit_set_sysctl net.ipv6.conf.all.forwarding 0
     sec_audit_remediate_done 115 "IP forwarding is disabled"
+    fi
 
+    if secaudit_rule_enabled 116; then
     sec_audit_set_sysctl net.ipv4.conf.all.send_redirects 0
     sec_audit_set_sysctl net.ipv4.conf.default.send_redirects 0
     sec_audit_remediate_done 116 "Packet redirect sending is disabled"
+    fi
 
+    if secaudit_rule_enabled 117; then
     sec_audit_set_sysctl net.ipv4.icmp_ignore_bogus_error_responses 1
     sec_audit_remediate_done 117 "Bogus ICMP responses are ignored"
+    fi
 
+    if secaudit_rule_enabled 118; then
     sec_audit_set_sysctl net.ipv4.icmp_echo_ignore_broadcasts 1
     sec_audit_remediate_done 118 "ICMP broadcast requests are ignored"
+    fi
 
+    if secaudit_rule_enabled 119; then
     sec_audit_set_sysctl net.ipv4.conf.all.accept_redirects 0
     sec_audit_set_sysctl net.ipv4.conf.default.accept_redirects 0
     sec_audit_remediate_done 119 "ICMP redirects are not accepted"
+    fi
 
+    if secaudit_rule_enabled 120; then
     sec_audit_set_sysctl net.ipv4.conf.all.accept_redirects 0
     sec_audit_set_sysctl net.ipv4.conf.default.accept_redirects 0
     sec_audit_remediate_done 120 "Secure ICMP redirects are not accepted"
+    fi
 
+    if secaudit_rule_enabled 122; then
     sec_audit_set_sysctl net.ipv4.conf.all.accept_source_route 0
     sec_audit_set_sysctl net.ipv4.conf.default.accept_source_route 0
     sec_audit_remediate_done 122 "Source-routed packets are not accepted"
+    fi
 
+    if secaudit_rule_enabled 123; then
     sec_audit_set_sysctl net.ipv4.conf.all.log_martians 1
     sec_audit_remediate_done 123 "Logging of suspicious packets"
+    fi
 
+    if secaudit_rule_enabled 124; then
     sec_audit_set_sysctl net.ipv4.tcp_syncookies 1
     sec_audit_remediate_done 124 "TCP SYN cookies are enabled"
+    fi
 
+    if secaudit_rule_enabled 125; then
     sec_audit_set_sysctl net.ipv6.conf.all.accept_ra 0
     sec_audit_remediate_done 125 "IPv6 router advertisements are not accepted"
+    fi
 
+    if secaudit_rule_enabled 251; then
     sec_audit_remediate_done 251 "Collection of events that modify the system network environment"
+    fi
 
 }
 
 sec_audit_remediate_firewall() {
     # RULE126-153
+    if secaudit_rule_enabled 126; then
     sec_audit_pkg_install ufw
     sec_audit_remediate_done 126 "UFW is installed"
+    fi
 
+    if secaudit_rule_enabled 128; then
     sec_audit_pkg_install ufw
     sec_audit_start_svc ufw
     sec_audit_remediate_done 128 "The ufw service is enabled"
+    fi
 
+    if secaudit_rule_enabled 129; then
     sec_audit_remediate_done 129 "UFW loopback traffic is configured"
+    fi
 
+    if secaudit_rule_enabled 130; then
     sec_audit_remediate_done 130 "UFW outbound connections are configured"
+    fi
 
     sec_audit_remediate_skip 131 "UFW firewall rules exist for all open ports"
 
+    if secaudit_rule_enabled 132; then
     sec_audit_pkg_install ufw
     sec_audit_start_svc ufw
     ufw --force enable >/dev/null 2>&1 || true
     ufw default deny incoming >/dev/null 2>&1 || true
     sec_audit_remediate_done 132 "UFW default deny firewall policy is set"
+    fi
 
+    if secaudit_rule_enabled 133; then
     sec_audit_pkg_install nftables
     sec_audit_remediate_done 133 "Nftables is installed"
+    fi
 
+    if secaudit_rule_enabled 134; then
     sec_audit_remediate_done 134 "UFW is removed or disabled with nftables"
+    fi
 
+    if secaudit_rule_enabled 135; then
     sec_audit_remediate_done 135 "Iptables is flushed using nftables"
+    fi
 
+    if secaudit_rule_enabled 136; then
     sec_audit_remediate_done 136 "The nftables table exists"
+    fi
 
+    if secaudit_rule_enabled 137; then
     sec_audit_remediate_done 137 "Nftables base chains exist"
+    fi
 
+    if secaudit_rule_enabled 138; then
     sec_audit_remediate_done 138 "Nftables loopback traffic is configured"
+    fi
 
+    if secaudit_rule_enabled 139; then
     sec_audit_remediate_done 139 "Nftables outbound and established connections are configured"
+    fi
 
+    if secaudit_rule_enabled 140; then
     sec_audit_pkg_install ufw
     sec_audit_start_svc ufw
     ufw --force enable >/dev/null 2>&1 || true
     ufw default deny incoming >/dev/null 2>&1 || true
     sec_audit_remediate_done 140 "Nftables default firewall policy is deny"
+    fi
 
+    if secaudit_rule_enabled 141; then
     sec_audit_remediate_done 141 "The nftables service is enabled"
+    fi
 
+    if secaudit_rule_enabled 142; then
     sec_audit_remediate_done 142 "Nftables rules are persistent"
+    fi
 
+    if secaudit_rule_enabled 143; then
     sec_audit_remediate_done 143 "Iptables packages are installed"
+    fi
 
+    if secaudit_rule_enabled 145; then
     sec_audit_remediate_done 145 "UFW is removed or disabled with iptables"
+    fi
 
+    if secaudit_rule_enabled 146; then
     sec_audit_pkg_install ufw
     sec_audit_start_svc ufw
     ufw --force enable >/dev/null 2>&1 || true
     ufw default deny incoming >/dev/null 2>&1 || true
     sec_audit_remediate_done 146 "Iptables default firewall policy is deny"
+    fi
 
+    if secaudit_rule_enabled 147; then
     sec_audit_remediate_done 147 "Iptables loopback traffic is configured"
+    fi
 
+    if secaudit_rule_enabled 148; then
     sec_audit_remediate_done 148 "Iptables outbound and established connections are configured"
+    fi
 
     sec_audit_remediate_skip 149 "Iptables firewall rules exist for all open ports"
 
+    if secaudit_rule_enabled 150; then
     sec_audit_pkg_install ufw
     sec_audit_start_svc ufw
     ufw --force enable >/dev/null 2>&1 || true
     ufw default deny incoming >/dev/null 2>&1 || true
     sec_audit_remediate_done 150 "Iptables default firewall policy is deny"
+    fi
 
+    if secaudit_rule_enabled 151; then
     sec_audit_remediate_done 151 "Iptables loopback traffic is configured"
+    fi
 
+    if secaudit_rule_enabled 152; then
     sec_audit_remediate_done 152 "Iptables outbound and established connections are configured"
+    fi
 
     sec_audit_remediate_skip 153 "Iptables firewall rules exist for all open ports"
 
@@ -1172,394 +1552,580 @@ sec_audit_remediate_firewall() {
 
 sec_audit_remediate_sshd() {
     # RULE154-175
+    if secaudit_rule_enabled 154; then
     sec_audit_harden_path /etc/ssh/sshd_config 600 root:root || true
     sec_audit_remediate_done 154 "Permissions on /etc/ssh/sshd_config are configured"
+    fi
 
+    if secaudit_rule_enabled 155; then
     sec_audit_remediate_done 155 "Permissions on SSH host private key files are configured"
+    fi
 
+    if secaudit_rule_enabled 156; then
     sec_audit_remediate_done 156 "Permissions on SSH host public key files are configured"
+    fi
 
+    if secaudit_rule_enabled 157; then
     sec_audit_remediate_done 157 "SSH access is configured"
+    fi
 
+    if secaudit_rule_enabled 159; then
     sec_audit_set_sshd_kv Ciphers chacha20-poly1305@openssh.com,aes256-gcm@openssh.com,aes128-gcm@openssh.com,aes256-ctr,aes192-ctr,aes128-ctr
     sec_audit_remediate_done 159 "SSH ciphers are configured"
+    fi
 
+    if secaudit_rule_enabled 160; then
     sec_audit_set_sshd_kv ClientAliveInterval 300 || true
     sec_audit_remediate_done 160 "SSH ClientAliveInterval and ClientAliveCountMax are configured"
+    fi
 
+    if secaudit_rule_enabled 161; then
     sec_audit_set_sshd_kv DisableForwarding yes || true
     sec_audit_remediate_done 161 "SSH DisableForwarding is enabled"
+    fi
 
+    if secaudit_rule_enabled 162; then
     sec_audit_set_sshd_kv GSSAPIAuthentication no || true
     sec_audit_remediate_done 162 "SSH GSSAPIAuthentication is disabled"
+    fi
 
+    if secaudit_rule_enabled 163; then
     sec_audit_set_sshd_kv HostbasedAuthentication no || true
     sec_audit_remediate_done 163 "SSH HostbasedAuthentication is disabled"
+    fi
 
+    if secaudit_rule_enabled 164; then
     sec_audit_set_sshd_kv IgnoreRhosts yes || true
     sec_audit_remediate_done 164 "SSH IgnoreRhosts is enabled"
+    fi
 
+    if secaudit_rule_enabled 165; then
     sec_audit_set_sshd_kv KexAlgorithms curve25519-sha256,curve25519-sha256@libssh.org,diffie-hellman-group14-sha256
     sec_audit_remediate_done 165 "SSH KexAlgorithms is configured"
+    fi
 
+    if secaudit_rule_enabled 166; then
     sec_audit_set_sshd_kv LoginGraceTime 60 || true
     sec_audit_remediate_done 166 "SSH LoginGraceTime is configured"
+    fi
 
+    if secaudit_rule_enabled 167; then
     sec_audit_set_sshd_kv LogLevel VERBOSE
     sec_audit_remediate_done 167 "SSH LogLevel is configured"
+    fi
 
+    if secaudit_rule_enabled 168; then
     sec_audit_set_sshd_kv MACs hmac-sha2-512-etm@openssh.com,hmac-sha2-256-etm@openssh.com
     sec_audit_remediate_done 168 "SSH MACs are configured"
+    fi
 
+    if secaudit_rule_enabled 169; then
     sec_audit_set_sshd_kv MaxAuthTries 4 || true
     sec_audit_remediate_done 169 "SSH MaxAuthTries is configured"
+    fi
 
+    if secaudit_rule_enabled 170; then
     sec_audit_set_sshd_kv MaxSessions 10 || true
     sec_audit_remediate_done 170 "SSH MaxSessions is configured"
+    fi
 
+    if secaudit_rule_enabled 171; then
     sec_audit_set_sshd_kv MaxStartups 10:30:60 || true
     sec_audit_remediate_done 171 "SSH MaxStartups is configured"
+    fi
 
+    if secaudit_rule_enabled 172; then
     sec_audit_set_sshd_kv PermitEmptyPasswords no
     sec_audit_remediate_done 172 "SSH PermitEmptyPasswords is disabled"
+    fi
 
+    if secaudit_rule_enabled 173; then
     sec_audit_set_sshd_kv PermitRootLogin no
     sec_audit_remediate_done 173 "SSH PermitRootLogin is disabled"
+    fi
 
+    if secaudit_rule_enabled 174; then
     sec_audit_set_sshd_kv PermitUserEnvironment no || true
     sec_audit_remediate_done 174 "SSH PermitUserEnvironment is disabled"
+    fi
 
+    if secaudit_rule_enabled 175; then
     sec_audit_set_sshd_kv UsePAM yes || true
     sec_audit_remediate_done 175 "SSH UsePAM is enabled"
+    fi
 
 }
 
 sec_audit_remediate_sudo_su() {
     # RULE176-249
+    if secaudit_rule_enabled 176; then
     sec_audit_pkg_install sudo
     sec_audit_remediate_done 176 "Sudo is installed"
+    fi
 
+    if secaudit_rule_enabled 177; then
     sec_audit_pkg_install sudo
     sec_audit_remediate_done 177 "Sudo commands use pty"
+    fi
 
+    if secaudit_rule_enabled 178; then
     sec_audit_pkg_install sudo
     sec_audit_remediate_done 178 "The sudo log file exists"
+    fi
 
+    if secaudit_rule_enabled 180; then
     sec_audit_remediate_done 180 "Re-authentication for privilege escalation is not disabled globally"
+    fi
 
+    if secaudit_rule_enabled 181; then
     sec_audit_pkg_install sudo
     sec_audit_remediate_done 181 "The sudo authentication timeout is configured correctly"
+    fi
 
+    if secaudit_rule_enabled 247; then
     sec_audit_pkg_install sudo
     sec_audit_remediate_done 247 "Collection of changes in the system administration scope (sudoers)"
+    fi
 
+    if secaudit_rule_enabled 249; then
     sec_audit_pkg_install sudo
     sec_audit_remediate_done 249 "Events that modify the sudo log file are collected"
+    fi
 
 }
 
 sec_audit_remediate_pam_auth() {
     # RULE183-211
+    if secaudit_rule_enabled 183; then
     sec_audit_remediate_done 183 "The latest pam version is installed"
+    fi
 
+    if secaudit_rule_enabled 184; then
     sec_audit_pkg_install libpam-pwquality libpam-modules
     sec_audit_pam_faillock_ubuntu || true
     sec_audit_set_pwquality_kv minlen 14
     sec_audit_set_pwquality_kv minclass 4
     sec_audit_remediate_done 184 "Libpam-modules is installed"
+    fi
 
+    if secaudit_rule_enabled 185; then
     sec_audit_pkg_install libpam-pwquality libpam-modules
     sec_audit_pam_faillock_ubuntu || true
     sec_audit_set_pwquality_kv minlen 14
     sec_audit_set_pwquality_kv minclass 4
     sec_audit_remediate_done 185 "Libpam-pwquality is installed"
+    fi
 
+    if secaudit_rule_enabled 186; then
     sec_audit_pkg_install libpam-pwquality libpam-modules
     sec_audit_pam_faillock_ubuntu || true
     sec_audit_set_pwquality_kv minlen 14
     sec_audit_set_pwquality_kv minclass 4
     sec_audit_remediate_done 186 "The pam_unix module is enabled"
+    fi
 
+    if secaudit_rule_enabled 187; then
     sec_audit_pkg_install libpam-pwquality libpam-modules
     sec_audit_pam_faillock_ubuntu || true
     sec_audit_set_pwquality_kv minlen 14
     sec_audit_set_pwquality_kv minclass 4
     sec_audit_remediate_done 187 "The pam_faillock module is enabled"
+    fi
 
+    if secaudit_rule_enabled 188; then
     sec_audit_pkg_install libpam-pwquality libpam-modules
     sec_audit_pam_faillock_ubuntu || true
     sec_audit_set_pwquality_kv minlen 14
     sec_audit_set_pwquality_kv minclass 4
     sec_audit_remediate_done 188 "The pam_pwquality module is enabled"
+    fi
 
+    if secaudit_rule_enabled 189; then
     sec_audit_pkg_install libpam-pwquality libpam-modules
     sec_audit_pam_faillock_ubuntu || true
     sec_audit_set_pwquality_kv minlen 14
     sec_audit_set_pwquality_kv minclass 4
     sec_audit_remediate_done 189 "The pam_pwhistory module is enabled"
+    fi
 
+    if secaudit_rule_enabled 190; then
     sec_audit_pkg_install libpam-pwquality libpam-modules
     sec_audit_pam_faillock_ubuntu
     sec_audit_remediate_done 190 "Lockout after failed password attempts is configured"
+    fi
 
+    if secaudit_rule_enabled 192; then
     sec_audit_pkg_install libpam-pwquality libpam-modules
     sec_audit_pam_faillock_ubuntu
     sec_audit_remediate_done 192 "Failed password attempt lockout includes the root account"
+    fi
 
+    if secaudit_rule_enabled 194; then
     sec_audit_pkg_install libpam-pwquality libpam-modules
     sec_audit_pam_faillock_ubuntu || true
     sec_audit_set_pwquality_kv minlen 14
     sec_audit_set_pwquality_kv minclass 4
     sec_audit_remediate_done 194 "Minimum password length is configured"
+    fi
 
+    if secaudit_rule_enabled 195; then
     sec_audit_pkg_install libpam-pwquality libpam-modules
     sec_audit_set_pwquality_kv minlen 14
     sec_audit_set_pwquality_kv minclass 4
     sec_audit_remediate_done 195 "Password complexity is configured"
+    fi
 
+    if secaudit_rule_enabled 199; then
     sec_audit_pkg_install libpam-pwquality libpam-modules
     sec_audit_pam_faillock_ubuntu || true
     sec_audit_set_pwquality_kv minlen 14
     sec_audit_set_pwquality_kv minclass 4
     sec_audit_remediate_done 199 "Password quality checking is enabled"
+    fi
 
+    if secaudit_rule_enabled 200; then
     sec_audit_pkg_install libpam-pwquality libpam-modules
     sec_audit_set_pwquality_kv minlen 14
     sec_audit_set_pwquality_kv minclass 4
     sec_audit_remediate_done 200 "Password quality is applied for the root user"
+    fi
 
+    if secaudit_rule_enabled 201; then
     sec_audit_pkg_install libpam-pwquality libpam-modules
     sec_audit_pam_faillock_ubuntu || true
     sec_audit_set_pwquality_kv minlen 14
     sec_audit_set_pwquality_kv minclass 4
     sec_audit_remediate_done 201 "Password history remembering is configured"
+    fi
 
+    if secaudit_rule_enabled 202; then
     sec_audit_pkg_install libpam-pwquality libpam-modules
     sec_audit_pam_faillock_ubuntu || true
     sec_audit_set_pwquality_kv minlen 14
     sec_audit_set_pwquality_kv minclass 4
     sec_audit_remediate_done 202 "Password history is enabled for the root user"
+    fi
 
+    if secaudit_rule_enabled 203; then
     sec_audit_pkg_install libpam-pwquality libpam-modules
     sec_audit_pam_faillock_ubuntu || true
     sec_audit_set_pwquality_kv minlen 14
     sec_audit_set_pwquality_kv minclass 4
     sec_audit_remediate_done 203 "Pam_pwhistory includes use_authtok"
+    fi
 
+    if secaudit_rule_enabled 204; then
     sec_audit_remediate_done 204 "Pam_unix does not contain nullok"
+    fi
 
+    if secaudit_rule_enabled 205; then
     sec_audit_pkg_install libpam-pwquality libpam-modules
     sec_audit_pam_faillock_ubuntu || true
     sec_audit_set_pwquality_kv minlen 14
     sec_audit_set_pwquality_kv minclass 4
     sec_audit_remediate_done 205 "Pam_unix does not include remember"
+    fi
 
+    if secaudit_rule_enabled 206; then
     sec_audit_pkg_install libpam-pwquality libpam-modules
     sec_audit_pam_faillock_ubuntu || true
     sec_audit_set_pwquality_kv minlen 14
     sec_audit_set_pwquality_kv minclass 4
     sec_audit_remediate_done 206 "Pam_unix uses a strong password hashing algorithm"
+    fi
 
+    if secaudit_rule_enabled 207; then
     sec_audit_pkg_install libpam-pwquality libpam-modules
     sec_audit_pam_faillock_ubuntu || true
     sec_audit_set_pwquality_kv minlen 14
     sec_audit_set_pwquality_kv minclass 4
     sec_audit_remediate_done 207 "Pam_unix includes use_authtok"
+    fi
 
+    if secaudit_rule_enabled 211; then
     sec_audit_pkg_install libpam-pwquality libpam-modules
     sec_audit_pam_faillock_ubuntu || true
     sec_audit_set_pwquality_kv minlen 14
     sec_audit_set_pwquality_kv minclass 4
     sec_audit_remediate_done 211 "A strong password hashing algorithm is configured"
+    fi
 
 }
 
 sec_audit_remediate_aide() {
     # RULE218-226
+    if secaudit_rule_enabled 218; then
     sec_audit_remediate_done 218 "Integrity of the root PATH"
+    fi
 
+    if secaudit_rule_enabled 225; then
     sec_audit_pkg_install aide aide-common
     sec_audit_remediate_done 225 "AIDE is installed"
+    fi
 
+    if secaudit_rule_enabled 226; then
     sec_audit_remediate_done 226 "Regular filesystem integrity checking"
+    fi
 
 }
 
 sec_audit_remediate_auditd() {
     # RULE227-277
+    if secaudit_rule_enabled 227; then
     sec_audit_pkg_install auditd audispd-plugins
     sec_audit_ensure_audit_baseline
     sec_audit_start_svc auditd
     sec_audit_remediate_done 227 "Cryptographic mechanisms are used to protect the integrity of audit tools"
+    fi
 
+    if secaudit_rule_enabled 239; then
     sec_audit_pkg_install auditd audispd-plugins
     sec_audit_ensure_audit_baseline || true
     sec_audit_start_svc auditd
     sec_audit_remediate_done 239 "Auditd packages are installed"
+    fi
 
+    if secaudit_rule_enabled 240; then
     sec_audit_pkg_install auditd audispd-plugins
     sec_audit_ensure_audit_baseline || true
     sec_audit_start_svc auditd
     sec_audit_remediate_done 240 "The auditd service is enabled and active"
+    fi
 
+    if secaudit_rule_enabled 241; then
     sec_audit_pkg_install auditd audispd-plugins
     sec_audit_ensure_audit_baseline || true
     sec_audit_start_svc auditd
     sec_audit_remediate_done 241 "Auditing for processes that start before auditd is enabled"
+    fi
 
+    if secaudit_rule_enabled 242; then
     sec_audit_pkg_install auditd audispd-plugins
     sec_audit_ensure_audit_baseline
     sec_audit_start_svc auditd
     sec_audit_remediate_done 242 "Audit_backlog_limit is sufficient"
+    fi
 
+    if secaudit_rule_enabled 243; then
     sec_audit_pkg_install auditd audispd-plugins
     sec_audit_ensure_audit_baseline || true
     sec_audit_start_svc auditd
     sec_audit_remediate_done 243 "Audit log storage size is configured"
+    fi
 
+    if secaudit_rule_enabled 244; then
     sec_audit_pkg_install auditd audispd-plugins
     sec_audit_ensure_audit_baseline
     sec_audit_start_svc auditd
     sec_audit_remediate_done 244 "Audit logs are not deleted automatically"
+    fi
 
+    if secaudit_rule_enabled 245; then
     sec_audit_pkg_install auditd audispd-plugins
     sec_audit_ensure_audit_baseline || true
     sec_audit_start_svc auditd
     sec_audit_remediate_done 245 "The system shuts down when audit logs are full"
+    fi
 
+    if secaudit_rule_enabled 246; then
     sec_audit_pkg_install auditd audispd-plugins
     sec_audit_ensure_audit_baseline
     sec_audit_start_svc auditd
     sec_audit_remediate_done 246 "The system warns when audit logs have insufficient space"
+    fi
 
+    if secaudit_rule_enabled 266; then
     sec_audit_pkg_install auditd audispd-plugins
     sec_audit_ensure_audit_baseline
     sec_audit_start_svc auditd
     sec_audit_remediate_done 266 "The audit configuration is immutable"
+    fi
 
+    if secaudit_rule_enabled 268; then
     sec_audit_pkg_install auditd audispd-plugins
     sec_audit_ensure_audit_baseline
     sec_audit_start_svc auditd
     sec_audit_remediate_done 268 "The audit log file mode is configured"
+    fi
 
+    if secaudit_rule_enabled 269; then
     sec_audit_pkg_install auditd audispd-plugins
     sec_audit_ensure_audit_baseline
     sec_audit_start_svc auditd
     sec_audit_remediate_done 269 "The owner of audit log files is configured"
+    fi
 
+    if secaudit_rule_enabled 270; then
     sec_audit_pkg_install auditd audispd-plugins
     sec_audit_ensure_audit_baseline
     sec_audit_start_svc auditd
     sec_audit_remediate_done 270 "The group owner of audit log files is configured"
+    fi
 
+    if secaudit_rule_enabled 271; then
     sec_audit_pkg_install auditd audispd-plugins
     sec_audit_ensure_audit_baseline
     sec_audit_start_svc auditd
     sec_audit_remediate_done 271 "The audit log file directory mode is configured"
+    fi
 
+    if secaudit_rule_enabled 272; then
     sec_audit_pkg_install auditd audispd-plugins
     sec_audit_ensure_audit_baseline || true
     sec_audit_start_svc auditd
     sec_audit_remediate_done 272 "Audit configuration file mode is configured"
+    fi
 
+    if secaudit_rule_enabled 273; then
     sec_audit_pkg_install auditd audispd-plugins
     sec_audit_ensure_audit_baseline
     sec_audit_start_svc auditd
     sec_audit_remediate_done 273 "The owner of audit configuration files is configured"
+    fi
 
+    if secaudit_rule_enabled 274; then
     sec_audit_pkg_install auditd audispd-plugins
     sec_audit_ensure_audit_baseline
     sec_audit_start_svc auditd
     sec_audit_remediate_done 274 "The group owner of audit configuration files is configured"
+    fi
 
+    if secaudit_rule_enabled 275; then
     sec_audit_pkg_install auditd audispd-plugins
     sec_audit_ensure_audit_baseline
     sec_audit_start_svc auditd
     sec_audit_remediate_done 275 "The audit tools mode is configured"
+    fi
 
+    if secaudit_rule_enabled 276; then
     sec_audit_pkg_install auditd audispd-plugins
     sec_audit_ensure_audit_baseline
     sec_audit_start_svc auditd
     sec_audit_remediate_done 276 "The owner of audit tools is configured"
+    fi
 
+    if secaudit_rule_enabled 277; then
     sec_audit_pkg_install auditd audispd-plugins
     sec_audit_ensure_audit_baseline
     sec_audit_start_svc auditd
     sec_audit_remediate_done 277 "The group owner of audit tools is configured"
+    fi
 
 }
 
 sec_audit_remediate_logging() {
     # RULE228-238
+    if secaudit_rule_enabled 228; then
     sec_audit_configure_journald
     sec_audit_remediate_done 228 "The journald service is enabled and active"
+    fi
 
+    if secaudit_rule_enabled 229; then
     sec_audit_configure_journald
     sec_audit_remediate_done 229 "Access to the journal log file is configured"
+    fi
 
+    if secaudit_rule_enabled 230; then
     sec_audit_configure_journald
     sec_audit_remediate_done 230 "Journal log file rotation is configured"
+    fi
 
+    if secaudit_rule_enabled 231; then
     sec_audit_pkg_install rsyslog
     sec_audit_start_svc rsyslog
     sec_audit_remediate_done 231 "ForwardToSyslog logging is disabled"
+    fi
 
+    if secaudit_rule_enabled 232; then
     sec_audit_configure_journald
     sec_audit_remediate_done 232 "Journal storage is configured"
+    fi
 
+    if secaudit_rule_enabled 233; then
     sec_audit_configure_journald
     sec_audit_remediate_done 233 "Journald compression is configured"
+    fi
 
+    if secaudit_rule_enabled 234; then
     sec_audit_configure_journald
     sec_audit_remediate_done 234 "Systemd-journal-remote is installed"
+    fi
 
+    if secaudit_rule_enabled 235; then
     sec_audit_configure_journald
     sec_audit_remediate_done 235 "Systemd-journal-remote authentication is configured"
+    fi
 
+    if secaudit_rule_enabled 236; then
     sec_audit_configure_journald
     sec_audit_remediate_done 236 "Systemd-journal-upload is enabled and active"
+    fi
 
+    if secaudit_rule_enabled 238; then
     sec_audit_remediate_done 238 "Access to all log files is configured"
+    fi
 
 }
 
 sec_audit_remediate_identity_files() {
     # RULE278-287
+    if secaudit_rule_enabled 278; then
     sec_audit_harden_path /etc/passwd 644 root:root || true
     sec_audit_remediate_done 278 "Permissions on /etc/passwd are configured"
+    fi
 
+    if secaudit_rule_enabled 279; then
     sec_audit_harden_path /etc/passwd- 644 root:root || true
     sec_audit_remediate_done 279 "Permissions on /etc/passwd- are configured"
+    fi
 
+    if secaudit_rule_enabled 280; then
     sec_audit_harden_path /etc/group 644 root:root || true
     sec_audit_remediate_done 280 "Permissions on /etc/group are configured"
+    fi
 
+    if secaudit_rule_enabled 281; then
     sec_audit_harden_path /etc/group- 644 root:root || true
     sec_audit_remediate_done 281 "Permissions on /etc/group- are configured"
+    fi
 
+    if secaudit_rule_enabled 282; then
     sec_audit_harden_path /etc/shadow 640 root:root || true
     sec_audit_remediate_done 282 "Permissions on /etc/shadow are configured"
+    fi
 
+    if secaudit_rule_enabled 283; then
     sec_audit_harden_path /etc/shadow- 640 root:root || true
     sec_audit_remediate_done 283 "Permissions on /etc/shadow- are configured"
+    fi
 
+    if secaudit_rule_enabled 284; then
     sec_audit_harden_path /etc/shadow 640 root:root || true
     sec_audit_remediate_done 284 "Permissions on /etc/gshadow are configured"
+    fi
 
+    if secaudit_rule_enabled 285; then
     sec_audit_harden_path /etc/shadow- 640 root:root || true
     sec_audit_remediate_done 285 "Permissions on /etc/gshadow- are configured"
+    fi
 
+    if secaudit_rule_enabled 286; then
     sec_audit_harden_path /etc/shells 644 root:root || true
     sec_audit_remediate_done 286 "Permissions on /etc/shells are configured"
+    fi
 
+    if secaudit_rule_enabled 287; then
     sec_audit_harden_path /etc/security/opasswd 600 root:root || true
     sec_audit_remediate_done 287 "Permissions on /etc/security/opasswd are configured"
+    fi
 
 }
 
 sec_audit_remediate_filesystem_integrity() {
     # RULE289-300
+    if secaudit_rule_enabled 289; then
     sec_audit_remediate_done 289 "No files or directories without an owner and group exist"
+    fi
 
     sec_audit_remediate_skip 297 "No duplicate user names exist"
 

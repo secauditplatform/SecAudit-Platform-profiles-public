@@ -81,6 +81,13 @@ sec_audit_remediate_done() { secaudit_rule_enabled "$1" || return 0; printf '[re
 sec_audit_remediate_skip() { secaudit_rule_enabled "$1" || return 0; printf '[remediation] REMEDIATE RULE%s= SKIP: manual step required - %s\n' "$1" "$2"
 }
 
+# True when any of the listed rules is selected: one setting often closes several rules.
+sec_audit_rules_selected() {
+    local n
+    for n in "$@"; do secaudit_rule_enabled "$n" && return 0; done
+    return 1
+}
+
 sec_audit_exec_with_timeout() {
     local secs="$1"
     shift
@@ -299,7 +306,8 @@ sec_audit_set_options_scalar() {
                 print "};"
             }
         }
-    ' "$file" > "$tmp" 2>/dev/null && mv "$tmp" "$file" || rm -f "$tmp"
+    ' "$file" > "$tmp" 2>/dev/null && cat "$tmp" > "$file"
+    rm -f "$tmp"
 }
 
 sec_audit_ensure_logging_baseline() {
@@ -346,7 +354,8 @@ sec_audit_ensure_logging_baseline() {
                 }
                 print line
             }
-        ' "$file" > "$tmp" 2>/dev/null && mv "$tmp" "$file" || rm -f "$tmp"
+        ' "$file" > "$tmp" 2>/dev/null && cat "$tmp" > "$file"
+        rm -f "$tmp"
     else
         cat >> "$file" <<EOF
 
@@ -409,7 +418,8 @@ sec_audit_strip_invalid_options_transfers() {
                 }
                 print line
             }
-        ' "$file" > "$tmp" 2>/dev/null && mv "$tmp" "$file" || rm -f "$tmp"
+        ' "$file" > "$tmp" 2>/dev/null && cat "$tmp" > "$file"
+        rm -f "$tmp"
     fi
 }
 
@@ -446,7 +456,8 @@ sec_audit_ensure_server_transfers_cap() {
             }
             print
         }
-    ' "$file" > "$tmp" 2>/dev/null && mv "$tmp" "$file" || rm -f "$tmp"
+    ' "$file" > "$tmp" 2>/dev/null && cat "$tmp" > "$file"
+    rm -f "$tmp"
     cat >> "$file" <<EOF
 
 # SecAudit: limit concurrent transfers to secondary at ${peer} (edit peer address as needed)
@@ -457,25 +468,30 @@ EOF
 }
 
 sec_audit_ensure_options_hardening() {
+    # Every directive belongs to its own rules; a selection writes only those.
     local f="${1:-$_BIND_OPTIONS_FILE}"
     [ -n "$f" ] || return 1
-    sec_audit_set_options_scalar "$f" "recursion" "no"
-    sec_audit_set_options_scalar "$f" "allow-recursion" "{ none; }"
-    sec_audit_set_options_scalar "$f" "allow-query" "{ localhost; }"
-    sec_audit_set_options_scalar "$f" "allow-transfer" "{ none; }"
+    sec_audit_rules_selected 28 && sec_audit_set_options_scalar "$f" "recursion" "no"
+    sec_audit_rules_selected 28 48 && sec_audit_set_options_scalar "$f" "allow-recursion" "{ none; }"
+    sec_audit_rules_selected 48 && sec_audit_set_options_scalar "$f" "allow-query" "{ localhost; }"
+    sec_audit_rules_selected 32 && sec_audit_set_options_scalar "$f" "allow-transfer" "{ none; }"
     # NOTE: do not write options{ transfers N; } — invalid in BIND 9 options.
-    sec_audit_set_options_scalar "$f" "transfers-per-ns" "$BIND9_XFER_PER_NS_CAP"
-    sec_audit_set_options_scalar "$f" "transfers-in" "$BIND9_XFER_IN_CAP"
-    sec_audit_set_options_scalar "$f" "transfers-out" "$BIND9_XFER_CAP"
-    sec_audit_set_options_scalar "$f" "dnssec-validation" "auto"
-    sec_audit_set_options_scalar "$f" "version" "none"
-    sec_audit_set_options_scalar "$f" "hostname" "none"
-    sec_audit_set_options_scalar "$f" "server-id" "none"
-    sec_audit_set_options_scalar "$f" "rate-limit" "{ responses-per-second 10; }"
-    sec_audit_set_options_scalar "$f" "recursive-clients" "1000"
-    sec_audit_set_options_scalar "$f" "tcp-clients" "100"
-    sec_audit_set_options_scalar "$f" "fetches-per-server" "50"
-    sec_audit_set_options_scalar "$f" "fetches-per-zone" "50"
+    sec_audit_rules_selected 2 && sec_audit_set_options_scalar "$f" "transfers-per-ns" "$BIND9_XFER_PER_NS_CAP"
+    sec_audit_rules_selected 3 && sec_audit_set_options_scalar "$f" "transfers-in" "$BIND9_XFER_IN_CAP"
+    sec_audit_rules_selected 4 && sec_audit_set_options_scalar "$f" "transfers-out" "$BIND9_XFER_CAP"
+    sec_audit_rules_selected 42 && sec_audit_set_options_scalar "$f" "dnssec-validation" "auto"
+    if sec_audit_rules_selected 44; then
+        sec_audit_set_options_scalar "$f" "version" "none"
+        sec_audit_set_options_scalar "$f" "hostname" "none"
+        sec_audit_set_options_scalar "$f" "server-id" "none"
+    fi
+    if sec_audit_rules_selected 49; then
+        sec_audit_set_options_scalar "$f" "rate-limit" "{ responses-per-second 10; }"
+        sec_audit_set_options_scalar "$f" "recursive-clients" "1000"
+        sec_audit_set_options_scalar "$f" "tcp-clients" "100"
+        sec_audit_set_options_scalar "$f" "fetches-per-server" "50"
+        sec_audit_set_options_scalar "$f" "fetches-per-zone" "50"
+    fi
     sec_audit_strip_invalid_options_transfers "$f"
 }
 
@@ -589,10 +605,13 @@ sec_audit_apply_dns_firewall() {
 
 sec_audit_remediate_transfers() {
     # RULE1-4
-    sec_audit_ensure_include_dropin "$_BIND_PRIMARY_CONF" "$_BIND_DROPIN"
-    sec_audit_ensure_options_hardening "$_BIND_OPTIONS_FILE"
+    # The drop-in carries the transfer cap (RULE1) and, on layouts without a logging file, the logging block.
+    sec_audit_rules_selected 1 5 6 7 8 43 53 54 55 && sec_audit_ensure_include_dropin "$_BIND_PRIMARY_CONF" "$_BIND_DROPIN"
+    if sec_audit_rules_selected 2 3 4 28 32 42 44 48 49; then
+        sec_audit_ensure_options_hardening "$_BIND_OPTIONS_FILE"
+    fi
     # Drop-in must not redefine options {}; only server{transfers} belongs there.
-    if [ -n "$_BIND_DROPIN" ] && [ -f "$_BIND_DROPIN" ]; then
+    if sec_audit_rules_selected 1 2 3 4 28 32 42 44 48 49 && [ -n "$_BIND_DROPIN" ] && [ -f "$_BIND_DROPIN" ]; then
         # Remove any accidental options{} block previously written into the drop-in.
         if grep -Eqs '^[[:space:]]*options[[:space:]]*\{' "$_BIND_DROPIN"; then
             sec_audit_backup_file "$_BIND_DROPIN"
@@ -615,15 +634,24 @@ sec_audit_remediate_transfers() {
             ' "$_BIND_DROPIN" > "${_BIND_DROPIN}.tmp" 2>/dev/null && mv "${_BIND_DROPIN}.tmp" "$_BIND_DROPIN" || rm -f "${_BIND_DROPIN}.tmp"
         fi
     fi
-    sec_audit_ensure_server_transfers_cap "$_BIND_DROPIN"
+    sec_audit_rules_selected 1 && sec_audit_ensure_server_transfers_cap "$_BIND_DROPIN"
+    if secaudit_rule_enabled 1; then
     sec_audit_remediate_done 1 "set server { transfers ${BIND9_XFER_CAP}; } for peer ${BIND9_XFER_PEER:-127.0.0.1} (edit BIND9_XFER_PEER)"
+    fi
+    if secaudit_rule_enabled 2; then
     sec_audit_remediate_done 2 "set transfers-per-ns <= ${BIND9_XFER_PER_NS_CAP} in options"
+    fi
+    if secaudit_rule_enabled 3; then
     sec_audit_remediate_done 3 "set transfers-in <= ${BIND9_XFER_IN_CAP} in options"
+    fi
+    if secaudit_rule_enabled 4; then
     sec_audit_remediate_done 4 "set transfers-out in options"
+    fi
 }
 
 sec_audit_remediate_logging_print() {
-    # RULE5-8 / 43 / 53-55
+    # RULE5-8 / 43 / 53-55: one logging block closes all of them
+    if sec_audit_rules_selected 5 6 7 8 43 53 54 55; then
     sec_audit_ensure_logging_baseline "$_BIND_LOGGING_FILE"
     if [ -n "$_BIND_DROPIN" ] && [ "$_BIND_DROPIN" != "$_BIND_LOGGING_FILE" ]; then
         # Ensure drop-in also carries a logging block when logging file had no prior block.
@@ -632,20 +660,38 @@ sec_audit_remediate_logging_print() {
         fi
     fi
     mkdir -p /var/log/named 2>/dev/null || true
+    fi
+    if secaudit_rule_enabled 5; then
     sec_audit_remediate_done 5 "ensure print-severity yes on logging channels"
+    fi
+    if secaudit_rule_enabled 6; then
     sec_audit_remediate_done 6 "ensure print-time yes on logging channels"
+    fi
+    if secaudit_rule_enabled 7; then
     sec_audit_remediate_done 7 "ensure print-category yes on logging channels"
+    fi
+    if secaudit_rule_enabled 8; then
     sec_audit_remediate_done 8 "ensure security-relevant logging categories/channels"
+    fi
+    if secaudit_rule_enabled 43; then
     sec_audit_remediate_done 43 "ensure logging severity info (or more verbose)"
+    fi
+    if secaudit_rule_enabled 53; then
     sec_audit_remediate_done 53 "ensure logging file versions >= ${BIND9_LOG_VERSIONS_MIN}"
+    fi
+    if secaudit_rule_enabled 54; then
     sec_audit_remediate_done 54 "ensure local file logging channel"
+    fi
+    if secaudit_rule_enabled 55; then
     sec_audit_remediate_done 55 "ensure syslog logging channel (configure remote forwarding in rsyslog/syslog-ng if required)"
+    fi
 }
 
 sec_audit_remediate_dnssec_keys() {
     # RULE9-10 / 20-26 / 39 / 42 / 50-52
     local f
-    sec_audit_set_options_scalar "${_BIND_OPTIONS_FILE:-$_BIND_DROPIN}" "dnssec-validation" "auto"
+    sec_audit_rules_selected 42 && sec_audit_set_options_scalar "${_BIND_OPTIONS_FILE:-$_BIND_DROPIN}" "dnssec-validation" "auto"
+    if sec_audit_rules_selected 22 23 24 25 26 50 51 52; then
     while IFS= read -r f; do
         [ -z "$f" ] && continue
         case "$f" in
@@ -657,26 +703,46 @@ sec_audit_remediate_dnssec_keys() {
                 ;;
         esac
     done < <(sec_audit_key_paths)
+    fi
 
     sec_audit_remediate_skip 9 "keep only active ZSK private key online when dynamic updates are enabled (remove extra ZSK/KSK .private files manually)"
     sec_audit_remediate_skip 10 "store KSK private key offline (remove any KSK *.private from the server after signing)"
     sec_audit_remediate_skip 20 "enable NSEC3 / dnssec-policy for internal signed zones (zone resigning required)"
     sec_audit_remediate_skip 21 "remove unused ZSK/KSK private keys from static (non-update) primaries"
+    if secaudit_rule_enabled 22; then
     sec_audit_remediate_done 22 "dnssec-keygen K* files owned by root when present"
+    fi
+    if secaudit_rule_enabled 23; then
     sec_audit_remediate_done 23 "dnssec-keygen K* files group-owned by root when present"
+    fi
+    if secaudit_rule_enabled 24; then
     sec_audit_remediate_done 24 "dnssec-keygen key mode set to 400 when present"
+    fi
+    if secaudit_rule_enabled 25; then
     sec_audit_remediate_done 25 "ZSK private files owned by root when present"
+    fi
+    if secaudit_rule_enabled 26; then
     sec_audit_remediate_done 26 "ZSK private files group-owned by root when present"
+    fi
     sec_audit_remediate_skip 39 "rotate TSIG/DNSSEC keys older than 365 days (manual key rollover)"
+    if secaudit_rule_enabled 42; then
     sec_audit_remediate_done 42 "dnssec-validation auto configured"
+    fi
+    if secaudit_rule_enabled 50; then
     sec_audit_remediate_done 50 "DNSSEC key file modes hardened to 400 when present"
+    fi
+    if secaudit_rule_enabled 51; then
     sec_audit_remediate_done 51 "DNSSEC key ownership set to privileged account when present"
+    fi
+    if secaudit_rule_enabled 52; then
     sec_audit_remediate_done 52 "DNSSEC key group ownership set to privileged account when present"
+    fi
 }
 
 sec_audit_remediate_tsig() {
     # RULE11-15 / 45-46 / 56
     local f
+    if sec_audit_rules_selected 11 12 14 15; then
     for f in "$_BIND_LAYOUT_ROOT/rndc.key" /etc/rndc.key /etc/bind/rndc.key /etc/named/rndc.key; do
         [ -f "$f" ] || continue
         sec_audit_harden_path "$f" 640 "${_BIND_DAEMON_ACCT}:${_BIND_DAEMON_GRP}" || true
@@ -694,12 +760,21 @@ sec_audit_remediate_tsig() {
                 ;;
         esac
     done < <(sec_audit_key_paths)
+    fi
 
+    if secaudit_rule_enabled 11; then
     sec_audit_remediate_done 11 "TSIG/rndc key ownership set to named/bind account when files exist"
+    fi
+    if secaudit_rule_enabled 12; then
     sec_audit_remediate_done 12 "TSIG/rndc key mode hardened (640/600) when files exist"
+    fi
     sec_audit_remediate_skip 13 "generate unique TSIG secrets per host-pair (manual key provisioning)"
+    if secaudit_rule_enabled 14; then
     sec_audit_remediate_done 14 "TSIG key ownership set to privileged account when files exist"
+    fi
+    if secaudit_rule_enabled 15; then
     sec_audit_remediate_done 15 "TSIG key group ownership set to privileged account when files exist"
+    fi
     sec_audit_remediate_skip 45 "configure TSIG key statements and reference them in allow-transfer/update/server blocks"
     sec_audit_remediate_skip 46 "provision separate TSIG key pairs for each server pair"
     sec_audit_remediate_skip 56 "enable mutually authenticated TSIG sessions for server-to-server transfers"
@@ -716,16 +791,20 @@ sec_audit_remediate_split_dns() {
 
 sec_audit_remediate_roles_notify() {
     # RULE27-32
-    sec_audit_set_options_scalar "${_BIND_OPTIONS_FILE:-$_BIND_DROPIN}" "recursion" "no"
-    sec_audit_set_options_scalar "${_BIND_OPTIONS_FILE:-$_BIND_DROPIN}" "allow-recursion" "{ none; }"
-    sec_audit_set_options_scalar "${_BIND_OPTIONS_FILE:-$_BIND_DROPIN}" "allow-transfer" "{ none; }"
+    sec_audit_rules_selected 28 && sec_audit_set_options_scalar "${_BIND_OPTIONS_FILE:-$_BIND_DROPIN}" "recursion" "no"
+    sec_audit_rules_selected 28 48 && sec_audit_set_options_scalar "${_BIND_OPTIONS_FILE:-$_BIND_DROPIN}" "allow-recursion" "{ none; }"
+    sec_audit_rules_selected 32 && sec_audit_set_options_scalar "${_BIND_OPTIONS_FILE:-$_BIND_DROPIN}" "allow-transfer" "{ none; }"
 
     sec_audit_remediate_skip 27 "add also-notify peers on secondary zones for other authoritative servers"
+    if secaudit_rule_enabled 28; then
     sec_audit_remediate_done 28 "recursion no and allow-recursion { none; } for authoritative hardening"
+    fi
     sec_audit_remediate_skip 29 "add also-notify for authorized secondaries on primary zones (do not set notify explicit alone)"
     sec_audit_remediate_skip 30 "validate/update root hints file contents from IANA"
     sec_audit_remediate_skip 31 "remove root master/hint zone from pure authoritative primaries if present"
+    if secaudit_rule_enabled 32; then
     sec_audit_remediate_done 32 "allow-transfer { none; } (replace with key/peer ACL when secondaries exist)"
+    fi
 }
 
 sec_audit_remediate_network_and_conf() {
@@ -734,11 +813,14 @@ sec_audit_remediate_network_and_conf() {
     # Prefer random ephemeral source ports (do not set fixed query-source port).
     # Listen on port 53 only via package defaults; enforce version cloaking already in options hardening.
 
+    if sec_audit_rules_selected 36 37 40; then
     while IFS= read -r f; do
         [ -z "$f" ] && continue
         sec_audit_harden_path "$f" 640 "root:${_BIND_DAEMON_GRP}" || true
     done < <(sec_audit_core_conf_paths)
+    fi
 
+    if secaudit_rule_enabled 41; then
     if [ "${BIND9_REMEDIATE_APPLY_FIREWALL}" = "1" ]; then
         if sec_audit_apply_dns_firewall; then
             sec_audit_remediate_done 41 "DNS port 53 firewall allow rules applied where firewall tooling exists"
@@ -748,6 +830,7 @@ sec_audit_remediate_network_and_conf() {
     else
         sec_audit_remediate_skip 41 "firewall remediation disabled (BIND9_REMEDIATE_APPLY_FIREWALL=0)"
     fi
+    fi
 
     if [ "${BIND9_REMEDIATE_CHROOT}" = "1" ]; then
         sec_audit_remediate_skip 47 "enable named chroot/RootDirectory via distribution named-chroot unit or -t path (host-specific)"
@@ -755,15 +838,29 @@ sec_audit_remediate_network_and_conf() {
         sec_audit_remediate_skip 47 "run named in chroot (set BIND9_REMEDIATE_CHROOT=1 and configure unit/-t manually)"
     fi
 
+    if secaudit_rule_enabled 34; then
     sec_audit_remediate_done 34 "avoid fixed query-source/options port (package/default random UDP ports)"
+    fi
     sec_audit_remediate_skip 35 "use a dedicated management interface / restrict listen-on and controls"
+    if secaudit_rule_enabled 36; then
     sec_audit_remediate_done 36 "core named.conf group ownership set to ${_BIND_DAEMON_GRP}"
+    fi
+    if secaudit_rule_enabled 37; then
     sec_audit_remediate_done 37 "core named.conf ownership set to root:${_BIND_DAEMON_GRP}"
+    fi
     sec_audit_remediate_skip 38 "ensure systemd User=named/bind or named -u (verify unit drop-in)"
+    if secaudit_rule_enabled 40; then
     sec_audit_remediate_done 40 "core config permissions set to 640"
+    fi
+    if secaudit_rule_enabled 44; then
     sec_audit_remediate_done 44 "version/hostname/server-id cloaked; listen-on left on port 53"
+    fi
+    if secaudit_rule_enabled 48; then
     sec_audit_remediate_done 48 "allow-recursion { none; } / recursion no (tighten allow-query for caching role if needed)"
+    fi
+    if secaudit_rule_enabled 49; then
     sec_audit_remediate_done 49 "rate-limit / fetches-per-* / client caps configured in options"
+    fi
 }
 
 sec_audit_bootstrap_bind() {

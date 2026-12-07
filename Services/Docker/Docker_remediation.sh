@@ -82,11 +82,20 @@ secaudit_have_bin() { command -v "$1" >/dev/null 2>&1; }
 secaudit_log() { printf '[remediation] %s\n' "$*"; }
 
 secaudit_remediate_done() {
+    secaudit_rule_enabled "$1" || return 0
     printf '[remediation] REMEDIATE RULE%s= applied: %s\n' "$1" "$2"
 }
 
 secaudit_remediate_skip() {
+    secaudit_rule_enabled "$1" || return 0
     printf '[remediation] REMEDIATE RULE%s= SKIP: manual step required - %s\n' "$1" "$2"
+}
+
+# True when any of the listed rule numbers is selected (or no selection is set).
+secaudit_rules_selected() {
+    local n
+    for n in "$@"; do secaudit_rule_enabled "$n" && return 0; done
+    return 1
 }
 
 secaudit_exec_with_timeout() {
@@ -252,33 +261,40 @@ secaudit_maybe_restart_docker() {
 }
 
 secaudit_write_audit_rules() {
-    local f="$_DOCKER_AUDIT_RULES"
+    # One watch line per rule of RULE4-19: written when its rule is selected or an earlier run
+    # already wrote it. Everything else in the managed file is dropped.
+    local f="$_DOCKER_AUDIT_RULES" rules line old
     mkdir -p "$(dirname "$f")" 2>/dev/null || true
     secaudit_backup_file "$f"
-    cat >"$f" <<'EOF'
-# SecAudit Docker — audit watches (managed)
--w /usr/bin/dockerd -k docker
--w /usr/sbin/dockerd -k docker
--w /run/containerd -k docker
--w /var/run/containerd -k docker
--w /var/lib/docker -k docker
--w /etc/docker -k docker
--w /usr/lib/systemd/system/docker.service -k docker
--w /lib/systemd/system/docker.service -k docker
--w /etc/systemd/system/docker.service -k docker
--w /run/containerd/containerd.sock -k docker
--w /var/run/containerd/containerd.sock -k docker
--w /var/run/docker.sock -k docker
--w /run/docker.sock -k docker
--w /etc/default/docker -k docker
--w /etc/docker/daemon.json -k docker
--w /etc/containerd/config.toml -k docker
--w /etc/sysconfig/docker -k docker
--w /usr/bin/containerd -k docker
--w /usr/bin/containerd-shim -k docker
--w /usr/bin/containerd-shim-runc-v1 -k docker
--w /usr/bin/containerd-shim-runc-v2 -k docker
--w /usr/bin/runc -k docker
+    old=$(cat "$f" 2>/dev/null)
+    printf '%s\n' '# SecAudit Docker — audit watches (managed)' >"$f"
+    while IFS='|' read -r rules line; do
+        if printf '%s\n' "$old" | grep -qxF -- "$line" || secaudit_rules_selected $rules; then
+            printf '%s\n' "$line" >>"$f"
+        fi
+    done <<'EOF'
+4|-w /usr/bin/dockerd -k docker
+4|-w /usr/sbin/dockerd -k docker
+5|-w /run/containerd -k docker
+5|-w /var/run/containerd -k docker
+6|-w /var/lib/docker -k docker
+7|-w /etc/docker -k docker
+8|-w /usr/lib/systemd/system/docker.service -k docker
+8|-w /lib/systemd/system/docker.service -k docker
+8|-w /etc/systemd/system/docker.service -k docker
+9|-w /run/containerd/containerd.sock -k docker
+9|-w /var/run/containerd/containerd.sock -k docker
+10|-w /var/run/docker.sock -k docker
+10|-w /run/docker.sock -k docker
+11|-w /etc/default/docker -k docker
+12|-w /etc/docker/daemon.json -k docker
+13|-w /etc/containerd/config.toml -k docker
+14|-w /etc/sysconfig/docker -k docker
+15|-w /usr/bin/containerd -k docker
+16|-w /usr/bin/containerd-shim -k docker
+17|-w /usr/bin/containerd-shim-runc-v1 -k docker
+18|-w /usr/bin/containerd-shim-runc-v2 -k docker
+19|-w /usr/bin/runc -k docker
 EOF
     secaudit_reload_auditd
 }
@@ -291,7 +307,8 @@ secaudit_remediate_host_layout() {
     # RULE1-3
     secaudit_remediate_skip 1 "create a dedicated filesystem/LVM for DockerRootDir (e.g. /var/lib/docker)"
     secaudit_remediate_skip 2 "mount DockerRootDir as its own mountpoint"
-    secaudit_ensure_docker_group
+    secaudit_rules_selected 3 && secaudit_ensure_docker_group
+    if secaudit_rule_enabled 3; then
     if getent group docker >/dev/null 2>&1; then
         local members
         members=$(getent group docker 2>/dev/null | awk -F: '{print $4}')
@@ -303,10 +320,12 @@ secaudit_remediate_host_layout() {
     else
         secaudit_remediate_skip 3 "create docker group and restrict membership to trusted admins"
     fi
+    fi
 }
 
 secaudit_remediate_audit_watches() {
     # RULE4-19
+    if secaudit_rule_enabled 4 || secaudit_rule_enabled 5 || secaudit_rule_enabled 6 || secaudit_rule_enabled 7 || secaudit_rule_enabled 8 || secaudit_rule_enabled 9 || secaudit_rule_enabled 10 || secaudit_rule_enabled 11 || secaudit_rule_enabled 12 || secaudit_rule_enabled 13 || secaudit_rule_enabled 14 || secaudit_rule_enabled 15 || secaudit_rule_enabled 16 || secaudit_rule_enabled 17 || secaudit_rule_enabled 18 || secaudit_rule_enabled 19; then
     if [ "$_DOCKER_REMEDIATE_APPLY_AUDIT" != "1" ]; then
         local n=4
         while [ "$n" -le 19 ]; do
@@ -323,7 +342,9 @@ secaudit_remediate_audit_watches() {
         done
         return 0
     fi
-    secaudit_write_audit_rules
+    if secaudit_rules_selected 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19; then
+        secaudit_write_audit_rules
+    fi
     secaudit_remediate_done 4 "audit watch for dockerd binary paths"
     secaudit_remediate_done 5 "audit watch for /run/containerd"
     secaudit_remediate_done 6 "audit watch for /var/lib/docker"
@@ -340,6 +361,7 @@ secaudit_remediate_audit_watches() {
     secaudit_remediate_done 17 "audit watch for /usr/bin/containerd-shim-runc-v1"
     secaudit_remediate_done 18 "audit watch for /usr/bin/containerd-shim-runc-v2"
     secaudit_remediate_done 19 "audit watch for /usr/bin/runc"
+    fi
 }
 
 secaudit_remediate_daemon_config() {
@@ -355,19 +377,19 @@ secaudit_remediate_daemon_config() {
         return 0
     fi
 
-    local merge_args=(
-        icc false
-        "log-level" "\"$(secaudit_var LOG_LEVEL info)\""
-        iptables true
-        "userland-proxy" false
-        "no-new-privileges" true
-        experimental false
-        "live-restore" true
-        "default-ulimits" '{"nofile":{"Name":"nofile","Hard":64000,"Soft":64000}}'
-    )
-    if [ -n "$_DOCKER_REMEDIATE_LOG_DRIVER" ]; then
-        merge_args+=("log-driver" "\"${_DOCKER_REMEDIATE_LOG_DRIVER}\"")
-    fi
+    # Every daemon.json key is written only for its own rule; live-restore belongs to no
+    # single rule (RULE90 is a manual step), so a rule selection leaves it alone.
+    local merge_args=()
+    secaudit_rules_selected 22 && merge_args+=(icc false)
+    secaudit_rules_selected 23 && merge_args+=("log-level" "\"$(secaudit_var LOG_LEVEL info)\"")
+    secaudit_rules_selected 24 && merge_args+=(iptables true)
+    secaudit_rules_selected 29 && [ -n "$_DOCKER_REMEDIATE_LOG_DRIVER" ] && merge_args+=("log-driver" "\"${_DOCKER_REMEDIATE_LOG_DRIVER}\"")
+    secaudit_rules_selected 30 && merge_args+=("no-new-privileges" true)
+    secaudit_rules_selected 31 && merge_args+=("userland-proxy" false)
+    secaudit_rules_selected 33 && merge_args+=(experimental false)
+    if secaudit_rule_enabled 22 || secaudit_rule_enabled 23 || secaudit_rule_enabled 24 || secaudit_rule_enabled 29 || secaudit_rule_enabled 30 || secaudit_rule_enabled 31 || secaudit_rule_enabled 33 || secaudit_rule_enabled 91; then
+    [ -z "${SECAUDIT_RULES:-${SECAUDIT_REMEDIATE_RULES:-}}" ] && merge_args+=("live-restore" true)
+    secaudit_rules_selected 91 && merge_args+=("default-ulimits" '{"nofile":{"Name":"nofile","Hard":64000,"Soft":64000}}')
 
     if secaudit_daemon_json_merge "${merge_args[@]}"; then
         secaudit_remediate_done 22 "daemon.json icc=false"
@@ -388,22 +410,22 @@ secaudit_remediate_daemon_config() {
             secaudit_remediate_skip "$n" "install python3 or jq to merge ${_DOCKER_DAEMON_JSON}"
         done
     fi
+    fi
 
     secaudit_remediate_skip 25 "remove wide-open insecure-registries from daemon.json / registry config"
     secaudit_remediate_skip 26 "set storage-driver to overlay2 only during a planned maintenance window"
     secaudit_remediate_skip 27 "if exposing TCP API, configure tlsverify + tlscacert/tlscert/tlskey (or keep unix socket only)"
     secaudit_remediate_skip 28 "install and configure an authorization plugin (authz)"
+    if secaudit_rule_enabled 32; then
     secaudit_remediate_done 32 "default seccomp profile is provided by modern Docker Engine (verify SecurityOptions)"
+    fi
 }
 
 secaudit_remediate_file_perms() {
     # RULE34-57
-    local svc sock
-    svc="${_DOCKER_SVC_FILE:-}"
-    sock="${_DOCKER_SOCK_UNIT:-}"
-    [ -n "$svc" ] || svc=$(secaudit_unit_path docker.service || true)
-    [ -n "$sock" ] || sock=$(secaudit_unit_path docker.socket || true)
+    local svc="$_DOCKER_SVC_FILE" sock="$_DOCKER_SOCK_UNIT"
 
+    if secaudit_rule_enabled 34 || secaudit_rule_enabled 35; then
     if [ "$_DOCKER_REMEDIATE_APPLY_PERMS" != "1" ]; then
         local n=34
         while [ "$n" -le 57 ]; do
@@ -413,8 +435,8 @@ secaudit_remediate_file_perms() {
         return 0
     fi
 
-    secaudit_ensure_docker_group
-    mkdir -p /etc/docker 2>/dev/null || true
+    secaudit_rules_selected 3 48 && secaudit_ensure_docker_group
+    secaudit_rules_selected 38 39 && mkdir -p /etc/docker 2>/dev/null || true
 
     if [ -n "$svc" ] && [ -e "$svc" ]; then
         secaudit_harden_path "$svc" "$_DOCKER_MODE_UNIT" "root:root"
@@ -424,7 +446,9 @@ secaudit_remediate_file_perms() {
         secaudit_remediate_skip 34 "docker.service unit file not found"
         secaudit_remediate_skip 35 "docker.service unit file not found"
     fi
+    fi
 
+    if secaudit_rule_enabled 36 || secaudit_rule_enabled 37; then
     if [ -n "$sock" ] && [ -e "$sock" ]; then
         secaudit_harden_path "$sock" "$_DOCKER_MODE_UNIT" "root:root"
         secaudit_remediate_done 36 "docker.socket owner root:root"
@@ -433,7 +457,9 @@ secaudit_remediate_file_perms() {
         secaudit_remediate_skip 36 "docker.socket unit file not found"
         secaudit_remediate_skip 37 "docker.socket unit file not found"
     fi
+    fi
 
+    if secaudit_rule_enabled 38 || secaudit_rule_enabled 39; then
     if [ -d /etc/docker ]; then
         secaudit_harden_path /etc/docker "$_DOCKER_MODE_DOCKER_DIR" "root:root"
         secaudit_remediate_done 38 "/etc/docker owner root:root"
@@ -442,7 +468,9 @@ secaudit_remediate_file_perms() {
         secaudit_remediate_skip 38 "/etc/docker missing"
         secaudit_remediate_skip 39 "/etc/docker missing"
     fi
+    fi
 
+    if secaudit_rule_enabled 40 || secaudit_rule_enabled 41 || secaudit_rule_enabled 42 || secaudit_rule_enabled 43 || secaudit_rule_enabled 44 || secaudit_rule_enabled 45 || secaudit_rule_enabled 46 || secaudit_rule_enabled 47; then
     if [ -d "$_DOCKER_CERTS_DIR" ]; then
         local p base
         while IFS= read -r p; do
@@ -467,7 +495,9 @@ secaudit_remediate_file_perms() {
             secaudit_remediate_done "$n" "registry cert tree ${_DOCKER_CERTS_DIR} absent (nothing to harden)"
         done
     fi
+    fi
 
+    if secaudit_rule_enabled 48 || secaudit_rule_enabled 49; then
     if [ -S "$_DOCKER_SOCK" ] || [ -e "$_DOCKER_SOCK" ]; then
         if getent group docker >/dev/null 2>&1; then
             secaudit_harden_path "$_DOCKER_SOCK" "$_DOCKER_MODE_SOCK" "root:docker"
@@ -481,7 +511,9 @@ secaudit_remediate_file_perms() {
         secaudit_remediate_skip 48 "docker.sock not present at ${_DOCKER_SOCK}"
         secaudit_remediate_skip 49 "docker.sock not present at ${_DOCKER_SOCK}"
     fi
+    fi
 
+    if secaudit_rule_enabled 50 || secaudit_rule_enabled 51; then
     if [ -f "$_DOCKER_DAEMON_JSON" ]; then
         secaudit_harden_path "$_DOCKER_DAEMON_JSON" "$_DOCKER_MODE_UNIT" "root:root"
         secaudit_remediate_done 50 "daemon.json owner root:root"
@@ -490,7 +522,9 @@ secaudit_remediate_file_perms() {
         secaudit_remediate_done 50 "daemon.json absent"
         secaudit_remediate_done 51 "daemon.json absent"
     fi
+    fi
 
+    if secaudit_rule_enabled 52 || secaudit_rule_enabled 53; then
     if [ -f /etc/default/docker ]; then
         secaudit_harden_path /etc/default/docker "$_DOCKER_MODE_UNIT" "root:root"
         secaudit_remediate_done 52 "/etc/default/docker owner root:root"
@@ -499,7 +533,9 @@ secaudit_remediate_file_perms() {
         secaudit_remediate_done 52 "/etc/default/docker absent"
         secaudit_remediate_done 53 "/etc/default/docker absent"
     fi
+    fi
 
+    if secaudit_rule_enabled 54 || secaudit_rule_enabled 55; then
     if [ -f /etc/sysconfig/docker ]; then
         secaudit_harden_path /etc/sysconfig/docker "$_DOCKER_MODE_UNIT" "root:root"
         secaudit_remediate_done 54 "/etc/sysconfig/docker mode ${_DOCKER_MODE_UNIT}"
@@ -508,7 +544,9 @@ secaudit_remediate_file_perms() {
         secaudit_remediate_done 54 "/etc/sysconfig/docker absent"
         secaudit_remediate_done 55 "/etc/sysconfig/docker absent"
     fi
+    fi
 
+    if secaudit_rule_enabled 56 || secaudit_rule_enabled 57; then
     if [ -e "$_DOCKER_CONTAINERD_SOCK" ]; then
         secaudit_harden_path "$_DOCKER_CONTAINERD_SOCK" "$_DOCKER_MODE_SOCK" "root:root"
         secaudit_remediate_done 56 "containerd.sock owner root:root"
@@ -517,11 +555,13 @@ secaudit_remediate_file_perms() {
         secaudit_remediate_skip 56 "containerd.sock not present at ${_DOCKER_CONTAINERD_SOCK}"
         secaudit_remediate_skip 57 "containerd.sock not present at ${_DOCKER_CONTAINERD_SOCK}"
     fi
+    fi
 }
 
 secaudit_remediate_container_runtime() {
     # RULE58-81 — mostly workload/policy; do not mutate running containers automatically
     secaudit_remediate_skip 58 "ensure containers run as non-root (image USER / --user)"
+    if secaudit_rule_enabled 59; then
     if [ "$_DOCKER_REMEDIATE_CONTENT_TRUST" = "1" ]; then
         if [ -d /etc/profile.d ]; then
             printf 'export DOCKER_CONTENT_TRUST=1\n' >/etc/profile.d/secaudit-docker-content-trust.sh 2>/dev/null \
@@ -533,6 +573,7 @@ secaudit_remediate_container_runtime() {
         fi
     else
         secaudit_remediate_skip 59 "content trust remediation disabled"
+    fi
     fi
     secaudit_remediate_skip 60 "enable AppArmor profiles on containers (or host default)"
     secaudit_remediate_skip 61 "enable SELinux for the daemon (--selinux-enabled) on supporting hosts"
@@ -567,6 +608,7 @@ secaudit_remediate_swarm_and_host() {
 
     secaudit_remediate_skip 90 "harden SSH (PermitRootLogin), enable host firewall, confirm live-restore"
 
+    if secaudit_rule_enabled 92; then
     if [ "$_DOCKER_REMEDIATE_USERNS" = "1" ]; then
         if secaudit_daemon_json_merge "userns-remap" '"default"'; then
             touch /etc/subuid /etc/subgid 2>/dev/null || true
@@ -582,6 +624,7 @@ secaudit_remediate_swarm_and_host() {
         fi
     else
         secaudit_remediate_skip 92 "enable userns-remap carefully (set DOCKER_REMEDIATE_USERNS=1)"
+    fi
     fi
 
     secaudit_remediate_skip 93 "set cgroup driver via systemd/containerd consistently with the orchestrator"

@@ -542,25 +542,36 @@ EOF
 sec_audit_remediate_kernel_modules() {
     local _msg
     # RULE1
+    if secaudit_rule_enabled 1; then
     sec_audit_disable_kmod cramfs
     sec_audit_remediate_done 1 "blacklisted kernel module cramfs"
+    fi
 
     # RULE2
+    if secaudit_rule_enabled 2; then
     sec_audit_disable_kmod freevxfs
     sec_audit_remediate_done 2 "blacklisted kernel module freevxfs"
+    fi
 
     # RULE3
+    if secaudit_rule_enabled 3; then
     sec_audit_disable_kmod hfs
     sec_audit_remediate_done 3 "blacklisted kernel module hfs"
+    fi
 
     # RULE4
+    if secaudit_rule_enabled 4; then
     sec_audit_disable_kmod hfsplus
     sec_audit_remediate_done 4 "blacklisted kernel module hfsplus"
+    fi
 
     # RULE5
+    if secaudit_rule_enabled 5; then
     sec_audit_disable_kmod jffs2
     sec_audit_remediate_done 5 "blacklisted kernel module jffs2"
+    fi
 
+    if secaudit_rule_enabled 6; then
     _msg="blacklisted kernel module overlay"
     if [ "${DEB13_ALLOW_CONTAINER_KMOD}" = "1" ]; then
         _msg="waived blacklisting overlay (DEB13_ALLOW_CONTAINER_KMOD=1)"
@@ -568,6 +579,8 @@ sec_audit_remediate_kernel_modules() {
         sec_audit_disable_kmod overlay || true
     fi
     sec_audit_remediate_done 6 "$_msg"
+    fi
+    if secaudit_rule_enabled 7; then
     _msg="blacklisted kernel module squashfs"
     if [ "${DEB13_ALLOW_CONTAINER_KMOD}" = "1" ]; then
         _msg="waived blacklisting squashfs (DEB13_ALLOW_CONTAINER_KMOD=1)"
@@ -575,17 +588,24 @@ sec_audit_remediate_kernel_modules() {
         sec_audit_disable_kmod squashfs || true
     fi
     sec_audit_remediate_done 7 "$_msg"
+    fi
     # RULE8
+    if secaudit_rule_enabled 8; then
     sec_audit_disable_kmod udf
     sec_audit_remediate_done 8 "blacklisted kernel module udf"
+    fi
 
     # RULE9
+    if secaudit_rule_enabled 9; then
     sec_audit_disable_kmod firewire_core firewire-core
     sec_audit_remediate_done 9 "blacklisted kernel module firewire-core"
+    fi
 
     # RULE10
+    if secaudit_rule_enabled 10; then
     sec_audit_disable_kmod usb_storage usb-storage
     sec_audit_remediate_done 10 "blacklisted kernel module usb-storage"
+    fi
 
 }
 
@@ -594,36 +614,46 @@ sec_audit_remediate_filesystem_partitions() {
     sec_audit_remediate_skip 11 "Ensure /tmp is tmpfs or a separate partition"
 
     # RULE12
+    if secaudit_rule_enabled 12; then
     sec_audit_ensure_mount_option /tmp nodev
     sec_audit_remediate_done 12 "set nodev on /tmp"
+    fi
 
     # RULE13
     sec_audit_remediate_skip 13 "Ensure nosuid option set on /tmp partition"
 
     # RULE14
+    if secaudit_rule_enabled 14; then
     sec_audit_ensure_mount_option /tmp noexec
     sec_audit_remediate_done 14 "set noexec on /tmp"
+    fi
 
     # RULE15
     sec_audit_remediate_skip 15 "Ensure /dev/shm is tmpfs or a separate partition"
 
     # RULE16
+    if secaudit_rule_enabled 16; then
     sec_audit_ensure_mount_option /dev/shm nodev
     sec_audit_remediate_done 16 "set nodev on /dev/shm"
+    fi
 
     # RULE17
     sec_audit_remediate_skip 17 "Ensure nosuid option set on /dev/shm partition"
 
     # RULE18
+    if secaudit_rule_enabled 18; then
     sec_audit_ensure_mount_option /dev/shm noexec
     sec_audit_remediate_done 18 "set noexec on /dev/shm"
+    fi
 
     # RULE19
     sec_audit_remediate_skip 19 "Ensure separate partition exists for /home"
 
     # RULE20
+    if secaudit_rule_enabled 20; then
     sec_audit_ensure_mount_option /home nodev
     sec_audit_remediate_done 20 "set nodev on /home"
+    fi
 
     # RULE21
     sec_audit_remediate_skip 21 "Ensure nosuid option set on /home partition"
@@ -632,8 +662,10 @@ sec_audit_remediate_filesystem_partitions() {
     sec_audit_remediate_skip 22 "Ensure separate partition exists for /var"
 
     # RULE23
+    if secaudit_rule_enabled 23; then
     sec_audit_ensure_mount_option /var nodev
     sec_audit_remediate_done 23 "set nodev on /var"
+    fi
 
     # RULE24
     sec_audit_remediate_skip 24 "Ensure nosuid option set on /var partition"
@@ -642,59 +674,76 @@ sec_audit_remediate_filesystem_partitions() {
     sec_audit_remediate_skip 25 "Ensure separate partition exists for /var/tmp"
 
     # RULE26
+    if secaudit_rule_enabled 26; then
     sec_audit_ensure_mount_option /var/tmp nodev
     sec_audit_remediate_done 26 "set nodev on /var/tmp"
+    fi
 
     # RULE27
     sec_audit_remediate_skip 27 "Ensure nosuid option set on /var/tmp partition"
 
     # RULE28
+    if secaudit_rule_enabled 28; then
     sec_audit_ensure_mount_option /var/tmp noexec
     sec_audit_remediate_done 28 "set noexec on /var/tmp"
+    fi
 
     # RULE29
     sec_audit_remediate_skip 29 "Ensure separate partition exists for /var/log"
 
     # RULE30
+    if secaudit_rule_enabled 30; then
     sec_audit_ensure_mount_option /var/log nodev
     sec_audit_remediate_done 30 "set nodev on /var/log"
+    fi
 
     # RULE31
     sec_audit_remediate_skip 31 "Ensure nosuid option set on /var/log partition"
 
     # RULE32
+    if secaudit_rule_enabled 32; then
     sec_audit_ensure_mount_option /var/log noexec
     sec_audit_remediate_done 32 "set noexec on /var/log"
+    fi
 
     # RULE33
     sec_audit_remediate_skip 33 "Ensure separate partition exists for /var/log/audit"
 
     # RULE34
+    if secaudit_rule_enabled 34; then
     sec_audit_ensure_mount_option /var/log/audit nodev
     sec_audit_remediate_done 34 "set nodev on /var/log/audit"
+    fi
 
     # RULE35
     sec_audit_remediate_skip 35 "Ensure nosuid option set on /var/log/audit partition"
 
     # RULE36
+    if secaudit_rule_enabled 36; then
     sec_audit_ensure_mount_option /var/log/audit noexec
     sec_audit_remediate_done 36 "set noexec on /var/log/audit"
+    fi
 
 }
 
 sec_audit_remediate_package_security() {
     # RULE37
+    if secaudit_rule_enabled 37; then
     sec_audit_set_apt_unauth_false
     sec_audit_remediate_done 37 "apt authentication baseline (AllowUnauthenticated false)"
+    fi
 
 }
 
 sec_audit_remediate_apparmor() {
     # RULE38
+    if secaudit_rule_enabled 38; then
     sec_audit_pkg_install apparmor apparmor-utils
     sec_audit_remediate_done 38 "installed AppArmor"
+    fi
 
     # RULE39
+    if secaudit_rule_enabled 39; then
     if [ -f /etc/default/grub ]; then
         if grep -q '^GRUB_CMDLINE_LINUX=' /etc/default/grub; then
             grep -q 'apparmor=1' /etc/default/grub || sed -i 's/^GRUB_CMDLINE_LINUX="/&apparmor=1 /' /etc/default/grub
@@ -702,18 +751,23 @@ sec_audit_remediate_apparmor() {
         fi
     fi
     sec_audit_remediate_done 39 "enabled AppArmor in GRUB_CMDLINE_LINUX (reboot required)"
+    fi
 
     # RULE40
+    if secaudit_rule_enabled 40; then
     sec_audit_pkg_install apparmor apparmor-utils
     sec_audit_have_bin aa-enforce && aa-enforce /etc/apparmor.d/* >/dev/null 2>&1 || true
     sec_audit_have_bin systemctl && systemctl enable --now apparmor >/dev/null 2>&1 || true
     sec_audit_remediate_done 40 "AppArmor profiles set toward enforce/complain"
+    fi
 
     # RULE41
+    if secaudit_rule_enabled 41; then
     sec_audit_pkg_install apparmor apparmor-utils
     sec_audit_have_bin aa-enforce && aa-enforce /etc/apparmor.d/* >/dev/null 2>&1 || true
     sec_audit_have_bin systemctl && systemctl enable --now apparmor >/dev/null 2>&1 || true
     sec_audit_remediate_done 41 "AppArmor profiles enforced where possible"
+    fi
 
 }
 
@@ -725,41 +779,58 @@ sec_audit_remediate_bootloader() {
 
 sec_audit_remediate_process_hardening() {
     # RULE43
+    if secaudit_rule_enabled 43; then
     sec_audit_configure_coredump
     sec_audit_remediate_done 43 "disabled core dumps (limits + systemd-coredump)"
+    fi
 
     # RULE44
+    if secaudit_rule_enabled 44; then
     sec_audit_set_sysctl fs.protected_hardlinks 1
     sec_audit_remediate_done 44 "set fs.protected_hardlinks=1"
+    fi
 
     # RULE45
+    if secaudit_rule_enabled 45; then
     sec_audit_set_sysctl fs.protected_symlinks 1
     sec_audit_remediate_done 45 "set fs.protected_symlinks=1"
+    fi
 
     # RULE46
     sec_audit_remediate_skip 46 "Ensure fs.suid_dumpable is configured"
 
     # RULE47
+    if secaudit_rule_enabled 47; then
     sec_audit_set_sysctl kernel.dmesg_restrict 1
     sec_audit_remediate_done 47 "set kernel.dmesg_restrict=1"
+    fi
 
     # RULE48
+    if secaudit_rule_enabled 48; then
     sec_audit_set_sysctl kernel.kptr_restrict 2
     sec_audit_remediate_done 48 "set kernel.kptr_restrict=2"
+    fi
 
     # RULE49
+    if secaudit_rule_enabled 49; then
     sec_audit_set_sysctl kernel.yama.ptrace_scope 1
     sec_audit_remediate_done 49 "set kernel.yama.ptrace_scope=1"
+    fi
 
     # RULE50
+    if secaudit_rule_enabled 50; then
     sec_audit_set_sysctl kernel.randomize_va_space 2
     sec_audit_remediate_done 50 "set kernel.randomize_va_space=2"
+    fi
 
     # RULE51
+    if secaudit_rule_enabled 51; then
     sec_audit_set_sysctl fs.suid_dumpable 0
     sec_audit_remediate_done 51 "coredump limits via sysctl/coredump.conf"
+    fi
 
     # RULE52
+    if secaudit_rule_enabled 52; then
     grep -q "hard core" /etc/security/limits.conf 2>/dev/null || echo "* hard core 0" >>/etc/security/limits.conf
     mkdir -p /etc/systemd/coredump.conf.d
     cat >/etc/systemd/coredump.conf.d/99-secaudit-debian13.conf <<'EOF'
@@ -769,18 +840,23 @@ ProcessSizeMax=0
 EOF
     sec_audit_have_bin systemctl && systemctl daemon-reload >/dev/null 2>&1 || true
     sec_audit_remediate_done 52 "disabled core dumps"
+    fi
 
 }
 
 sec_audit_remediate_banners() {
     # RULE53
+    if secaudit_rule_enabled 53; then
     sec_audit_have_bin update-crypto-policies && update-crypto-policies --set DEFAULT >/dev/null 2>&1 || true
     sec_audit_remediate_done 53 "crypto policy not LEGACY"
+    fi
 
     # RULE54
+    if secaudit_rule_enabled 54; then
     [[ -f /etc/issue ]] || echo "Authorized use only." >/etc/issue
     sed -i 's/\\[vVrms]//g' /etc/issue 2>/dev/null || true
     sec_audit_remediate_done 54 "sanitized banner /etc/issue"
+    fi
 
     # RULE55
     sec_audit_remediate_skip 55 "review remediation: Ensure system wide crypto policy macs are configured"
@@ -789,50 +865,66 @@ sec_audit_remediate_banners() {
 
 sec_audit_remediate_gdm() {
     # RULE56
+    if secaudit_rule_enabled 56; then
     [[ -f /etc/motd ]] || echo "Authorized use only." >/etc/motd
     sed -i 's/\\[vVrms]//g' /etc/motd 2>/dev/null || true
     sec_audit_remediate_done 56 "sanitized banner /etc/motd"
+    fi
 
 }
 
 sec_audit_remediate_unused_services() {
     # RULE57
+    if secaudit_rule_enabled 57; then
     sec_audit_disable_svc autofs.service
     sec_audit_pkg_remove autofs
     sec_audit_remediate_done 57 "disabled autofs"
+    fi
 
     # RULE58
+    if secaudit_rule_enabled 58; then
     sec_audit_disable_svc avahi-daemon.socket
     sec_audit_disable_svc avahi-daemon.service
     sec_audit_pkg_remove avahi
     sec_audit_remediate_done 58 "disabled avahi"
+    fi
 
     # RULE59
+    if secaudit_rule_enabled 59; then
     sec_audit_disable_svc cockpit.socket
     sec_audit_disable_svc cockpit.service
     sec_audit_pkg_remove cockpit-ws
     sec_audit_remediate_done 59 "disabled cockpit-ws"
+    fi
 
     # RULE60
+    if secaudit_rule_enabled 60; then
     sec_audit_disable_svc dhcpd.service
     sec_audit_disable_svc dhcpd6.service
     sec_audit_pkg_remove dhcp-server
     sec_audit_remediate_done 60 "disabled dhcp-server"
+    fi
 
     # RULE61
+    if secaudit_rule_enabled 61; then
     sec_audit_disable_svc named.service
     sec_audit_pkg_remove bind
     sec_audit_remediate_done 61 "disabled bind"
+    fi
 
     # RULE62
+    if secaudit_rule_enabled 62; then
     sec_audit_disable_svc dnsmasq.service
     sec_audit_pkg_remove dnsmasq
     sec_audit_remediate_done 62 "disabled dnsmasq"
+    fi
 
     # RULE63
+    if secaudit_rule_enabled 63; then
     sec_audit_disable_svc vsftpd.service
     sec_audit_pkg_remove vsftpd
     sec_audit_remediate_done 63 "disabled vsftpd"
+    fi
 
     # RULE64
     sec_audit_remediate_skip 64 "review remediation: Ensure message access server services are not in use"
@@ -844,37 +936,49 @@ sec_audit_remediate_unused_services() {
     sec_audit_remediate_skip 66 "review remediation: Ensure print server services are not in use"
 
     # RULE67
+    if secaudit_rule_enabled 67; then
     sec_audit_disable_svc rpcbind.socket
     sec_audit_disable_svc rpcbind.service
     sec_audit_pkg_remove rpcbind
     sec_audit_remediate_done 67 "disabled rpcbind"
+    fi
 
     # RULE68
+    if secaudit_rule_enabled 68; then
     sec_audit_disable_svc rsyncd.socket
     sec_audit_disable_svc rsyncd.service
     sec_audit_pkg_remove rsync-daemon
     sec_audit_remediate_done 68 "disabled rsync-daemon"
+    fi
 
     # RULE69
+    if secaudit_rule_enabled 69; then
     sec_audit_disable_svc smb.service
     sec_audit_disable_svc smbd.service
     sec_audit_pkg_remove samba
     sec_audit_remediate_done 69 "disabled samba"
+    fi
 
     # RULE70
+    if secaudit_rule_enabled 70; then
     sec_audit_disable_svc snmpd.service
     sec_audit_pkg_remove net-snmp
     sec_audit_remediate_done 70 "disabled net-snmp"
+    fi
 
     # RULE71
+    if secaudit_rule_enabled 71; then
     sec_audit_disable_svc telnet.socket
     sec_audit_pkg_remove telnet-server
     sec_audit_remediate_done 71 "disabled telnet-server"
+    fi
 
     # RULE72
+    if secaudit_rule_enabled 72; then
     sec_audit_disable_svc vsftpd.service
     sec_audit_pkg_remove vsftpd
     sec_audit_remediate_done 72 "disabled vsftpd"
+    fi
 
     # RULE73
     sec_audit_remediate_skip 73 "review remediation: Ensure web proxy server services are not in use"
@@ -898,36 +1002,50 @@ sec_audit_remediate_client_tools() {
     sec_audit_remediate_skip 78 "review remediation: Ensure mail transfer agents are configured for local-only mode"
 
     # RULE79
+    if secaudit_rule_enabled 79; then
     sec_audit_pkg_remove ftp
     sec_audit_remediate_done 79 "removed ftp"
+    fi
 
     # RULE80
+    if secaudit_rule_enabled 80; then
     sec_audit_pkg_remove rsh-client
     sec_audit_remediate_done 80 "removed rsh-client"
+    fi
 
     # RULE81
+    if secaudit_rule_enabled 81; then
     sec_audit_pkg_remove talk
     sec_audit_remediate_done 81 "removed talk"
+    fi
 
     # RULE82
+    if secaudit_rule_enabled 82; then
     sec_audit_pkg_remove telnet
     sec_audit_remediate_done 82 "removed telnet"
+    fi
 
     # RULE83
+    if secaudit_rule_enabled 83; then
     sec_audit_pkg_remove ldap-utils
     sec_audit_remediate_done 83 "removed ldap-utils"
+    fi
 
     # RULE84
+    if secaudit_rule_enabled 84; then
     sec_audit_pkg_remove ftp
     sec_audit_remediate_done 84 "removed ftp"
+    fi
 
 }
 
 sec_audit_remediate_time_sync() {
     # RULE85
+    if secaudit_rule_enabled 85; then
     sec_audit_pkg_install chrony
     sec_audit_start_svc chronyd
     sec_audit_remediate_done 85 "installed chrony"
+    fi
 
     # RULE86
     sec_audit_remediate_skip 86 "review remediation: Ensure systemd-timesyncd is enabled and running"
@@ -942,49 +1060,69 @@ sec_audit_remediate_time_sync() {
 
 sec_audit_remediate_cron_at() {
     # RULE89
+    if secaudit_rule_enabled 89; then
     sec_audit_pkg_install cron
     sec_audit_start_svc cron
     sec_audit_remediate_done 89 "enabled cron"
+    fi
 
 }
 
 sec_audit_remediate_network_stack() {
     # RULE90
+    if secaudit_rule_enabled 90; then
     sec_audit_disable_kmod bluetooth
     sec_audit_remediate_done 90 "disabled wireless interfaces"
+    fi
 
     # RULE91
+    if secaudit_rule_enabled 91; then
     sec_audit_disable_svc bluetooth.service
     sec_audit_pkg_remove bluez
     sec_audit_remediate_done 91 "disabled bluez"
+    fi
 
     # RULE92
+    if secaudit_rule_enabled 92; then
     sec_audit_disable_kmod is
     sec_audit_remediate_done 92 "blacklisted is"
+    fi
 
     # RULE93
+    if secaudit_rule_enabled 93; then
     sec_audit_disable_kmod is
     sec_audit_remediate_done 93 "blacklisted is"
+    fi
 
     # RULE94
+    if secaudit_rule_enabled 94; then
     sec_audit_disable_kmod is
     sec_audit_remediate_done 94 "blacklisted is"
+    fi
 
     # RULE95
+    if secaudit_rule_enabled 95; then
     sec_audit_disable_kmod is
     sec_audit_remediate_done 95 "blacklisted is"
+    fi
 
     # RULE96
+    if secaudit_rule_enabled 96; then
     sec_audit_disable_kmod is
     sec_audit_remediate_done 96 "blacklisted is"
+    fi
 
     # RULE97
+    if secaudit_rule_enabled 97; then
     sec_audit_disable_kmod is
     sec_audit_remediate_done 97 "blacklisted is"
+    fi
 
     # RULE98
+    if secaudit_rule_enabled 98; then
     sec_audit_set_sysctl net.ipv4.ip_forward 0
     sec_audit_remediate_done 98 "set net.ipv4.ip_forward=0"
+    fi
 
     # RULE99
     sec_audit_remediate_skip 99 "review remediation: Ensure net.ipv4.conf.all.forwarding is configured"
@@ -993,43 +1131,61 @@ sec_audit_remediate_network_stack() {
     sec_audit_remediate_skip 100 "review remediation: Ensure net.ipv4.conf.default.forwarding is configured"
 
     # RULE101
+    if secaudit_rule_enabled 101; then
     sec_audit_set_sysctl net.ipv4.conf.all.send_redirects 0
     sec_audit_remediate_done 101 "set net.ipv4.conf.all.send_redirects=0"
+    fi
 
     # RULE102
+    if secaudit_rule_enabled 102; then
     sec_audit_set_sysctl net.ipv4.conf.all.send_redirects 0
     sec_audit_remediate_done 102 "set net.ipv4.conf.all.send_redirects=0"
+    fi
 
     # RULE103
+    if secaudit_rule_enabled 103; then
     sec_audit_set_sysctl net.ipv4.icmp_ignore_bogus_error_responses 1
     sec_audit_remediate_done 103 "set net.ipv4.icmp_ignore_bogus_error_responses=1"
+    fi
 
     # RULE104
     sec_audit_remediate_skip 104 "review remediation: Ensure net.ipv4.icmp_echo_ignore_broadcasts is configured"
 
     # RULE105
+    if secaudit_rule_enabled 105; then
     sec_audit_set_sysctl net.ipv4.conf.all.accept_redirects 0
     sec_audit_remediate_done 105 "set net.ipv4.conf.all.accept_redirects=0"
+    fi
 
     # RULE106
+    if secaudit_rule_enabled 106; then
     sec_audit_set_sysctl net.ipv4.conf.all.accept_redirects 0
     sec_audit_remediate_done 106 "set net.ipv4.conf.all.accept_redirects=0"
+    fi
 
     # RULE107
+    if secaudit_rule_enabled 107; then
     sec_audit_set_sysctl net.ipv4.conf.all.secure_redirects 0
     sec_audit_remediate_done 107 "set net.ipv4.conf.all.secure_redirects=0"
+    fi
 
     # RULE108
+    if secaudit_rule_enabled 108; then
     sec_audit_set_sysctl net.ipv4.conf.all.secure_redirects 0
     sec_audit_remediate_done 108 "set net.ipv4.conf.all.secure_redirects=0"
+    fi
 
     # RULE109
+    if secaudit_rule_enabled 109; then
     sec_audit_set_sysctl net.ipv4.conf.all.rp_filter 1
     sec_audit_remediate_done 109 "set net.ipv4.conf.all.rp_filter=1"
+    fi
 
     # RULE110
+    if secaudit_rule_enabled 110; then
     sec_audit_set_sysctl net.ipv4.conf.all.rp_filter 1
     sec_audit_remediate_done 110 "set net.ipv4.conf.all.rp_filter=1"
+    fi
 
     # RULE111
     sec_audit_remediate_skip 111 "review remediation: Ensure net.ipv4.conf.all.accept_source_route is configured"
@@ -1038,16 +1194,22 @@ sec_audit_remediate_network_stack() {
     sec_audit_remediate_skip 112 "review remediation: Ensure net.ipv4.conf.default.accept_source_route is configured"
 
     # RULE113
+    if secaudit_rule_enabled 113; then
     sec_audit_set_sysctl net.ipv4.conf.all.log_martians 1
     sec_audit_remediate_done 113 "set net.ipv4.conf.all.log_martians=1"
+    fi
 
     # RULE114
+    if secaudit_rule_enabled 114; then
     sec_audit_set_sysctl net.ipv4.conf.all.log_martians 1
     sec_audit_remediate_done 114 "set net.ipv4.conf.all.log_martians=1"
+    fi
 
     # RULE115
+    if secaudit_rule_enabled 115; then
     sec_audit_set_sysctl net.ipv4.tcp_syncookies 1
     sec_audit_remediate_done 115 "set net.ipv4.tcp_syncookies=1"
+    fi
 
     # RULE116
     sec_audit_remediate_skip 116 "Ensure net.ipv6.conf.all.forwarding is configured"
@@ -1077,9 +1239,11 @@ sec_audit_remediate_network_stack() {
 
 sec_audit_remediate_firewall() {
     # RULE124
+    if secaudit_rule_enabled 124; then
     sec_audit_pkg_install firewalld
     sec_audit_start_svc firewalld
     sec_audit_remediate_done 124 "installed firewalld"
+    fi
 
     # RULE125
     sec_audit_remediate_skip 125 "review remediation: Ensure firewalld backend is configured"
@@ -1109,84 +1273,118 @@ sec_audit_remediate_sshd() {
     sec_audit_remediate_skip 132 "review remediation: Ensure sshd access is configured"
 
     # RULE133
+    if secaudit_rule_enabled 133; then
     sec_audit_set_sshd_kv Banner /etc/issue.net
     sec_audit_remediate_done 133 "sshd Banner"
+    fi
 
     # RULE134
     sec_audit_remediate_skip 134 "review remediation: Ensure sshd Ciphers are configured"
 
     # RULE135
+    if secaudit_rule_enabled 135; then
     sec_audit_set_sshd_kv ClientAliveInterval 300
     sec_audit_remediate_done 135 "sshd ClientAliveInterval"
+    fi
 
     # RULE136
+    if secaudit_rule_enabled 136; then
     sec_audit_set_sshd_kv DisableForwarding yes
     sec_audit_remediate_done 136 "sshd DisableForwarding"
+    fi
 
     # RULE137
+    if secaudit_rule_enabled 137; then
     sec_audit_set_sshd_kv GSSAPIAuthentication no
     sec_audit_remediate_done 137 "sshd GSSAPIAuthentication"
+    fi
 
     # RULE138
+    if secaudit_rule_enabled 138; then
     sec_audit_set_sshd_kv HostbasedAuthentication no
     sec_audit_remediate_done 138 "sshd HostbasedAuthentication"
+    fi
 
     # RULE139
+    if secaudit_rule_enabled 139; then
     sec_audit_set_sshd_kv IgnoreRhosts yes
     sec_audit_remediate_done 139 "sshd IgnoreRhosts"
+    fi
 
     # RULE140
     sec_audit_remediate_skip 140 "review remediation: Ensure sshd KexAlgorithms is configured"
 
     # RULE141
+    if secaudit_rule_enabled 141; then
     sec_audit_set_sshd_kv LoginGraceTime 60
     sec_audit_remediate_done 141 "sshd LoginGraceTime"
+    fi
 
     # RULE142
+    if secaudit_rule_enabled 142; then
     sec_audit_set_sshd_kv LogLevel VERBOSE
     sec_audit_remediate_done 142 "sshd LogLevel"
+    fi
 
     # RULE143
     sec_audit_remediate_skip 143 "review remediation: Ensure sshd MACs are configured"
 
     # RULE144
+    if secaudit_rule_enabled 144; then
     sec_audit_set_sshd_kv MaxAuthTries 4
     sec_audit_remediate_done 144 "sshd MaxAuthTries"
+    fi
 
     # RULE145
+    if secaudit_rule_enabled 145; then
     sec_audit_set_sshd_kv MaxStartups 10:30:60
     sec_audit_remediate_done 145 "sshd MaxStartups"
+    fi
 
     # RULE146
+    if secaudit_rule_enabled 146; then
     sec_audit_set_sshd_kv MaxSessions 10
     sec_audit_remediate_done 146 "sshd MaxSessions"
+    fi
 
     # RULE147
+    if secaudit_rule_enabled 147; then
     sec_audit_set_sshd_kv PermitEmptyPasswords no
     sec_audit_remediate_done 147 "sshd PermitEmptyPasswords"
+    fi
 
     # RULE148
+    if secaudit_rule_enabled 148; then
     sec_audit_set_sshd_kv PermitRootLogin no
     sec_audit_remediate_done 148 "sshd PermitRootLogin"
+    fi
 
     # RULE149
+    if secaudit_rule_enabled 149; then
     sec_audit_set_sshd_kv PermitUserEnvironment no
     sec_audit_remediate_done 149 "sshd PermitUserEnvironment"
+    fi
 
     # RULE150
+    if secaudit_rule_enabled 150; then
     sec_audit_set_sshd_kv UsePAM yes
     sec_audit_remediate_done 150 "sshd UsePAM"
+    fi
 
     # RULE151
+    if secaudit_rule_enabled 151; then
     sec_audit_set_sshd_kv UsePAM yes
     sec_audit_remediate_done 151 "sshd UsePAM"
+    fi
 
 }
 
 sec_audit_remediate_sudo_su() {
     # RULE152
+    if secaudit_rule_enabled 152; then
     sec_audit_pkg_install sudo
     sec_audit_remediate_done 152 "sudo installed"
+    fi
 
     # RULE153
     sec_audit_remediate_skip 153 "review remediation: Ensure sudo commands use pty"
@@ -1201,9 +1399,11 @@ sec_audit_remediate_sudo_su() {
     sec_audit_remediate_skip 156 "review remediation: Ensure re-authentication for privilege escalation is not disabled globally"
 
     # RULE157
+    if secaudit_rule_enabled 157; then
     echo "Defaults timestamp_timeout=5" >/etc/sudoers.d/99-cre-timeout
     chmod 440 /etc/sudoers.d/99-cre-timeout
     sec_audit_remediate_done 157 "sudo timestamp_timeout=5"
+    fi
 
     # RULE158
     sec_audit_remediate_skip 158 "review remediation: Ensure access to the su command is restricted"
@@ -1212,6 +1412,7 @@ sec_audit_remediate_sudo_su() {
 
 sec_audit_remediate_pam_auth() {
     # RULE159
+    if secaudit_rule_enabled 159; then
     sec_audit_pkg_install libpam-pwquality
     cat >/etc/security/pwquality.conf <<'EOF'
 minlen = 14
@@ -1221,15 +1422,19 @@ lcredit = -1
 ocredit = -1
 EOF
     sec_audit_remediate_done 159 "password quality"
+    fi
 
     # RULE160
     sec_audit_remediate_skip 160 "review remediation: Ensure pam_unix module is enabled"
 
     # RULE161
+    if secaudit_rule_enabled 161; then
     sec_audit_pam_faillock_debian >/dev/null 2>&1 || true
     sec_audit_remediate_done 161 "pam faillock"
+    fi
 
     # RULE162
+    if secaudit_rule_enabled 162; then
     sec_audit_pkg_install libpam-pwquality
     cat >/etc/security/pwquality.conf <<'EOF'
 minlen = 14
@@ -1239,14 +1444,19 @@ lcredit = -1
 ocredit = -1
 EOF
     sec_audit_remediate_done 162 "password quality"
+    fi
 
     # RULE163
+    if secaudit_rule_enabled 163; then
     grep -q remember /etc/security/pwhistory.conf 2>/dev/null || echo 'remember = 24' >>/etc/security/pwhistory.conf
     sec_audit_remediate_done 163 "password history"
+    fi
 
     # RULE164
+    if secaudit_rule_enabled 164; then
     sec_audit_pam_faillock_debian >/dev/null 2>&1 || true
     sec_audit_remediate_done 164 "pam faillock"
+    fi
 
     # RULE165
     sec_audit_remediate_skip 165 "review remediation: Ensure password unlock time is configured"
@@ -1270,6 +1480,7 @@ EOF
     sec_audit_remediate_skip 171 "review remediation: Ensure password dictionary check is enabled"
 
     # RULE172
+    if secaudit_rule_enabled 172; then
     sec_audit_pkg_install libpam-pwquality
     cat >/etc/security/pwquality.conf <<'EOF'
 minlen = 14
@@ -1279,8 +1490,10 @@ lcredit = -1
 ocredit = -1
 EOF
     sec_audit_remediate_done 172 "password quality"
+    fi
 
     # RULE173
+    if secaudit_rule_enabled 173; then
     sec_audit_pkg_install libpam-pwquality
     cat >/etc/security/pwquality.conf <<'EOF'
 minlen = 14
@@ -1290,32 +1503,43 @@ lcredit = -1
 ocredit = -1
 EOF
     sec_audit_remediate_done 173 "password quality"
+    fi
 
 }
 
 sec_audit_remediate_accounts() {
     # RULE174
+    if secaudit_rule_enabled 174; then
     grep -q remember /etc/security/pwhistory.conf 2>/dev/null || echo 'remember = 24' >>/etc/security/pwhistory.conf
     sec_audit_remediate_done 174 "password history"
+    fi
 
     # RULE175
+    if secaudit_rule_enabled 175; then
     grep -q remember /etc/security/pwhistory.conf 2>/dev/null || echo 'remember = 24' >>/etc/security/pwhistory.conf
     sec_audit_remediate_done 175 "password history"
+    fi
 
     # RULE176
+    if secaudit_rule_enabled 176; then
     grep -q remember /etc/security/pwhistory.conf 2>/dev/null || echo 'remember = 24' >>/etc/security/pwhistory.conf
     sec_audit_remediate_done 176 "password history"
+    fi
 
     # RULE177
     sec_audit_remediate_skip 177 "review remediation: Ensure pam_unix does not include nullok"
 
     # RULE178
+    if secaudit_rule_enabled 178; then
     grep -q remember /etc/security/pwhistory.conf 2>/dev/null || echo 'remember = 24' >>/etc/security/pwhistory.conf
     sec_audit_remediate_done 178 "password history"
+    fi
 
     # RULE179
+    if secaudit_rule_enabled 179; then
     sec_audit_set_login_defs_kv ENCRYPT_METHOD SHA512
     sec_audit_remediate_done 179 "ENCRYPT_METHOD SHA512"
+    fi
 
     # RULE180
     sec_audit_remediate_skip 180 "review remediation: Ensure pam_unix includes use_authok"
@@ -1327,8 +1551,10 @@ sec_audit_remediate_accounts() {
     sec_audit_remediate_skip 182 "review remediation: Ensure password expiration warning days is configured"
 
     # RULE183
+    if secaudit_rule_enabled 183; then
     sec_audit_set_login_defs_kv ENCRYPT_METHOD SHA512
     sec_audit_remediate_done 183 "ENCRYPT_METHOD SHA512"
+    fi
 
     # RULE184
     sec_audit_remediate_skip 184 "Ensure inactive password lock is configured"
@@ -1349,11 +1575,13 @@ sec_audit_remediate_accounts() {
     sec_audit_remediate_skip 189 "Ensure root path integrity"
 
     # RULE190
+    if secaudit_rule_enabled 190; then
     sec_audit_set_login_defs_kv UMASK 027
     cat >/etc/profile.d/99-cre-umask.sh <<'EOF'
 umask 027
 EOF
     sec_audit_remediate_done 190 "default umask 027"
+    fi
 
     # RULE191
     sec_audit_remediate_skip 191 "Ensure system accounts do not have a valid login shell"
@@ -1365,31 +1593,38 @@ EOF
     sec_audit_remediate_skip 193 "review remediation: Ensure nologin is not listed in /etc/shells"
 
     # RULE194
+    if secaudit_rule_enabled 194; then
     cat >/etc/profile.d/99-cre-timeout.sh <<'EOF'
 TMOUT=600
 readonly TMOUT
 export TMOUT
 EOF
     sec_audit_remediate_done 194 "TMOUT=600"
+    fi
 
     # RULE195
+    if secaudit_rule_enabled 195; then
     sec_audit_set_login_defs_kv UMASK 027
     cat >/etc/profile.d/99-cre-umask.sh <<'EOF'
 umask 027
 EOF
     sec_audit_remediate_done 195 "default umask 027"
+    fi
 
 }
 
 sec_audit_remediate_logging() {
     # RULE196
+    if secaudit_rule_enabled 196; then
     sec_audit_start_svc systemd-journald
     sec_audit_remediate_done 196 "journald active"
+    fi
 
     # RULE197
     sec_audit_remediate_skip 197 "configure central logging per site policy before enabling journal remote/upload"
 
     # RULE198
+    if secaudit_rule_enabled 198; then
     mkdir -p /etc/systemd/journald.conf.d
     cat >/etc/systemd/journald.conf.d/99-debian13-cre.conf <<'EOF'
 [Journal]
@@ -1399,8 +1634,10 @@ Storage=persistent
 EOF
     systemctl restart systemd-journald >/dev/null 2>&1 || true
     sec_audit_remediate_done 198 "journald configuration"
+    fi
 
     # RULE199
+    if secaudit_rule_enabled 199; then
     mkdir -p /etc/systemd/journald.conf.d
     cat >/etc/systemd/journald.conf.d/99-debian13-cre.conf <<'EOF'
 [Journal]
@@ -1410,6 +1647,7 @@ Storage=persistent
 EOF
     systemctl restart systemd-journald >/dev/null 2>&1 || true
     sec_audit_remediate_done 199 "journald configuration"
+    fi
 
     # RULE200
     sec_audit_remediate_skip 200 "Ensure systemd-journal-remote is installed"
@@ -1421,31 +1659,41 @@ EOF
     sec_audit_remediate_skip 202 "Ensure systemd-journal-remote service is not in use"
 
     # RULE203
+    if secaudit_rule_enabled 203; then
     sec_audit_pkg_install rsyslog
     sec_audit_start_svc rsyslog
     sec_audit_remediate_done 203 "rsyslog installed"
+    fi
 
     # RULE204
+    if secaudit_rule_enabled 204; then
     sec_audit_pkg_install rsyslog
     sec_audit_start_svc rsyslog
     sec_audit_remediate_done 204 "rsyslog installed"
+    fi
 
     # RULE205
+    if secaudit_rule_enabled 205; then
     sec_audit_start_svc systemd-journald
     sec_audit_remediate_done 205 "journald active"
+    fi
 
     # RULE206
+    if secaudit_rule_enabled 206; then
     sec_audit_pkg_install rsyslog
     sec_audit_start_svc rsyslog
     sec_audit_remediate_done 206 "rsyslog installed"
+    fi
 
     # RULE207
     sec_audit_remediate_skip 207 "Ensure rsyslog is not configured to receive logs from a remote client"
 
     # RULE208
+    if secaudit_rule_enabled 208; then
     sec_audit_pkg_install rsyslog
     sec_audit_start_svc rsyslog
     sec_audit_remediate_done 208 "rsyslog installed"
+    fi
 
     # RULE209
     sec_audit_remediate_skip 209 "install/configure rsyslog remote forwarding only when sec_audit_log host policy exists"
@@ -1457,21 +1705,28 @@ EOF
 
 sec_audit_remediate_auditd() {
     # RULE211
+    if secaudit_rule_enabled 211; then
     sec_audit_start_svc systemd-journald
     sec_audit_remediate_done 211 "journald active"
+    fi
 
     # RULE212
+    if secaudit_rule_enabled 212; then
     sec_audit_start_svc systemd-journald
     sec_audit_remediate_done 212 "journald active"
+    fi
 
     # RULE213
+    if secaudit_rule_enabled 213; then
     sec_audit_start_svc systemd-journald
     sec_audit_remediate_done 213 "journald active"
+    fi
 
     # RULE214
     sec_audit_remediate_skip 214 "review remediation: Ensure only one logging system is in use"
 
     # RULE215
+    if secaudit_rule_enabled 215; then
     sec_audit_pkg_install audit auditd 2>/dev/null || true
     mkdir -p /etc/audit/rules.d
     cat >/etc/audit/rules.d/99-debian13-cre.rules <<'EOF'
@@ -1486,11 +1741,13 @@ EOF
     sec_audit_have_bin augenrules && augenrules --load >/dev/null 2>&1 || true
     sec_audit_start_svc auditd
     sec_audit_remediate_done 215 "audit rules baseline"
+    fi
 
     # RULE216
     sec_audit_remediate_skip 216 "configure central logging per site policy before enabling journal remote/upload"
 
     # RULE217
+    if secaudit_rule_enabled 217; then
     mkdir -p /etc/systemd/journald.conf.d
     cat >/etc/systemd/journald.conf.d/99-debian13-cre.conf <<'EOF'
 [Journal]
@@ -1500,8 +1757,10 @@ Storage=persistent
 EOF
     systemctl restart systemd-journald >/dev/null 2>&1 || true
     sec_audit_remediate_done 217 "journald configuration"
+    fi
 
     # RULE218
+    if secaudit_rule_enabled 218; then
     mkdir -p /etc/systemd/journald.conf.d
     cat >/etc/systemd/journald.conf.d/99-debian13-cre.conf <<'EOF'
 [Journal]
@@ -1511,30 +1770,41 @@ Storage=persistent
 EOF
     systemctl restart systemd-journald >/dev/null 2>&1 || true
     sec_audit_remediate_done 218 "journald configuration"
+    fi
 
     # RULE219
+    if secaudit_rule_enabled 219; then
     sec_audit_pkg_install rsyslog
     sec_audit_start_svc rsyslog
     sec_audit_remediate_done 219 "rsyslog installed"
+    fi
 
     # RULE220
+    if secaudit_rule_enabled 220; then
     sec_audit_pkg_install rsyslog
     sec_audit_start_svc rsyslog
     sec_audit_remediate_done 220 "rsyslog installed"
+    fi
 
     # RULE221
+    if secaudit_rule_enabled 221; then
     sec_audit_start_svc systemd-journald
     sec_audit_remediate_done 221 "journald active"
+    fi
 
     # RULE222
+    if secaudit_rule_enabled 222; then
     sec_audit_pkg_install rsyslog
     sec_audit_start_svc rsyslog
     sec_audit_remediate_done 222 "rsyslog installed"
+    fi
 
     # RULE223
+    if secaudit_rule_enabled 223; then
     sec_audit_pkg_install rsyslog
     sec_audit_start_svc rsyslog
     sec_audit_remediate_done 223 "rsyslog installed"
+    fi
 
     # RULE224
     sec_audit_remediate_skip 224 "review remediation: Ensure events that modify /etc/issue and /etc/issue.net are collected"
@@ -1612,8 +1882,10 @@ EOF
     sec_audit_remediate_skip 248 "review remediation: Ensure usermod command use is collected"
 
     # RULE249
+    if secaudit_rule_enabled 249; then
     sec_audit_disable_kmod loading/unloading/modification
     sec_audit_remediate_done 249 "blacklisted loading/unloading/modification"
+    fi
 
     # RULE250
     sec_audit_remediate_skip 250 "review remediation: Ensure kernel init_module and finit_module is collected"
@@ -1631,6 +1903,7 @@ EOF
     sec_audit_remediate_skip 254 "review remediation: Ensure access to all logfiles has been configured"
 
     # RULE255
+    if secaudit_rule_enabled 255; then
     sec_audit_pkg_install audit auditd 2>/dev/null || true
     mkdir -p /etc/audit/rules.d
     cat >/etc/audit/rules.d/99-debian13-cre.rules <<'EOF'
@@ -1645,11 +1918,13 @@ EOF
     sec_audit_have_bin augenrules && augenrules --load >/dev/null 2>&1 || true
     sec_audit_start_svc auditd
     sec_audit_remediate_done 255 "audit rules baseline"
+    fi
 
     # RULE256
     sec_audit_remediate_skip 256 "Ensure audit sec_audit_log files group owner is configured"
 
     # RULE257
+    if secaudit_rule_enabled 257; then
     sec_audit_pkg_install audit auditd 2>/dev/null || true
     mkdir -p /etc/audit/rules.d
     cat >/etc/audit/rules.d/99-debian13-cre.rules <<'EOF'
@@ -1664,8 +1939,10 @@ EOF
     sec_audit_have_bin augenrules && augenrules --load >/dev/null 2>&1 || true
     sec_audit_start_svc auditd
     sec_audit_remediate_done 257 "audit rules baseline"
+    fi
 
     # RULE258
+    if secaudit_rule_enabled 258; then
     sec_audit_pkg_install audit auditd 2>/dev/null || true
     mkdir -p /etc/audit/rules.d
     cat >/etc/audit/rules.d/99-debian13-cre.rules <<'EOF'
@@ -1680,8 +1957,10 @@ EOF
     sec_audit_have_bin augenrules && augenrules --load >/dev/null 2>&1 || true
     sec_audit_start_svc auditd
     sec_audit_remediate_done 258 "audit rules baseline"
+    fi
 
     # RULE259
+    if secaudit_rule_enabled 259; then
     sec_audit_pkg_install audit auditd 2>/dev/null || true
     mkdir -p /etc/audit/rules.d
     cat >/etc/audit/rules.d/99-debian13-cre.rules <<'EOF'
@@ -1696,11 +1975,13 @@ EOF
     sec_audit_have_bin augenrules && augenrules --load >/dev/null 2>&1 || true
     sec_audit_start_svc auditd
     sec_audit_remediate_done 259 "audit rules baseline"
+    fi
 
     # RULE260
     sec_audit_remediate_skip 260 "Ensure audit configuration files group owner is configured"
 
     # RULE261
+    if secaudit_rule_enabled 261; then
     sec_audit_pkg_install audit auditd 2>/dev/null || true
     mkdir -p /etc/audit/rules.d
     cat >/etc/audit/rules.d/99-debian13-cre.rules <<'EOF'
@@ -1715,8 +1996,10 @@ EOF
     sec_audit_have_bin augenrules && augenrules --load >/dev/null 2>&1 || true
     sec_audit_start_svc auditd
     sec_audit_remediate_done 261 "audit rules baseline"
+    fi
 
     # RULE262
+    if secaudit_rule_enabled 262; then
     sec_audit_pkg_install audit auditd 2>/dev/null || true
     mkdir -p /etc/audit/rules.d
     cat >/etc/audit/rules.d/99-debian13-cre.rules <<'EOF'
@@ -1731,68 +2014,95 @@ EOF
     sec_audit_have_bin augenrules && augenrules --load >/dev/null 2>&1 || true
     sec_audit_start_svc auditd
     sec_audit_remediate_done 262 "audit rules baseline"
+    fi
 
     # RULE263
     sec_audit_remediate_skip 263 "Ensure audit tools group owner is configured"
 
     # Shared on-disk audit baseline for operators enabling collection rules.
-    sec_audit_ensure_audit_baseline >/dev/null 2>&1 || true
+    for _sel in 233 234 235 236 237 238 239 240 241 242 243; do
+        secaudit_rule_enabled "$_sel" && { sec_audit_ensure_audit_baseline >/dev/null 2>&1 || true; break; }
+    done
 
 }
 
 sec_audit_remediate_aide() {
     # RULE264
+    if secaudit_rule_enabled 264; then
     sec_audit_pkg_install aide
     sec_audit_remediate_done 264 "installed AIDE"
+    fi
 
     # RULE265
+    if secaudit_rule_enabled 265; then
     sec_audit_pkg_install aide afick
     sec_audit_remediate_done 265 "integrity tooling"
+    fi
 
 }
 
 sec_audit_remediate_identity_files() {
     # RULE266
+    if secaudit_rule_enabled 266; then
     sec_audit_harden_path /etc/passwd 644 root:root || true
     sec_audit_remediate_done 266 "hardened /etc/passwd (644 root:root)"
+    fi
 
     # RULE267
+    if secaudit_rule_enabled 267; then
     sec_audit_harden_path /etc/passwd- 644 root:root || true
     sec_audit_remediate_done 267 "hardened /etc/passwd- (644 root:root)"
+    fi
 
     # RULE268
+    if secaudit_rule_enabled 268; then
     sec_audit_harden_path /etc/group 644 root:root || true
     sec_audit_remediate_done 268 "hardened /etc/group (644 root:root)"
+    fi
 
     # RULE269
+    if secaudit_rule_enabled 269; then
     sec_audit_harden_path /etc/group- 644 root:root || true
     sec_audit_remediate_done 269 "hardened /etc/group- (644 root:root)"
+    fi
 
     # RULE270
+    if secaudit_rule_enabled 270; then
     sec_audit_harden_path /etc/shadow 640 root:shadow || true
     sec_audit_remediate_done 270 "hardened /etc/shadow (640 root:shadow)"
+    fi
 
     # RULE271
+    if secaudit_rule_enabled 271; then
     sec_audit_harden_path /etc/shadow- 640 root:shadow || true
     sec_audit_remediate_done 271 "hardened /etc/shadow- (640 root:shadow)"
+    fi
 
     # RULE272
+    if secaudit_rule_enabled 272; then
     sec_audit_harden_path /etc/gshadow 640 root:shadow || true
     sec_audit_remediate_done 272 "hardened /etc/gshadow (640 root:shadow)"
+    fi
 
     # RULE273
+    if secaudit_rule_enabled 273; then
     sec_audit_harden_path /etc/gshadow- 640 root:shadow || true
     sec_audit_remediate_done 273 "hardened /etc/gshadow- (640 root:shadow)"
+    fi
 
     # RULE274
+    if secaudit_rule_enabled 274; then
     sec_audit_harden_path /etc/shells 644 root:root || true
     sec_audit_remediate_done 274 "hardened /etc/shells (644 root:root)"
+    fi
 
     # RULE275
+    if secaudit_rule_enabled 275; then
     mkdir -p /etc/security
     [ -e /etc/security/opasswd ] || touch /etc/security/opasswd 2>/dev/null || true
     sec_audit_harden_path /etc/security/opasswd 600 root:root || true
     sec_audit_remediate_done 275 "hardened /etc/security/opasswd (600 root:root)"
+    fi
 
 }
 

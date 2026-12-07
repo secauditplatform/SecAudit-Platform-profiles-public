@@ -57,10 +57,12 @@ TOMCAT_REMEDIATE_REMOVE_STOCK_APPS="${TOMCAT_REMEDIATE_REMOVE_STOCK_APPS:-0}"
 secaudit_log() { printf '[remediation] %s\n' "$*"; }
 
 secaudit_remediate_done() {
+    secaudit_rule_enabled "$1" || return 0
     printf '[remediation] REMEDIATE RULE%s= applied: %s\n' "$1" "$2"
 }
 
 secaudit_remediate_skip() {
+    secaudit_rule_enabled "$1" || return 0
     printf '[remediation] REMEDIATE RULE%s= SKIP: manual step required - %s\n' "$1" "$2"
 }
 
@@ -166,6 +168,17 @@ secaudit_remediate_identity_and_shutdown() {
     secaudit_finish 8 done "Server shutdown port set to $(secaudit_var SHUTDOWN_PORT -1)"
 }
 
+secaudit_restrict_path() {
+    # owner:group mode path...
+    local own="$1" mode="$2" p
+    shift 2
+    for p in "$@"; do
+        [ -e "$p" ] || continue
+        chown "$own" "$p" >/dev/null 2>&1 || true
+        chmod "$mode" "$p" >/dev/null 2>&1 || true
+    done
+}
+
 secaudit_remediate_permissions() {
     # RULE9-23
     local dir file n
@@ -175,13 +188,14 @@ secaudit_remediate_permissions() {
         done
         return
     fi
-    if secaudit_rule_enabled 9 || secaudit_rule_enabled 10 || secaudit_rule_enabled 11 || secaudit_rule_enabled 12 || secaudit_rule_enabled 13 || secaudit_rule_enabled 14 || secaudit_rule_enabled 15; then
-        for dir in "$CATALINA_HOME" "$CATALINA_BASE" "$TOMCAT_CONF" "${CATALINA_BASE}/logs" "${CATALINA_BASE}/temp" "${CATALINA_HOME}/bin" "$TOMCAT_WEBAPPS"; do
-            [ -d "$dir" ] || continue
-            chown "$TOMCAT_OWNER:$TOMCAT_GROUP" "$dir" >/dev/null 2>&1 || true
-            chmod 750 "$dir" >/dev/null 2>&1 || true
-        done
-    fi
+    # One rule per path: a selected rule does not touch the other directories.
+    secaudit_rule_enabled 9 && secaudit_restrict_path "$TOMCAT_OWNER:$TOMCAT_GROUP" 750 "$CATALINA_HOME"
+    secaudit_rule_enabled 10 && secaudit_restrict_path "$TOMCAT_OWNER:$TOMCAT_GROUP" 750 "$CATALINA_BASE"
+    secaudit_rule_enabled 11 && secaudit_restrict_path "$TOMCAT_OWNER:$TOMCAT_GROUP" 750 "$TOMCAT_CONF"
+    secaudit_rule_enabled 12 && secaudit_restrict_path "$TOMCAT_OWNER:$TOMCAT_GROUP" 750 "${CATALINA_BASE}/logs"
+    secaudit_rule_enabled 13 && secaudit_restrict_path "$TOMCAT_OWNER:$TOMCAT_GROUP" 750 "${CATALINA_BASE}/temp"
+    secaudit_rule_enabled 14 && secaudit_restrict_path "$TOMCAT_OWNER:$TOMCAT_GROUP" 750 "${CATALINA_HOME}/bin"
+    secaudit_rule_enabled 15 && secaudit_restrict_path "$TOMCAT_OWNER:$TOMCAT_GROUP" 750 "$TOMCAT_WEBAPPS"
     secaudit_finish 9 done "CATALINA_HOME owner and mode restricted"
     secaudit_finish 10 done "CATALINA_BASE owner and mode restricted"
     secaudit_finish 11 done "conf directory owner and mode restricted"
@@ -192,17 +206,14 @@ secaudit_remediate_permissions() {
     local conf_mode web_mode
     conf_mode=$(secaudit_var MODE_CONF 600)
     web_mode=$(secaudit_var MODE_WEBXML 400)
-    if secaudit_rule_enabled 16 || secaudit_rule_enabled 17 || secaudit_rule_enabled 18 || secaudit_rule_enabled 19 || secaudit_rule_enabled 20 || secaudit_rule_enabled 21 || secaudit_rule_enabled 23; then
-        for file in catalina.properties catalina.policy context.xml logging.properties server.xml tomcat-users.xml jaspic-providers.xml; do
-            [ -f "${TOMCAT_CONF}/${file}" ] || continue
-            chown "$TOMCAT_OWNER:$TOMCAT_GROUP" "${TOMCAT_CONF}/${file}" >/dev/null 2>&1 || true
-            chmod "$conf_mode" "${TOMCAT_CONF}/${file}" >/dev/null 2>&1 || true
-        done
-    fi
-    if secaudit_rule_enabled 22 && [ -f "${TOMCAT_CONF}/web.xml" ]; then
-        chown "$TOMCAT_OWNER:$TOMCAT_GROUP" "${TOMCAT_CONF}/web.xml" >/dev/null 2>&1 || true
-        chmod "$web_mode" "${TOMCAT_CONF}/web.xml" >/dev/null 2>&1 || true
-    fi
+    secaudit_rule_enabled 16 && secaudit_restrict_path "$TOMCAT_OWNER:$TOMCAT_GROUP" "$conf_mode" "${TOMCAT_CONF}/catalina.properties"
+    secaudit_rule_enabled 17 && secaudit_restrict_path "$TOMCAT_OWNER:$TOMCAT_GROUP" "$conf_mode" "${TOMCAT_CONF}/catalina.policy"
+    secaudit_rule_enabled 18 && secaudit_restrict_path "$TOMCAT_OWNER:$TOMCAT_GROUP" "$conf_mode" "${TOMCAT_CONF}/context.xml"
+    secaudit_rule_enabled 19 && secaudit_restrict_path "$TOMCAT_OWNER:$TOMCAT_GROUP" "$conf_mode" "${TOMCAT_CONF}/logging.properties"
+    secaudit_rule_enabled 20 && secaudit_restrict_path "$TOMCAT_OWNER:$TOMCAT_GROUP" "$conf_mode" "${TOMCAT_CONF}/server.xml"
+    secaudit_rule_enabled 21 && secaudit_restrict_path "$TOMCAT_OWNER:$TOMCAT_GROUP" "$conf_mode" "${TOMCAT_CONF}/tomcat-users.xml"
+    secaudit_rule_enabled 22 && secaudit_restrict_path "$TOMCAT_OWNER:$TOMCAT_GROUP" "$web_mode" "${TOMCAT_CONF}/web.xml"
+    secaudit_rule_enabled 23 && secaudit_restrict_path "$TOMCAT_OWNER:$TOMCAT_GROUP" "$conf_mode" "${TOMCAT_CONF}/jaspic-providers.xml"
     secaudit_finish 16 done "catalina.properties mode set to ${conf_mode}"
     secaudit_finish 17 done "catalina.policy mode set to ${conf_mode}"
     secaudit_finish 18 done "context.xml mode set to ${conf_mode}"

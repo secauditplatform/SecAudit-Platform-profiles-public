@@ -1930,7 +1930,8 @@ rem_skip 291 "review remediation: Cryptographic mechanisms are used to protect t
 fi
 
 DEBIAN_FRONTEND=noninteractive apt-get update >/dev/null 2>&1 || true
-DEBIAN_FRONTEND=noninteractive apt-get upgrade -y >/dev/null 2>&1 || true
+# A system-wide package upgrade belongs to no single rule: only a run without a rule selection does it.
+[ -z "${SECAUDIT_RULES:-${SECAUDIT_REMEDIATE_RULES:-}}" ] && DEBIAN_FRONTEND=noninteractive apt-get upgrade -y >/dev/null 2>&1 || true
 
 sec_audit_log " remediation complete (Debian10_remediation.sh)"
 }

@@ -63,15 +63,18 @@ set +e
 
 APACHE_CONF_ROOT="${APACHE_CONF_ROOT:-}"
 DROPIN_OK=0
+DROPIN_OLD=""
 
 secaudit_have_bin() { command -v "$1" >/dev/null 2>&1; }
 secaudit_log() { printf '[remediation] %s\n' "$*"; }
 
 secaudit_remediate_done() {
+    secaudit_rule_enabled "$1" || return 0
     printf '[remediation] REMEDIATE RULE%s= applied: %s\n' "$1" "$2"
 }
 
 secaudit_remediate_skip() {
+    secaudit_rule_enabled "$1" || return 0
     printf '[remediation] REMEDIATE RULE%s= SKIP: manual step required - %s\n' "$1" "$2"
 }
 
@@ -164,6 +167,18 @@ secaudit_configtest() {
     return 0
 }
 
+# True when a drop-in fragment is selected ($2... are its rules) or the previous drop-in
+# already had it ($1 matches a line of that fragment).
+secaudit_dropin_want() {
+    local pattern="$1" n
+    shift
+    [ -n "$DROPIN_OLD" ] && printf '%s\n' "$DROPIN_OLD" | grep -qE -- "$pattern" && return 0
+    for n in "$@"; do
+        secaudit_rule_enabled "$n" && return 0
+    done
+    return 1
+}
+
 secaudit_install_dropin() {
     local f link to ka_max ka_to line fields fsize body hdr_max body_max hdr_lo body_lo tokens signature key_mode
     to=$(secaudit_var TIMEOUT 10)
@@ -181,54 +196,58 @@ secaudit_install_dropin() {
     [ "$body_max" -lt "$body_lo" ] 2>/dev/null && body_lo=$body_max
     tokens=$(secaudit_var SERVER_TOKENS "Prod,ProductOnly"); tokens=${tokens%%,*}
     signature=$(secaudit_var SERVER_SIGNATURE Off)
-    tokens=$(secaudit_var SERVER_TOKENS "Prod,ProductOnly"); tokens=${tokens%%,*}
-    signature=$(secaudit_var SERVER_SIGNATURE Off)
     f=$(secaudit_dropin_path)
     mkdir -p "$(dirname "$f")"
     secaudit_backup_file "$f"
-    cat >"$f" <<EOF
-# SecAudit Apache HTTP hardening
-TraceEnable Off
-ServerTokens ${tokens}
-ServerSignature ${signature}
-Timeout ${to}
-KeepAlive On
-MaxKeepAliveRequests ${ka_max}
-KeepAliveTimeout ${ka_to}
-LimitRequestLine ${line}
-LimitRequestFields ${fields}
-LimitRequestFieldsize ${fsize}
-LimitRequestBody ${body}
-FileETag MTime Size
-LogLevel notice
+    DROPIN_OLD=$(cat "$f" 2>/dev/null)
+    # One fragment per rule, in the order of the first full drop-in.
+    {
+        printf '%s\n' "# SecAudit Apache HTTP hardening"
+        secaudit_dropin_want 'TraceEnable[[:space:]]' 31 && printf '%s\n' "TraceEnable Off"
+        secaudit_dropin_want 'ServerTokens[[:space:]]' 61 && printf '%s\n' "ServerTokens ${tokens}"
+        secaudit_dropin_want 'ServerSignature[[:space:]]' 62 && printf '%s\n' "ServerSignature ${signature}"
+        secaudit_dropin_want '^[[:space:]]*Timeout[[:space:]]' 65 && printf '%s\n' "Timeout ${to}"
+        secaudit_dropin_want 'KeepAlive[[:space:]]' 66 && printf '%s\n' "KeepAlive On"
+        secaudit_dropin_want 'MaxKeepAliveRequests[[:space:]]' 67 && printf '%s\n' "MaxKeepAliveRequests ${ka_max}"
+        secaudit_dropin_want 'KeepAliveTimeout[[:space:]]' 68 && printf '%s\n' "KeepAliveTimeout ${ka_to}"
+        secaudit_dropin_want 'LimitRequestLine[[:space:]]' 71 && printf '%s\n' "LimitRequestLine ${line}"
+        secaudit_dropin_want 'LimitRequestFields[[:space:]]' 72 && printf '%s\n' "LimitRequestFields ${fields}"
+        secaudit_dropin_want 'LimitRequestFieldsize[[:space:]]' 73 && printf '%s\n' "LimitRequestFieldsize ${fsize}"
+        secaudit_dropin_want 'LimitRequestBody[[:space:]]' 74 && printf '%s\n' "LimitRequestBody ${body}"
+        secaudit_dropin_want 'FileETag[[:space:]]' 64 && printf '%s\n' "FileETag MTime Size"
+        secaudit_dropin_want 'LogLevel[[:space:]]' 42 && printf '%s\n' "LogLevel notice"
+        if secaudit_dropin_want 'RequestReadTimeout[[:space:]]' 69 70; then
+            cat <<EOF
 <IfModule reqtimeout_module>
     RequestReadTimeout header=${hdr_lo}-${hdr_max},MinRate=500 body=${body_lo}-${body_max},MinRate=500
 </IfModule>
-ErrorLog "syslog:local1"
-
-<IfModule mod_headers.c>
-    Header always set Referrer-Policy "strict-origin-when-cross-origin"
-    Header always set Permissions-Policy "geolocation=(), microphone=(), camera=()"
-    Header always set X-Frame-Options "SAMEORIGIN"
-    Header always set Strict-Transport-Security "max-age=15768000"
-</IfModule>
-
-<FilesMatch "^\.ht">
-    Require all denied
-</FilesMatch>
-<FilesMatch "^\.git">
-    Require all denied
-</FilesMatch>
-<FilesMatch "^\.svn">
-    Require all denied
-</FilesMatch>
-
-<IfModule mod_ssl.c>
-    SSLProtocol all -SSLv3 -TLSv1 -TLSv1.1
-    SSLCompression off
-    SSLInsecureRenegotiation off
-</IfModule>
 EOF
+        fi
+        secaudit_dropin_want 'ErrorLog[[:space:]]' 43 && printf '%s\n' 'ErrorLog "syslog:local1"'
+        if secaudit_dropin_want 'Header[[:space:]]' 39 40 41 59; then
+            printf '%s\n' "<IfModule mod_headers.c>"
+            secaudit_dropin_want 'Referrer-Policy' 40 && printf '%s\n' '    Header always set Referrer-Policy "strict-origin-when-cross-origin"'
+            secaudit_dropin_want 'Permissions-Policy' 41 && printf '%s\n' '    Header always set Permissions-Policy "geolocation=(), microphone=(), camera=()"'
+            secaudit_dropin_want 'X-Frame-Options' 39 && printf '%s\n' '    Header always set X-Frame-Options "SAMEORIGIN"'
+            secaudit_dropin_want 'Strict-Transport-Security' 59 && printf '%s\n' '    Header always set Strict-Transport-Security "max-age=15768000"'
+            printf '%s\n' "</IfModule>"
+        fi
+        while IFS='|' read -r n p; do
+            secaudit_dropin_want "FilesMatch[[:space:]]+\"${p}\"" "$n" || continue
+            printf '<FilesMatch "^%s">\n    Require all denied\n</FilesMatch>\n' "$p"
+        done <<'EOF'
+33|\.ht
+34|\.git
+35|\.svn
+EOF
+        if secaudit_dropin_want 'SSLProtocol[[:space:]]|SSLCompression[[:space:]]|SSLInsecureRenegotiation[[:space:]]' 52 54 55; then
+            printf '%s\n' "<IfModule mod_ssl.c>"
+            secaudit_dropin_want 'SSLProtocol[[:space:]]' 52 && printf '%s\n' "    SSLProtocol all -SSLv3 -TLSv1 -TLSv1.1"
+            secaudit_dropin_want 'SSLCompression[[:space:]]' 55 && printf '%s\n' "    SSLCompression off"
+            secaudit_dropin_want 'SSLInsecureRenegotiation[[:space:]]' 54 && printf '%s\n' "    SSLInsecureRenegotiation off"
+            printf '%s\n' "</IfModule>"
+        fi
+    } >"$f"
     if [ -d /etc/apache2/conf-enabled ]; then
         link=/etc/apache2/conf-enabled/zz-secaudit.conf
         secaudit_backup_file "$link"
@@ -245,7 +264,7 @@ EOF
 
 secaudit_wants_dropin() {
     local n
-    for n in 31 33 34 35 39 40 41 42 43 52 54 55 56 59 61 62 64 65 66 67 68 69 70 71 72 73 74; do
+    for n in 31 33 34 35 39 40 41 42 43 52 54 55 59 61 62 64 65 66 67 68 69 70 71 72 73 74; do
         secaudit_rule_enabled "$n" && return 0
     done
     return 1
@@ -306,9 +325,13 @@ secaudit_remediate_account_and_permissions() {
         secaudit_finish 11 skip "Apache service account was not found"
     fi
     if [ -d "$APACHE_DIR" ]; then
-        if secaudit_rule_enabled 12 || secaudit_rule_enabled 13 || secaudit_rule_enabled 14 || secaudit_rule_enabled 19; then
+        if secaudit_rule_enabled 12 || secaudit_rule_enabled 13; then
             chown -R root:root "$APACHE_DIR" >/dev/null 2>&1 || true
+        fi
+        if secaudit_rule_enabled 14; then
             find "$APACHE_DIR" -perm -0002 -exec chmod o-w {} + >/dev/null 2>&1 || true
+        fi
+        if secaudit_rule_enabled 19; then
             find "$APACHE_DIR" -perm -0020 -exec chmod g-w {} + >/dev/null 2>&1 || true
         fi
         secaudit_finish 12 done "configuration tree owned by root"
@@ -335,10 +358,11 @@ secaudit_remediate_access_and_features() {
         secaudit_finish "$n" skip "this directive is site-specific and is not rewritten automatically"
     done
     secaudit_finish 27 skip "remove the packaged welcome page and sample icon aliases from the document root"
-    if secaudit_rule_enabled 28 || secaudit_rule_enabled 29; then
-        for script in /usr/lib/cgi-bin/printenv /usr/lib/cgi-bin/test-cgi /var/www/cgi-bin/printenv /var/www/cgi-bin/test-cgi; do
-            [ -e "$script" ] && rm -f "$script"
-        done
+    if secaudit_rule_enabled 28; then
+        rm -f /usr/lib/cgi-bin/printenv /var/www/cgi-bin/printenv
+    fi
+    if secaudit_rule_enabled 29; then
+        rm -f /usr/lib/cgi-bin/test-cgi /var/www/cgi-bin/test-cgi
     fi
     secaudit_finish 28 done "sample printenv CGI removed when it was present"
     secaudit_finish 29 done "sample test-cgi CGI removed when it was present"
@@ -361,11 +385,11 @@ secaudit_remediate_logging_and_tls() {
     # RULE42-64
     local n key
     if [ "$DROPIN_OK" = 1 ]; then
-        for n in 42 43 52 54 55 56 59 61 62 64; do
+        for n in 42 43 52 54 55 59 61 62 64; do
             secaudit_finish "$n" done "directive written to zz-secaudit.conf"
         done
     else
-        for n in 42 43 52 54 55 56 59 61 62 64; do
+        for n in 42 43 52 54 55 59 61 62 64; do
             secaudit_finish "$n" skip "Apache rejected the hardening drop-in during configtest"
         done
     fi
@@ -386,6 +410,7 @@ secaudit_remediate_logging_and_tls() {
         secaudit_finish 51 skip "SSLCertificateKeyFile was not found"
     fi
     secaudit_finish 53 skip "cipher suite policy is site-specific and is not rewritten"
+    secaudit_finish 56 skip "medium-strength SSL/TLS ciphers are site-specific and are not rewritten"
     secaudit_finish 57 skip "redirecting all content to HTTPS can take the site offline"
     secaudit_finish 58 skip "OCSP stapling needs a reachable responder and is not enabled automatically"
     secaudit_finish 60 skip "forward-secrecy cipher suites are site-specific and are not rewritten"
