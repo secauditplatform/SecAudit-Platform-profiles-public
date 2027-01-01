@@ -1,7 +1,7 @@
 {
   "profile_name": "Apache Tomcat 10",
   "is_active": true,
-  "version": "1.0",
+  "version": "1.1",
   "overview": "Security configuration baseline for Apache Tomcat 10.",
   "purpose": "Gather Apache Tomcat evidence, including sample applications, file permissions, realms, logging, and connector settings, and evaluate the host against that baseline.",
   "software": {

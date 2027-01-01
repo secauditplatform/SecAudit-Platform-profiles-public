@@ -11,7 +11,12 @@
       "scope": "Settings in the systemd unit for PostgreSQL",
       "criticality": "MEDIUM",
       "check_script": "PSQL",
-      "match_pattern": "RULE1=(.*)"
+      "match_pattern": "RULE1=(.*)",
+      "remediation_risk": "service_restart",
+      "backup_paths": [
+        "/var/lib/postgresql",
+        "/etc/postgresql"
+      ]
     },
     {
       "num": "2",
@@ -22,7 +27,12 @@
       "scope": "PostgreSQL cluster initialization settings",
       "criticality": "MEDIUM",
       "check_script": "PSQL",
-      "match_pattern": "RULE2=(.*)"
+      "match_pattern": "RULE2=(.*)",
+      "remediation_risk": "service_restart",
+      "backup_paths": [
+        "/var/lib/postgresql",
+        "/etc/postgresql"
+      ]
     },
     {
       "num": "3",
@@ -33,7 +43,12 @@
       "scope": "PostgreSQL file permission settings",
       "criticality": "HIGH",
       "check_script": "PSQL",
-      "match_pattern": "RULE3=(.*)"
+      "match_pattern": "RULE3=(.*)",
+      "remediation_risk": "safe",
+      "backup_paths": [
+        "/var/lib/postgresql",
+        "/etc/postgresql"
+      ]
     },
     {
       "num": "4",
@@ -44,7 +59,12 @@
       "scope": "PostgreSQL file owner/group settings",
       "criticality": "HIGH",
       "check_script": "PSQL",
-      "match_pattern": "RULE4=(.*)"
+      "match_pattern": "RULE4=(.*)",
+      "remediation_risk": "safe",
+      "backup_paths": [
+        "/var/lib/postgresql",
+        "/etc/postgresql"
+      ]
     },
     {
       "num": "5",
@@ -55,7 +75,12 @@
       "scope": "Settings in log_destination in PostgreSQL",
       "criticality": "MEDIUM",
       "check_script": "PSQL",
-      "match_pattern": "RULE5=(.*)"
+      "match_pattern": "RULE5=(.*)",
+      "remediation_risk": "service_restart",
+      "backup_paths": [
+        "/var/lib/postgresql",
+        "/etc/postgresql"
+      ]
     },
     {
       "num": "6",
@@ -66,7 +91,12 @@
       "scope": "Settings in logging_collector in PostgreSQL",
       "criticality": "MEDIUM",
       "check_script": "PSQL",
-      "match_pattern": "RULE6=(.*)"
+      "match_pattern": "RULE6=(.*)",
+      "remediation_risk": "service_restart",
+      "backup_paths": [
+        "/var/lib/postgresql",
+        "/etc/postgresql"
+      ]
     },
     {
       "num": "7",
@@ -77,7 +107,12 @@
       "scope": "PostgreSQL log_directory settings",
       "criticality": "MEDIUM",
       "check_script": "PSQL",
-      "match_pattern": "RULE7=(.*)"
+      "match_pattern": "RULE7=(.*)",
+      "remediation_risk": "service_restart",
+      "backup_paths": [
+        "/var/lib/postgresql",
+        "/etc/postgresql"
+      ]
     },
     {
       "num": "8",
@@ -88,7 +123,12 @@
       "scope": "PostgreSQL log_file_mode settings",
       "criticality": "MEDIUM",
       "check_script": "PSQL",
-      "match_pattern": "RULE8=(.*)"
+      "match_pattern": "RULE8=(.*)",
+      "remediation_risk": "safe",
+      "backup_paths": [
+        "/var/lib/postgresql",
+        "/etc/postgresql"
+      ]
     },
     {
       "num": "9",
@@ -99,7 +139,12 @@
       "scope": "Settings in syslog_facility in PostgreSQL",
       "criticality": "MEDIUM",
       "check_script": "PSQL",
-      "match_pattern": "RULE9=(.*)"
+      "match_pattern": "RULE9=(.*)",
+      "remediation_risk": "service_restart",
+      "backup_paths": [
+        "/var/lib/postgresql",
+        "/etc/postgresql"
+      ]
     },
     {
       "num": "10",
@@ -110,7 +155,12 @@
       "scope": "Settings in log_min_messages in PostgreSQL",
       "criticality": "MEDIUM",
       "check_script": "PSQL",
-      "match_pattern": "RULE10=(.*)"
+      "match_pattern": "RULE10=(.*)",
+      "remediation_risk": "service_restart",
+      "backup_paths": [
+        "/var/lib/postgresql",
+        "/etc/postgresql"
+      ]
     },
     {
       "num": "11",
@@ -121,7 +171,12 @@
       "scope": "Settings in debug_print_parse in PostgreSQL",
       "criticality": "LOW",
       "check_script": "PSQL",
-      "match_pattern": "RULE11=(.*)"
+      "match_pattern": "RULE11=(.*)",
+      "remediation_risk": "service_restart",
+      "backup_paths": [
+        "/var/lib/postgresql",
+        "/etc/postgresql"
+      ]
     },
     {
       "num": "12",
@@ -132,7 +187,12 @@
       "scope": "debug_print_rewritten settings in PostgreSQL",
       "criticality": "LOW",
       "check_script": "PSQL",
-      "match_pattern": "RULE12=(.*)"
+      "match_pattern": "RULE12=(.*)",
+      "remediation_risk": "service_restart",
+      "backup_paths": [
+        "/var/lib/postgresql",
+        "/etc/postgresql"
+      ]
     },
     {
       "num": "13",
@@ -143,7 +203,12 @@
       "scope": "Settings in debug_print_plan in PostgreSQL",
       "criticality": "LOW",
       "check_script": "PSQL",
-      "match_pattern": "RULE13=(.*)"
+      "match_pattern": "RULE13=(.*)",
+      "remediation_risk": "service_restart",
+      "backup_paths": [
+        "/var/lib/postgresql",
+        "/etc/postgresql"
+      ]
     },
     {
       "num": "14",
@@ -154,7 +219,12 @@
       "scope": "Settings in log_connections in PostgreSQL",
       "criticality": "MEDIUM",
       "check_script": "PSQL",
-      "match_pattern": "RULE14=(.*)"
+      "match_pattern": "RULE14=(.*)",
+      "remediation_risk": "service_restart",
+      "backup_paths": [
+        "/var/lib/postgresql",
+        "/etc/postgresql"
+      ]
     },
     {
       "num": "15",
@@ -165,7 +235,12 @@
       "scope": "Settings in log_disconnections in PostgreSQL",
       "criticality": "MEDIUM",
       "check_script": "PSQL",
-      "match_pattern": "RULE15=(.*)"
+      "match_pattern": "RULE15=(.*)",
+      "remediation_risk": "service_restart",
+      "backup_paths": [
+        "/var/lib/postgresql",
+        "/etc/postgresql"
+      ]
     },
     {
       "num": "16",
@@ -176,7 +251,12 @@
       "scope": "Settings in log_error_verbosity in PostgreSQL",
       "criticality": "MEDIUM",
       "check_script": "PSQL",
-      "match_pattern": "RULE16=(.*)"
+      "match_pattern": "RULE16=(.*)",
+      "remediation_risk": "service_restart",
+      "backup_paths": [
+        "/var/lib/postgresql",
+        "/etc/postgresql"
+      ]
     },
     {
       "num": "17",
@@ -187,7 +267,12 @@
       "scope": "PostgreSQL log_hostname settings",
       "criticality": "MEDIUM",
       "check_script": "PSQL",
-      "match_pattern": "RULE17=(.*)"
+      "match_pattern": "RULE17=(.*)",
+      "remediation_risk": "service_restart",
+      "backup_paths": [
+        "/var/lib/postgresql",
+        "/etc/postgresql"
+      ]
     },
     {
       "num": "18",
@@ -198,7 +283,12 @@
       "scope": "PostgreSQL log_statement settings",
       "criticality": "MEDIUM",
       "check_script": "PSQL",
-      "match_pattern": "RULE18=(.*)"
+      "match_pattern": "RULE18=(.*)",
+      "remediation_risk": "service_restart",
+      "backup_paths": [
+        "/var/lib/postgresql",
+        "/etc/postgresql"
+      ]
     },
     {
       "num": "19",
@@ -209,7 +299,12 @@
       "scope": "PostgreSQL log_timezone settings",
       "criticality": "MEDIUM",
       "check_script": "PSQL",
-      "match_pattern": "RULE19=(.*)"
+      "match_pattern": "RULE19=(.*)",
+      "remediation_risk": "service_restart",
+      "backup_paths": [
+        "/var/lib/postgresql",
+        "/etc/postgresql"
+      ]
     },
     {
       "num": "20",
@@ -220,7 +315,12 @@
       "scope": "Audit Extension (pgAudit) settings in PostgreSQL",
       "criticality": "HIGH",
       "check_script": "PSQL",
-      "match_pattern": "RULE20=(.*)"
+      "match_pattern": "RULE20=(.*)",
+      "remediation_risk": "service_restart",
+      "backup_paths": [
+        "/var/lib/postgresql",
+        "/etc/postgresql"
+      ]
     },
     {
       "num": "21",
@@ -231,7 +331,12 @@
       "scope": "PostgreSQL sudo settings",
       "criticality": "HIGH",
       "check_script": "PSQL",
-      "match_pattern": "RULE21=(.*)"
+      "match_pattern": "RULE21=(.*)",
+      "remediation_risk": "service_restart",
+      "backup_paths": [
+        "/var/lib/postgresql",
+        "/etc/postgresql"
+      ]
     },
     {
       "num": "22",
@@ -242,7 +347,12 @@
       "scope": "PostgreSQL user permission settings",
       "criticality": "HIGH",
       "check_script": "PSQL",
-      "match_pattern": "RULE22=(.*)"
+      "match_pattern": "RULE22=(.*)",
+      "remediation_risk": "safe",
+      "backup_paths": [
+        "/var/lib/postgresql",
+        "/etc/postgresql"
+      ]
     },
     {
       "num": "23",
@@ -253,7 +363,12 @@
       "scope": "Permission settings for used functions/modules in PostgreSQL",
       "criticality": "HIGH",
       "check_script": "PSQL",
-      "match_pattern": "RULE23=(.*)"
+      "match_pattern": "RULE23=(.*)",
+      "remediation_risk": "safe",
+      "backup_paths": [
+        "/var/lib/postgresql",
+        "/etc/postgresql"
+      ]
     },
     {
       "num": "24",
@@ -264,7 +379,12 @@
       "scope": "Privilege and user role settings in PostgreSQL",
       "criticality": "HIGH",
       "check_script": "PSQL",
-      "match_pattern": "RULE24=(.*)"
+      "match_pattern": "RULE24=(.*)",
+      "remediation_risk": "service_restart",
+      "backup_paths": [
+        "/var/lib/postgresql",
+        "/etc/postgresql"
+      ]
     },
     {
       "num": "25",
@@ -275,7 +395,12 @@
       "scope": "OS-level PostgreSQL access settings",
       "criticality": "HIGH",
       "check_script": "PSQL",
-      "match_pattern": "RULE25=(.*)"
+      "match_pattern": "RULE25=(.*)",
+      "remediation_risk": "service_restart",
+      "backup_paths": [
+        "/var/lib/postgresql",
+        "/etc/postgresql"
+      ]
     },
     {
       "num": "26",
@@ -286,7 +411,12 @@
       "scope": "OS-level PostgreSQL access settings",
       "criticality": "HIGH",
       "check_script": "PSQL",
-      "match_pattern": "RULE26=(.*)"
+      "match_pattern": "RULE26=(.*)",
+      "remediation_risk": "service_restart",
+      "backup_paths": [
+        "/var/lib/postgresql",
+        "/etc/postgresql"
+      ]
     },
     {
       "num": "27",
@@ -297,7 +427,12 @@
       "scope": "'backend' runtime parameters settings in PostgreSQL",
       "criticality": "HIGH",
       "check_script": "PSQL",
-      "match_pattern": "RULE27=(.*)"
+      "match_pattern": "RULE27=(.*)",
+      "remediation_risk": "service_restart",
+      "backup_paths": [
+        "/var/lib/postgresql",
+        "/etc/postgresql"
+      ]
     },
     {
       "num": "28",
@@ -308,7 +443,12 @@
       "scope": "postmaster parameters settings in PostgreSQL",
       "criticality": "MEDIUM",
       "check_script": "PSQL",
-      "match_pattern": "RULE28=(.*)"
+      "match_pattern": "RULE28=(.*)",
+      "remediation_risk": "service_restart",
+      "backup_paths": [
+        "/var/lib/postgresql",
+        "/etc/postgresql"
+      ]
     },
     {
       "num": "29",
@@ -319,7 +459,12 @@
       "scope": "Settings in PostgreSQL (postgresql.conf and pg_hba.conf)",
       "criticality": "MEDIUM",
       "check_script": "PSQL",
-      "match_pattern": "RULE29=(.*)"
+      "match_pattern": "RULE29=(.*)",
+      "remediation_risk": "service_restart",
+      "backup_paths": [
+        "/var/lib/postgresql",
+        "/etc/postgresql"
+      ]
     },
     {
       "num": "30",
@@ -330,7 +475,12 @@
       "scope": "Settings in PostgreSQL (postgresql.conf and pg_hba.conf)",
       "criticality": "MEDIUM",
       "check_script": "PSQL",
-      "match_pattern": "RULE30=(.*)"
+      "match_pattern": "RULE30=(.*)",
+      "remediation_risk": "service_restart",
+      "backup_paths": [
+        "/var/lib/postgresql",
+        "/etc/postgresql"
+      ]
     },
     {
       "num": "31",
@@ -341,7 +491,12 @@
       "scope": "PostgreSQL (ROLE) level settings",
       "criticality": "MEDIUM",
       "check_script": "PSQL",
-      "match_pattern": "RULE31=(.*)"
+      "match_pattern": "RULE31=(.*)",
+      "remediation_risk": "service_restart",
+      "backup_paths": [
+        "/var/lib/postgresql",
+        "/etc/postgresql"
+      ]
     },
     {
       "num": "32",
@@ -352,7 +507,12 @@
       "scope": "FIPS 140-2 OpenSSL settings in the OS for PostgreSQL",
       "criticality": "MEDIUM",
       "check_script": "PSQL",
-      "match_pattern": "RULE32=(.*)"
+      "match_pattern": "RULE32=(.*)",
+      "remediation_risk": "service_restart",
+      "backup_paths": [
+        "/var/lib/postgresql",
+        "/etc/postgresql"
+      ]
     },
     {
       "num": "33",
@@ -363,7 +523,12 @@
       "scope": "PostgreSQL OpenSSL settings",
       "criticality": "HIGH",
       "check_script": "PSQL",
-      "match_pattern": "RULE33=(.*)"
+      "match_pattern": "RULE33=(.*)",
+      "remediation_risk": "service_restart",
+      "backup_paths": [
+        "/var/lib/postgresql",
+        "/etc/postgresql"
+      ]
     },
     {
       "num": "34",
@@ -374,7 +539,12 @@
       "scope": "PostgreSQL pgcrypto settings",
       "criticality": "HIGH",
       "check_script": "PSQL",
-      "match_pattern": "RULE34=(.*)"
+      "match_pattern": "RULE34=(.*)",
+      "remediation_risk": "service_restart",
+      "backup_paths": [
+        "/var/lib/postgresql",
+        "/etc/postgresql"
+      ]
     },
     {
       "num": "35",
@@ -385,7 +555,12 @@
       "scope": "Settings for PostgreSQL configuration files",
       "criticality": "MEDIUM",
       "check_script": "PSQL",
-      "match_pattern": "RULE35=(.*)"
+      "match_pattern": "RULE35=(.*)",
+      "remediation_risk": "service_restart",
+      "backup_paths": [
+        "/var/lib/postgresql",
+        "/etc/postgresql"
+      ]
     },
     {
       "num": "36",
@@ -396,7 +571,12 @@
       "scope": "Settings for PostgreSQL configuration files",
       "criticality": "MEDIUM",
       "check_script": "PSQL",
-      "match_pattern": "RULE36=(.*)"
+      "match_pattern": "RULE36=(.*)",
+      "remediation_risk": "service_restart",
+      "backup_paths": [
+        "/var/lib/postgresql",
+        "/etc/postgresql"
+      ]
     },
     {
       "num": "37",
@@ -407,7 +587,12 @@
       "scope": "PostgreSQL backup settings",
       "criticality": "MEDIUM",
       "check_script": "PSQL",
-      "match_pattern": "RULE37=(.*)"
+      "match_pattern": "RULE37=(.*)",
+      "remediation_risk": "service_restart",
+      "backup_paths": [
+        "/var/lib/postgresql",
+        "/etc/postgresql"
+      ]
     },
     {
       "num": "38",
@@ -418,7 +603,12 @@
       "scope": "PostgreSQL pg_permissions settings",
       "criticality": "MEDIUM",
       "check_script": "PSQL",
-      "match_pattern": "RULE38=(.*)"
+      "match_pattern": "RULE38=(.*)",
+      "remediation_risk": "safe",
+      "backup_paths": [
+        "/var/lib/postgresql",
+        "/etc/postgresql"
+      ]
     },
     {
       "num": "39",
@@ -429,7 +619,12 @@
       "scope": "Settings in set_user extension in PostgreSQL",
       "criticality": "MEDIUM",
       "check_script": "PSQL",
-      "match_pattern": "RULE39=(.*)"
+      "match_pattern": "RULE39=(.*)",
+      "remediation_risk": "service_restart",
+      "backup_paths": [
+        "/var/lib/postgresql",
+        "/etc/postgresql"
+      ]
     },
     {
       "num": "40",
@@ -440,7 +635,12 @@
       "scope": "'backend' runtime parameters settings in PostgreSQL",
       "criticality": "MEDIUM",
       "check_script": "PSQL",
-      "match_pattern": "RULE40=(.*)"
+      "match_pattern": "RULE40=(.*)",
+      "remediation_risk": "service_restart",
+      "backup_paths": [
+        "/var/lib/postgresql",
+        "/etc/postgresql"
+      ]
     },
     {
       "num": "41",
@@ -451,7 +651,12 @@
       "scope": "'backend' runtime parameters settings in PostgreSQL",
       "criticality": "MEDIUM",
       "check_script": "PSQL",
-      "match_pattern": "RULE41=(.*)"
+      "match_pattern": "RULE41=(.*)",
+      "remediation_risk": "service_restart",
+      "backup_paths": [
+        "/var/lib/postgresql",
+        "/etc/postgresql"
+      ]
     },
     {
       "num": "42",
@@ -462,7 +667,12 @@
       "scope": "'backend' runtime parameters settings in PostgreSQL",
       "criticality": "MEDIUM",
       "check_script": "PSQL",
-      "match_pattern": "RULE42=(.*)"
+      "match_pattern": "RULE42=(.*)",
+      "remediation_risk": "service_restart",
+      "backup_paths": [
+        "/var/lib/postgresql",
+        "/etc/postgresql"
+      ]
     },
     {
       "num": "43",
@@ -473,7 +683,12 @@
       "scope": "postmaster parameters settings in PostgreSQL",
       "criticality": "MEDIUM",
       "check_script": "PSQL",
-      "match_pattern": "RULE43=(.*)"
+      "match_pattern": "RULE43=(.*)",
+      "remediation_risk": "service_restart",
+      "backup_paths": [
+        "/var/lib/postgresql",
+        "/etc/postgresql"
+      ]
     },
     {
       "num": "44",
@@ -484,7 +699,12 @@
       "scope": "postmaster parameters settings in PostgreSQL",
       "criticality": "MEDIUM",
       "check_script": "PSQL",
-      "match_pattern": "RULE44=(.*)"
+      "match_pattern": "RULE44=(.*)",
+      "remediation_risk": "service_restart",
+      "backup_paths": [
+        "/var/lib/postgresql",
+        "/etc/postgresql"
+      ]
     },
     {
       "num": "45",
@@ -495,7 +715,12 @@
       "scope": "postmaster parameters settings in PostgreSQL",
       "criticality": "MEDIUM",
       "check_script": "PSQL",
-      "match_pattern": "RULE45=(.*)"
+      "match_pattern": "RULE45=(.*)",
+      "remediation_risk": "service_restart",
+      "backup_paths": [
+        "/var/lib/postgresql",
+        "/etc/postgresql"
+      ]
     },
     {
       "num": "46",
@@ -506,7 +731,12 @@
       "scope": "postmaster parameters settings in PostgreSQL",
       "criticality": "MEDIUM",
       "check_script": "PSQL",
-      "match_pattern": "RULE46=(.*)"
+      "match_pattern": "RULE46=(.*)",
+      "remediation_risk": "service_restart",
+      "backup_paths": [
+        "/var/lib/postgresql",
+        "/etc/postgresql"
+      ]
     },
     {
       "num": "47",
@@ -517,7 +747,12 @@
       "scope": "postmaster parameters settings in PostgreSQL",
       "criticality": "MEDIUM",
       "check_script": "PSQL",
-      "match_pattern": "RULE47=(.*)"
+      "match_pattern": "RULE47=(.*)",
+      "remediation_risk": "service_restart",
+      "backup_paths": [
+        "/var/lib/postgresql",
+        "/etc/postgresql"
+      ]
     },
     {
       "num": "48",
@@ -528,7 +763,12 @@
       "scope": "postmaster parameters settings in PostgreSQL",
       "criticality": "MEDIUM",
       "check_script": "PSQL",
-      "match_pattern": "RULE48=(.*)"
+      "match_pattern": "RULE48=(.*)",
+      "remediation_risk": "service_restart",
+      "backup_paths": [
+        "/var/lib/postgresql",
+        "/etc/postgresql"
+      ]
     },
     {
       "num": "49",
@@ -539,7 +779,12 @@
       "scope": "postmaster parameters settings in PostgreSQL",
       "criticality": "MEDIUM",
       "check_script": "PSQL",
-      "match_pattern": "RULE49=(.*)"
+      "match_pattern": "RULE49=(.*)",
+      "remediation_risk": "service_restart",
+      "backup_paths": [
+        "/var/lib/postgresql",
+        "/etc/postgresql"
+      ]
     },
     {
       "num": "50",
@@ -550,7 +795,12 @@
       "scope": "postmaster parameters settings in PostgreSQL",
       "criticality": "MEDIUM",
       "check_script": "PSQL",
-      "match_pattern": "RULE50=(.*)"
+      "match_pattern": "RULE50=(.*)",
+      "remediation_risk": "service_restart",
+      "backup_paths": [
+        "/var/lib/postgresql",
+        "/etc/postgresql"
+      ]
     },
     {
       "num": "51",
@@ -561,7 +811,12 @@
       "scope": "postmaster parameters settings in PostgreSQL",
       "criticality": "MEDIUM",
       "check_script": "PSQL",
-      "match_pattern": "RULE51=(.*)"
+      "match_pattern": "RULE51=(.*)",
+      "remediation_risk": "service_restart",
+      "backup_paths": [
+        "/var/lib/postgresql",
+        "/etc/postgresql"
+      ]
     },
     {
       "num": "52",
@@ -572,7 +827,12 @@
       "scope": "postmaster parameters settings in PostgreSQL",
       "criticality": "MEDIUM",
       "check_script": "PSQL",
-      "match_pattern": "RULE52=(.*)"
+      "match_pattern": "RULE52=(.*)",
+      "remediation_risk": "service_restart",
+      "backup_paths": [
+        "/var/lib/postgresql",
+        "/etc/postgresql"
+      ]
     },
     {
       "num": "53",
@@ -583,7 +843,12 @@
       "scope": "postmaster parameters settings in PostgreSQL",
       "criticality": "MEDIUM",
       "check_script": "PSQL",
-      "match_pattern": "RULE53=(.*)"
+      "match_pattern": "RULE53=(.*)",
+      "remediation_risk": "service_restart",
+      "backup_paths": [
+        "/var/lib/postgresql",
+        "/etc/postgresql"
+      ]
     },
     {
       "num": "54",
@@ -594,7 +859,12 @@
       "scope": "postmaster parameters settings in PostgreSQL",
       "criticality": "MEDIUM",
       "check_script": "PSQL",
-      "match_pattern": "RULE54=(.*)"
+      "match_pattern": "RULE54=(.*)",
+      "remediation_risk": "service_restart",
+      "backup_paths": [
+        "/var/lib/postgresql",
+        "/etc/postgresql"
+      ]
     },
     {
       "num": "55",
@@ -605,7 +875,12 @@
       "scope": "postmaster parameters settings in PostgreSQL",
       "criticality": "MEDIUM",
       "check_script": "PSQL",
-      "match_pattern": "RULE55=(.*)"
+      "match_pattern": "RULE55=(.*)",
+      "remediation_risk": "safe",
+      "backup_paths": [
+        "/var/lib/postgresql",
+        "/etc/postgresql"
+      ]
     },
     {
       "num": "56",
@@ -616,7 +891,12 @@
       "scope": "postmaster parameters settings in PostgreSQL",
       "criticality": "MEDIUM",
       "check_script": "PSQL",
-      "match_pattern": "RULE56=(.*)"
+      "match_pattern": "RULE56=(.*)",
+      "remediation_risk": "safe",
+      "backup_paths": [
+        "/var/lib/postgresql",
+        "/etc/postgresql"
+      ]
     },
     {
       "num": "57",
@@ -627,7 +907,12 @@
       "scope": "Settings in PostgreSQL (postgresql.conf and pg_hba.conf)",
       "criticality": "MEDIUM",
       "check_script": "PSQL",
-      "match_pattern": "RULE57=(.*)"
+      "match_pattern": "RULE57=(.*)",
+      "remediation_risk": "service_restart",
+      "backup_paths": [
+        "/var/lib/postgresql",
+        "/etc/postgresql"
+      ]
     },
     {
       "num": "58",
@@ -638,7 +923,12 @@
       "scope": "Settings in PostgreSQL (postgresql.conf and pg_hba.conf)",
       "criticality": "MEDIUM",
       "check_script": "PSQL",
-      "match_pattern": "RULE58=(.*)"
+      "match_pattern": "RULE58=(.*)",
+      "remediation_risk": "service_restart",
+      "backup_paths": [
+        "/var/lib/postgresql",
+        "/etc/postgresql"
+      ]
     },
     {
       "num": "59",
@@ -649,7 +939,12 @@
       "scope": "Settings in PostgreSQL (postgresql.conf and pg_hba.conf)",
       "criticality": "MEDIUM",
       "check_script": "PSQL",
-      "match_pattern": "RULE59=(.*)"
+      "match_pattern": "RULE59=(.*)",
+      "remediation_risk": "service_restart",
+      "backup_paths": [
+        "/var/lib/postgresql",
+        "/etc/postgresql"
+      ]
     },
     {
       "num": "60",
@@ -660,7 +955,12 @@
       "scope": "Settings in PostgreSQL (postgresql.conf and pg_hba.conf)",
       "criticality": "MEDIUM",
       "check_script": "PSQL",
-      "match_pattern": "RULE60=(.*)"
+      "match_pattern": "RULE60=(.*)",
+      "remediation_risk": "service_restart",
+      "backup_paths": [
+        "/var/lib/postgresql",
+        "/etc/postgresql"
+      ]
     },
     {
       "num": "61",
@@ -671,7 +971,12 @@
       "scope": "Settings in PostgreSQL (postgresql.conf and pg_hba.conf)",
       "criticality": "MEDIUM",
       "check_script": "PSQL",
-      "match_pattern": "RULE61=(.*)"
+      "match_pattern": "RULE61=(.*)",
+      "remediation_risk": "service_restart",
+      "backup_paths": [
+        "/var/lib/postgresql",
+        "/etc/postgresql"
+      ]
     },
     {
       "num": "62",
@@ -682,7 +987,12 @@
       "scope": "Settings in PostgreSQL (postgresql.conf and pg_hba.conf)",
       "criticality": "MEDIUM",
       "check_script": "PSQL",
-      "match_pattern": "RULE62=(.*)"
+      "match_pattern": "RULE62=(.*)",
+      "remediation_risk": "service_restart",
+      "backup_paths": [
+        "/var/lib/postgresql",
+        "/etc/postgresql"
+      ]
     },
     {
       "num": "63",
@@ -693,7 +1003,12 @@
       "scope": "Settings in PostgreSQL (postgresql.conf and pg_hba.conf)",
       "criticality": "MEDIUM",
       "check_script": "PSQL",
-      "match_pattern": "RULE63=(.*)"
+      "match_pattern": "RULE63=(.*)",
+      "remediation_risk": "safe",
+      "backup_paths": [
+        "/var/lib/postgresql",
+        "/etc/postgresql"
+      ]
     },
     {
       "num": "64",
@@ -704,7 +1019,12 @@
       "scope": "Settings in PostgreSQL (postgresql.conf and pg_hba.conf)",
       "criticality": "MEDIUM",
       "check_script": "PSQL",
-      "match_pattern": "RULE64=(.*)"
+      "match_pattern": "RULE64=(.*)",
+      "remediation_risk": "service_restart",
+      "backup_paths": [
+        "/var/lib/postgresql",
+        "/etc/postgresql"
+      ]
     },
     {
       "num": "65",
@@ -715,7 +1035,12 @@
       "scope": "Settings in PostgreSQL (postgresql.conf and pg_hba.conf)",
       "criticality": "MEDIUM",
       "check_script": "PSQL",
-      "match_pattern": "RULE65=(.*)"
+      "match_pattern": "RULE65=(.*)",
+      "remediation_risk": "service_restart",
+      "backup_paths": [
+        "/var/lib/postgresql",
+        "/etc/postgresql"
+      ]
     },
     {
       "num": "66",
@@ -726,7 +1051,12 @@
       "scope": "Settings in PostgreSQL (postgresql.conf and pg_hba.conf)",
       "criticality": "MEDIUM",
       "check_script": "PSQL",
-      "match_pattern": "RULE66=(.*)"
+      "match_pattern": "RULE66=(.*)",
+      "remediation_risk": "service_restart",
+      "backup_paths": [
+        "/var/lib/postgresql",
+        "/etc/postgresql"
+      ]
     },
     {
       "num": "67",
@@ -737,7 +1067,12 @@
       "scope": "Settings in PostgreSQL (postgresql.conf and pg_hba.conf)",
       "criticality": "MEDIUM",
       "check_script": "PSQL",
-      "match_pattern": "RULE67=(.*)"
+      "match_pattern": "RULE67=(.*)",
+      "remediation_risk": "service_restart",
+      "backup_paths": [
+        "/var/lib/postgresql",
+        "/etc/postgresql"
+      ]
     },
     {
       "num": "68",
@@ -748,7 +1083,12 @@
       "scope": "Settings in PostgreSQL (postgresql.conf. and postgreql.auto.conf)",
       "criticality": "MEDIUM",
       "check_script": "PSQL",
-      "match_pattern": "RULE68=(.*)"
+      "match_pattern": "RULE68=(.*)",
+      "remediation_risk": "service_restart",
+      "backup_paths": [
+        "/var/lib/postgresql",
+        "/etc/postgresql"
+      ]
     },
     {
       "num": "69",
@@ -759,7 +1099,12 @@
       "scope": "Settings in PostgreSQL (postgresql.conf. and postgreql.auto.conf)",
       "criticality": "MEDIUM",
       "check_script": "PSQL",
-      "match_pattern": "RULE69=(.*)"
+      "match_pattern": "RULE69=(.*)",
+      "remediation_risk": "service_restart",
+      "backup_paths": [
+        "/var/lib/postgresql",
+        "/etc/postgresql"
+      ]
     },
     {
       "num": "70",
@@ -770,7 +1115,12 @@
       "scope": "Settings in PostgreSQL (postgresql.conf. and postgreql.auto.conf)",
       "criticality": "MEDIUM",
       "check_script": "PSQL",
-      "match_pattern": "RULE70=(.*)"
+      "match_pattern": "RULE70=(.*)",
+      "remediation_risk": "service_restart",
+      "backup_paths": [
+        "/var/lib/postgresql",
+        "/etc/postgresql"
+      ]
     },
     {
       "num": "71",
@@ -781,7 +1131,12 @@
       "scope": "Settings in PostgreSQL (postgresql.conf. and postgreql.auto.conf)",
       "criticality": "MEDIUM",
       "check_script": "PSQL",
-      "match_pattern": "RULE71=(.*)"
+      "match_pattern": "RULE71=(.*)",
+      "remediation_risk": "service_restart",
+      "backup_paths": [
+        "/var/lib/postgresql",
+        "/etc/postgresql"
+      ]
     },
     {
       "num": "72",
@@ -792,7 +1147,12 @@
       "scope": "PostgreSQL (ROLE) level settings",
       "criticality": "MEDIUM",
       "check_script": "PSQL",
-      "match_pattern": "RULE72=(.*)"
+      "match_pattern": "RULE72=(.*)",
+      "remediation_risk": "service_restart",
+      "backup_paths": [
+        "/var/lib/postgresql",
+        "/etc/postgresql"
+      ]
     },
     {
       "num": "73",
@@ -803,7 +1163,12 @@
       "scope": "PostgreSQL (ROLE) level settings",
       "criticality": "MEDIUM",
       "check_script": "PSQL",
-      "match_pattern": "RULE73=(.*)"
+      "match_pattern": "RULE73=(.*)",
+      "remediation_risk": "service_restart",
+      "backup_paths": [
+        "/var/lib/postgresql",
+        "/etc/postgresql"
+      ]
     },
     {
       "num": "74",
@@ -814,7 +1179,12 @@
       "scope": "PostgreSQL (ROLE) level settings",
       "criticality": "MEDIUM",
       "check_script": "PSQL",
-      "match_pattern": "RULE74=(.*)"
+      "match_pattern": "RULE74=(.*)",
+      "remediation_risk": "service_restart",
+      "backup_paths": [
+        "/var/lib/postgresql",
+        "/etc/postgresql"
+      ]
     },
     {
       "num": "75",
@@ -825,7 +1195,12 @@
       "scope": "PostgreSQL (ROLE) level settings",
       "criticality": "MEDIUM",
       "check_script": "PSQL",
-      "match_pattern": "RULE75=(.*)"
+      "match_pattern": "RULE75=(.*)",
+      "remediation_risk": "service_restart",
+      "backup_paths": [
+        "/var/lib/postgresql",
+        "/etc/postgresql"
+      ]
     },
     {
       "num": "76",
@@ -836,7 +1211,12 @@
       "scope": "PostgreSQL (ROLE) level settings",
       "criticality": "MEDIUM",
       "check_script": "PSQL",
-      "match_pattern": "RULE76=(.*)"
+      "match_pattern": "RULE76=(.*)",
+      "remediation_risk": "service_restart",
+      "backup_paths": [
+        "/var/lib/postgresql",
+        "/etc/postgresql"
+      ]
     },
     {
       "num": "77",
@@ -847,7 +1227,12 @@
       "scope": "Settings for PostgreSQL configuration files",
       "criticality": "MEDIUM",
       "check_script": "PSQL",
-      "match_pattern": "RULE77=(.*)"
+      "match_pattern": "RULE77=(.*)",
+      "remediation_risk": "service_restart",
+      "backup_paths": [
+        "/var/lib/postgresql",
+        "/etc/postgresql"
+      ]
     },
     {
       "num": "78",
@@ -858,7 +1243,12 @@
       "scope": "Settings for PostgreSQL configuration files",
       "criticality": "MEDIUM",
       "check_script": "PSQL",
-      "match_pattern": "RULE78=(.*)"
+      "match_pattern": "RULE78=(.*)",
+      "remediation_risk": "service_restart",
+      "backup_paths": [
+        "/var/lib/postgresql",
+        "/etc/postgresql"
+      ]
     },
     {
       "num": "79",
@@ -869,7 +1259,12 @@
       "scope": "Settings for PostgreSQL configuration files",
       "criticality": "MEDIUM",
       "check_script": "PSQL",
-      "match_pattern": "RULE79=(.*)"
+      "match_pattern": "RULE79=(.*)",
+      "remediation_risk": "service_restart",
+      "backup_paths": [
+        "/var/lib/postgresql",
+        "/etc/postgresql"
+      ]
     },
     {
       "num": "80",
@@ -880,7 +1275,12 @@
       "scope": "Settings for PostgreSQL configuration files",
       "criticality": "MEDIUM",
       "check_script": "PSQL",
-      "match_pattern": "RULE80=(.*)"
+      "match_pattern": "RULE80=(.*)",
+      "remediation_risk": "safe",
+      "backup_paths": [
+        "/var/lib/postgresql",
+        "/etc/postgresql"
+      ]
     },
     {
       "num": "81",
@@ -891,7 +1291,12 @@
       "scope": "Settings for PostgreSQL configuration files",
       "criticality": "MEDIUM",
       "check_script": "PSQL",
-      "match_pattern": "RULE81=(.*)"
+      "match_pattern": "RULE81=(.*)",
+      "remediation_risk": "service_restart",
+      "backup_paths": [
+        "/var/lib/postgresql",
+        "/etc/postgresql"
+      ]
     },
     {
       "num": "82",
@@ -902,7 +1307,12 @@
       "scope": "PostgreSQL log_filename settings",
       "criticality": "MEDIUM",
       "check_script": "PSQL",
-      "match_pattern": "RULE82=(.*)"
+      "match_pattern": "RULE82=(.*)",
+      "remediation_risk": "service_restart",
+      "backup_paths": [
+        "/var/lib/postgresql",
+        "/etc/postgresql"
+      ]
     },
     {
       "num": "83",
@@ -913,7 +1323,12 @@
       "scope": "log_truncate_on_rotation settings in PostgreSQL",
       "criticality": "MEDIUM",
       "check_script": "PSQL",
-      "match_pattern": "RULE83=(.*)"
+      "match_pattern": "RULE83=(.*)",
+      "remediation_risk": "service_restart",
+      "backup_paths": [
+        "/var/lib/postgresql",
+        "/etc/postgresql"
+      ]
     },
     {
       "num": "84",
@@ -924,7 +1339,12 @@
       "scope": "Settings in log_rotation_age in PostgreSQL",
       "criticality": "MEDIUM",
       "check_script": "PSQL",
-      "match_pattern": "RULE84=(.*)"
+      "match_pattern": "RULE84=(.*)",
+      "remediation_risk": "service_restart",
+      "backup_paths": [
+        "/var/lib/postgresql",
+        "/etc/postgresql"
+      ]
     },
     {
       "num": "85",
@@ -935,7 +1355,12 @@
       "scope": "Settings in log_rotation_size in PostgreSQL",
       "criticality": "MEDIUM",
       "check_script": "PSQL",
-      "match_pattern": "RULE85=(.*)"
+      "match_pattern": "RULE85=(.*)",
+      "remediation_risk": "service_restart",
+      "backup_paths": [
+        "/var/lib/postgresql",
+        "/etc/postgresql"
+      ]
     },
     {
       "num": "86",
@@ -946,7 +1371,12 @@
       "scope": "PostgreSQL syslog_ident settings",
       "criticality": "MEDIUM",
       "check_script": "PSQL",
-      "match_pattern": "RULE86=(.*)"
+      "match_pattern": "RULE86=(.*)",
+      "remediation_risk": "service_restart",
+      "backup_paths": [
+        "/var/lib/postgresql",
+        "/etc/postgresql"
+      ]
     },
     {
       "num": "87",
@@ -957,7 +1387,12 @@
       "scope": "Settings in debug_pretty_print in PostgreSQL",
       "criticality": "LOW",
       "check_script": "PSQL",
-      "match_pattern": "RULE87=(.*)"
+      "match_pattern": "RULE87=(.*)",
+      "remediation_risk": "service_restart",
+      "backup_paths": [
+        "/var/lib/postgresql",
+        "/etc/postgresql"
+      ]
     },
     {
       "num": "88",
@@ -968,7 +1403,12 @@
       "scope": "PostgreSQL DML privilege settings",
       "criticality": "HIGH",
       "check_script": "PSQL",
-      "match_pattern": "RULE88=(.*)"
+      "match_pattern": "RULE88=(.*)",
+      "remediation_risk": "service_restart",
+      "backup_paths": [
+        "/var/lib/postgresql",
+        "/etc/postgresql"
+      ]
     },
     {
       "num": "89",
@@ -979,7 +1419,12 @@
       "scope": "PostgreSQL WAL archiving settings",
       "criticality": "MEDIUM",
       "check_script": "PSQL",
-      "match_pattern": "RULE89=(.*)"
+      "match_pattern": "RULE89=(.*)",
+      "remediation_risk": "safe",
+      "backup_paths": [
+        "/var/lib/postgresql",
+        "/etc/postgresql"
+      ]
     }
   ]
 }

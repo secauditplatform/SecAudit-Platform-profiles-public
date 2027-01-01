@@ -11,7 +11,13 @@
       "scope": "Settings in file named.conf, statement server, substatement transfers",
       "criticality": "HIGH",
       "check_script": "Bind9",
-      "match_pattern": "RULE1=(.*)"
+      "match_pattern": "RULE1=(.*)",
+      "remediation_risk": "service_restart",
+      "backup_paths": [
+        "/etc/bind",
+        "/etc/named.conf",
+        "/etc/named"
+      ]
     },
     {
       "num": "2",
@@ -22,7 +28,13 @@
       "scope": "Settings in file named.conf, statement options, substatement transfers-per-ns",
       "criticality": "HIGH",
       "check_script": "Bind9",
-      "match_pattern": "RULE2=(.*)"
+      "match_pattern": "RULE2=(.*)",
+      "remediation_risk": "service_restart",
+      "backup_paths": [
+        "/etc/bind",
+        "/etc/named.conf",
+        "/etc/named"
+      ]
     },
     {
       "num": "3",
@@ -33,7 +45,13 @@
       "scope": "Settings in file named.conf, statement options, substatement transfers-in",
       "criticality": "HIGH",
       "check_script": "Bind9",
-      "match_pattern": "RULE3=(.*)"
+      "match_pattern": "RULE3=(.*)",
+      "remediation_risk": "service_restart",
+      "backup_paths": [
+        "/etc/bind",
+        "/etc/named.conf",
+        "/etc/named"
+      ]
     },
     {
       "num": "4",
@@ -44,7 +62,13 @@
       "scope": "Settings in file named.conf, statement options, substatement transfers-out",
       "criticality": "HIGH",
       "check_script": "Bind9",
-      "match_pattern": "RULE4=(.*)"
+      "match_pattern": "RULE4=(.*)",
+      "remediation_risk": "service_restart",
+      "backup_paths": [
+        "/etc/bind",
+        "/etc/named.conf",
+        "/etc/named"
+      ]
     },
     {
       "num": "5",
@@ -55,7 +79,13 @@
       "scope": "Settings in file named.conf, statement logging, substatement print-severity",
       "criticality": "HIGH",
       "check_script": "Bind9",
-      "match_pattern": "RULE5=(.*)"
+      "match_pattern": "RULE5=(.*)",
+      "remediation_risk": "service_restart",
+      "backup_paths": [
+        "/etc/bind",
+        "/etc/named.conf",
+        "/etc/named"
+      ]
     },
     {
       "num": "6",
@@ -66,7 +96,13 @@
       "scope": "Settings in file named.conf, statement logging, substatement print-time",
       "criticality": "HIGH",
       "check_script": "Bind9",
-      "match_pattern": "RULE6=(.*)"
+      "match_pattern": "RULE6=(.*)",
+      "remediation_risk": "service_restart",
+      "backup_paths": [
+        "/etc/bind",
+        "/etc/named.conf",
+        "/etc/named"
+      ]
     },
     {
       "num": "7",
@@ -77,7 +113,13 @@
       "scope": "Settings in file named.conf, statement logging, substatement print-category",
       "criticality": "HIGH",
       "check_script": "Bind9",
-      "match_pattern": "RULE7=(.*)"
+      "match_pattern": "RULE7=(.*)",
+      "remediation_risk": "service_restart",
+      "backup_paths": [
+        "/etc/bind",
+        "/etc/named.conf",
+        "/etc/named"
+      ]
     },
     {
       "num": "8",
@@ -88,7 +130,13 @@
       "scope": "Settings in file named.conf, statement logging, channel and category",
       "criticality": "MEDIUM",
       "check_script": "Bind9",
-      "match_pattern": "RULE8=(.*)"
+      "match_pattern": "RULE8=(.*)",
+      "remediation_risk": "service_restart",
+      "backup_paths": [
+        "/etc/bind",
+        "/etc/named.conf",
+        "/etc/named"
+      ]
     },
     {
       "num": "9",
@@ -99,7 +147,13 @@
       "scope": "Settings in file named.conf, statement allow-update; verify signed zone files and ZSK .private key files",
       "criticality": "HIGH",
       "check_script": "Bind9",
-      "match_pattern": "RULE9=(.*)"
+      "match_pattern": "RULE9=(.*)",
+      "remediation_risk": "service_restart",
+      "backup_paths": [
+        "/etc/bind",
+        "/etc/named.conf",
+        "/etc/named"
+      ]
     },
     {
       "num": "10",
@@ -110,7 +164,13 @@
       "scope": "Settings in signed zone files; presence of KSK .private key files on the server file system",
       "criticality": "HIGH",
       "check_script": "Bind9",
-      "match_pattern": "RULE10=(.*)"
+      "match_pattern": "RULE10=(.*)",
+      "remediation_risk": "service_restart",
+      "backup_paths": [
+        "/etc/bind",
+        "/etc/named.conf",
+        "/etc/named"
+      ]
     },
     {
       "num": "11",
@@ -121,7 +181,13 @@
       "scope": "Settings in the file system: TSIG key file location and permissions",
       "criticality": "HIGH",
       "check_script": "Bind9",
-      "match_pattern": "RULE11=(.*)"
+      "match_pattern": "RULE11=(.*)",
+      "remediation_risk": "safe",
+      "backup_paths": [
+        "/etc/bind",
+        "/etc/named.conf",
+        "/etc/named"
+      ]
     },
     {
       "num": "12",
@@ -132,7 +198,13 @@
       "scope": "Settings in the file system: TSIG key file location and permissions",
       "criticality": "HIGH",
       "check_script": "Bind9",
-      "match_pattern": "RULE12=(.*)"
+      "match_pattern": "RULE12=(.*)",
+      "remediation_risk": "safe",
+      "backup_paths": [
+        "/etc/bind",
+        "/etc/named.conf",
+        "/etc/named"
+      ]
     },
     {
       "num": "13",
@@ -143,7 +215,13 @@
       "scope": "Settings in file named.conf, statements key and allow-transfer; verify unique use of TSIG key pairs",
       "criticality": "HIGH",
       "check_script": "Bind9",
-      "match_pattern": "RULE13=(.*)"
+      "match_pattern": "RULE13=(.*)",
+      "remediation_risk": "service_restart",
+      "backup_paths": [
+        "/etc/bind",
+        "/etc/named.conf",
+        "/etc/named"
+      ]
     },
     {
       "num": "14",
@@ -154,7 +232,13 @@
       "scope": "Settings in the file system: TSIG key file location and owner",
       "criticality": "HIGH",
       "check_script": "Bind9",
-      "match_pattern": "RULE14=(.*)"
+      "match_pattern": "RULE14=(.*)",
+      "remediation_risk": "safe",
+      "backup_paths": [
+        "/etc/bind",
+        "/etc/named.conf",
+        "/etc/named"
+      ]
     },
     {
       "num": "15",
@@ -165,7 +249,13 @@
       "scope": "Settings in the file system: TSIG key file location and group owner",
       "criticality": "HIGH",
       "check_script": "Bind9",
-      "match_pattern": "RULE15=(.*)"
+      "match_pattern": "RULE15=(.*)",
+      "remediation_risk": "safe",
+      "backup_paths": [
+        "/etc/bind",
+        "/etc/named.conf",
+        "/etc/named"
+      ]
     },
     {
       "num": "16",
@@ -176,7 +266,13 @@
       "scope": "Settings in file named.conf, statements view; verify zone files in use and their contents",
       "criticality": "HIGH",
       "check_script": "Bind9",
-      "match_pattern": "RULE16=(.*)"
+      "match_pattern": "RULE16=(.*)",
+      "remediation_risk": "service_restart",
+      "backup_paths": [
+        "/etc/bind",
+        "/etc/named.conf",
+        "/etc/named"
+      ]
     },
     {
       "num": "17",
@@ -187,7 +283,13 @@
       "scope": "Settings in file named.conf, statement view \"internal\", substatement match-clients",
       "criticality": "HIGH",
       "check_script": "Bind9",
-      "match_pattern": "RULE17=(.*)"
+      "match_pattern": "RULE17=(.*)",
+      "remediation_risk": "service_restart",
+      "backup_paths": [
+        "/etc/bind",
+        "/etc/named.conf",
+        "/etc/named"
+      ]
     },
     {
       "num": "18",
@@ -198,7 +300,13 @@
       "scope": "Settings in file named.conf, statement view \"external\", substatement match-clients",
       "criticality": "HIGH",
       "check_script": "Bind9",
-      "match_pattern": "RULE18=(.*)"
+      "match_pattern": "RULE18=(.*)",
+      "remediation_risk": "service_restart",
+      "backup_paths": [
+        "/etc/bind",
+        "/etc/named.conf",
+        "/etc/named"
+      ]
     },
     {
       "num": "19",
@@ -209,7 +317,13 @@
       "scope": "Settings in zone files; hidden primary name server IP address",
       "criticality": "HIGH",
       "check_script": "Bind9",
-      "match_pattern": "RULE19=(.*)"
+      "match_pattern": "RULE19=(.*)",
+      "remediation_risk": "service_restart",
+      "backup_paths": [
+        "/etc/bind",
+        "/etc/named.conf",
+        "/etc/named"
+      ]
     },
     {
       "num": "20",
@@ -220,7 +334,13 @@
       "scope": "Settings in signed zone files; presence of NSEC or NSEC3",
       "criticality": "HIGH",
       "check_script": "Bind9",
-      "match_pattern": "RULE20=(.*)"
+      "match_pattern": "RULE20=(.*)",
+      "remediation_risk": "service_restart",
+      "backup_paths": [
+        "/etc/bind",
+        "/etc/named.conf",
+        "/etc/named"
+      ]
     },
     {
       "num": "21",
@@ -231,7 +351,13 @@
       "scope": "Settings in file named.conf, statement allow-update; verify ZSK/KSK private keys exist on the file system",
       "criticality": "MEDIUM",
       "check_script": "Bind9",
-      "match_pattern": "RULE21=(.*)"
+      "match_pattern": "RULE21=(.*)",
+      "remediation_risk": "service_restart",
+      "backup_paths": [
+        "/etc/bind",
+        "/etc/named.conf",
+        "/etc/named"
+      ]
     },
     {
       "num": "22",
@@ -242,7 +368,13 @@
       "scope": "Settings in the file system: location of dnssec-keygen-generated files and owner",
       "criticality": "HIGH",
       "check_script": "Bind9",
-      "match_pattern": "RULE22=(.*)"
+      "match_pattern": "RULE22=(.*)",
+      "remediation_risk": "safe",
+      "backup_paths": [
+        "/etc/bind",
+        "/etc/named.conf",
+        "/etc/named"
+      ]
     },
     {
       "num": "23",
@@ -253,7 +385,13 @@
       "scope": "Settings in the file system: location of dnssec-keygen-generated files and group owner",
       "criticality": "HIGH",
       "check_script": "Bind9",
-      "match_pattern": "RULE23=(.*)"
+      "match_pattern": "RULE23=(.*)",
+      "remediation_risk": "safe",
+      "backup_paths": [
+        "/etc/bind",
+        "/etc/named.conf",
+        "/etc/named"
+      ]
     },
     {
       "num": "24",
@@ -264,7 +402,13 @@
       "scope": "Settings in the file system: location of dnssec-keygen-generated files and permissions",
       "criticality": "HIGH",
       "check_script": "Bind9",
-      "match_pattern": "RULE24=(.*)"
+      "match_pattern": "RULE24=(.*)",
+      "remediation_risk": "safe",
+      "backup_paths": [
+        "/etc/bind",
+        "/etc/named.conf",
+        "/etc/named"
+      ]
     },
     {
       "num": "25",
@@ -275,7 +419,13 @@
       "scope": "Settings in the file system: ZSK private key location and owner",
       "criticality": "HIGH",
       "check_script": "Bind9",
-      "match_pattern": "RULE25=(.*)"
+      "match_pattern": "RULE25=(.*)",
+      "remediation_risk": "safe",
+      "backup_paths": [
+        "/etc/bind",
+        "/etc/named.conf",
+        "/etc/named"
+      ]
     },
     {
       "num": "26",
@@ -286,7 +436,13 @@
       "scope": "Settings in the file system: ZSK private key location and group owner",
       "criticality": "HIGH",
       "check_script": "Bind9",
-      "match_pattern": "RULE26=(.*)"
+      "match_pattern": "RULE26=(.*)",
+      "remediation_risk": "safe",
+      "backup_paths": [
+        "/etc/bind",
+        "/etc/named.conf",
+        "/etc/named"
+      ]
     },
     {
       "num": "27",
@@ -297,7 +453,13 @@
       "scope": "Settings in file named.conf, statements options and zone, substatements notify and also-notify",
       "criticality": "HIGH",
       "check_script": "Bind9",
-      "match_pattern": "RULE27=(.*)"
+      "match_pattern": "RULE27=(.*)",
+      "remediation_risk": "service_restart",
+      "backup_paths": [
+        "/etc/bind",
+        "/etc/named.conf",
+        "/etc/named"
+      ]
     },
     {
       "num": "28",
@@ -308,7 +470,13 @@
       "scope": "Settings in file named.conf, statement options, substatements recursion, allow-query, allow-recursion; statement zone, substatement allow-query",
       "criticality": "HIGH",
       "check_script": "Bind9",
-      "match_pattern": "RULE28=(.*)"
+      "match_pattern": "RULE28=(.*)",
+      "remediation_risk": "service_restart",
+      "backup_paths": [
+        "/etc/bind",
+        "/etc/named.conf",
+        "/etc/named"
+      ]
     },
     {
       "num": "29",
@@ -319,7 +487,13 @@
       "scope": "Settings in file named.conf, statements options and zone, substatements notify and also-notify",
       "criticality": "HIGH",
       "check_script": "Bind9",
-      "match_pattern": "RULE29=(.*)"
+      "match_pattern": "RULE29=(.*)",
+      "remediation_risk": "service_restart",
+      "backup_paths": [
+        "/etc/bind",
+        "/etc/named.conf",
+        "/etc/named"
+      ]
     },
     {
       "num": "30",
@@ -330,7 +504,13 @@
       "scope": "Settings in file named.conf, zone type \"hint\"; contents of the specified root zone file",
       "criticality": "MEDIUM",
       "check_script": "Bind9",
-      "match_pattern": "RULE30=(.*)"
+      "match_pattern": "RULE30=(.*)",
+      "remediation_risk": "service_restart",
+      "backup_paths": [
+        "/etc/bind",
+        "/etc/named.conf",
+        "/etc/named"
+      ]
     },
     {
       "num": "31",
@@ -341,7 +521,13 @@
       "scope": "Settings in file named.conf, zone type \"hint\" and associated file",
       "criticality": "HIGH",
       "check_script": "Bind9",
-      "match_pattern": "RULE31=(.*)"
+      "match_pattern": "RULE31=(.*)",
+      "remediation_risk": "service_restart",
+      "backup_paths": [
+        "/etc/bind",
+        "/etc/named.conf",
+        "/etc/named"
+      ]
     },
     {
       "num": "32",
@@ -352,7 +538,13 @@
       "scope": "Settings in file named.conf, statement zone, substatement allow-transfer",
       "criticality": "HIGH",
       "check_script": "Bind9",
-      "match_pattern": "RULE32=(.*)"
+      "match_pattern": "RULE32=(.*)",
+      "remediation_risk": "service_restart",
+      "backup_paths": [
+        "/etc/bind",
+        "/etc/named.conf",
+        "/etc/named"
+      ]
     },
     {
       "num": "33",
@@ -363,7 +555,13 @@
       "scope": "Settings in file named.conf, statements view, substatement match-clients; view order; network segments",
       "criticality": "HIGH",
       "check_script": "Bind9",
-      "match_pattern": "RULE33=(.*)"
+      "match_pattern": "RULE33=(.*)",
+      "remediation_risk": "service_restart",
+      "backup_paths": [
+        "/etc/bind",
+        "/etc/named.conf",
+        "/etc/named"
+      ]
     },
     {
       "num": "34",
@@ -374,7 +572,13 @@
       "scope": "Settings in file named.conf, statement options, port flag (except listen-on/listen-on-v6)",
       "criticality": "HIGH",
       "check_script": "Bind9",
-      "match_pattern": "RULE34=(.*)"
+      "match_pattern": "RULE34=(.*)",
+      "remediation_risk": "service_restart",
+      "backup_paths": [
+        "/etc/bind",
+        "/etc/named.conf",
+        "/etc/named"
+      ]
     },
     {
       "num": "35",
@@ -385,7 +589,13 @@
       "scope": "Parameters: ifconfig -a command output; presence of a dedicated management interface",
       "criticality": "HIGH",
       "check_script": "Bind9",
-      "match_pattern": "RULE35=(.*)"
+      "match_pattern": "RULE35=(.*)",
+      "remediation_risk": "service_restart",
+      "backup_paths": [
+        "/etc/bind",
+        "/etc/named.conf",
+        "/etc/named"
+      ]
     },
     {
       "num": "36",
@@ -396,7 +606,13 @@
       "scope": "Settings in the file system: location of core BIND files (named.conf, root hints, zone files) and group owner",
       "criticality": "HIGH",
       "check_script": "Bind9",
-      "match_pattern": "RULE36=(.*)"
+      "match_pattern": "RULE36=(.*)",
+      "remediation_risk": "safe",
+      "backup_paths": [
+        "/etc/bind",
+        "/etc/named.conf",
+        "/etc/named"
+      ]
     },
     {
       "num": "37",
@@ -407,7 +623,13 @@
       "scope": "Settings in the file system: location of core BIND files (named.conf, root hints, zone files) and owner",
       "criticality": "MEDIUM",
       "check_script": "Bind9",
-      "match_pattern": "RULE37=(.*)"
+      "match_pattern": "RULE37=(.*)",
+      "remediation_risk": "safe",
+      "backup_paths": [
+        "/etc/bind",
+        "/etc/named.conf",
+        "/etc/named"
+      ]
     },
     {
       "num": "38",
@@ -418,7 +640,13 @@
       "scope": "Parameters: ps -ef command output",
       "criticality": "MEDIUM",
       "check_script": "Bind9",
-      "match_pattern": "RULE38=(.*)"
+      "match_pattern": "RULE38=(.*)",
+      "remediation_risk": "service_restart",
+      "backup_paths": [
+        "/etc/bind",
+        "/etc/named.conf",
+        "/etc/named"
+      ]
     },
     {
       "num": "39",
@@ -429,7 +657,13 @@
       "scope": "Settings in the file system: DNSSEC and TSIG cryptographic key files and their creation date",
       "criticality": "MEDIUM",
       "check_script": "Bind9",
-      "match_pattern": "RULE39=(.*)"
+      "match_pattern": "RULE39=(.*)",
+      "remediation_risk": "service_restart",
+      "backup_paths": [
+        "/etc/bind",
+        "/etc/named.conf",
+        "/etc/named"
+      ]
     },
     {
       "num": "40",
@@ -440,7 +674,13 @@
       "scope": "Settings in the file system: location of core BIND files (named.conf, root hints, zone files) and permissions",
       "criticality": "MEDIUM",
       "check_script": "Bind9",
-      "match_pattern": "RULE40=(.*)"
+      "match_pattern": "RULE40=(.*)",
+      "remediation_risk": "safe",
+      "backup_paths": [
+        "/etc/bind",
+        "/etc/named.conf",
+        "/etc/named"
+      ]
     },
     {
       "num": "41",
@@ -451,7 +691,13 @@
       "scope": "Parameters: host-based firewall rules (for example, iptables) for the DNS interface, restricted to ports 53/tcp and 53/udp",
       "criticality": "MEDIUM",
       "check_script": "Bind9",
-      "match_pattern": "RULE41=(.*)"
+      "match_pattern": "RULE41=(.*)",
+      "remediation_risk": "service_restart",
+      "backup_paths": [
+        "/etc/bind",
+        "/etc/named.conf",
+        "/etc/named"
+      ]
     },
     {
       "num": "42",
@@ -462,7 +708,13 @@
       "scope": "Settings in file named.conf, statement dnssec-enable; signed zone files, presence of DNSKEY",
       "criticality": "MEDIUM",
       "check_script": "Bind9",
-      "match_pattern": "RULE42=(.*)"
+      "match_pattern": "RULE42=(.*)",
+      "remediation_risk": "service_restart",
+      "backup_paths": [
+        "/etc/bind",
+        "/etc/named.conf",
+        "/etc/named"
+      ]
     },
     {
       "num": "43",
@@ -473,7 +725,13 @@
       "scope": "Settings in file named.conf, statement logging, substatement severity (set to \"info\")",
       "criticality": "HIGH",
       "check_script": "Bind9",
-      "match_pattern": "RULE43=(.*)"
+      "match_pattern": "RULE43=(.*)",
+      "remediation_risk": "service_restart",
+      "backup_paths": [
+        "/etc/bind",
+        "/etc/named.conf",
+        "/etc/named"
+      ]
     },
     {
       "num": "44",
@@ -484,7 +742,13 @@
       "scope": "Settings in file named.conf, statement options, substatement listen-on port",
       "criticality": "HIGH",
       "check_script": "Bind9",
-      "match_pattern": "RULE44=(.*)"
+      "match_pattern": "RULE44=(.*)",
+      "remediation_risk": "service_restart",
+      "backup_paths": [
+        "/etc/bind",
+        "/etc/named.conf",
+        "/etc/named"
+      ]
     },
     {
       "num": "45",
@@ -495,7 +759,13 @@
       "scope": "Settings in file named.conf, statements key, allow-transfer (on the primary), server and keys (on the secondary)",
       "criticality": "HIGH",
       "check_script": "Bind9",
-      "match_pattern": "RULE45=(.*)"
+      "match_pattern": "RULE45=(.*)",
+      "remediation_risk": "service_restart",
+      "backup_paths": [
+        "/etc/bind",
+        "/etc/named.conf",
+        "/etc/named"
+      ]
     },
     {
       "num": "46",
@@ -506,7 +776,13 @@
       "scope": "Settings in file named.conf, statements key; verify unique use of TSIG key pairs",
       "criticality": "HIGH",
       "check_script": "Bind9",
-      "match_pattern": "RULE46=(.*)"
+      "match_pattern": "RULE46=(.*)",
+      "remediation_risk": "service_restart",
+      "backup_paths": [
+        "/etc/bind",
+        "/etc/named.conf",
+        "/etc/named"
+      ]
     },
     {
       "num": "47",
@@ -517,7 +793,13 @@
       "scope": "Parameters: ps -ef command output",
       "criticality": "MEDIUM",
       "check_script": "Bind9",
-      "match_pattern": "RULE47=(.*)"
+      "match_pattern": "RULE47=(.*)",
+      "remediation_risk": "service_restart",
+      "backup_paths": [
+        "/etc/bind",
+        "/etc/named.conf",
+        "/etc/named"
+      ]
     },
     {
       "num": "48",
@@ -528,7 +810,13 @@
       "scope": "Settings in file named.conf, statement options, substatements allow-query and allow-recursion; ACL definition",
       "criticality": "HIGH",
       "check_script": "Bind9",
-      "match_pattern": "RULE48=(.*)"
+      "match_pattern": "RULE48=(.*)",
+      "remediation_risk": "service_restart",
+      "backup_paths": [
+        "/etc/bind",
+        "/etc/named.conf",
+        "/etc/named"
+      ]
     },
     {
       "num": "49",
@@ -539,7 +827,13 @@
       "scope": "Settings in file named.conf, statement options, substatements recursion, allow-query; statement zone, substatement allow-query",
       "criticality": "HIGH",
       "check_script": "Bind9",
-      "match_pattern": "RULE49=(.*)"
+      "match_pattern": "RULE49=(.*)",
+      "remediation_risk": "service_restart",
+      "backup_paths": [
+        "/etc/bind",
+        "/etc/named.conf",
+        "/etc/named"
+      ]
     },
     {
       "num": "50",
@@ -550,7 +844,13 @@
       "scope": "Settings in the file system: DNSSEC key location and permissions",
       "criticality": "HIGH",
       "check_script": "Bind9",
-      "match_pattern": "RULE50=(.*)"
+      "match_pattern": "RULE50=(.*)",
+      "remediation_risk": "safe",
+      "backup_paths": [
+        "/etc/bind",
+        "/etc/named.conf",
+        "/etc/named"
+      ]
     },
     {
       "num": "51",
@@ -561,7 +861,13 @@
       "scope": "Settings in the file system: DNSSEC key location and owner",
       "criticality": "MEDIUM",
       "check_script": "Bind9",
-      "match_pattern": "RULE51=(.*)"
+      "match_pattern": "RULE51=(.*)",
+      "remediation_risk": "safe",
+      "backup_paths": [
+        "/etc/bind",
+        "/etc/named.conf",
+        "/etc/named"
+      ]
     },
     {
       "num": "52",
@@ -572,7 +878,13 @@
       "scope": "Settings in the file system: DNSSEC key location and group owner",
       "criticality": "HIGH",
       "check_script": "Bind9",
-      "match_pattern": "RULE52=(.*)"
+      "match_pattern": "RULE52=(.*)",
+      "remediation_risk": "safe",
+      "backup_paths": [
+        "/etc/bind",
+        "/etc/named.conf",
+        "/etc/named"
+      ]
     },
     {
       "num": "53",
@@ -583,7 +895,13 @@
       "scope": "Settings in file named.conf, statement logging, substatement file, parameter versions (must be >=3)",
       "criticality": "HIGH",
       "check_script": "Bind9",
-      "match_pattern": "RULE53=(.*)"
+      "match_pattern": "RULE53=(.*)",
+      "remediation_risk": "service_restart",
+      "backup_paths": [
+        "/etc/bind",
+        "/etc/named.conf",
+        "/etc/named"
+      ]
     },
     {
       "num": "54",
@@ -594,7 +912,13 @@
       "scope": "Settings in file named.conf, statement logging, channel, that sends audit to a local file",
       "criticality": "MEDIUM",
       "check_script": "Bind9",
-      "match_pattern": "RULE54=(.*)"
+      "match_pattern": "RULE54=(.*)",
+      "remediation_risk": "service_restart",
+      "backup_paths": [
+        "/etc/bind",
+        "/etc/named.conf",
+        "/etc/named"
+      ]
     },
     {
       "num": "55",
@@ -605,7 +929,13 @@
       "scope": "Settings in file named.conf, statement logging, channel, that sends audit to syslog; syslog/rsyslog remote-forwarding configuration",
       "criticality": "MEDIUM",
       "check_script": "Bind9",
-      "match_pattern": "RULE55=(.*)"
+      "match_pattern": "RULE55=(.*)",
+      "remediation_risk": "service_restart",
+      "backup_paths": [
+        "/etc/bind",
+        "/etc/named.conf",
+        "/etc/named"
+      ]
     },
     {
       "num": "56",
@@ -616,7 +946,13 @@
       "scope": "Settings in file named.conf, statements key, allow-transfer (on the primary), server and keys (on the secondary)",
       "criticality": "HIGH",
       "check_script": "Bind9",
-      "match_pattern": "RULE56=(.*)"
+      "match_pattern": "RULE56=(.*)",
+      "remediation_risk": "service_restart",
+      "backup_paths": [
+        "/etc/bind",
+        "/etc/named.conf",
+        "/etc/named"
+      ]
     }
   ]
 }

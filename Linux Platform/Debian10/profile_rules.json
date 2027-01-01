@@ -11,7 +11,8 @@
       "scope": "modprobe -n -v freevxfs | grep -E '(freevxfs|install)' 2>&1",
       "criticality": "LOW",
       "check_script": "Debian10",
-      "match_pattern": "RULE2=(.*)"
+      "match_pattern": "RULE2=(.*)",
+      "remediation_risk": "reboot_required"
     },
     {
       "num": "2",
@@ -22,7 +23,8 @@
       "scope": "modprobe -n -v jffs2 | grep -E '(jffs2|install)' 2>&1",
       "criticality": "LOW",
       "check_script": "Debian10",
-      "match_pattern": "RULE3=(.*)"
+      "match_pattern": "RULE3=(.*)",
+      "remediation_risk": "reboot_required"
     },
     {
       "num": "3",
@@ -33,7 +35,8 @@
       "scope": "modprobe -n -v hfs | grep -E '(hfs|install)' 2>&1",
       "criticality": "LOW",
       "check_script": "Debian10",
-      "match_pattern": "RULE4=(.*)"
+      "match_pattern": "RULE4=(.*)",
+      "remediation_risk": "reboot_required"
     },
     {
       "num": "4",
@@ -44,7 +47,8 @@
       "scope": "modprobe -n -v hfsplus | grep -E '(hfsplus|install)' 2>&1",
       "criticality": "LOW",
       "check_script": "Debian10",
-      "match_pattern": "RULE5=(.*)"
+      "match_pattern": "RULE5=(.*)",
+      "remediation_risk": "reboot_required"
     },
     {
       "num": "5",
@@ -55,7 +59,8 @@
       "scope": "modprobe -n -v squashfs | grep -E '(squashfs|install)' 2>&1",
       "criticality": "LOW",
       "check_script": "Debian10",
-      "match_pattern": "RULE6=(.*)"
+      "match_pattern": "RULE6=(.*)",
+      "remediation_risk": "reboot_required"
     },
     {
       "num": "6",
@@ -66,7 +71,8 @@
       "scope": "modprobe -n -v udf | grep -E '(udf|install)' 2>&1",
       "criticality": "LOW",
       "check_script": "Debian10",
-      "match_pattern": "RULE7=(.*)"
+      "match_pattern": "RULE7=(.*)",
+      "remediation_risk": "reboot_required"
     },
     {
       "num": "7",
@@ -77,7 +83,8 @@
       "scope": "findmnt -n /tmp 2>&1",
       "criticality": "MEDIUM",
       "check_script": "Debian10",
-      "match_pattern": "RULE8=(.*)"
+      "match_pattern": "RULE8=(.*)",
+      "remediation_risk": "reboot_required"
     },
     {
       "num": "8",
@@ -88,7 +95,8 @@
       "scope": "findmnt -n /tmp | grep -o nodev 2>&1",
       "criticality": "MEDIUM",
       "check_script": "Debian10",
-      "match_pattern": "RULE9=(.*)"
+      "match_pattern": "RULE9=(.*)",
+      "remediation_risk": "reboot_required"
     },
     {
       "num": "9",
@@ -99,7 +107,8 @@
       "scope": "findmnt -n /tmp | grep -o nosuid 2>&1",
       "criticality": "MEDIUM",
       "check_script": "Debian10",
-      "match_pattern": "RULE10=(.*)"
+      "match_pattern": "RULE10=(.*)",
+      "remediation_risk": "reboot_required"
     },
     {
       "num": "10",
@@ -110,7 +119,8 @@
       "scope": "findmnt -n /tmp | grep -o noexec 2>&1",
       "criticality": "MEDIUM",
       "check_script": "Debian10",
-      "match_pattern": "RULE11=(.*)"
+      "match_pattern": "RULE11=(.*)",
+      "remediation_risk": "reboot_required"
     },
     {
       "num": "11",
@@ -121,7 +131,8 @@
       "scope": "findmnt -n /var 2>&1",
       "criticality": "LOW",
       "check_script": "Debian10",
-      "match_pattern": "RULE15=(.*)"
+      "match_pattern": "RULE15=(.*)",
+      "remediation_risk": "reboot_required"
     },
     {
       "num": "12",
@@ -132,7 +143,11 @@
       "scope": "findmnt -n /var/tmp 2>&1",
       "criticality": "MEDIUM",
       "check_script": "Debian10",
-      "match_pattern": "RULE16=(.*)"
+      "match_pattern": "RULE16=(.*)",
+      "remediation_risk": "reboot_required",
+      "backup_paths": [
+        "/var/tmp"
+      ]
     },
     {
       "num": "13",
@@ -143,7 +158,11 @@
       "scope": "findmnt -n /var/tmp | grep -o nodev 2>&1",
       "criticality": "MEDIUM",
       "check_script": "Debian10",
-      "match_pattern": "RULE17=(.*)"
+      "match_pattern": "RULE17=(.*)",
+      "remediation_risk": "reboot_required",
+      "backup_paths": [
+        "/var/tmp"
+      ]
     },
     {
       "num": "14",
@@ -154,7 +173,11 @@
       "scope": "findmnt -n /var/tmp | grep -o nosuid 2>&1",
       "criticality": "MEDIUM",
       "check_script": "Debian10",
-      "match_pattern": "RULE18=(.*)"
+      "match_pattern": "RULE18=(.*)",
+      "remediation_risk": "reboot_required",
+      "backup_paths": [
+        "/var/tmp"
+      ]
     },
     {
       "num": "15",
@@ -165,7 +188,11 @@
       "scope": "findmnt -n /var/tmp | grep -o noexec 2>&1",
       "criticality": "MEDIUM",
       "check_script": "Debian10",
-      "match_pattern": "RULE19=(.*)"
+      "match_pattern": "RULE19=(.*)",
+      "remediation_risk": "reboot_required",
+      "backup_paths": [
+        "/var/tmp"
+      ]
     },
     {
       "num": "16",
@@ -176,7 +203,11 @@
       "scope": "findmnt -n /var/log 2>&1",
       "criticality": "MEDIUM",
       "check_script": "Debian10",
-      "match_pattern": "RULE20=(.*)"
+      "match_pattern": "RULE20=(.*)",
+      "remediation_risk": "reboot_required",
+      "backup_paths": [
+        "/var/log"
+      ]
     },
     {
       "num": "17",
@@ -187,7 +218,11 @@
       "scope": "findmnt -n /var/log/audit 2>&1",
       "criticality": "MEDIUM",
       "check_script": "Debian10",
-      "match_pattern": "RULE21=(.*)"
+      "match_pattern": "RULE21=(.*)",
+      "remediation_risk": "reboot_required",
+      "backup_paths": [
+        "/var/log/audit"
+      ]
     },
     {
       "num": "18",
@@ -198,7 +233,11 @@
       "scope": "Settings in /etc/fstab",
       "criticality": "LOW",
       "check_script": "Debian10",
-      "match_pattern": "RULE22=(.*)"
+      "match_pattern": "RULE22=(.*)",
+      "remediation_risk": "reboot_required",
+      "backup_paths": [
+        "/etc/fstab"
+      ]
     },
     {
       "num": "19",
@@ -209,7 +248,11 @@
       "scope": "Settings in /etc/fstab",
       "criticality": "LOW",
       "check_script": "Debian10",
-      "match_pattern": "RULE23=(.*)"
+      "match_pattern": "RULE23=(.*)",
+      "remediation_risk": "safe",
+      "backup_paths": [
+        "/etc/fstab"
+      ]
     },
     {
       "num": "20",
@@ -220,7 +263,8 @@
       "scope": "findmnt -kn /dev/shm | grep -w noexec",
       "criticality": "MEDIUM",
       "check_script": "Debian10",
-      "match_pattern": "RULE12=(.*)"
+      "match_pattern": "RULE12=(.*)",
+      "remediation_risk": "reboot_required"
     },
     {
       "num": "21",
@@ -231,7 +275,8 @@
       "scope": "findmnt -kn /dev/shm | grep -w nodev",
       "criticality": "MEDIUM",
       "check_script": "Debian10",
-      "match_pattern": "RULE13=(.*)"
+      "match_pattern": "RULE13=(.*)",
+      "remediation_risk": "reboot_required"
     },
     {
       "num": "22",
@@ -242,7 +287,8 @@
       "scope": "findmnt -kn /dev/shm | grep -w nosuid",
       "criticality": "MEDIUM",
       "check_script": "Debian10",
-      "match_pattern": "RULE14=(.*)"
+      "match_pattern": "RULE14=(.*)",
+      "remediation_risk": "reboot_required"
     },
     {
       "num": "23",
@@ -253,7 +299,8 @@
       "scope": "df --local -P | awk '{if (NR!=1) print $6}' | xargs -I '{}' find '{}' -xdev -type d \\( -perm -0002 -a ! -perm -1000 \\) 2>/dev/#NULL 2>&1",
       "criticality": "MEDIUM",
       "check_script": "Debian10",
-      "match_pattern": "RULE24=(.*)"
+      "match_pattern": "RULE24=(.*)",
+      "remediation_risk": "safe"
     },
     {
       "num": "24",
@@ -264,7 +311,8 @@
       "scope": "systemctl is-enabled autofs 2>&1",
       "criticality": "MEDIUM",
       "check_script": "Debian10",
-      "match_pattern": "RULE25=(.*)"
+      "match_pattern": "RULE25=(.*)",
+      "remediation_risk": "safe"
     },
     {
       "num": "25",
@@ -275,7 +323,8 @@
       "scope": "apt-key list",
       "criticality": "HIGH",
       "check_script": "Debian10",
-      "match_pattern": "RULE26=(.*)"
+      "match_pattern": "RULE25=(.*)",
+      "remediation_risk": "safe"
     },
     {
       "num": "26",
@@ -286,7 +335,8 @@
       "scope": "dpkg -s aide | grep -E '(Status:|not installed)'",
       "criticality": "MEDIUM",
       "check_script": "Debian10",
-      "match_pattern": "RULE27=(.*)"
+      "match_pattern": "RULE27=(.*)",
+      "remediation_risk": "safe"
     },
     {
       "num": "27",
@@ -297,7 +347,8 @@
       "scope": "crontab -u root -l | grep aide",
       "criticality": "MEDIUM",
       "check_script": "Debian10",
-      "match_pattern": "RULE28=(.*)"
+      "match_pattern": "RULE28=(.*)",
+      "remediation_risk": "safe"
     },
     {
       "num": "28",
@@ -308,7 +359,8 @@
       "scope": "systemctl is-enabled aidecheck.service",
       "criticality": "MEDIUM",
       "check_script": "Debian10",
-      "match_pattern": "RULE29=(.*)"
+      "match_pattern": "RULE29=(.*)",
+      "remediation_risk": "service_restart"
     },
     {
       "num": "29",
@@ -319,7 +371,11 @@
       "scope": "stat /boot/grub/grub.cfg | grep -E 'Access: \\('",
       "criticality": "MEDIUM",
       "check_script": "Debian10",
-      "match_pattern": "RULE30=(.*)"
+      "match_pattern": "RULE30=(.*)",
+      "remediation_risk": "reboot_required",
+      "backup_paths": [
+        "/boot/grub/grub.cfg"
+      ]
     },
     {
       "num": "30",
@@ -330,7 +386,11 @@
       "scope": "grep \"^set superusers\" /boot/grub/grub.cfg",
       "criticality": "MEDIUM",
       "check_script": "Debian10",
-      "match_pattern": "RULE31=(.*)"
+      "match_pattern": "RULE31=(.*)",
+      "remediation_risk": "reboot_required",
+      "backup_paths": [
+        "/boot/grub/grub.cfg"
+      ]
     },
     {
       "num": "31",
@@ -341,7 +401,11 @@
       "scope": "grep \"^password\" /boot/grub/grub.cfg | cut -d. -f1,2,3",
       "criticality": "MEDIUM",
       "check_script": "Debian10",
-      "match_pattern": "RULE32=(.*)"
+      "match_pattern": "RULE32=(.*)",
+      "remediation_risk": "reboot_required",
+      "backup_paths": [
+        "/boot/grub/grub.cfg"
+      ]
     },
     {
       "num": "32",
@@ -352,7 +416,11 @@
       "scope": "grep -Eq '^root:\\$[0-9]' /etc/shadow || echo \"root is locked\" 2>&1",
       "criticality": "MEDIUM",
       "check_script": "Debian10",
-      "match_pattern": "RULE37=(.*)"
+      "match_pattern": "RULE37=(.*)",
+      "remediation_risk": "safe",
+      "backup_paths": [
+        "/etc/shadow"
+      ]
     },
     {
       "num": "33",
@@ -363,7 +431,12 @@
       "scope": "grep -Es '^(\\*|\\s).*hard.*core.*(\\s+#.*)?$' /etc/security/limits.conf /etc/security/limits.d/*",
       "criticality": "MEDIUM",
       "check_script": "Debian10",
-      "match_pattern": "RULE39=(.*)"
+      "match_pattern": "RULE39=(.*)",
+      "remediation_risk": "safe",
+      "backup_paths": [
+        "/etc/security/limits.conf",
+        "/etc/security/limits.d"
+      ]
     },
     {
       "num": "34",
@@ -374,7 +447,12 @@
       "scope": "grep -Es '^(\\*|\\s).*hard.*core.*(\\s+#.*)?$' /etc/security/limits.conf /etc/security/limits.d/*",
       "criticality": "MEDIUM",
       "check_script": "Debian10",
-      "match_pattern": "RULE391=(.*)"
+      "match_pattern": "RULE391=(.*)",
+      "remediation_risk": "safe",
+      "backup_paths": [
+        "/etc/security/limits.conf",
+        "/etc/security/limits.d"
+      ]
     },
     {
       "num": "35",
@@ -385,7 +463,8 @@
       "scope": "journalctl | grep 'protection: active'",
       "criticality": "MEDIUM",
       "check_script": "Debian10",
-      "match_pattern": "RULE33=(.*)"
+      "match_pattern": "RULE33=(.*)",
+      "remediation_risk": "safe"
     },
     {
       "num": "36",
@@ -396,7 +475,11 @@
       "scope": "[[ -n $(grep noexec[0-9]*=off /proc/cmdline) || -z $(grep -E -i ' (pae|nx) ' /proc/cpuinfo) || -n $(grep '\\sNX\\s.*\\sprotection:\\s' /var/log/dmesg | grep -v active) ]] && echo \"NX Protection is not active\"",
       "criticality": "MEDIUM",
       "check_script": "Debian10",
-      "match_pattern": "RULE34=(.*)"
+      "match_pattern": "RULE34=(.*)",
+      "remediation_risk": "safe",
+      "backup_paths": [
+        "/var/log/dmesg"
+      ]
     },
     {
       "num": "37",
@@ -407,7 +490,8 @@
       "scope": "sysctl kernel.randomize_va_space 2>&1",
       "criticality": "MEDIUM",
       "check_script": "Debian10",
-      "match_pattern": "RULE35=(.*)"
+      "match_pattern": "RULE35=(.*)",
+      "remediation_risk": "reboot_required"
     },
     {
       "num": "38",
@@ -418,7 +502,8 @@
       "scope": "dpkg -s prelink 2>&1 | grep -E '(Status:|not installed)' 2>&1",
       "criticality": "MEDIUM",
       "check_script": "Debian10",
-      "match_pattern": "RULE38=(.*)"
+      "match_pattern": "RULE38=(.*)",
+      "remediation_risk": "safe"
     },
     {
       "num": "39",
@@ -429,7 +514,8 @@
       "scope": "systemctl status apparmor | grep Active 2>&1",
       "criticality": "HIGH",
       "check_script": "Debian10",
-      "match_pattern": "RULE40=(.*)"
+      "match_pattern": "RULE40=(.*)",
+      "remediation_risk": "reboot_required"
     },
     {
       "num": "40",
@@ -440,7 +526,8 @@
       "scope": "apparmor_status | grep profiles 2>&1",
       "criticality": "MEDIUM",
       "check_script": "Debian10",
-      "match_pattern": "RULE41=(.*)"
+      "match_pattern": "RULE41=(.*)",
+      "remediation_risk": "reboot_required"
     },
     {
       "num": "41",
@@ -451,7 +538,8 @@
       "scope": "apparmor_status | grep processes 2>&1",
       "criticality": "MEDIUM",
       "check_script": "Debian10",
-      "match_pattern": "RULE42=(.*)"
+      "match_pattern": "RULE42=(.*)",
+      "remediation_risk": "reboot_required"
     },
     {
       "num": "42",
@@ -462,7 +550,12 @@
       "scope": "grep -Eis \"(\\\\\\v|\\\\\\r|\\\\\\m|\\\\\\s|$(grep '^ID=' /etc/os-release | cut -d= -f2 | sed -e 's/\"//g'))\" /etc/motd 2>&1",
       "criticality": "LOW",
       "check_script": "Debian10",
-      "match_pattern": "RULE43=(.*)"
+      "match_pattern": "RULE43=(.*)",
+      "remediation_risk": "safe",
+      "backup_paths": [
+        "/etc/os-release",
+        "/etc/motd"
+      ]
     },
     {
       "num": "43",
@@ -473,7 +566,12 @@
       "scope": "grep -E -i \"(\\\\\\v|\\\\\\r|\\\\\\m|\\\\\\s|$(grep '^ID=' /etc/os-release | cut -d= f2 | sed -e 's/\"//g'))\" /etc/issue 2>&1",
       "criticality": "MEDIUM",
       "check_script": "Debian10",
-      "match_pattern": "RULE44=(.*)"
+      "match_pattern": "RULE44=(.*)",
+      "remediation_risk": "safe",
+      "backup_paths": [
+        "/etc/os-release",
+        "/etc/issue"
+      ]
     },
     {
       "num": "44",
@@ -484,7 +582,12 @@
       "scope": "grep -E -i \"(\\\\\\v|\\\\\\r|\\\\\\m|\\\\\\s|$(grep '^ID=' /etc/os-release | cut -d= f2 | sed -e 's/\"//g'))\" /etc/issue.net 2>&1",
       "criticality": "MEDIUM",
       "check_script": "Debian10",
-      "match_pattern": "RULE45=(.*)"
+      "match_pattern": "RULE45=(.*)",
+      "remediation_risk": "service_restart",
+      "backup_paths": [
+        "/etc/os-release",
+        "/etc/issue.net"
+      ]
     },
     {
       "num": "45",
@@ -495,7 +598,11 @@
       "scope": "stat -L /etc/motd 2>&1 | grep -E 'Access: \\('",
       "criticality": "LOW",
       "check_script": "Debian10",
-      "match_pattern": "RULE46=(.*)"
+      "match_pattern": "RULE46=(.*)",
+      "remediation_risk": "safe",
+      "backup_paths": [
+        "/etc/motd"
+      ]
     },
     {
       "num": "46",
@@ -506,7 +613,11 @@
       "scope": "stat -L /etc/issue 2>&1 | grep -E 'Access: \\('",
       "criticality": "LOW",
       "check_script": "Debian10",
-      "match_pattern": "RULE47=(.*)"
+      "match_pattern": "RULE47=(.*)",
+      "remediation_risk": "safe",
+      "backup_paths": [
+        "/etc/issue"
+      ]
     },
     {
       "num": "47",
@@ -517,7 +628,11 @@
       "scope": "stat -L /etc/issue.net 2>&1 | grep -E 'Access: \\('",
       "criticality": "LOW",
       "check_script": "Debian10",
-      "match_pattern": "RULE48=(.*)"
+      "match_pattern": "RULE48=(.*)",
+      "remediation_risk": "service_restart",
+      "backup_paths": [
+        "/etc/issue.net"
+      ]
     },
     {
       "num": "48",
@@ -528,7 +643,8 @@
       "scope": "apt -s upgrade 2>&1 | grep upgraded",
       "criticality": "MEDIUM",
       "check_script": "Debian10",
-      "match_pattern": "RULE49=(.*)"
+      "match_pattern": "RULE48=(.*)",
+      "remediation_risk": "safe"
     },
     {
       "num": "49",
@@ -539,7 +655,8 @@
       "scope": "dpkg -s chrony 2>&1 | grep Status",
       "criticality": "MEDIUM",
       "check_script": "Debian10",
-      "match_pattern": "RULE50=(.*)"
+      "match_pattern": "RULE50=(.*)",
+      "remediation_risk": "service_restart"
     },
     {
       "num": "50",
@@ -550,7 +667,8 @@
       "scope": "dpkg -s ntp 2>&1 | grep Status",
       "criticality": "MEDIUM",
       "check_script": "Debian10",
-      "match_pattern": "RULE51=(.*)"
+      "match_pattern": "RULE51=(.*)",
+      "remediation_risk": "safe"
     },
     {
       "num": "51",
@@ -561,7 +679,11 @@
       "scope": "grep \"^restrict\" /etc/ntp.conf",
       "criticality": "MEDIUM",
       "check_script": "Debian10",
-      "match_pattern": "RULE53=(.*)"
+      "match_pattern": "RULE53=(.*)",
+      "remediation_risk": "service_restart",
+      "backup_paths": [
+        "/etc/ntp.conf"
+      ]
     },
     {
       "num": "52",
@@ -572,7 +694,11 @@
       "scope": "grep -E \"^(server|pool)\" /etc/chrony/chrony.conf 2>&1",
       "criticality": "MEDIUM",
       "check_script": "Debian10",
-      "match_pattern": "RULE52=(.*)"
+      "match_pattern": "RULE52=(.*)",
+      "remediation_risk": "service_restart",
+      "backup_paths": [
+        "/etc/chrony/chrony.conf"
+      ]
     },
     {
       "num": "53",
@@ -583,7 +709,8 @@
       "scope": "dpkg -l xserver-xorg* 2>&1",
       "criticality": "LOW",
       "check_script": "Debian10",
-      "match_pattern": "RULE54=(.*)"
+      "match_pattern": "RULE54=(.*)",
+      "remediation_risk": "safe"
     },
     {
       "num": "54",
@@ -594,7 +721,8 @@
       "scope": "dpkg -s avahi-daemon 2>&1 | grep -E '(Status:|not installed)' 2>&1",
       "criticality": "MEDIUM",
       "check_script": "Debian10",
-      "match_pattern": "RULE55=(.*)"
+      "match_pattern": "RULE55=(.*)",
+      "remediation_risk": "service_restart"
     },
     {
       "num": "55",
@@ -605,7 +733,8 @@
       "scope": "dpkg -s cups 2>&1 | grep -E '(Status:|not installed)' 2>&1",
       "criticality": "MEDIUM",
       "check_script": "Debian10",
-      "match_pattern": "RULE56=(.*)"
+      "match_pattern": "RULE56=(.*)",
+      "remediation_risk": "service_restart"
     },
     {
       "num": "56",
@@ -616,7 +745,8 @@
       "scope": "dpkg -s isc-dhcp-server 2>&1 | grep -E '(Status:|not installed)' 2>&1",
       "criticality": "MEDIUM",
       "check_script": "Debian10",
-      "match_pattern": "RULE57=(.*)"
+      "match_pattern": "RULE57=(.*)",
+      "remediation_risk": "service_restart"
     },
     {
       "num": "57",
@@ -627,7 +757,8 @@
       "scope": "dpkg -s slapd 2>&1 | grep -E '(Status:|not installed)' 2>&1",
       "criticality": "MEDIUM",
       "check_script": "Debian10",
-      "match_pattern": "RULE58=(.*)"
+      "match_pattern": "RULE58=(.*)",
+      "remediation_risk": "service_restart"
     },
     {
       "num": "58",
@@ -638,7 +769,8 @@
       "scope": "dpkg -s nfs-kernel-server 2>&1 | grep -E '(Status:|not installed)' 2>&1",
       "criticality": "MEDIUM",
       "check_script": "Debian10",
-      "match_pattern": "RULE59=(.*)"
+      "match_pattern": "RULE59=(.*)",
+      "remediation_risk": "safe"
     },
     {
       "num": "59",
@@ -649,7 +781,8 @@
       "scope": "dpkg -s vsftpd 2>&1 | grep -E '(Status:|not installed)' 2>&1",
       "criticality": "MEDIUM",
       "check_script": "Debian10",
-      "match_pattern": "RULE60=(.*)"
+      "match_pattern": "RULE60=(.*)",
+      "remediation_risk": "safe"
     },
     {
       "num": "60",
@@ -660,7 +793,8 @@
       "scope": "dpkg -s apache2 2>&1 | grep -E '(Status:|not installed)' 2>&1",
       "criticality": "MEDIUM",
       "check_script": "Debian10",
-      "match_pattern": "RULE61=(.*)"
+      "match_pattern": "RULE61=(.*)",
+      "remediation_risk": "safe"
     },
     {
       "num": "61",
@@ -671,7 +805,8 @@
       "scope": "dpkg -s dovecot-imapd dovecot-pop3d 2>&1 | grep -E '(Status:|not installed)' 2>&1",
       "criticality": "MEDIUM",
       "check_script": "Debian10",
-      "match_pattern": "RULE62=(.*)"
+      "match_pattern": "RULE62=(.*)",
+      "remediation_risk": "safe"
     },
     {
       "num": "62",
@@ -682,7 +817,8 @@
       "scope": "dpkg -s samba 2>&1 | grep -E '(Status:|not installed)' 2>&1",
       "criticality": "MEDIUM",
       "check_script": "Debian10",
-      "match_pattern": "RULE63=(.*)"
+      "match_pattern": "RULE63=(.*)",
+      "remediation_risk": "service_restart"
     },
     {
       "num": "63",
@@ -693,7 +829,8 @@
       "scope": "dpkg -s squid 2>&1 | grep -E '(Status:|not installed)' 2>&1",
       "criticality": "MEDIUM",
       "check_script": "Debian10",
-      "match_pattern": "RULE64=(.*)"
+      "match_pattern": "RULE64=(.*)",
+      "remediation_risk": "safe"
     },
     {
       "num": "64",
@@ -704,7 +841,8 @@
       "scope": "dpkg -s snmpd 2>&1 | grep -E '(Status:|not installed)' 2>&1",
       "criticality": "MEDIUM",
       "check_script": "Debian10",
-      "match_pattern": "RULE65=(.*)"
+      "match_pattern": "RULE65=(.*)",
+      "remediation_risk": "safe"
     },
     {
       "num": "65",
@@ -715,7 +853,8 @@
       "scope": "ss -lntu | grep -E ':25\\s' | grep -E -v '\\s(127.0.0.1|::1):25\\s' 2>&1",
       "criticality": "MEDIUM",
       "check_script": "Debian10",
-      "match_pattern": "RULE66=(.*)"
+      "match_pattern": "RULE66=(.*)",
+      "remediation_risk": "safe"
     },
     {
       "num": "66",
@@ -726,7 +865,8 @@
       "scope": "dpkg -s nis 2>&1 | grep -E '(Status:|not installed)' 2>&1",
       "criticality": "MEDIUM",
       "check_script": "Debian10",
-      "match_pattern": "RULE68=(.*)"
+      "match_pattern": "RULE68=(.*)",
+      "remediation_risk": "service_restart"
     },
     {
       "num": "67",
@@ -737,7 +877,8 @@
       "scope": "dpkg -s rsync 2>&1 | grep -E '(Status:|not installed)' 2>&1",
       "criticality": "MEDIUM",
       "check_script": "Debian10",
-      "match_pattern": "RULE67=(.*)"
+      "match_pattern": "RULE67=(.*)",
+      "remediation_risk": "service_restart"
     },
     {
       "num": "68",
@@ -748,7 +889,8 @@
       "scope": "systemctl is-enabled bind9",
       "criticality": "MEDIUM",
       "check_script": "Debian10",
-      "match_pattern": "RULE166=(.*)"
+      "match_pattern": "RULE68=(.*)",
+      "remediation_risk": "service_restart"
     },
     {
       "num": "69",
@@ -759,7 +901,8 @@
       "scope": "dpkg -s nis 2>&1 | grep -E '(Status:|not installed)' 2>&1",
       "criticality": "MEDIUM",
       "check_script": "Debian10",
-      "match_pattern": "RULE69=(.*)"
+      "match_pattern": "RULE69=(.*)",
+      "remediation_risk": "service_restart"
     },
     {
       "num": "70",
@@ -770,7 +913,8 @@
       "scope": "dpkg -s rsh-client 2>&1 | grep -E '(Status:|not installed)' 2>&1",
       "criticality": "MEDIUM",
       "check_script": "Debian10",
-      "match_pattern": "RULE70=(.*)"
+      "match_pattern": "RULE70=(.*)",
+      "remediation_risk": "service_restart"
     },
     {
       "num": "71",
@@ -781,7 +925,8 @@
       "scope": "dpkg -s talk 2>&1 | grep -E '(Status:|not installed)' 2>&1",
       "criticality": "MEDIUM",
       "check_script": "Debian10",
-      "match_pattern": "RULE71=(.*)"
+      "match_pattern": "RULE71=(.*)",
+      "remediation_risk": "safe"
     },
     {
       "num": "72",
@@ -792,7 +937,8 @@
       "scope": "dpkg -s telnet 2>&1 | grep -E '(Status:|not installed)' 2>&1",
       "criticality": "LOW",
       "check_script": "Debian10",
-      "match_pattern": "RULE72=(.*)"
+      "match_pattern": "RULE72=(.*)",
+      "remediation_risk": "safe"
     },
     {
       "num": "73",
@@ -803,7 +949,8 @@
       "scope": "dpkg -s ldap-utils 2>&1 | grep -E '(Status:|not installed)' 2>&1",
       "criticality": "LOW",
       "check_script": "Debian10",
-      "match_pattern": "RULE73=(.*)"
+      "match_pattern": "RULE73=(.*)",
+      "remediation_risk": "service_restart"
     },
     {
       "num": "74",
@@ -814,7 +961,8 @@
       "scope": "sysctl net.ipv4.ip_forward 2>&1",
       "criticality": "MEDIUM",
       "check_script": "Debian10",
-      "match_pattern": "RULE74=(.*)"
+      "match_pattern": "RULE74=(.*)",
+      "remediation_risk": "reboot_required"
     },
     {
       "num": "75",
@@ -825,7 +973,12 @@
       "scope": "sysctl net.ipv4.conf.all.send_redirects && sysctl net.ipv4.conf.default.send_redirects && grep \"net\\.ipv4\\.conf\\.all\\.send_redirects\" /etc/sysctl.conf /etc/sysctl.d/* && grep \"net\\.ipv4\\.conf\\.default\\.send_redirects\" /etc/sysctl.conf /etc/sysctl.d/*",
       "criticality": "MEDIUM",
       "check_script": "Debian10",
-      "match_pattern": "RULE75=(.*)"
+      "match_pattern": "RULE75=(.*)",
+      "remediation_risk": "reboot_required",
+      "backup_paths": [
+        "/etc/sysctl.conf",
+        "/etc/sysctl.d"
+      ]
     },
     {
       "num": "76",
@@ -836,7 +989,12 @@
       "scope": "sysctl net.ipv4.conf.all.accept_source_route && sysctl net.ipv4.conf.default.accept_source_route && grep \"net\\.ipv4\\.conf\\.all\\.accept_source_route\" /etc/sysctl.conf /etc/sysctl.d/* && grep \"net\\.ipv4\\.conf\\.default\\.accept_source_route\" /etc/sysctl.conf /etc/sysctl.d/*",
       "criticality": "MEDIUM",
       "check_script": "Debian10",
-      "match_pattern": "RULE76=(.*)"
+      "match_pattern": "RULE76=(.*)",
+      "remediation_risk": "reboot_required",
+      "backup_paths": [
+        "/etc/sysctl.conf",
+        "/etc/sysctl.d"
+      ]
     },
     {
       "num": "77",
@@ -847,7 +1005,12 @@
       "scope": "sysctl net.ipv4.conf.all.accept_redirects && sysctl net.ipv4.conf.default.accept_redirects && grep net\\.ipv4\\.conf\\.all\\.accept_redirects\" /etc/sysctl.conf /etc/sysctl.d/* && grep net\\.ipv4\\.conf\\.default\\.accept_redirects\" /etc/sysctl.conf /etc/sysctl.d/*",
       "criticality": "MEDIUM",
       "check_script": "Debian10",
-      "match_pattern": "RULE77=(.*)"
+      "match_pattern": "RULE77=(.*)",
+      "remediation_risk": "reboot_required",
+      "backup_paths": [
+        "/etc/sysctl.conf",
+        "/etc/sysctl.d"
+      ]
     },
     {
       "num": "78",
@@ -858,7 +1021,12 @@
       "scope": "sysctl net.ipv4.conf.all.secure_redirects && sysctl net.ipv4.conf.default.secure_redirects && grep \"net\\.ipv4\\.conf\\.all\\.secure_redirects\" /etc/sysctl.conf /etc/sysctl.d/* && grep \"net\\.ipv4\\.conf\\.default\\.secure_redirects\" /etc/sysctl.conf /etc/sysctl.d/*",
       "criticality": "MEDIUM",
       "check_script": "Debian10",
-      "match_pattern": "RULE78=(.*)"
+      "match_pattern": "RULE78=(.*)",
+      "remediation_risk": "reboot_required",
+      "backup_paths": [
+        "/etc/sysctl.conf",
+        "/etc/sysctl.d"
+      ]
     },
     {
       "num": "79",
@@ -869,7 +1037,12 @@
       "scope": "sysctl net.ipv4.conf.all.log_martians && sysctl net.ipv4.conf.default.log_martians && grep \"net\\.ipv4\\.conf\\.all\\.log_martians\" /etc/sysctl.conf /etc/sysctl.d/* && grep \"net\\.ipv4\\.conf\\.default\\.log_martians\" /etc/sysctl.conf /etc/sysctl.d/*",
       "criticality": "MEDIUM",
       "check_script": "Debian10",
-      "match_pattern": "RULE79=(.*)"
+      "match_pattern": "RULE79=(.*)",
+      "remediation_risk": "reboot_required",
+      "backup_paths": [
+        "/etc/sysctl.conf",
+        "/etc/sysctl.d"
+      ]
     },
     {
       "num": "80",
@@ -880,7 +1053,12 @@
       "scope": "sysctl net.ipv4.icmp_echo_ignore_broadcasts && grep \"net\\.ipv4\\.icmp_echo_ignore_broadcasts\" /etc/sysctl.conf /etc/sysctl.d/*",
       "criticality": "MEDIUM",
       "check_script": "Debian10",
-      "match_pattern": "RULE80=(.*)"
+      "match_pattern": "RULE80=(.*)",
+      "remediation_risk": "reboot_required",
+      "backup_paths": [
+        "/etc/sysctl.conf",
+        "/etc/sysctl.d"
+      ]
     },
     {
       "num": "81",
@@ -891,7 +1069,12 @@
       "scope": "sysctl net.ipv4.icmp_ignore_bogus_error_responses && grep \"net.ipv4.icmp_ignore_bogus_error_responses\" /etc/sysctl.conf /etc/sysctl.d/*",
       "criticality": "MEDIUM",
       "check_script": "Debian10",
-      "match_pattern": "RULE81=(.*)"
+      "match_pattern": "RULE81=(.*)",
+      "remediation_risk": "reboot_required",
+      "backup_paths": [
+        "/etc/sysctl.conf",
+        "/etc/sysctl.d"
+      ]
     },
     {
       "num": "82",
@@ -902,7 +1085,12 @@
       "scope": "sysctl net.ipv4.conf.all.rp_filter && sysctl net.ipv4.conf.default.rp_filter && grep \"net\\.ipv4\\.conf\\.all\\.rp_filter\" /etc/sysctl.conf /etc/sysctl.d/* && grep \"net\\.ipv4\\.conf\\.default\\.rp_filter\" /etc/sysctl.conf /etc/sysctl.d/*",
       "criticality": "MEDIUM",
       "check_script": "Debian10",
-      "match_pattern": "RULE82=(.*)"
+      "match_pattern": "RULE82=(.*)",
+      "remediation_risk": "reboot_required",
+      "backup_paths": [
+        "/etc/sysctl.conf",
+        "/etc/sysctl.d"
+      ]
     },
     {
       "num": "83",
@@ -913,7 +1101,12 @@
       "scope": "sysctl net.ipv4.tcp_syncookies && grep \"net\\.ipv4\\.tcp_syncookies\" /etc/sysctl.conf /etc/sysctl.d/*",
       "criticality": "MEDIUM",
       "check_script": "Debian10",
-      "match_pattern": "RULE83=(.*)"
+      "match_pattern": "RULE83=(.*)",
+      "remediation_risk": "reboot_required",
+      "backup_paths": [
+        "/etc/sysctl.conf",
+        "/etc/sysctl.d"
+      ]
     },
     {
       "num": "84",
@@ -924,7 +1117,12 @@
       "scope": "sysctl net.ipv6.conf.all.accept_ra && sysctl net.ipv6.conf.default.accept_ra && grep \"net\\.ipv6\\.conf\\.all\\.accept_ra\" /etc/sysctl.conf /etc/sysctl.d/* && grep \"net\\.ipv6\\.conf\\.default\\.accept_ra\" /etc/sysctl.conf /etc/sysctl.d/*",
       "criticality": "MEDIUM",
       "check_script": "Debian10",
-      "match_pattern": "RULE84=(.*)"
+      "match_pattern": "RULE84=(.*)",
+      "remediation_risk": "reboot_required",
+      "backup_paths": [
+        "/etc/sysctl.conf",
+        "/etc/sysctl.d"
+      ]
     },
     {
       "num": "85",
@@ -935,7 +1133,8 @@
       "scope": "modprobe -n -v dccp && lsmod | grep dccp",
       "criticality": "LOW",
       "check_script": "Debian10",
-      "match_pattern": "RULE85=(.*)"
+      "match_pattern": "RULE85=(.*)",
+      "remediation_risk": "safe"
     },
     {
       "num": "86",
@@ -946,7 +1145,8 @@
       "scope": "modprobe -n -v sctp&&lsmod | grep sctp",
       "criticality": "LOW",
       "check_script": "Debian10",
-      "match_pattern": "RULE86=(.*)"
+      "match_pattern": "RULE86=(.*)",
+      "remediation_risk": "safe"
     },
     {
       "num": "87",
@@ -957,7 +1157,8 @@
       "scope": "(modprobe -n -v rds&&lsmod | grep rds)",
       "criticality": "LOW",
       "check_script": "Debian10",
-      "match_pattern": "RULE87=(.*)"
+      "match_pattern": "RULE87=(.*)",
+      "remediation_risk": "safe"
     },
     {
       "num": "88",
@@ -968,7 +1169,8 @@
       "scope": "(modprobe -n -v tipc&&lsmod | grep tipc)",
       "criticality": "LOW",
       "check_script": "Debian10",
-      "match_pattern": "RULE88=(.*)"
+      "match_pattern": "RULE88=(.*)",
+      "remediation_risk": "safe"
     },
     {
       "num": "89",
@@ -979,7 +1181,8 @@
       "scope": "apt list iptables iptables-persistent | grep installed 2>&1",
       "criticality": "MEDIUM",
       "check_script": "Debian10",
-      "match_pattern": "RULE89=(.*)"
+      "match_pattern": "RULE89=(.*)",
+      "remediation_risk": "safe"
     },
     {
       "num": "90",
@@ -990,7 +1193,11 @@
       "scope": "grep max_log_file /etc/audit/auditd.conf",
       "criticality": "MEDIUM",
       "check_script": "Debian10",
-      "match_pattern": "RULE92=(.*)"
+      "match_pattern": "RULE92=(.*)",
+      "remediation_risk": "service_restart",
+      "backup_paths": [
+        "/etc/audit/auditd.conf"
+      ]
     },
     {
       "num": "91",
@@ -1001,7 +1208,11 @@
       "scope": "grep max_log_file /etc/audit/auditd.conf",
       "criticality": "LOW",
       "check_script": "Debian10",
-      "match_pattern": "RULE91=(.*)"
+      "match_pattern": "RULE91=(.*)",
+      "remediation_risk": "service_restart",
+      "backup_paths": [
+        "/etc/audit/auditd.conf"
+      ]
     },
     {
       "num": "92",
@@ -1012,7 +1223,11 @@
       "scope": "grep space_left_action /etc/audit/auditd.conf && grep action_mail_acct /etc/audit/auditd.conf && grep admin_space_left_action /etc/audit/auditd.conf",
       "criticality": "LOW",
       "check_script": "Debian10",
-      "match_pattern": "RULE93=(.*)"
+      "match_pattern": "RULE93=(.*)",
+      "remediation_risk": "service_restart",
+      "backup_paths": [
+        "/etc/audit/auditd.conf"
+      ]
     },
     {
       "num": "93",
@@ -1023,7 +1238,11 @@
       "scope": "grep space_left_action /etc/audit/auditd.conf && grep action_mail_acct /etc/audit/auditd.conf && grep admin_space_left_action /etc/audit/auditd.conf",
       "criticality": "LOW",
       "check_script": "Debian10",
-      "match_pattern": "RULE95=(.*)"
+      "match_pattern": "RULE95=(.*)",
+      "remediation_risk": "service_restart",
+      "backup_paths": [
+        "/etc/audit/auditd.conf"
+      ]
     },
     {
       "num": "94",
@@ -1034,7 +1253,11 @@
       "scope": "grep space_left_action /etc/audit/auditd.conf && grep action_mail_acct /etc/audit/auditd.conf && grep admin_space_left_action /etc/audit/auditd.conf",
       "criticality": "LOW",
       "check_script": "Debian10",
-      "match_pattern": "RULE94=(.*)"
+      "match_pattern": "RULE94=(.*)",
+      "remediation_risk": "service_restart",
+      "backup_paths": [
+        "/etc/audit/auditd.conf"
+      ]
     },
     {
       "num": "95",
@@ -1045,7 +1268,8 @@
       "scope": "systemctl status auditd | grep 'Active'",
       "criticality": "HIGH",
       "check_script": "Debian10",
-      "match_pattern": "RULE90=(.*)"
+      "match_pattern": "RULE90=(.*)",
+      "remediation_risk": "service_restart"
     },
     {
       "num": "96",
@@ -1056,7 +1280,8 @@
       "scope": "systemctl is-enabled rsyslog 2>&1",
       "criticality": "HIGH",
       "check_script": "Debian10",
-      "match_pattern": "RULE96=(.*)"
+      "match_pattern": "RULE96=(.*)",
+      "remediation_risk": "service_restart"
     },
     {
       "num": "97",
@@ -1067,7 +1292,12 @@
       "scope": "grep ^\\s*\\$FileCreateMode /etc/rsyslog.conf /etc/rsyslog.d/*.conf 2>&1",
       "criticality": "MEDIUM",
       "check_script": "Debian10",
-      "match_pattern": "RULE97=(.*)"
+      "match_pattern": "RULE97=(.*)",
+      "remediation_risk": "service_restart",
+      "backup_paths": [
+        "/etc/rsyslog.conf",
+        "/etc/rsyslog.d"
+      ]
     },
     {
       "num": "98",
@@ -1078,7 +1308,12 @@
       "scope": "grep -E '^\\s*([^#]+\\s+)?action\\(([^#]+\\s+)?\\btarget=\\\"?[^#\"]+\\\"?\\b' /etc/rsyslog.conf /etc/rsyslog.d/*.conf 2>&1",
       "criticality": "MEDIUM",
       "check_script": "Debian10",
-      "match_pattern": "RULE98=(.*)"
+      "match_pattern": "RULE98=(.*)",
+      "remediation_risk": "service_restart",
+      "backup_paths": [
+        "/etc/rsyslog.conf",
+        "/etc/rsyslog.d"
+      ]
     },
     {
       "num": "99",
@@ -1089,7 +1324,12 @@
       "scope": "grep '$ModLoad imtcp' /etc/rsyslog.conf /etc/rsyslog.d/*.conf 2>&1",
       "criticality": "MEDIUM",
       "check_script": "Debian10",
-      "match_pattern": "RULE99=(.*)"
+      "match_pattern": "RULE99=(.*)",
+      "remediation_risk": "service_restart",
+      "backup_paths": [
+        "/etc/rsyslog.conf",
+        "/etc/rsyslog.d"
+      ]
     },
     {
       "num": "100",
@@ -1100,7 +1340,8 @@
       "scope": "systemctl is-enabled cron 2>&1",
       "criticality": "MEDIUM",
       "check_script": "Debian10",
-      "match_pattern": "RULE100=(.*)"
+      "match_pattern": "RULE100=(.*)",
+      "remediation_risk": "service_restart"
     },
     {
       "num": "101",
@@ -1111,7 +1352,11 @@
       "scope": "stat /etc/crontab | grep 'Access'",
       "criticality": "MEDIUM",
       "check_script": "Debian10",
-      "match_pattern": "RULE101=(.*)"
+      "match_pattern": "RULE101=(.*)",
+      "remediation_risk": "safe",
+      "backup_paths": [
+        "/etc/crontab"
+      ]
     },
     {
       "num": "102",
@@ -1122,7 +1367,11 @@
       "scope": "stat /etc/cron.hourly/ | grep 'Access'",
       "criticality": "MEDIUM",
       "check_script": "Debian10",
-      "match_pattern": "RULE102=(.*)"
+      "match_pattern": "RULE102=(.*)",
+      "remediation_risk": "safe",
+      "backup_paths": [
+        "/etc/cron.hourly"
+      ]
     },
     {
       "num": "103",
@@ -1133,7 +1382,11 @@
       "scope": "stat /etc/cron.daily/ | grep 'Access'",
       "criticality": "MEDIUM",
       "check_script": "Debian10",
-      "match_pattern": "RULE103=(.*)"
+      "match_pattern": "RULE103=(.*)",
+      "remediation_risk": "safe",
+      "backup_paths": [
+        "/etc/cron.daily"
+      ]
     },
     {
       "num": "104",
@@ -1144,7 +1397,11 @@
       "scope": "stat /etc/cron.weekly | grep 'Access'",
       "criticality": "MEDIUM",
       "check_script": "Debian10",
-      "match_pattern": "RULE104=(.*)"
+      "match_pattern": "RULE104=(.*)",
+      "remediation_risk": "safe",
+      "backup_paths": [
+        "/etc/cron.weekly"
+      ]
     },
     {
       "num": "105",
@@ -1155,7 +1412,11 @@
       "scope": "stat /etc/cron.monthly/ | grep 'Access'",
       "criticality": "MEDIUM",
       "check_script": "Debian10",
-      "match_pattern": "RULE105=(.*)"
+      "match_pattern": "RULE105=(.*)",
+      "remediation_risk": "safe",
+      "backup_paths": [
+        "/etc/cron.monthly"
+      ]
     },
     {
       "num": "106",
@@ -1166,7 +1427,11 @@
       "scope": "stat /etc/cron.d | grep 'Access'",
       "criticality": "MEDIUM",
       "check_script": "Debian10",
-      "match_pattern": "RULE106=(.*)"
+      "match_pattern": "RULE106=(.*)",
+      "remediation_risk": "safe",
+      "backup_paths": [
+        "/etc/cron.d"
+      ]
     },
     {
       "num": "107",
@@ -1177,7 +1442,11 @@
       "scope": "stat /etc/cron.allow | grep 'Access'",
       "criticality": "MEDIUM",
       "check_script": "Debian10",
-      "match_pattern": "RULE107=(.*)"
+      "match_pattern": "RULE107=(.*)",
+      "remediation_risk": "service_restart",
+      "backup_paths": [
+        "/etc/cron.allow"
+      ]
     },
     {
       "num": "108",
@@ -1188,7 +1457,12 @@
       "scope": "stat /etc/at.allow | grep 'Access'",
       "criticality": "MEDIUM",
       "check_script": "Debian10",
-      "match_pattern": "RULE108=(.*)"
+      "match_pattern": "RULE108=(.*)",
+      "remediation_risk": "service_restart",
+      "backup_paths": [
+        "/etc/at.allow",
+        "/etc/ssh/sshd_config"
+      ]
     },
     {
       "num": "109",
@@ -1199,7 +1473,11 @@
       "scope": "grep -E ^Protocol /etc/ssh/sshd_config",
       "criticality": "MEDIUM",
       "check_script": "Debian10",
-      "match_pattern": "RULE109=(.*)"
+      "match_pattern": "RULE109=(.*)",
+      "remediation_risk": "service_restart",
+      "backup_paths": [
+        "/etc/ssh/sshd_config"
+      ]
     },
     {
       "num": "110",
@@ -1210,7 +1488,11 @@
       "scope": "sshd -T -C user=root -C host=\"$(hostname)\" -C addr=\"$(grep $(hostname) /etc/hosts | awk '{print $1}')\" | grep loglevel",
       "criticality": "MEDIUM",
       "check_script": "Debian10",
-      "match_pattern": "RULE110=(.*)"
+      "match_pattern": "RULE110=(.*)",
+      "remediation_risk": "service_restart",
+      "backup_paths": [
+        "/etc/hosts"
+      ]
     },
     {
       "num": "111",
@@ -1221,7 +1503,11 @@
       "scope": "sshd -T -C user=root -C host=\"$(hostname)\" -C addr=\"$(grep $(hostname) /etc/hosts | awk '{print $1}')\" | grep -i x11forwarding",
       "criticality": "MEDIUM",
       "check_script": "Debian10",
-      "match_pattern": "RULE111=(.*)"
+      "match_pattern": "RULE111=(.*)",
+      "remediation_risk": "service_restart",
+      "backup_paths": [
+        "/etc/hosts"
+      ]
     },
     {
       "num": "112",
@@ -1232,7 +1518,11 @@
       "scope": "sshd -T -C user=root -C host=\"$(hostname)\" -C addr=\"$(grep $(hostname) /etc/hosts | awk '{print $1}')\" | grep maxauthtries",
       "criticality": "MEDIUM",
       "check_script": "Debian10",
-      "match_pattern": "RULE112=(.*)"
+      "match_pattern": "RULE112=(.*)",
+      "remediation_risk": "service_restart",
+      "backup_paths": [
+        "/etc/hosts"
+      ]
     },
     {
       "num": "113",
@@ -1243,7 +1533,11 @@
       "scope": "sshd -T -C user=root -C host=\"$(hostname)\" -C addr=\"$(grep $(hostname) /etc/hosts | awk '{print $1}')\" | grep ignorerhosts",
       "criticality": "HIGH",
       "check_script": "Debian10",
-      "match_pattern": "RULE113=(.*)"
+      "match_pattern": "RULE113=(.*)",
+      "remediation_risk": "service_restart",
+      "backup_paths": [
+        "/etc/hosts"
+      ]
     },
     {
       "num": "114",
@@ -1254,7 +1548,11 @@
       "scope": "sshd -T -C user=root -C host=\"$(hostname)\" -C addr=\"$(grep $(hostname) /etc/hosts | awk '{print $1}')\" | grep hostbasedauthentication",
       "criticality": "MEDIUM",
       "check_script": "Debian10",
-      "match_pattern": "RULE114=(.*)"
+      "match_pattern": "RULE114=(.*)",
+      "remediation_risk": "service_restart",
+      "backup_paths": [
+        "/etc/hosts"
+      ]
     },
     {
       "num": "115",
@@ -1265,7 +1563,11 @@
       "scope": "sshd -T -C user=root -C host=\"$(hostname)\" -C addr=\"$(grep $(hostname) /etc/hosts | awk '{print $1}')\" | grep permitrootlogin",
       "criticality": "HIGH",
       "check_script": "Debian10",
-      "match_pattern": "RULE115=(.*)"
+      "match_pattern": "RULE115=(.*)",
+      "remediation_risk": "service_restart",
+      "backup_paths": [
+        "/etc/hosts"
+      ]
     },
     {
       "num": "116",
@@ -1276,7 +1578,11 @@
       "scope": "sshd -T -C user=root -C host=\"$(hostname)\" -C addr=\"$(grep $(hostname) /etc/hosts | awk '{print $1}')\" | grep permitemptypasswords",
       "criticality": "MEDIUM",
       "check_script": "Debian10",
-      "match_pattern": "RULE116=(.*)"
+      "match_pattern": "RULE116=(.*)",
+      "remediation_risk": "service_restart",
+      "backup_paths": [
+        "/etc/hosts"
+      ]
     },
     {
       "num": "117",
@@ -1287,7 +1593,11 @@
       "scope": "sshd -T -C user=root -C host=\"$(hostname)\" -C addr=\"$(grep $(hostname) /etc/hosts | awk '{print $1}')\" | grep permituserenvironment",
       "criticality": "MEDIUM",
       "check_script": "Debian10",
-      "match_pattern": "RULE117=(.*)"
+      "match_pattern": "RULE117=(.*)",
+      "remediation_risk": "service_restart",
+      "backup_paths": [
+        "/etc/hosts"
+      ]
     },
     {
       "num": "118",
@@ -1298,7 +1608,11 @@
       "scope": "sshd -T -C user=root -C host=\"$(hostname)\" -C addr=\"$(grep $(hostname) /etc/hosts | awk '{print $1}')\" | grep -i \"MACs\"",
       "criticality": "MEDIUM",
       "check_script": "Debian10",
-      "match_pattern": "RULE118=(.*)"
+      "match_pattern": "RULE118=(.*)",
+      "remediation_risk": "service_restart",
+      "backup_paths": [
+        "/etc/hosts"
+      ]
     },
     {
       "num": "119",
@@ -1309,7 +1623,11 @@
       "scope": "sshd -T -C user=root -C host=\"$(hostname)\" -C addr=\"$(grep $(hostname) /etc/hosts | awk '{print $1}')\" | grep clientaliveinterval",
       "criticality": "MEDIUM",
       "check_script": "Debian10",
-      "match_pattern": "RULE119=(.*)"
+      "match_pattern": "RULE119=(.*)",
+      "remediation_risk": "service_restart",
+      "backup_paths": [
+        "/etc/hosts"
+      ]
     },
     {
       "num": "120",
@@ -1320,7 +1638,11 @@
       "scope": "sshd -T -C user=root -C host=\"$(hostname)\" -C addr=\"$(grep $(hostname) /etc/hosts | awk '{print $1}')\" | grep clientalivecountmax",
       "criticality": "MEDIUM",
       "check_script": "Debian10",
-      "match_pattern": "RULE1191=(.*)"
+      "match_pattern": "RULE1191=(.*)",
+      "remediation_risk": "service_restart",
+      "backup_paths": [
+        "/etc/hosts"
+      ]
     },
     {
       "num": "121",
@@ -1331,7 +1653,11 @@
       "scope": "sshd -T -C user=root -C host=\"$(hostname)\" -C addr=\"$(grep $(hostname) /etc/hosts | awk '{print $1}')\" | grep logingracetime",
       "criticality": "MEDIUM",
       "check_script": "Debian10",
-      "match_pattern": "RULE120=(.*)"
+      "match_pattern": "RULE120=(.*)",
+      "remediation_risk": "service_restart",
+      "backup_paths": [
+        "/etc/hosts"
+      ]
     },
     {
       "num": "122",
@@ -1342,7 +1668,11 @@
       "scope": "sshd -T -C user=root -C host=\"$(hostname)\" -C addr=\"$(grep $(hostname) /etc/hosts | awk '{print $1}')\" | grep banner",
       "criticality": "LOW",
       "check_script": "Debian10",
-      "match_pattern": "RULE121=(.*)"
+      "match_pattern": "RULE121=(.*)",
+      "remediation_risk": "service_restart",
+      "backup_paths": [
+        "/etc/hosts"
+      ]
     },
     {
       "num": "123",
@@ -1353,7 +1683,11 @@
       "scope": "grep '^\\s*minlen\\s*' /etc/security/pwquality.conf",
       "criticality": "MEDIUM",
       "check_script": "Debian10",
-      "match_pattern": "RULE123=(.*)"
+      "match_pattern": "RULE123=(.*)",
+      "remediation_risk": "safe",
+      "backup_paths": [
+        "/etc/security/pwquality.conf"
+      ]
     },
     {
       "num": "124",
@@ -1364,7 +1698,11 @@
       "scope": "grep -E '^\\s*password\\s+required\\s+pam_pwhistory\\.so\\s+([^#]+\\s+)?remember=([5-9]|[19][0-9]+)\\b' /etc/pam.d/common-password",
       "criticality": "MEDIUM",
       "check_script": "Debian10",
-      "match_pattern": "RULE124=(.*)"
+      "match_pattern": "RULE124=(.*)",
+      "remediation_risk": "safe",
+      "backup_paths": [
+        "/etc/pam.d/common-password"
+      ]
     },
     {
       "num": "125",
@@ -1375,7 +1713,11 @@
       "scope": "grep -E sha512 /etc/pam.d/common-password | egrep -v '^#|^$'",
       "criticality": "MEDIUM",
       "check_script": "Debian10",
-      "match_pattern": "RULE125=(.*)"
+      "match_pattern": "RULE125=(.*)",
+      "remediation_risk": "safe",
+      "backup_paths": [
+        "/etc/pam.d/common-password"
+      ]
     },
     {
       "num": "126",
@@ -1386,7 +1728,12 @@
       "scope": "grep ^\\s*PASS_MAX_DAYS /etc/login.defs && grep -E '^[^:]+:[^!*]' /etc/shadow | cut -d: -f1,5",
       "criticality": "MEDIUM",
       "check_script": "Debian10",
-      "match_pattern": "RULE127=(.*)"
+      "match_pattern": "RULE127=(.*)",
+      "remediation_risk": "safe",
+      "backup_paths": [
+        "/etc/login.defs",
+        "/etc/shadow"
+      ]
     },
     {
       "num": "127",
@@ -1397,7 +1744,11 @@
       "scope": "grep ^\\s*PASS_WARN_AGE /etc/login.defs",
       "criticality": "MEDIUM",
       "check_script": "Debian10",
-      "match_pattern": "RULE128=(.*)"
+      "match_pattern": "RULE128=(.*)",
+      "remediation_risk": "safe",
+      "backup_paths": [
+        "/etc/login.defs"
+      ]
     },
     {
       "num": "128",
@@ -1408,7 +1759,12 @@
       "scope": "grep ^\\s*PASS_MIN_DAYS /etc/login.defs && grep -E '^[^:]+:[^!*]' /etc/shadow | cut -d: -f1,5",
       "criticality": "MEDIUM",
       "check_script": "Debian10",
-      "match_pattern": "RULE126=(.*)"
+      "match_pattern": "RULE126=(.*)",
+      "remediation_risk": "safe",
+      "backup_paths": [
+        "/etc/login.defs",
+        "/etc/shadow"
+      ]
     },
     {
       "num": "129",
@@ -1419,7 +1775,11 @@
       "scope": "useradd -D | grep INACTIVE && grep -E ^[^:]+:[^\\!*] /etc/shadow | cut -d: -f1,7",
       "criticality": "MEDIUM",
       "check_script": "Debian10",
-      "match_pattern": "RULE129=(.*)"
+      "match_pattern": "RULE129=(.*)",
+      "remediation_risk": "safe",
+      "backup_paths": [
+        "/etc/shadow"
+      ]
     },
     {
       "num": "130",
@@ -1430,7 +1790,11 @@
       "scope": "useradd -D | grep INACTIVE && grep -E ^[^:]+:[^\\!*] /etc/shadow | cut -d: -f1,7",
       "criticality": "MEDIUM",
       "check_script": "Debian10",
-      "match_pattern": "RULE1291=(.*)"
+      "match_pattern": "RULE130=(.*)",
+      "remediation_risk": "safe",
+      "backup_paths": [
+        "/etc/shadow"
+      ]
     },
     {
       "num": "131",
@@ -1441,7 +1805,11 @@
       "scope": "awk -F\":\" '{if ($3 == 0 || $3 >= 1000) {print} }' /etc/passwd | cut -d: -f1\ndate +%s\nchage -l $str | grep \"Password expires\"| paste -d \" \" - - | sed 's/Password expires//g'| sed s/' '//g| cut -f 2 -d:\ndate -d \"$PWDDATE\" +\"%s\"\necho $(($date2-date1))\necho $(($DIF/86400))",
       "criticality": "MEDIUM",
       "check_script": "Debian10",
-      "match_pattern": "RULE1000=(.*)"
+      "match_pattern": "RULE131=(.*)",
+      "remediation_risk": "safe",
+      "backup_paths": [
+        "/etc/passwd"
+      ]
     },
     {
       "num": "132",
@@ -1452,7 +1820,11 @@
       "scope": "grep \"^root:\" /etc/passwd | cut -f4 -d:",
       "criticality": "HIGH",
       "check_script": "Debian10",
-      "match_pattern": "RULE131=(.*)"
+      "match_pattern": "RULE131=(.*)",
+      "remediation_risk": "safe",
+      "backup_paths": [
+        "/etc/passwd"
+      ]
     },
     {
       "num": "133",
@@ -1463,7 +1835,13 @@
       "scope": "grep umask /etc/profile /etc/profile.d/* /etc/bash.bashrc",
       "criticality": "MEDIUM",
       "check_script": "Debian10",
-      "match_pattern": "RULE132=(.*)"
+      "match_pattern": "RULE133=(.*)",
+      "remediation_risk": "safe",
+      "backup_paths": [
+        "/etc/profile",
+        "/etc/profile.d",
+        "/etc/bash.bashrc"
+      ]
     },
     {
       "num": "134",
@@ -1474,7 +1852,13 @@
       "scope": "grep TMOUT /etc/profile /etc/profile.d/* /etc/bash.bashrc",
       "criticality": "MEDIUM",
       "check_script": "Debian10",
-      "match_pattern": "RULE133=(.*)"
+      "match_pattern": "RULE134=(.*)",
+      "remediation_risk": "safe",
+      "backup_paths": [
+        "/etc/profile",
+        "/etc/profile.d",
+        "/etc/bash.bashrc"
+      ]
     },
     {
       "num": "135",
@@ -1485,7 +1869,11 @@
       "scope": "stat /etc/passwd 2>&1 | grep -E 'Access: \\('",
       "criticality": "HIGH",
       "check_script": "Debian10",
-      "match_pattern": "RULE134=(.*)"
+      "match_pattern": "RULE134=(.*)",
+      "remediation_risk": "safe",
+      "backup_paths": [
+        "/etc/passwd"
+      ]
     },
     {
       "num": "136",
@@ -1496,7 +1884,11 @@
       "scope": "stat /etc/passwd 2>&1 | grep -E 'Access: \\('",
       "criticality": "MEDIUM",
       "check_script": "Debian10",
-      "match_pattern": "RULE1341=(.*)"
+      "match_pattern": "RULE1341=(.*)",
+      "remediation_risk": "safe",
+      "backup_paths": [
+        "/etc/passwd"
+      ]
     },
     {
       "num": "137",
@@ -1507,7 +1899,11 @@
       "scope": "stat /etc/shadow | grep 'Access'",
       "criticality": "HIGH",
       "check_script": "Debian10",
-      "match_pattern": "RULE138=(.*)"
+      "match_pattern": "RULE138=(.*)",
+      "remediation_risk": "safe",
+      "backup_paths": [
+        "/etc/shadow"
+      ]
     },
     {
       "num": "138",
@@ -1518,7 +1914,11 @@
       "scope": "stat /etc/shadow | grep 'Access'",
       "criticality": "MEDIUM",
       "check_script": "Debian10",
-      "match_pattern": "RULE1381=(.*)"
+      "match_pattern": "RULE1381=(.*)",
+      "remediation_risk": "safe",
+      "backup_paths": [
+        "/etc/shadow"
+      ]
     },
     {
       "num": "139",
@@ -1529,7 +1929,11 @@
       "scope": "stat /etc/group | grep 'Access'",
       "criticality": "MEDIUM",
       "check_script": "Debian10",
-      "match_pattern": "RULE136=(.*)"
+      "match_pattern": "RULE136=(.*)",
+      "remediation_risk": "safe",
+      "backup_paths": [
+        "/etc/group"
+      ]
     },
     {
       "num": "140",
@@ -1540,7 +1944,11 @@
       "scope": "stat /etc/group 2>&1 | grep -E 'Access: \\(' | grep -o root | tr \"\\n\" \" \"",
       "criticality": "MEDIUM",
       "check_script": "Debian10",
-      "match_pattern": "RULE1361=(.*)"
+      "match_pattern": "RULE1361=(.*)",
+      "remediation_risk": "safe",
+      "backup_paths": [
+        "/etc/group"
+      ]
     },
     {
       "num": "141",
@@ -1551,7 +1959,11 @@
       "scope": "stat /etc/gshadow | grep 'Access'",
       "criticality": "LOW",
       "check_script": "Debian10",
-      "match_pattern": "RULE140=(.*)"
+      "match_pattern": "RULE140=(.*)",
+      "remediation_risk": "safe",
+      "backup_paths": [
+        "/etc/gshadow"
+      ]
     },
     {
       "num": "142",
@@ -1562,7 +1974,11 @@
       "scope": "stat /etc/gshadow | grep 'Access'",
       "criticality": "MEDIUM",
       "check_script": "Debian10",
-      "match_pattern": "RULE1401=(.*)"
+      "match_pattern": "RULE1401=(.*)",
+      "remediation_risk": "safe",
+      "backup_paths": [
+        "/etc/gshadow"
+      ]
     },
     {
       "num": "143",
@@ -1573,7 +1989,11 @@
       "scope": "stat /etc/passwd- | grep 'Access'",
       "criticality": "MEDIUM",
       "check_script": "Debian10",
-      "match_pattern": "RULE135=(.*)"
+      "match_pattern": "RULE135=(.*)",
+      "remediation_risk": "safe",
+      "backup_paths": [
+        "/etc/passwd-"
+      ]
     },
     {
       "num": "144",
@@ -1584,7 +2004,11 @@
       "scope": "stat /etc/passwd- | grep 'Access'",
       "criticality": "MEDIUM",
       "check_script": "Debian10",
-      "match_pattern": "RULE1351=(.*)"
+      "match_pattern": "RULE1351=(.*)",
+      "remediation_risk": "safe",
+      "backup_paths": [
+        "/etc/passwd-"
+      ]
     },
     {
       "num": "145",
@@ -1595,7 +2019,12 @@
       "scope": "stat /etc/shadow- | grep 'Access'",
       "criticality": "MEDIUM",
       "check_script": "Debian10",
-      "match_pattern": "RULE139=(.*)"
+      "match_pattern": "RULE139=(.*)",
+      "remediation_risk": "safe",
+      "backup_paths": [
+        "/etc/shadow-",
+        "/etc/passwd-"
+      ]
     },
     {
       "num": "146",
@@ -1606,7 +2035,11 @@
       "scope": "stat /etc/shadow- | grep 'Access'",
       "criticality": "MEDIUM",
       "check_script": "Debian10",
-      "match_pattern": "RULE1391=(.*)"
+      "match_pattern": "RULE1391=(.*)",
+      "remediation_risk": "safe",
+      "backup_paths": [
+        "/etc/shadow-"
+      ]
     },
     {
       "num": "147",
@@ -1617,7 +2050,12 @@
       "scope": "stat /etc/group- | grep 'Access'",
       "criticality": "MEDIUM",
       "check_script": "Debian10",
-      "match_pattern": "RULE137=(.*)"
+      "match_pattern": "RULE137=(.*)",
+      "remediation_risk": "safe",
+      "backup_paths": [
+        "/etc/group-",
+        "/etc/shadow-"
+      ]
     },
     {
       "num": "148",
@@ -1628,7 +2066,11 @@
       "scope": "stat /etc/group- | grep 'Access'",
       "criticality": "MEDIUM",
       "check_script": "Debian10",
-      "match_pattern": "RULE1371=(.*)"
+      "match_pattern": "RULE1371=(.*)",
+      "remediation_risk": "safe",
+      "backup_paths": [
+        "/etc/group-"
+      ]
     },
     {
       "num": "149",
@@ -1639,7 +2081,11 @@
       "scope": "stat /etc/gshadow- | grep 'Access'",
       "criticality": "LOW",
       "check_script": "Debian10",
-      "match_pattern": "RULE141=(.*)"
+      "match_pattern": "RULE141=(.*)",
+      "remediation_risk": "safe",
+      "backup_paths": [
+        "/etc/gshadow-"
+      ]
     },
     {
       "num": "150",
@@ -1650,7 +2096,11 @@
       "scope": "stat /etc/gshadow- | grep 'Access'",
       "criticality": "MEDIUM",
       "check_script": "Debian10",
-      "match_pattern": "RULE1411=(.*)"
+      "match_pattern": "RULE1411=(.*)",
+      "remediation_risk": "safe",
+      "backup_paths": [
+        "/etc/gshadow-"
+      ]
     },
     {
       "num": "151",
@@ -1661,7 +2111,8 @@
       "scope": "df --local -P | awk '{if (NR!=1) print $6}' | xargs -I '{}' find '{}' -xdev -type f -perm -0002",
       "criticality": "MEDIUM",
       "check_script": "Debian10",
-      "match_pattern": "RULE142=(.*)"
+      "match_pattern": "RULE142=(.*)",
+      "remediation_risk": "safe"
     },
     {
       "num": "152",
@@ -1672,7 +2123,8 @@
       "scope": "df --local -P | awk {'if (NR!=1) print $6'} | xargs -I '{}' find '{}' -xdev -nouser",
       "criticality": "MEDIUM",
       "check_script": "Debian10",
-      "match_pattern": "RULE143=(.*)"
+      "match_pattern": "RULE143=(.*)",
+      "remediation_risk": "safe"
     },
     {
       "num": "153",
@@ -1683,7 +2135,8 @@
       "scope": "df --local -P | awk '{if (NR!=1) print $6}' | xargs -I '{}' find '{}' -xdev -nogroup",
       "criticality": "MEDIUM",
       "check_script": "Debian10",
-      "match_pattern": "RULE144=(.*)"
+      "match_pattern": "RULE144=(.*)",
+      "remediation_risk": "safe"
     },
     {
       "num": "154",
@@ -1694,7 +2147,8 @@
       "scope": "df --local -P | awk {'if (NR!=1) print $6'} | xargs -I '{}' find '{}' -xdev -type f -perm -4000",
       "criticality": "HIGH",
       "check_script": "Debian10",
-      "match_pattern": "RULE145=(.*)"
+      "match_pattern": "RULE145=(.*)",
+      "remediation_risk": "safe"
     },
     {
       "num": "155",
@@ -1705,7 +2159,8 @@
       "scope": "df --local -P | awk {'if (NR!=1) print $6'} | xargs -I '{}' find '{}' -xdev -type f -perm -2000",
       "criticality": "HIGH",
       "check_script": "Debian10",
-      "match_pattern": "RULE146=(.*)"
+      "match_pattern": "RULE146=(.*)",
+      "remediation_risk": "safe"
     },
     {
       "num": "156",
@@ -1716,7 +2171,11 @@
       "scope": "awk -F: '($3 == 0) { print $1 \" does not have a password \" }' /etc/passwd",
       "criticality": "HIGH",
       "check_script": "Debian10",
-      "match_pattern": "RULE147=(.*)"
+      "match_pattern": "RULE147=(.*)",
+      "remediation_risk": "safe",
+      "backup_paths": [
+        "/etc/passwd"
+      ]
     },
     {
       "num": "157",
@@ -1727,7 +2186,11 @@
       "scope": "awk -F: '($3 == 0) { print $1 }' /etc/passwd 2>&1",
       "criticality": "HIGH",
       "check_script": "Debian10",
-      "match_pattern": "RULE148=(.*)"
+      "match_pattern": "RULE148=(.*)",
+      "remediation_risk": "safe",
+      "backup_paths": [
+        "/etc/passwd"
+      ]
     },
     {
       "num": "158",
@@ -1738,7 +2201,8 @@
       "scope": "dpkg -s ossec 2>&1 | grep -E '(Status:|not installed)'",
       "criticality": "MEDIUM",
       "check_script": "Debian10",
-      "match_pattern": "RULE149=(.*)"
+      "match_pattern": "RULE158=(.*)",
+      "remediation_risk": "safe"
     },
     {
       "num": "159",
@@ -1749,7 +2213,11 @@
       "scope": "grep -E '\\$6\\$|\\$1\\$|\\$5\\$|\\$2a\\$' /etc/shadow | sed -e 's/\\$6\\$/SHA-512\\:\\$/g' -e 's/\\$5\\$/SHA-256\\:\\$/g' -e 's/\\$2/Blowfish\\:\\$/g' -e 's/\\$1\\$/MD5\\:\\$/g'| sed -e:a -e 's/$[^:]*://g' | tr -s '\\r\\n' ' ' | sed 's/$/\\n/'",
       "criticality": "HIGH",
       "check_script": "Debian10",
-      "match_pattern": "RULE154=(.*)"
+      "match_pattern": "RULE159=(.*)",
+      "remediation_risk": "safe",
+      "backup_paths": [
+        "/etc/shadow"
+      ]
     },
     {
       "num": "160",
@@ -1760,7 +2228,12 @@
       "scope": "systemctl status syslog | grep 'Active' && grep ^\\$FileCreateMod /etc/syslog.conf /etc/syslog.d/*.conf && grep \"^*.*[^I][^I]*@\" /etc/syslog.conf /etc/syslog.d/*.conf && grep '$ModLoad imtcp' /etc/syslog.conf /etc/syslog.d/*.conf && grep '$InputTCPServerRun' /etc/syslog.conf /etc/syslog.d/*.conf",
       "criticality": "MEDIUM",
       "check_script": "Debian10",
-      "match_pattern": "RULE151=(.*)"
+      "match_pattern": "RULE160=(.*)",
+      "remediation_risk": "service_restart",
+      "backup_paths": [
+        "/etc/syslog.conf",
+        "/etc/syslog.d"
+      ]
     },
     {
       "num": "161",
@@ -1771,7 +2244,12 @@
       "scope": "systemctl status syslog-ng | grep 'Active' && grep ^\\$FileCreateMod /etc/syslog-ng.conf /etc/syslog-ng.d/*.conf && grep \"^*.*[^I][^I]*@\" /etc/syslog-ng.conf /etc/syslog-ng.d/*.conf && grep '$ModLoad imtcp' /etc/syslog-ng.conf /etc/syslog-ng.d/*.conf && grep '$InputTCPServerRun' /etc/syslog-ng.conf /etc/syslog-ng.d/*.conf",
       "criticality": "MEDIUM",
       "check_script": "Debian10",
-      "match_pattern": "RULE152=(.*)"
+      "match_pattern": "RULE161=(.*)",
+      "remediation_risk": "service_restart",
+      "backup_paths": [
+        "/etc/syslog-ng.conf",
+        "/etc/syslog-ng.d"
+      ]
     },
     {
       "num": "162",
@@ -1782,7 +2260,8 @@
       "scope": "dpkg -s ntpdate 2>&1 | grep -E '(Status:|not installed)' 2>&1",
       "criticality": "MEDIUM",
       "check_script": "Debian10",
-      "match_pattern": "RULE153=(.*)"
+      "match_pattern": "RULE162=(.*)",
+      "remediation_risk": "safe"
     },
     {
       "num": "163",
@@ -1793,7 +2272,11 @@
       "scope": "grep '^\\+:' /etc/passwd",
       "criticality": "LOW",
       "check_script": "Debian10",
-      "match_pattern": "RULE155=(.*)"
+      "match_pattern": "RULE163=(.*)",
+      "remediation_risk": "safe",
+      "backup_paths": [
+        "/etc/passwd"
+      ]
     },
     {
       "num": "164",
@@ -1804,7 +2287,11 @@
       "scope": "grep '^\\+:' /etc/shadow",
       "criticality": "LOW",
       "check_script": "Debian10",
-      "match_pattern": "RULE156=(.*)"
+      "match_pattern": "RULE164=(.*)",
+      "remediation_risk": "safe",
+      "backup_paths": [
+        "/etc/shadow"
+      ]
     },
     {
       "num": "165",
@@ -1815,7 +2302,11 @@
       "scope": "grep '^\\+:' /etc/group",
       "criticality": "LOW",
       "check_script": "Debian10",
-      "match_pattern": "RULE157=(.*)"
+      "match_pattern": "RULE165=(.*)",
+      "remediation_risk": "safe",
+      "backup_paths": [
+        "/etc/group"
+      ]
     },
     {
       "num": "166",
@@ -1826,7 +2317,8 @@
       "scope": "dpkg -s xinetd",
       "criticality": "MEDIUM",
       "check_script": "Debian10",
-      "match_pattern": "RULE158=(.*)"
+      "match_pattern": "RULE166=(.*)",
+      "remediation_risk": "service_restart"
     },
     {
       "num": "167",
@@ -1837,7 +2329,8 @@
       "scope": "systemctl is-enabled rpcbind",
       "criticality": "MEDIUM",
       "check_script": "Debian10",
-      "match_pattern": "RULE159=(.*)"
+      "match_pattern": "RULE167=(.*)",
+      "remediation_risk": "safe"
     },
     {
       "num": "168",
@@ -1848,7 +2341,11 @@
       "scope": "grep -E '^\\s*ucredit\\s*' /etc/security/pwquality.conf",
       "criticality": "MEDIUM",
       "check_script": "Debian10",
-      "match_pattern": "RULE168=(.*)"
+      "match_pattern": "RULE168=(.*)",
+      "remediation_risk": "safe",
+      "backup_paths": [
+        "/etc/security/pwquality.conf"
+      ]
     },
     {
       "num": "169",
@@ -1859,7 +2356,11 @@
       "scope": "grep -E '^\\s*lcredit\\s*' /etc/security/pwquality.conf",
       "criticality": "MEDIUM",
       "check_script": "Debian10",
-      "match_pattern": "RULE169=(.*)"
+      "match_pattern": "RULE169=(.*)",
+      "remediation_risk": "safe",
+      "backup_paths": [
+        "/etc/security/pwquality.conf"
+      ]
     },
     {
       "num": "170",
@@ -1870,7 +2371,11 @@
       "scope": "grep -E '^\\s*ocredit\\s*' /etc/security/pwquality.conf",
       "criticality": "MEDIUM",
       "check_script": "Debian10",
-      "match_pattern": "RULE170=(.*)"
+      "match_pattern": "RULE170=(.*)",
+      "remediation_risk": "safe",
+      "backup_paths": [
+        "/etc/security/pwquality.conf"
+      ]
     },
     {
       "num": "171",
@@ -1881,7 +2386,11 @@
       "scope": "grep -E '^\\s*dcredit\\s*' /etc/security/pwquality.conf",
       "criticality": "MEDIUM",
       "check_script": "Debian10",
-      "match_pattern": "RULE171=(.*)"
+      "match_pattern": "RULE171=(.*)",
+      "remediation_risk": "safe",
+      "backup_paths": [
+        "/etc/security/pwquality.conf"
+      ]
     },
     {
       "num": "172",
@@ -1892,7 +2401,12 @@
       "scope": "grep -E '^\\s*auth\\s+\\S+\\s+pam_(tally2|unix)\\.so' /etc/pam.d/system-auth /etc/pam.d/password-auth | grep -E \"deny|unlock_time\" && grep -E '^\\s*auth\\s+\\S+\\s+pam_(faillock|unix)\\.so' /etc/pam.d/system-auth /etc/pam.d/password-auth | grep -E \"deny|unlock_time\"",
       "criticality": "MEDIUM",
       "check_script": "Debian10",
-      "match_pattern": "RULE172=(.*)"
+      "match_pattern": "RULE172=(.*)",
+      "remediation_risk": "safe",
+      "backup_paths": [
+        "/etc/pam.d/system-auth",
+        "/etc/pam.d/password-auth"
+      ]
     },
     {
       "num": "173",
@@ -1903,7 +2417,11 @@
       "scope": "grep '^\\s*minclass\\s*' /etc/security/pwquality.conf",
       "criticality": "MEDIUM",
       "check_script": "Debian10",
-      "match_pattern": "RULE1221=(.*)"
+      "match_pattern": "RULE173=(.*)",
+      "remediation_risk": "safe",
+      "backup_paths": [
+        "/etc/security/pwquality.conf"
+      ]
     },
     {
       "num": "174",
@@ -1914,7 +2432,12 @@
       "scope": "grep '$ModLoad imtcp' /etc/rsyslog.conf /etc/rsyslog.d/*.conf 2>&1",
       "criticality": "MEDIUM",
       "check_script": "Debian10",
-      "match_pattern": "RULE991=(.*)"
+      "match_pattern": "RULE174=(.*)",
+      "remediation_risk": "service_restart",
+      "backup_paths": [
+        "/etc/rsyslog.conf",
+        "/etc/rsyslog.d"
+      ]
     },
     {
       "num": "175",
@@ -1925,7 +2448,11 @@
       "scope": "grep \"^restrict\" /etc/ntp.conf",
       "criticality": "MEDIUM",
       "check_script": "Debian10",
-      "match_pattern": "RULE531=(.*)"
+      "match_pattern": "RULE175=(.*)",
+      "remediation_risk": "service_restart",
+      "backup_paths": [
+        "/etc/ntp.conf"
+      ]
     },
     {
       "num": "176",
@@ -1936,7 +2463,12 @@
       "scope": "grep -E -i \"(\\\\\\v|\\\\\\r|\\\\\\m|\\\\\\s|$(grep '^ID=' /etc/os-release | cut -d= f2 | sed -e 's/\"//g'))\" /etc/issue 2>&1",
       "criticality": "LOW",
       "check_script": "Debian10",
-      "match_pattern": "RULE441=(.*)"
+      "match_pattern": "RULE176=(.*)",
+      "remediation_risk": "safe",
+      "backup_paths": [
+        "/etc/os-release",
+        "/etc/issue"
+      ]
     },
     {
       "num": "177",
@@ -1947,7 +2479,12 @@
       "scope": "grep -E -i \"(\\\\\\v|\\\\\\r|\\\\\\m|\\\\\\s|$(grep '^ID=' /etc/os-release | cut -d= f2 | sed -e 's/\"//g'))\" /etc/issue 2>&2",
       "criticality": "LOW",
       "check_script": "Debian10",
-      "match_pattern": "RULE442=(.*)"
+      "match_pattern": "RULE177=(.*)",
+      "remediation_risk": "safe",
+      "backup_paths": [
+        "/etc/os-release",
+        "/etc/issue"
+      ]
     },
     {
       "num": "178",
@@ -1958,7 +2495,12 @@
       "scope": "grep -E -i \"(\\\\\\v|\\\\\\r|\\\\\\m|\\\\\\s|$(grep '^ID=' /etc/os-release | cut -d= f2 | sed -e 's/\"//g'))\" /etc/issue 2>&3",
       "criticality": "LOW",
       "check_script": "Debian10",
-      "match_pattern": "RULE443=(.*)"
+      "match_pattern": "RULE178=(.*)",
+      "remediation_risk": "safe",
+      "backup_paths": [
+        "/etc/os-release",
+        "/etc/issue"
+      ]
     },
     {
       "num": "179",
@@ -1969,7 +2511,12 @@
       "scope": "grep -E -i \"(\\\\\\v|\\\\\\r|\\\\\\m|\\\\\\s|$(grep '^ID=' /etc/os-release | cut -d= f2 | sed -e 's/\"//g'))\" /etc/issue 2>&4",
       "criticality": "LOW",
       "check_script": "Debian10",
-      "match_pattern": "RULE444=(.*)"
+      "match_pattern": "RULE179=(.*)",
+      "remediation_risk": "safe",
+      "backup_paths": [
+        "/etc/os-release",
+        "/etc/issue"
+      ]
     },
     {
       "num": "180",
@@ -1980,7 +2527,12 @@
       "scope": "grep -Eis \"(\\\\\\v|\\\\\\r|\\\\\\m|\\\\\\s|$(grep '^ID=' /etc/os-release | cut -d= -f2 | sed -e 's/\"//g'))\" /etc/motd 2>&1",
       "criticality": "LOW",
       "check_script": "Debian10",
-      "match_pattern": "RULE431=(.*)"
+      "match_pattern": "RULE180=(.*)",
+      "remediation_risk": "safe",
+      "backup_paths": [
+        "/etc/os-release",
+        "/etc/motd"
+      ]
     },
     {
       "num": "181",
@@ -1991,7 +2543,12 @@
       "scope": "grep -Eis \"(\\\\\\v|\\\\\\r|\\\\\\m|\\\\\\s|$(grep '^ID=' /etc/os-release | cut -d= -f2 | sed -e 's/\"//g'))\" /etc/motd 2>&2",
       "criticality": "LOW",
       "check_script": "Debian10",
-      "match_pattern": "RULE432=(.*)"
+      "match_pattern": "RULE181=(.*)",
+      "remediation_risk": "safe",
+      "backup_paths": [
+        "/etc/os-release",
+        "/etc/motd"
+      ]
     },
     {
       "num": "182",
@@ -2002,7 +2559,12 @@
       "scope": "grep -Eis \"(\\\\\\v|\\\\\\r|\\\\\\m|\\\\\\s|$(grep '^ID=' /etc/os-release | cut -d= -f2 | sed -e 's/\"//g'))\" /etc/motd 2>&3",
       "criticality": "LOW",
       "check_script": "Debian10",
-      "match_pattern": "RULE433=(.*)"
+      "match_pattern": "RULE182=(.*)",
+      "remediation_risk": "safe",
+      "backup_paths": [
+        "/etc/os-release",
+        "/etc/motd"
+      ]
     },
     {
       "num": "183",
@@ -2013,7 +2575,12 @@
       "scope": "grep -Eis \"(\\\\\\v|\\\\\\r|\\\\\\m|\\\\\\s|$(grep '^ID=' /etc/os-release | cut -d= -f2 | sed -e 's/\"//g'))\" /etc/motd 2>&4",
       "criticality": "LOW",
       "check_script": "Debian10",
-      "match_pattern": "RULE434=(.*)"
+      "match_pattern": "RULE183=(.*)",
+      "remediation_risk": "safe",
+      "backup_paths": [
+        "/etc/os-release",
+        "/etc/motd"
+      ]
     },
     {
       "num": "184",
@@ -2024,7 +2591,12 @@
       "scope": "grep -E -i \"(\\\\\\v|\\\\\\r|\\\\\\m|\\\\\\s|$(grep '^ID=' /etc/os-release | cut -d= f2 | sed -e 's/\"//g'))\" /etc/issue.net 2>&1",
       "criticality": "LOW",
       "check_script": "Debian10",
-      "match_pattern": "RULE451=(.*)"
+      "match_pattern": "RULE184=(.*)",
+      "remediation_risk": "service_restart",
+      "backup_paths": [
+        "/etc/os-release",
+        "/etc/issue.net"
+      ]
     },
     {
       "num": "185",
@@ -2035,7 +2607,12 @@
       "scope": "grep -E -i \"(\\\\\\v|\\\\\\r|\\\\\\m|\\\\\\s|$(grep '^ID=' /etc/os-release | cut -d= f2 | sed -e 's/\"//g'))\" /etc/issue.net 2>&2",
       "criticality": "LOW",
       "check_script": "Debian10",
-      "match_pattern": "RULE452=(.*)"
+      "match_pattern": "RULE185=(.*)",
+      "remediation_risk": "service_restart",
+      "backup_paths": [
+        "/etc/os-release",
+        "/etc/issue.net"
+      ]
     },
     {
       "num": "186",
@@ -2046,7 +2623,12 @@
       "scope": "grep -E -i \"(\\\\\\v|\\\\\\r|\\\\\\m|\\\\\\s|$(grep '^ID=' /etc/os-release | cut -d= f2 | sed -e 's/\"//g'))\" /etc/issue.net 2>&3",
       "criticality": "LOW",
       "check_script": "Debian10",
-      "match_pattern": "RULE453=(.*)"
+      "match_pattern": "RULE186=(.*)",
+      "remediation_risk": "service_restart",
+      "backup_paths": [
+        "/etc/os-release",
+        "/etc/issue.net"
+      ]
     },
     {
       "num": "187",
@@ -2057,7 +2639,12 @@
       "scope": "grep -E -i \"(\\\\\\v|\\\\\\r|\\\\\\m|\\\\\\s|$(grep '^ID=' /etc/os-release | cut -d= f2 | sed -e 's/\"//g'))\" /etc/issue.net 2>&4",
       "criticality": "LOW",
       "check_script": "Debian10",
-      "match_pattern": "RULE454=(.*)"
+      "match_pattern": "RULE187=(.*)",
+      "remediation_risk": "service_restart",
+      "backup_paths": [
+        "/etc/os-release",
+        "/etc/issue.net"
+      ]
     },
     {
       "num": "188",
@@ -2068,7 +2655,8 @@
       "scope": "Parameters /lib/modules/5.15.0-60-generic/kernel/drivers/usb/storage/usb-storage.ko",
       "criticality": "MEDIUM",
       "check_script": "Debian10",
-      "match_pattern": "RULE216=(.*)"
+      "match_pattern": "RULE216=(.*)",
+      "remediation_risk": "service_restart"
     },
     {
       "num": "189",
@@ -2079,7 +2667,8 @@
       "scope": "auditd parameters",
       "criticality": "HIGH",
       "check_script": "Debian10",
-      "match_pattern": "RULE187=(.*)"
+      "match_pattern": "RULE189=(.*)",
+      "remediation_risk": "service_restart"
     },
     {
       "num": "190",
@@ -2090,7 +2679,11 @@
       "scope": "Parameters in /etc/default/grub, GRUB_CMDLINE_LINUX=\"audit=1\"",
       "criticality": "MEDIUM",
       "check_script": "Debian10",
-      "match_pattern": "RULE188=(.*)"
+      "match_pattern": "RULE190=(.*)",
+      "remediation_risk": "reboot_required",
+      "backup_paths": [
+        "/etc/default/grub"
+      ]
     },
     {
       "num": "191",
@@ -2101,7 +2694,11 @@
       "scope": "Parameters /etc/default/grub, GRUB_CMDLINE_LINUX=\"audit_backlog_limit=8192\"",
       "criticality": "LOW",
       "check_script": "Debian10",
-      "match_pattern": "RULE189=(.*)"
+      "match_pattern": "RULE191=(.*)",
+      "remediation_risk": "reboot_required",
+      "backup_paths": [
+        "/etc/default/grub"
+      ]
     },
     {
       "num": "192",
@@ -2112,7 +2709,11 @@
       "scope": "/etc/audit/rules.d/*.rules parameters for date/time",
       "criticality": "MEDIUM",
       "check_script": "Debian10",
-      "match_pattern": "RULE190=(.*)"
+      "match_pattern": "RULE192=(.*)",
+      "remediation_risk": "service_restart",
+      "backup_paths": [
+        "/etc/audit/rules.d"
+      ]
     },
     {
       "num": "193",
@@ -2123,7 +2724,11 @@
       "scope": "Parameters in /etc/audit/rules.d/*.rules for /etc/{group,passwd,shadow,gshadow,oppaswd}",
       "criticality": "MEDIUM",
       "check_script": "Debian10",
-      "match_pattern": "RULE191=(.*)"
+      "match_pattern": "RULE193=(.*)",
+      "remediation_risk": "safe",
+      "backup_paths": [
+        "/etc/audit/rules.d"
+      ]
     },
     {
       "num": "194",
@@ -2134,7 +2739,12 @@
       "scope": "Parameters in /etc/audit/rules.d/*.rules for /var/run/{lastlog,faillock}",
       "criticality": "HIGH",
       "check_script": "Debian10",
-      "match_pattern": "RULE192=(.*)"
+      "match_pattern": "RULE194=(.*)",
+      "remediation_risk": "safe",
+      "backup_paths": [
+        "/etc/audit/rules.d",
+        "/var/run"
+      ]
     },
     {
       "num": "195",
@@ -2145,7 +2755,12 @@
       "scope": "/etc/audit/rules.d/*.rules settings for /var/run/{utmp,wtmp,btmp}",
       "criticality": "MEDIUM",
       "check_script": "Debian10",
-      "match_pattern": "RULE193=(.*)"
+      "match_pattern": "RULE195=(.*)",
+      "remediation_risk": "safe",
+      "backup_paths": [
+        "/etc/audit/rules.d",
+        "/var/run"
+      ]
     },
     {
       "num": "196",
@@ -2156,7 +2771,11 @@
       "scope": "/etc/audit/rules.d/*.rules parameters for setuid and/or setgid",
       "criticality": "LOW",
       "check_script": "Debian10",
-      "match_pattern": "RULE194=(.*)"
+      "match_pattern": "RULE196=(.*)",
+      "remediation_risk": "service_restart",
+      "backup_paths": [
+        "/etc/audit/rules.d"
+      ]
     },
     {
       "num": "197",
@@ -2167,7 +2786,11 @@
       "scope": "Parameters in /etc/audit/rules.d/*.rules for unlink,unlinkat,rename,renameat",
       "criticality": "MEDIUM",
       "check_script": "Debian10",
-      "match_pattern": "RULE195=(.*)"
+      "match_pattern": "RULE197=(.*)",
+      "remediation_risk": "safe",
+      "backup_paths": [
+        "/etc/audit/rules.d"
+      ]
     },
     {
       "num": "198",
@@ -2178,7 +2801,11 @@
       "scope": "/etc/audit/rules.d/*.rules parameters for sudoers",
       "criticality": "LOW",
       "check_script": "Debian10",
-      "match_pattern": "RULE196=(.*)"
+      "match_pattern": "RULE198=(.*)",
+      "remediation_risk": "service_restart",
+      "backup_paths": [
+        "/etc/audit/rules.d"
+      ]
     },
     {
       "num": "199",
@@ -2189,7 +2816,8 @@
       "scope": "rsyslog package parameters",
       "criticality": "HIGH",
       "check_script": "Debian10",
-      "match_pattern": "RULE198=(.*)"
+      "match_pattern": "RULE199=(.*)",
+      "remediation_risk": "service_restart"
     },
     {
       "num": "200",
@@ -2200,7 +2828,11 @@
       "scope": "/etc/ssh parameters",
       "criticality": "MEDIUM",
       "check_script": "Debian10",
-      "match_pattern": "RULE200=(.*)"
+      "match_pattern": "RULE200=(.*)",
+      "remediation_risk": "safe",
+      "backup_paths": [
+        "/etc/ssh"
+      ]
     },
     {
       "num": "201",
@@ -2211,7 +2843,11 @@
       "scope": "/etc/ssh parameters",
       "criticality": "MEDIUM",
       "check_script": "Debian10",
-      "match_pattern": "RULE201=(.*)"
+      "match_pattern": "RULE201=(.*)",
+      "remediation_risk": "safe",
+      "backup_paths": [
+        "/etc/ssh"
+      ]
     },
     {
       "num": "202",
@@ -2222,7 +2858,12 @@
       "scope": "Settings in /etc/passwd and /etc/login.defs",
       "criticality": "MEDIUM",
       "check_script": "Debian10",
-      "match_pattern": "RULE203=(.*)"
+      "match_pattern": "RULE202=(.*)",
+      "remediation_risk": "safe",
+      "backup_paths": [
+        "/etc/passwd",
+        "/etc/login.defs"
+      ]
     },
     {
       "num": "203",
@@ -2233,7 +2874,11 @@
       "scope": "/etc/pam.d/su parameters",
       "criticality": "MEDIUM",
       "check_script": "Debian10",
-      "match_pattern": "RULE204=(.*)"
+      "match_pattern": "RULE203=(.*)",
+      "remediation_risk": "safe",
+      "backup_paths": [
+        "/etc/pam.d/su"
+      ]
     },
     {
       "num": "204",
@@ -2244,7 +2889,8 @@
       "scope": "root environment parameters",
       "criticality": "MEDIUM",
       "check_script": "Debian10",
-      "match_pattern": "RULE205=(.*)"
+      "match_pattern": "RULE204=(.*)",
+      "remediation_risk": "safe"
     },
     {
       "num": "205",
@@ -2255,7 +2901,11 @@
       "scope": "/etc/passwd parameters",
       "criticality": "MEDIUM",
       "check_script": "Debian10",
-      "match_pattern": "RULE208=(.*)"
+      "match_pattern": "RULE205=(.*)",
+      "remediation_risk": "safe",
+      "backup_paths": [
+        "/etc/passwd"
+      ]
     },
     {
       "num": "206",
@@ -2266,7 +2916,11 @@
       "scope": "/etc/passwd parameters",
       "criticality": "HIGH",
       "check_script": "Debian10",
-      "match_pattern": "RULE209=(.*)"
+      "match_pattern": "RULE206=(.*)",
+      "remediation_risk": "safe",
+      "backup_paths": [
+        "/etc/passwd"
+      ]
     },
     {
       "num": "207",
@@ -2277,7 +2931,11 @@
       "scope": "/etc/passwd parameters",
       "criticality": "HIGH",
       "check_script": "Debian10",
-      "match_pattern": "RULE210=(.*)"
+      "match_pattern": "RULE207=(.*)",
+      "remediation_risk": "safe",
+      "backup_paths": [
+        "/etc/passwd"
+      ]
     },
     {
       "num": "208",
@@ -2288,7 +2946,11 @@
       "scope": "/etc/passwd parameters",
       "criticality": "HIGH",
       "check_script": "Debian10",
-      "match_pattern": "RULE211=(.*)"
+      "match_pattern": "RULE208=(.*)",
+      "remediation_risk": "safe",
+      "backup_paths": [
+        "/etc/passwd"
+      ]
     },
     {
       "num": "209",
@@ -2299,7 +2961,11 @@
       "scope": "/etc/group parameters",
       "criticality": "HIGH",
       "check_script": "Debian10",
-      "match_pattern": "RULE212=(.*)"
+      "match_pattern": "RULE209=(.*)",
+      "remediation_risk": "safe",
+      "backup_paths": [
+        "/etc/group"
+      ]
     },
     {
       "num": "210",
@@ -2310,7 +2976,12 @@
       "scope": "/etc/shadow and /etc/group parameters",
       "criticality": "HIGH",
       "check_script": "Debian10",
-      "match_pattern": "RULE213=(.*)"
+      "match_pattern": "RULE210=(.*)",
+      "remediation_risk": "safe",
+      "backup_paths": [
+        "/etc/shadow",
+        "/etc/group"
+      ]
     },
     {
       "num": "211",
@@ -2321,7 +2992,8 @@
       "scope": "nmcli radio all parameters",
       "criticality": "LOW",
       "check_script": "Debian10",
-      "match_pattern": "RULE214=(.*)"
+      "match_pattern": "RULE211=(.*)",
+      "remediation_risk": "safe"
     },
     {
       "num": "212",
@@ -2332,7 +3004,12 @@
       "scope": "Settings in /etc/ssh/sshd_config and /etc/hosts",
       "criticality": "MEDIUM",
       "check_script": "Debian10",
-      "match_pattern": "RULE215=(.*)"
+      "match_pattern": "RULE215=(.*)",
+      "remediation_risk": "service_restart",
+      "backup_paths": [
+        "/etc/ssh/sshd_config",
+        "/etc/hosts"
+      ]
     },
     {
       "num": "213",
@@ -2343,7 +3020,11 @@
       "scope": "Kernel module settings in /etc/modprobe.d/",
       "criticality": "LOW",
       "check_script": "Debian10",
-      "match_pattern": "RULE217=(.*)"
+      "match_pattern": "RULE213=(.*)",
+      "remediation_risk": "reboot_required",
+      "backup_paths": [
+        "/etc/modprobe.d"
+      ]
     },
     {
       "num": "214",
@@ -2354,7 +3035,12 @@
       "scope": "Settings in /etc/fstab and /etc/systemd/system/tmp.mount",
       "criticality": "LOW",
       "check_script": "Debian10",
-      "match_pattern": "RULE218=(.*)"
+      "match_pattern": "RULE214=(.*)",
+      "remediation_risk": "reboot_required",
+      "backup_paths": [
+        "/etc/fstab",
+        "/etc/systemd/system/tmp.mount"
+      ]
     },
     {
       "num": "215",
@@ -2365,7 +3051,11 @@
       "scope": "Settings in /etc/fstab",
       "criticality": "LOW",
       "check_script": "Debian10",
-      "match_pattern": "RULE219=(.*)"
+      "match_pattern": "RULE215=(.*)",
+      "remediation_risk": "reboot_required",
+      "backup_paths": [
+        "/etc/fstab"
+      ]
     },
     {
       "num": "216",
@@ -2376,7 +3066,11 @@
       "scope": "Settings in /etc/fstab",
       "criticality": "LOW",
       "check_script": "Debian10",
-      "match_pattern": "RULE220=(.*)"
+      "match_pattern": "RULE216=(.*)",
+      "remediation_risk": "reboot_required",
+      "backup_paths": [
+        "/etc/fstab"
+      ]
     },
     {
       "num": "217",
@@ -2387,7 +3081,12 @@
       "scope": "Settings in /etc/fstab",
       "criticality": "LOW",
       "check_script": "Debian10",
-      "match_pattern": "RULE221=(.*)"
+      "match_pattern": "RULE217=(.*)",
+      "remediation_risk": "reboot_required",
+      "backup_paths": [
+        "/etc/fstab",
+        "/var/log"
+      ]
     },
     {
       "num": "218",
@@ -2398,7 +3097,12 @@
       "scope": "Settings in /etc/fstab",
       "criticality": "LOW",
       "check_script": "Debian10",
-      "match_pattern": "RULE222=(.*)"
+      "match_pattern": "RULE218=(.*)",
+      "remediation_risk": "reboot_required",
+      "backup_paths": [
+        "/etc/fstab",
+        "/var/log"
+      ]
     },
     {
       "num": "219",
@@ -2409,7 +3113,12 @@
       "scope": "Settings in /etc/fstab",
       "criticality": "LOW",
       "check_script": "Debian10",
-      "match_pattern": "RULE223=(.*)"
+      "match_pattern": "RULE219=(.*)",
+      "remediation_risk": "reboot_required",
+      "backup_paths": [
+        "/etc/fstab",
+        "/var/log"
+      ]
     },
     {
       "num": "220",
@@ -2420,7 +3129,12 @@
       "scope": "Settings in /etc/fstab",
       "criticality": "LOW",
       "check_script": "Debian10",
-      "match_pattern": "RULE224=(.*)"
+      "match_pattern": "RULE220=(.*)",
+      "remediation_risk": "reboot_required",
+      "backup_paths": [
+        "/etc/fstab",
+        "/var/log/audit"
+      ]
     },
     {
       "num": "221",
@@ -2431,7 +3145,12 @@
       "scope": "Settings in /etc/fstab",
       "criticality": "LOW",
       "check_script": "Debian10",
-      "match_pattern": "RULE225=(.*)"
+      "match_pattern": "RULE221=(.*)",
+      "remediation_risk": "reboot_required",
+      "backup_paths": [
+        "/etc/fstab",
+        "/var/log/audit"
+      ]
     },
     {
       "num": "222",
@@ -2442,7 +3161,12 @@
       "scope": "Settings in /etc/fstab",
       "criticality": "LOW",
       "check_script": "Debian10",
-      "match_pattern": "RULE226=(.*)"
+      "match_pattern": "RULE222=(.*)",
+      "remediation_risk": "reboot_required",
+      "backup_paths": [
+        "/etc/fstab",
+        "/var/log/audit"
+      ]
     },
     {
       "num": "223",
@@ -2453,7 +3177,11 @@
       "scope": "Settings in /etc/fstab",
       "criticality": "LOW",
       "check_script": "Debian10",
-      "match_pattern": "RULE227=(.*)"
+      "match_pattern": "RULE223=(.*)",
+      "remediation_risk": "reboot_required",
+      "backup_paths": [
+        "/etc/fstab"
+      ]
     },
     {
       "num": "224",
@@ -2464,7 +3192,12 @@
       "scope": "Settings in /etc/apt/sources.list and /etc/apt/sources.list.d/",
       "criticality": "MEDIUM",
       "check_script": "Debian10",
-      "match_pattern": "RULE228=(.*)"
+      "match_pattern": "RULE228=(.*)",
+      "remediation_risk": "safe",
+      "backup_paths": [
+        "/etc/apt/sources.list",
+        "/etc/apt/sources.list.d"
+      ]
     },
     {
       "num": "225",
@@ -2475,7 +3208,12 @@
       "scope": "Settings in /etc/apt/trusted.gpg and /etc/apt/trusted.gpg.d/",
       "criticality": "MEDIUM",
       "check_script": "Debian10",
-      "match_pattern": "RULE229=(.*)"
+      "match_pattern": "RULE229=(.*)",
+      "remediation_risk": "safe",
+      "backup_paths": [
+        "/etc/apt/trusted.gpg",
+        "/etc/apt/trusted.gpg.d"
+      ]
     },
     {
       "num": "226",
@@ -2486,7 +3224,11 @@
       "scope": "Settings in /etc/sysctl.d/10-ptrace.conf",
       "criticality": "MEDIUM",
       "check_script": "Debian10",
-      "match_pattern": "RULE230=(.*)"
+      "match_pattern": "RULE230=(.*)",
+      "remediation_risk": "reboot_required",
+      "backup_paths": [
+        "/etc/sysctl.d/10-ptrace.conf"
+      ]
     },
     {
       "num": "227",
@@ -2497,7 +3239,11 @@
       "scope": "Settings in /etc/default/apport (parameter enabled=0)",
       "criticality": "MEDIUM",
       "check_script": "Debian10",
-      "match_pattern": "RULE231=(.*)"
+      "match_pattern": "RULE231=(.*)",
+      "remediation_risk": "safe",
+      "backup_paths": [
+        "/etc/default/apport"
+      ]
     },
     {
       "num": "228",
@@ -2508,7 +3254,8 @@
       "scope": "gdm3 package parameters",
       "criticality": "MEDIUM",
       "check_script": "Debian10",
-      "match_pattern": "RULE232=(.*)"
+      "match_pattern": "RULE232=(.*)",
+      "remediation_risk": "safe"
     },
     {
       "num": "229",
@@ -2519,7 +3266,11 @@
       "scope": "Settings in /etc/gdm3/greeter.dconf-defaults",
       "criticality": "LOW",
       "check_script": "Debian10",
-      "match_pattern": "RULE233=(.*)"
+      "match_pattern": "RULE233=(.*)",
+      "remediation_risk": "safe",
+      "backup_paths": [
+        "/etc/gdm3/greeter.dconf-defaults"
+      ]
     },
     {
       "num": "230",
@@ -2530,7 +3281,11 @@
       "scope": "Settings in /etc/gdm3/greeter.dconf-defaults",
       "criticality": "LOW",
       "check_script": "Debian10",
-      "match_pattern": "RULE234=(.*)"
+      "match_pattern": "RULE234=(.*)",
+      "remediation_risk": "safe",
+      "backup_paths": [
+        "/etc/gdm3/greeter.dconf-defaults"
+      ]
     },
     {
       "num": "231",
@@ -2541,7 +3296,11 @@
       "scope": "Settings in /etc/gdm3/greeter.dconf-defaults",
       "criticality": "LOW",
       "check_script": "Debian10",
-      "match_pattern": "RULE235=(.*)"
+      "match_pattern": "RULE235=(.*)",
+      "remediation_risk": "safe",
+      "backup_paths": [
+        "/etc/gdm3/greeter.dconf-defaults"
+      ]
     },
     {
       "num": "232",
@@ -2552,7 +3311,11 @@
       "scope": "Settings in /etc/gdm3/greeter.dconf-defaults",
       "criticality": "MEDIUM",
       "check_script": "Debian10",
-      "match_pattern": "RULE236=(.*)"
+      "match_pattern": "RULE236=(.*)",
+      "remediation_risk": "safe",
+      "backup_paths": [
+        "/etc/gdm3/greeter.dconf-defaults"
+      ]
     },
     {
       "num": "233",
@@ -2563,7 +3326,11 @@
       "scope": "Settings in /etc/gdm3/greeter.dconf-defaults",
       "criticality": "MEDIUM",
       "check_script": "Debian10",
-      "match_pattern": "RULE237=(.*)"
+      "match_pattern": "RULE237=(.*)",
+      "remediation_risk": "safe",
+      "backup_paths": [
+        "/etc/gdm3/greeter.dconf-defaults"
+      ]
     },
     {
       "num": "234",
@@ -2574,7 +3341,11 @@
       "scope": "Settings in /etc/gdm3/greeter.dconf-defaults",
       "criticality": "MEDIUM",
       "check_script": "Debian10",
-      "match_pattern": "RULE238=(.*)"
+      "match_pattern": "RULE238=(.*)",
+      "remediation_risk": "safe",
+      "backup_paths": [
+        "/etc/gdm3/greeter.dconf-defaults"
+      ]
     },
     {
       "num": "235",
@@ -2585,7 +3356,11 @@
       "scope": "Settings in /etc/gdm3/greeter.dconf-defaults",
       "criticality": "MEDIUM",
       "check_script": "Debian10",
-      "match_pattern": "RULE239=(.*)"
+      "match_pattern": "RULE239=(.*)",
+      "remediation_risk": "safe",
+      "backup_paths": [
+        "/etc/gdm3/greeter.dconf-defaults"
+      ]
     },
     {
       "num": "236",
@@ -2596,7 +3371,11 @@
       "scope": "Settings in /etc/gdm3/custom.conf (parameter DisallowTCP=true)",
       "criticality": "MEDIUM",
       "check_script": "Debian10",
-      "match_pattern": "RULE240=(.*)"
+      "match_pattern": "RULE240=(.*)",
+      "remediation_risk": "safe",
+      "backup_paths": [
+        "/etc/gdm3/custom.conf"
+      ]
     },
     {
       "num": "237",
@@ -2607,7 +3386,8 @@
       "scope": "chronyd ntpd systemd-timesyncd service parameters",
       "criticality": "MEDIUM",
       "check_script": "Debian10",
-      "match_pattern": "RULE241=(.*)"
+      "match_pattern": "RULE241=(.*)",
+      "remediation_risk": "service_restart"
     },
     {
       "num": "238",
@@ -2618,7 +3398,11 @@
       "scope": "Settings in /etc/chrony/chrony.conf",
       "criticality": "MEDIUM",
       "check_script": "Debian10",
-      "match_pattern": "RULE242=(.*)"
+      "match_pattern": "RULE242=(.*)",
+      "remediation_risk": "service_restart",
+      "backup_paths": [
+        "/etc/chrony/chrony.conf"
+      ]
     },
     {
       "num": "239",
@@ -2629,7 +3413,11 @@
       "scope": "Settings in /etc/chrony/chrony.conf",
       "criticality": "MEDIUM",
       "check_script": "Debian10",
-      "match_pattern": "RULE243=(.*)"
+      "match_pattern": "RULE243=(.*)",
+      "remediation_risk": "service_restart",
+      "backup_paths": [
+        "/etc/chrony/chrony.conf"
+      ]
     },
     {
       "num": "240",
@@ -2640,7 +3428,11 @@
       "scope": "Settings in /etc/systemd/timesyncd.conf",
       "criticality": "MEDIUM",
       "check_script": "Debian10",
-      "match_pattern": "RULE244=(.*)"
+      "match_pattern": "RULE244=(.*)",
+      "remediation_risk": "service_restart",
+      "backup_paths": [
+        "/etc/systemd/timesyncd.conf"
+      ]
     },
     {
       "num": "241",
@@ -2651,7 +3443,11 @@
       "scope": "Settings in /etc/ntp.conf",
       "criticality": "MEDIUM",
       "check_script": "Debian10",
-      "match_pattern": "RULE245=(.*)"
+      "match_pattern": "RULE245=(.*)",
+      "remediation_risk": "safe",
+      "backup_paths": [
+        "/etc/ntp.conf"
+      ]
     },
     {
       "num": "242",
@@ -2662,7 +3458,11 @@
       "scope": "Settings in /etc/ntp.conf",
       "criticality": "MEDIUM",
       "check_script": "Debian10",
-      "match_pattern": "RULE246=(.*)"
+      "match_pattern": "RULE246=(.*)",
+      "remediation_risk": "safe",
+      "backup_paths": [
+        "/etc/ntp.conf"
+      ]
     },
     {
       "num": "243",
@@ -2673,7 +3473,11 @@
       "scope": "Settings in /etc/ntp.conf",
       "criticality": "MEDIUM",
       "check_script": "Debian10",
-      "match_pattern": "RULE247=(.*)"
+      "match_pattern": "RULE247=(.*)",
+      "remediation_risk": "service_restart",
+      "backup_paths": [
+        "/etc/ntp.conf"
+      ]
     },
     {
       "num": "244",
@@ -2684,7 +3488,8 @@
       "scope": "avahi-daemon service parameters",
       "criticality": "MEDIUM",
       "check_script": "Debian10",
-      "match_pattern": "RULE248=(.*)"
+      "match_pattern": "RULE248=(.*)",
+      "remediation_risk": "service_restart"
     },
     {
       "num": "245",
@@ -2695,7 +3500,8 @@
       "scope": "cups service parameters",
       "criticality": "MEDIUM",
       "check_script": "Debian10",
-      "match_pattern": "RULE249=(.*)"
+      "match_pattern": "RULE249=(.*)",
+      "remediation_risk": "service_restart"
     },
     {
       "num": "246",
@@ -2706,7 +3512,8 @@
       "scope": "isc-dhcp-server service parameters",
       "criticality": "MEDIUM",
       "check_script": "Debian10",
-      "match_pattern": "RULE250=(.*)"
+      "match_pattern": "RULE250=(.*)",
+      "remediation_risk": "service_restart"
     },
     {
       "num": "247",
@@ -2717,7 +3524,8 @@
       "scope": "slapd service parameters",
       "criticality": "MEDIUM",
       "check_script": "Debian10",
-      "match_pattern": "RULE251=(.*)"
+      "match_pattern": "RULE251=(.*)",
+      "remediation_risk": "service_restart"
     },
     {
       "num": "248",
@@ -2728,7 +3536,8 @@
       "scope": "nfs-kernel-server service parameters",
       "criticality": "MEDIUM",
       "check_script": "Debian10",
-      "match_pattern": "RULE252=(.*)"
+      "match_pattern": "RULE252=(.*)",
+      "remediation_risk": "service_restart"
     },
     {
       "num": "249",
@@ -2739,7 +3548,8 @@
       "scope": "dovecot-imapd dovecot-pop3d service parameters",
       "criticality": "MEDIUM",
       "check_script": "Debian10",
-      "match_pattern": "RULE253=(.*)"
+      "match_pattern": "RULE253=(.*)",
+      "remediation_risk": "service_restart"
     },
     {
       "num": "250",
@@ -2750,7 +3560,8 @@
       "scope": "dnsmasq service parameters",
       "criticality": "MEDIUM",
       "check_script": "Debian10",
-      "match_pattern": "RULE254=(.*)"
+      "match_pattern": "RULE254=(.*)",
+      "remediation_risk": "service_restart"
     },
     {
       "num": "251",
@@ -2761,7 +3572,8 @@
       "scope": "rsync service parameters",
       "criticality": "MEDIUM",
       "check_script": "Debian10",
-      "match_pattern": "RULE255=(.*)"
+      "match_pattern": "RULE255=(.*)",
+      "remediation_risk": "service_restart"
     },
     {
       "num": "252",
@@ -2772,7 +3584,8 @@
       "scope": "rpcbind service parameters",
       "criticality": "MEDIUM",
       "check_script": "Debian10",
-      "match_pattern": "RULE256=(.*)"
+      "match_pattern": "RULE256=(.*)",
+      "remediation_risk": "service_restart"
     },
     {
       "num": "253",
@@ -2783,7 +3596,8 @@
       "scope": "Unused service parameters",
       "criticality": "MEDIUM",
       "check_script": "Debian10",
-      "match_pattern": "RULE257=(.*)"
+      "match_pattern": "RULE257=(.*)",
+      "remediation_risk": "service_restart"
     },
     {
       "num": "254",
@@ -2794,7 +3608,8 @@
       "scope": "IPv6 parameters",
       "criticality": "LOW",
       "check_script": "Debian10",
-      "match_pattern": "RULE258=(.*)"
+      "match_pattern": "RULE258=(.*)",
+      "remediation_risk": "safe"
     },
     {
       "num": "255",
@@ -2805,7 +3620,8 @@
       "scope": "Bluetooth parameters",
       "criticality": "LOW",
       "check_script": "Debian10",
-      "match_pattern": "RULE259=(.*)"
+      "match_pattern": "RULE259=(.*)",
+      "remediation_risk": "safe"
     },
     {
       "num": "256",
@@ -2816,7 +3632,8 @@
       "scope": "iptables-persistent and ufw parameters",
       "criticality": "MEDIUM",
       "check_script": "Debian10",
-      "match_pattern": "RULE260=(.*)"
+      "match_pattern": "RULE260=(.*)",
+      "remediation_risk": "safe"
     },
     {
       "num": "257",
@@ -2827,7 +3644,8 @@
       "scope": "ufw settings when using nftables",
       "criticality": "MEDIUM",
       "check_script": "Debian10",
-      "match_pattern": "RULE261=(.*)"
+      "match_pattern": "RULE261=(.*)",
+      "remediation_risk": "safe"
     },
     {
       "num": "258",
@@ -2838,7 +3656,8 @@
       "scope": "nftables parameters with iptables",
       "criticality": "MEDIUM",
       "check_script": "Debian10",
-      "match_pattern": "RULE262=(.*)"
+      "match_pattern": "RULE262=(.*)",
+      "remediation_risk": "safe"
     },
     {
       "num": "259",
@@ -2849,7 +3668,8 @@
       "scope": "ufw settings when using iptables",
       "criticality": "MEDIUM",
       "check_script": "Debian10",
-      "match_pattern": "RULE263=(.*)"
+      "match_pattern": "RULE263=(.*)",
+      "remediation_risk": "safe"
     },
     {
       "num": "260",
@@ -2860,7 +3680,12 @@
       "scope": "Settings in /etc/sudoers or /etc/sudoers.d/*",
       "criticality": "HIGH",
       "check_script": "Debian10",
-      "match_pattern": "RULE264=(.*)"
+      "match_pattern": "RULE264=(.*)",
+      "remediation_risk": "safe",
+      "backup_paths": [
+        "/etc/sudoers",
+        "/etc/sudoers.d"
+      ]
     },
     {
       "num": "261",
@@ -2871,7 +3696,12 @@
       "scope": "Settings in /etc/sudoers or /etc/sudoers.d/*",
       "criticality": "HIGH",
       "check_script": "Debian10",
-      "match_pattern": "RULE265=(.*)"
+      "match_pattern": "RULE265=(.*)",
+      "remediation_risk": "safe",
+      "backup_paths": [
+        "/etc/sudoers",
+        "/etc/sudoers.d"
+      ]
     },
     {
       "num": "262",
@@ -2882,7 +3712,12 @@
       "scope": "Settings in /etc/sudoers or /etc/sudoers.d/*",
       "criticality": "HIGH",
       "check_script": "Debian10",
-      "match_pattern": "RULE266=(.*)"
+      "match_pattern": "RULE266=(.*)",
+      "remediation_risk": "safe",
+      "backup_paths": [
+        "/etc/sudoers",
+        "/etc/sudoers.d"
+      ]
     },
     {
       "num": "263",
@@ -2893,7 +3728,11 @@
       "scope": "Settings in /etc/login.defs",
       "criticality": "HIGH",
       "check_script": "Debian10",
-      "match_pattern": "RULE267=(.*)"
+      "match_pattern": "RULE267=(.*)",
+      "remediation_risk": "safe",
+      "backup_paths": [
+        "/etc/login.defs"
+      ]
     },
     {
       "num": "264",
@@ -2904,7 +3743,11 @@
       "scope": "Settings in /etc/security/pwquality.conf",
       "criticality": "HIGH",
       "check_script": "Debian10",
-      "match_pattern": "RULE268=(.*)"
+      "match_pattern": "RULE268=(.*)",
+      "remediation_risk": "safe",
+      "backup_paths": [
+        "/etc/security/pwquality.conf"
+      ]
     },
     {
       "num": "265",
@@ -2915,7 +3758,11 @@
       "scope": "Settings in /etc/security/pwquality.conf",
       "criticality": "HIGH",
       "check_script": "Debian10",
-      "match_pattern": "RULE269=(.*)"
+      "match_pattern": "RULE269=(.*)",
+      "remediation_risk": "safe",
+      "backup_paths": [
+        "/etc/security/pwquality.conf"
+      ]
     },
     {
       "num": "266",
@@ -2926,7 +3773,11 @@
       "scope": "Settings in /etc/shells",
       "criticality": "HIGH",
       "check_script": "Debian10",
-      "match_pattern": "RULE270=(.*)"
+      "match_pattern": "RULE270=(.*)",
+      "remediation_risk": "safe",
+      "backup_paths": [
+        "/etc/shells"
+      ]
     },
     {
       "num": "267",
@@ -2937,7 +3788,11 @@
       "scope": "Settings in /etc/security/pwquality.conf",
       "criticality": "HIGH",
       "check_script": "Debian10",
-      "match_pattern": "RULE271=(.*)"
+      "match_pattern": "RULE271=(.*)",
+      "remediation_risk": "safe",
+      "backup_paths": [
+        "/etc/security/pwquality.conf"
+      ]
     },
     {
       "num": "268",
@@ -2948,7 +3803,8 @@
       "scope": "systemd-journal-remote parameters",
       "criticality": "LOW",
       "check_script": "Debian10",
-      "match_pattern": "RULE272=(.*)"
+      "match_pattern": "RULE272=(.*)",
+      "remediation_risk": "service_restart"
     },
     {
       "num": "269",
@@ -2959,7 +3815,12 @@
       "scope": "Settings in /etc/systemd/journal-remote.conf, /etc/systemd/journal-upload.conf",
       "criticality": "LOW",
       "check_script": "Debian10",
-      "match_pattern": "RULE273=(.*)"
+      "match_pattern": "RULE273=(.*)",
+      "remediation_risk": "service_restart",
+      "backup_paths": [
+        "/etc/systemd/journal-remote.conf",
+        "/etc/systemd/journal-upload.conf"
+      ]
     },
     {
       "num": "270",
@@ -2970,7 +3831,8 @@
       "scope": "systemd-journal-remote parameters",
       "criticality": "LOW",
       "check_script": "Debian10",
-      "match_pattern": "RULE274=(.*)"
+      "match_pattern": "RULE274=(.*)",
+      "remediation_risk": "service_restart"
     },
     {
       "num": "271",
@@ -2981,7 +3843,11 @@
       "scope": "Settings in /etc/systemd/journald.conf",
       "criticality": "LOW",
       "check_script": "Debian10",
-      "match_pattern": "RULE275=(.*)"
+      "match_pattern": "RULE275=(.*)",
+      "remediation_risk": "service_restart",
+      "backup_paths": [
+        "/etc/systemd/journald.conf"
+      ]
     },
     {
       "num": "272",
@@ -2992,7 +3858,11 @@
       "scope": "Settings in /etc/systemd/journald.conf",
       "criticality": "LOW",
       "check_script": "Debian10",
-      "match_pattern": "RULE276=(.*)"
+      "match_pattern": "RULE276=(.*)",
+      "remediation_risk": "service_restart",
+      "backup_paths": [
+        "/etc/systemd/journald.conf"
+      ]
     },
     {
       "num": "273",
@@ -3003,7 +3873,11 @@
       "scope": "Settings in /etc/systemd/journald.conf",
       "criticality": "LOW",
       "check_script": "Debian10",
-      "match_pattern": "RULE277=(.*)"
+      "match_pattern": "RULE277=(.*)",
+      "remediation_risk": "service_restart",
+      "backup_paths": [
+        "/etc/systemd/journald.conf"
+      ]
     },
     {
       "num": "274",
@@ -3014,7 +3888,11 @@
       "scope": "Settings in /etc/systemd/journald.conf",
       "criticality": "LOW",
       "check_script": "Debian10",
-      "match_pattern": "RULE278=(.*)"
+      "match_pattern": "RULE278=(.*)",
+      "remediation_risk": "service_restart",
+      "backup_paths": [
+        "/etc/systemd/journald.conf"
+      ]
     },
     {
       "num": "275",
@@ -3025,7 +3903,11 @@
       "scope": "Settings in /etc/rsyslog.conf",
       "criticality": "LOW",
       "check_script": "Debian10",
-      "match_pattern": "RULE279=(.*)"
+      "match_pattern": "RULE279=(.*)",
+      "remediation_risk": "service_restart",
+      "backup_paths": [
+        "/etc/rsyslog.conf"
+      ]
     },
     {
       "num": "276",
@@ -3036,7 +3918,11 @@
       "scope": "Settings in /etc/audit/rules.d/*.rules",
       "criticality": "LOW",
       "check_script": "Debian10",
-      "match_pattern": "RULE280=(.*)"
+      "match_pattern": "RULE280=(.*)",
+      "remediation_risk": "safe",
+      "backup_paths": [
+        "/etc/audit/rules.d"
+      ]
     },
     {
       "num": "277",
@@ -3047,7 +3933,11 @@
       "scope": "Settings in /etc/audit/rules.d/*.rules",
       "criticality": "LOW",
       "check_script": "Debian10",
-      "match_pattern": "RULE281=(.*)"
+      "match_pattern": "RULE281=(.*)",
+      "remediation_risk": "safe",
+      "backup_paths": [
+        "/etc/audit/rules.d"
+      ]
     },
     {
       "num": "278",
@@ -3058,7 +3948,11 @@
       "scope": "Settings in /etc/audit/rules.d/*.rules",
       "criticality": "LOW",
       "check_script": "Debian10",
-      "match_pattern": "RULE282=(.*)"
+      "match_pattern": "RULE282=(.*)",
+      "remediation_risk": "safe",
+      "backup_paths": [
+        "/etc/audit/rules.d"
+      ]
     },
     {
       "num": "279",
@@ -3069,7 +3963,11 @@
       "scope": "Settings in /etc/audit/rules.d/*.rules",
       "criticality": "LOW",
       "check_script": "Debian10",
-      "match_pattern": "RULE283=(.*)"
+      "match_pattern": "RULE283=(.*)",
+      "remediation_risk": "safe",
+      "backup_paths": [
+        "/etc/audit/rules.d"
+      ]
     },
     {
       "num": "280",
@@ -3080,7 +3978,11 @@
       "scope": "Settings in /etc/audit/rules.d/*.rules",
       "criticality": "LOW",
       "check_script": "Debian10",
-      "match_pattern": "RULE284=(.*)"
+      "match_pattern": "RULE284=(.*)",
+      "remediation_risk": "safe",
+      "backup_paths": [
+        "/etc/audit/rules.d"
+      ]
     },
     {
       "num": "281",
@@ -3091,7 +3993,11 @@
       "scope": "Settings in /etc/audit/rules.d/*.rules",
       "criticality": "LOW",
       "check_script": "Debian10",
-      "match_pattern": "RULE285=(.*)"
+      "match_pattern": "RULE285=(.*)",
+      "remediation_risk": "safe",
+      "backup_paths": [
+        "/etc/audit/rules.d"
+      ]
     },
     {
       "num": "282",
@@ -3102,7 +4008,11 @@
       "scope": "Settings in /etc/audit/rules.d/*.rules",
       "criticality": "LOW",
       "check_script": "Debian10",
-      "match_pattern": "RULE286=(.*)"
+      "match_pattern": "RULE286=(.*)",
+      "remediation_risk": "safe",
+      "backup_paths": [
+        "/etc/audit/rules.d"
+      ]
     },
     {
       "num": "283",
@@ -3113,7 +4023,11 @@
       "scope": "Settings in /etc/audit/rules.d/*.rules",
       "criticality": "LOW",
       "check_script": "Debian10",
-      "match_pattern": "RULE287=(.*)"
+      "match_pattern": "RULE287=(.*)",
+      "remediation_risk": "safe",
+      "backup_paths": [
+        "/etc/audit/rules.d"
+      ]
     },
     {
       "num": "284",
@@ -3124,7 +4038,8 @@
       "scope": "ausearch, aureport, audispd, auditctl parameters",
       "criticality": "LOW",
       "check_script": "Debian10",
-      "match_pattern": "RULE288=(.*)"
+      "match_pattern": "RULE288=(.*)",
+      "remediation_risk": "safe"
     },
     {
       "num": "285",
@@ -3135,7 +4050,8 @@
       "scope": "ausearch, aureport, audispd, auditctl parameters",
       "criticality": "LOW",
       "check_script": "Debian10",
-      "match_pattern": "RULE289=(.*)"
+      "match_pattern": "RULE289=(.*)",
+      "remediation_risk": "safe"
     },
     {
       "num": "286",
@@ -3146,7 +4062,8 @@
       "scope": "ausearch, aureport, audispd, auditctl parameters",
       "criticality": "LOW",
       "check_script": "Debian10",
-      "match_pattern": "RULE290=(.*)"
+      "match_pattern": "RULE290=(.*)",
+      "remediation_risk": "safe"
     },
     {
       "num": "287",
@@ -3157,7 +4074,8 @@
       "scope": "ausearch, aureport, audispd, auditctl parameters",
       "criticality": "LOW",
       "check_script": "Debian10",
-      "match_pattern": "RULE291=(.*)"
+      "match_pattern": "RULE291=(.*)",
+      "remediation_risk": "safe"
     },
     {
       "num": "288",
@@ -3168,7 +4086,11 @@
       "scope": "Settings in /etc/shells",
       "criticality": "HIGH",
       "check_script": "Debian10",
-      "match_pattern": "RULE292=(.*)"
+      "match_pattern": "RULE292=(.*)",
+      "remediation_risk": "safe",
+      "backup_paths": [
+        "/etc/shells"
+      ]
     },
     {
       "num": "289",
@@ -3179,7 +4101,11 @@
       "scope": "Settings in /etc/opasswd",
       "criticality": "HIGH",
       "check_script": "Debian10",
-      "match_pattern": "RULE293=(.*)"
+      "match_pattern": "RULE293=(.*)",
+      "remediation_risk": "safe",
+      "backup_paths": [
+        "/etc/opasswd"
+      ]
     },
     {
       "num": "290",
@@ -3190,7 +4116,12 @@
       "scope": "Settings in /etc/passwd, /etc/shadow",
       "criticality": "HIGH",
       "check_script": "Debian10",
-      "match_pattern": "RULE294=(.*)"
+      "match_pattern": "RULE294=(.*)",
+      "remediation_risk": "safe",
+      "backup_paths": [
+        "/etc/passwd",
+        "/etc/shadow"
+      ]
     },
     {
       "num": "291",
@@ -3201,7 +4132,8 @@
       "scope": "Settings in ~/.bashrc, ~/.profile, ~/.ssh/, ~/.netrc",
       "criticality": "HIGH",
       "check_script": "Debian10",
-      "match_pattern": "RULE295=(.*)"
+      "match_pattern": "RULE295=(.*)",
+      "remediation_risk": "safe"
     }
   ]
 }

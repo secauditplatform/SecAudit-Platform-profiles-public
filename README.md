@@ -1,6 +1,6 @@
 # SecAudit Platform — Public Profile Catalog
 
-This repository is the public catalog of **profiles** for [SecAudit Platform](https://github.com/secauditplatform/SecAudit-Platform-public).
+This repository is the public catalog of **profiles** for [SecAudit Platform](https://github.com/secauditplatform/SecAudit-Platform-public). The published catalog lives at [secauditplatform/SecAudit-Platform-profiles-public](https://github.com/secauditplatform/SecAudit-Platform-profiles-public).
 
 A profile is a versioned check package for one target type. The platform imports it, runs its audit content against hosts, and records **PASS / FAIL / SKIP / ERROR** for every rule. Remediation scripts and an Ansible compliance playbook can travel in the same package.
 
@@ -88,6 +88,8 @@ Results are per rule. Reports export to HTML, PDF, and CSV; drift, diff, compare
 
 To fix findings, run the package's remediation script as a remediation job, then re-audit. Network remediation can instead export CLI/config for an operator to apply.
 
+Before a remediation starts, the platform shows a launch impact preview — the hosts it would touch and the fix steps by rule risk — and whether a second admin must approve it. Maintenance windows can block a start, hosts in ticket-gated environments require a change ticket, and remediations in approval-marked environments wait for another admin's sign-off before they run.
+
 Shell-based packages also ship a `*_remediation_restore.sh` rollback. It replays the remediation journal (`/var/backups/secaudit-<profile>.journal`) and restores the `*.secaudit.bak` copies it recorded. Package upgrades and a few service-side changes stay as they are.
 
 ### 5. Keep profiles current
@@ -172,7 +174,7 @@ RULE3= SKIP: not a separate mount
 RULE4= ERROR: mount table unreadable
 ```
 
-Audit and remediation scripts also take `SECAUDIT_RULES` and `SECAUDIT_REMEDIATE_RULES`: a comma-separated rule list limits the run to those rules, and an empty value runs all of them.
+Audit and remediation scripts also take `SECAUDIT_RULES` and `SECAUDIT_REMEDIATE_RULES`: a comma-separated rule list limits the run to those rules, and an empty value runs all of them. A remediation with a selected rule list is refused unless the script gates every rule; the packages here gate each rule with the shared `secaudit_rule_enabled()` helper.
 
 The import validator rejects a package when:
 
@@ -200,4 +202,5 @@ Platform code [SecAudit Platform](https://github.com/secauditplatform/SecAudit-P
 ## See also
 
 - [SecAudit Platform](https://github.com/secauditplatform/SecAudit-Platform-public)
+- [Public profile catalog](https://github.com/secauditplatform/SecAudit-Platform-profiles-public)
 - [Platform profile package format](https://github.com/secauditplatform/SecAudit-Platform-public/blob/main/profiles/README.md)

@@ -108,6 +108,7 @@ secaudit_detect_layout() {
         APACHE_DIR="${APACHE_CONF_ROOT:-/etc/apache2}"
         APACHE_MAIN="${APACHE_DIR}/apache2.conf"
         APACHE_USER="www-data"
+        APACHE_GROUP="www-data"
         return 0
     fi
     if [ -f /etc/httpd/conf/httpd.conf ] || [ -d /etc/httpd ]; then
@@ -116,6 +117,7 @@ secaudit_detect_layout() {
         APACHE_DIR="${APACHE_CONF_ROOT:-/etc/httpd}"
         APACHE_MAIN="${APACHE_DIR}/conf/httpd.conf"
         APACHE_USER="apache"
+        APACHE_GROUP="apache"
         return 0
     fi
     return 1
@@ -203,6 +205,15 @@ secaudit_install_dropin() {
     # One fragment per rule, in the order of the first full drop-in.
     {
         printf '%s\n' "# SecAudit Apache HTTP hardening"
+        if secaudit_dropin_want '<Directory[[:space:]]+/>' 21 22 23 24; then
+            printf '%s\n' "<Directory />"
+            secaudit_dropin_want 'Require[[:space:]]+all[[:space:]]+denied' 21 && printf '%s\n' "    Require all denied"
+            if secaudit_dropin_want 'AllowOverride[[:space:]]+None' 22 23; then
+                printf '%s\n' "    AllowOverride None"
+            fi
+            secaudit_dropin_want 'Options[[:space:]]+None' 24 && printf '%s\n' "    Options None"
+            printf '%s\n' "</Directory>"
+        fi
         secaudit_dropin_want 'TraceEnable[[:space:]]' 31 && printf '%s\n' "TraceEnable Off"
         secaudit_dropin_want 'ServerTokens[[:space:]]' 61 && printf '%s\n' "ServerTokens ${tokens}"
         secaudit_dropin_want 'ServerSignature[[:space:]]' 62 && printf '%s\n' "ServerSignature ${signature}"
@@ -264,7 +275,7 @@ EOF
 
 secaudit_wants_dropin() {
     local n
-    for n in 31 33 34 35 39 40 41 42 43 52 54 55 59 61 62 64 65 66 67 68 69 70 71 72 73 74; do
+    for n in 21 22 23 24 25 26 31 33 34 35 39 40 41 42 43 52 54 55 59 61 62 64 65 66 67 68 69 70 71 72 73 74; do
         secaudit_rule_enabled "$n" && return 0
     done
     return 1
@@ -309,7 +320,24 @@ secaudit_remediate_account_and_permissions() {
     # RULE9-20
     local user shell
     user=$(secaudit_service_user)
-    secaudit_finish 9 skip "the User directive is not rewritten; set it to a dedicated account in the server configuration"
+    if [ "$user" = "root" ] || [ -z "$user" ]; then
+        if secaudit_rule_enabled 9 && [ -f "$APACHE_MAIN" ]; then
+            secaudit_backup_file "$APACHE_MAIN"
+            if grep -qE '^[[:space:]]*User[[:space:]]+' "$APACHE_MAIN"; then
+                sed -i -E "s/^[[:space:]]*User[[:space:]]+.*/User ${APACHE_USER}/" "$APACHE_MAIN"
+            else
+                printf '\nUser %s\nGroup %s\n' "$APACHE_USER" "$APACHE_GROUP" >>"$APACHE_MAIN"
+            fi
+            user="$APACHE_USER"
+        fi
+        if [ "$user" = "$APACHE_USER" ]; then
+            secaudit_finish 9 done "User directive set to dedicated account ${APACHE_USER}"
+        else
+            secaudit_finish 9 skip "the User directive is still root or unset"
+        fi
+    else
+        secaudit_finish 9 done "Apache already runs as dedicated account ${user}"
+    fi
     if [ -n "$user" ] && [ "$user" != "root" ] && id "$user" >/dev/null 2>&1; then
         shell=$(command -v nologin 2>/dev/null || printf '%s' /usr/sbin/nologin)
         if secaudit_rule_enabled 10; then
@@ -354,7 +382,21 @@ secaudit_remediate_account_and_permissions() {
 secaudit_remediate_access_and_features() {
     # RULE21-41
     local n script
-    for n in 21 22 23 24 25 26 30 32 36 37 38; do
+    if [ "$DROPIN_OK" = 1 ]; then
+        secaudit_finish 21 done "OS root directory denied by default in zz-secaudit.conf"
+        secaudit_finish 22 done "AllowOverride None written for the OS root directory"
+        secaudit_finish 23 done "AllowOverride None written for directories"
+        secaudit_finish 24 done "Options None written for the OS root directory"
+        secaudit_finish 25 skip "document-root Options depend on the published application"
+        secaudit_finish 26 skip "other directory Options depend on the published application"
+    else
+        for n in 21 22 23 24; do
+            secaudit_finish "$n" skip "Apache rejected the hardening drop-in during configtest"
+        done
+        secaudit_finish 25 skip "document-root Options depend on the published application"
+        secaudit_finish 26 skip "other directory Options depend on the published application"
+    fi
+    for n in 30 32 36 37 38; do
         secaudit_finish "$n" skip "this directive is site-specific and is not rewritten automatically"
     done
     secaudit_finish 27 skip "remove the packaged welcome page and sample icon aliases from the document root"

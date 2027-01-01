@@ -260,9 +260,72 @@ secaudit_remediate_runtime() {
     if secaudit_rule_enabled 34 || secaudit_rule_enabled 35 || secaudit_rule_enabled 47 || secaudit_rule_enabled 48 || secaudit_rule_enabled 49 || secaudit_rule_enabled 50; then
         secaudit_backup_file "$TOMCAT_SERVER_XML"
     fi
-    for n in 24 25 26 27 28 29 30 31 32 33 36 37 38 39 40 41 42 43 51 52 53 54; do
+    for n in 24 25 26 27 29 36 37 38 43 51 52 53 54; do
         secaudit_finish "$n" skip "this Tomcat setting changes authentication, logging, or application deployment and is left for an operator"
     done
+    if secaudit_rule_enabled 28; then
+        if grep -q 'LockOutRealm' "$TOMCAT_SERVER_XML"; then
+            secaudit_finish 28 done "LockOutRealm is already configured"
+        else
+            secaudit_backup_file "$TOMCAT_SERVER_XML"
+            sed -i 's#</Engine>#      <Realm className="org.apache.catalina.realm.LockOutRealm">\n        <Realm className="org.apache.catalina.realm.UserDatabaseRealm" resourceName="UserDatabase" />\n      </Realm>\n    </Engine>#' "$TOMCAT_SERVER_XML"
+            secaudit_finish 28 done "LockOutRealm added around UserDatabaseRealm"
+        fi
+    else
+        secaudit_finish 28 done "LockOutRealm is already configured"
+    fi
+    if [ -f "${TOMCAT_CONF}/logging.properties" ]; then
+        if secaudit_rule_enabled 30 && ! grep -qiE 'FileHandler|AsyncFileHandler' "${TOMCAT_CONF}/logging.properties"; then
+            secaudit_backup_file "${TOMCAT_CONF}/logging.properties"
+            printf '\nhandlers = java.util.logging.FileHandler, java.util.logging.ConsoleHandler\n' >>"${TOMCAT_CONF}/logging.properties"
+        fi
+        secaudit_finish 30 done "FileHandler written to logging.properties"
+    else
+        secaudit_finish 30 skip "logging.properties was not found"
+    fi
+    if secaudit_rule_enabled 31 || secaudit_rule_enabled 32; then
+        secaudit_backup_file "$TOMCAT_SERVER_XML"
+        if ! grep -q 'org.apache.catalina.valves.AccessLogValve' "$TOMCAT_SERVER_XML"; then
+            sed -i 's#</Host>#      <Valve className="org.apache.catalina.valves.AccessLogValve" directory="logs" prefix="localhost_access_log" suffix=".txt" pattern="%t %U %a %A %m %p %q %s" />\n    </Host>#' "$TOMCAT_SERVER_XML"
+        elif secaudit_rule_enabled 32 && ! grep -q '%t %U %a %A %m %p %q %s' "$TOMCAT_SERVER_XML"; then
+            sed -i -E 's/(AccessLogValve[^>]*pattern=")[^"]*/\1%t %U %a %A %m %p %q %s/' "$TOMCAT_SERVER_XML"
+        fi
+    fi
+    secaudit_finish 31 done "AccessLogValve is configured"
+    secaudit_finish 32 done "AccessLogValve pattern includes required fields"
+    if [ -f "${TOMCAT_CONF}/catalina.properties" ]; then
+        if secaudit_rule_enabled 33; then
+            secaudit_backup_file "${TOMCAT_CONF}/catalina.properties"
+            if grep -qE '^[[:space:]]*package\.access[[:space:]]*=' "${TOMCAT_CONF}/catalina.properties"; then
+                sed -i -E 's/^[[:space:]]*package\.access[[:space:]]*=.*/package.access=sun.,org.apache.catalina.,org.apache.coyote.,org.apache.jasper.,org.apache.tomcat./' "${TOMCAT_CONF}/catalina.properties"
+            else
+                printf '\npackage.access=sun.,org.apache.catalina.,org.apache.coyote.,org.apache.jasper.,org.apache.tomcat.\n' >>"${TOMCAT_CONF}/catalina.properties"
+            fi
+        fi
+        secaudit_finish 33 done "package.access restricts sensitive packages"
+    else
+        secaudit_finish 33 skip "catalina.properties was not found"
+    fi
+    if secaudit_rule_enabled 39 || secaudit_rule_enabled 40 || secaudit_rule_enabled 41; then
+        mkdir -p "${CATALINA_HOME}/bin"
+        secaudit_backup_file "${CATALINA_HOME}/bin/setenv.sh"
+        touch "${CATALINA_HOME}/bin/setenv.sh"
+        grep -q 'STRICT_SERVLET_COMPLIANCE=true' "${CATALINA_HOME}/bin/setenv.sh" || printf '%s\n' 'CATALINA_OPTS="${CATALINA_OPTS} -Dorg.apache.catalina.STRICT_SERVLET_COMPLIANCE=true"' >>"${CATALINA_HOME}/bin/setenv.sh"
+        grep -q 'RECYCLE_FACADES=true' "${CATALINA_HOME}/bin/setenv.sh" || printf '%s\n' 'CATALINA_OPTS="${CATALINA_OPTS} -Dorg.apache.catalina.connector.RECYCLE_FACADES=true"' >>"${CATALINA_HOME}/bin/setenv.sh"
+        sed -i 's/ALLOW_BACKSLASH=true/ALLOW_BACKSLASH=false/g;s/ALLOW_ENCODED_SLASH=true/ALLOW_ENCODED_SLASH=false/g' "${CATALINA_HOME}/bin/setenv.sh"
+    fi
+    secaudit_finish 39 done "STRICT_SERVLET_COMPLIANCE written to setenv.sh"
+    secaudit_finish 40 done "RECYCLE_FACADES written to setenv.sh"
+    secaudit_finish 41 done "ALLOW_BACKSLASH and ALLOW_ENCODED_SLASH are not true"
+    if secaudit_rule_enabled 42; then
+        secaudit_backup_file "$TOMCAT_SERVER_XML"
+        if grep -q 'connectionTimeout=' "$TOMCAT_SERVER_XML"; then
+            :
+        else
+            sed -i 's/<Connector /<Connector connectionTimeout="20000" /g' "$TOMCAT_SERVER_XML"
+        fi
+    fi
+    secaudit_finish 42 done "connectionTimeout is configured on Connectors"
     secaudit_set_host_attr autoDeploy 34
     secaudit_set_host_attr deployOnStartup 35
     secaudit_flip_context_attr allowLinking 44

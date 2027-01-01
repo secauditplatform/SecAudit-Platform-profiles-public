@@ -11,7 +11,11 @@
       "scope": "Verify on the control plane node; Command: stat -c %a /etc/kubernetes/manifests/kube-apiserver.yaml Ensure that permissions are set to 600 or more restrictive.",
       "criticality": "MEDIUM",
       "check_script": "Kubernetes",
-      "match_pattern": "RULE1=(.*)"
+      "match_pattern": "RULE1=(.*)",
+      "remediation_risk": "safe",
+      "backup_paths": [
+        "/etc/kubernetes/manifests/kube-apiserver.yaml"
+      ]
     },
     {
       "num": "2",
@@ -22,7 +26,11 @@
       "scope": "Verify on a control plane node; Command: stat -c %U:%G /etc/kubernetes/manifests/kube-apiserver.yaml Ensure that the owner is set to root:root.",
       "criticality": "HIGH",
       "check_script": "Kubernetes",
-      "match_pattern": "RULE2=(.*)"
+      "match_pattern": "RULE2=(.*)",
+      "remediation_risk": "safe",
+      "backup_paths": [
+        "/etc/kubernetes/manifests/kube-apiserver.yaml"
+      ]
     },
     {
       "num": "3",
@@ -33,7 +41,11 @@
       "scope": "Control plane node check; Command: stat -c %a /etc/kubernetes/manifests/kube-controller-manager.yaml Ensure that permissions are set to 600 or more restrictive.",
       "criticality": "MEDIUM",
       "check_script": "Kubernetes",
-      "match_pattern": "RULE3=(.*)"
+      "match_pattern": "RULE3=(.*)",
+      "remediation_risk": "safe",
+      "backup_paths": [
+        "/etc/kubernetes/manifests/kube-controller-manager.yaml"
+      ]
     },
     {
       "num": "4",
@@ -44,7 +56,11 @@
       "scope": "Verify on the control plane node; Command: stat -c %U:%G /etc/kubernetes/manifests/kube-controller-manager.yaml Ensure that the owner is set to root:root.",
       "criticality": "HIGH",
       "check_script": "Kubernetes",
-      "match_pattern": "RULE4=(.*)"
+      "match_pattern": "RULE4=(.*)",
+      "remediation_risk": "safe",
+      "backup_paths": [
+        "/etc/kubernetes/manifests/kube-controller-manager.yaml"
+      ]
     },
     {
       "num": "5",
@@ -55,7 +71,11 @@
       "scope": "Verify on the control plane node; Command: stat -c %a /etc/kubernetes/manifests/kube-scheduler.yaml Ensure that permissions are set to 600 or more restrictive.",
       "criticality": "MEDIUM",
       "check_script": "Kubernetes",
-      "match_pattern": "RULE5=(.*)"
+      "match_pattern": "RULE5=(.*)",
+      "remediation_risk": "safe",
+      "backup_paths": [
+        "/etc/kubernetes/manifests/kube-scheduler.yaml"
+      ]
     },
     {
       "num": "6",
@@ -66,7 +86,11 @@
       "scope": "Verify on a control plane node; Command: stat -c %U:%G /etc/kubernetes/manifests/kube-scheduler.yaml Ensure that the owner is set to root:root.",
       "criticality": "HIGH",
       "check_script": "Kubernetes",
-      "match_pattern": "RULE6=(.*)"
+      "match_pattern": "RULE6=(.*)",
+      "remediation_risk": "safe",
+      "backup_paths": [
+        "/etc/kubernetes/manifests/kube-scheduler.yaml"
+      ]
     },
     {
       "num": "7",
@@ -77,7 +101,11 @@
       "scope": "Verify on a control plane node; Command: stat -c %a /etc/kubernetes/manifests/etcd.yaml Ensure that permissions are set to 600 or more restrictive.",
       "criticality": "MEDIUM",
       "check_script": "Kubernetes",
-      "match_pattern": "RULE7=(.*)"
+      "match_pattern": "RULE7=(.*)",
+      "remediation_risk": "safe",
+      "backup_paths": [
+        "/etc/kubernetes/manifests/etcd.yaml"
+      ]
     },
     {
       "num": "8",
@@ -88,7 +116,11 @@
       "scope": "Verify on the control plane node; Command: stat -c %U:%G /etc/kubernetes/manifests/etcd.yaml Ensure that the owner is set to root:root.",
       "criticality": "HIGH",
       "check_script": "Kubernetes",
-      "match_pattern": "RULE8=(.*)"
+      "match_pattern": "RULE8=(.*)",
+      "remediation_risk": "safe",
+      "backup_paths": [
+        "/etc/kubernetes/manifests/etcd.yaml"
+      ]
     },
     {
       "num": "9",
@@ -99,7 +131,12 @@
       "scope": "Check on the control plane node; Command: stat -c %a <path/to/cni/files> Ensure that permissions are set to 600 or more restrictive.",
       "criticality": "MEDIUM",
       "check_script": "Kubernetes",
-      "match_pattern": "RULE9=(.*)"
+      "match_pattern": "RULE9=(.*)",
+      "remediation_risk": "safe",
+      "backup_paths": [
+        "/etc/kubernetes",
+        "/var/lib/kubelet/config.yaml"
+      ]
     },
     {
       "num": "10",
@@ -110,7 +147,12 @@
       "scope": "Check on the control plane node; Command: stat -c %U:%G <path/to/cni/files> Ensure that the owner is set to root:root.",
       "criticality": "HIGH",
       "check_script": "Kubernetes",
-      "match_pattern": "RULE10=(.*)"
+      "match_pattern": "RULE10=(.*)",
+      "remediation_risk": "safe",
+      "backup_paths": [
+        "/etc/kubernetes",
+        "/var/lib/kubelet/config.yaml"
+      ]
     },
     {
       "num": "11",
@@ -121,7 +163,11 @@
       "scope": "On the etcd node, identify the data directory (--data-dir); Command: ps -ef | grep etcd Then check the data directory; Command: stat -c %a /var/lib/etcd Ensure that permissions are set to 700 or more restrictive.",
       "criticality": "MEDIUM",
       "check_script": "Kubernetes",
-      "match_pattern": "RULE11=(.*)"
+      "match_pattern": "RULE11=(.*)",
+      "remediation_risk": "safe",
+      "backup_paths": [
+        "/var/lib/etcd"
+      ]
     },
     {
       "num": "12",
@@ -132,7 +178,11 @@
       "scope": "On the etcd node, determine the data directory (--data-dir); Command: ps -ef | grep etcd Then check the data directory; Command: stat -c %U:%G /var/lib/etcd Ensure that the owner is set to etcd:etcd.",
       "criticality": "HIGH",
       "check_script": "Kubernetes",
-      "match_pattern": "RULE12=(.*)"
+      "match_pattern": "RULE12=(.*)",
+      "remediation_risk": "safe",
+      "backup_paths": [
+        "/var/lib/etcd"
+      ]
     },
     {
       "num": "13",
@@ -143,7 +193,12 @@
       "scope": "Verify on the control plane node; Command: stat -c %a /etc/kubernetes/admin.conf For Kubernetes 1.29 and later also run: stat -c %a /etc/kubernetes/super-admin.conf Ensure that permissions are set to 600 or more restrictive.",
       "criticality": "MEDIUM",
       "check_script": "Kubernetes",
-      "match_pattern": "RULE13=(.*)"
+      "match_pattern": "RULE13=(.*)",
+      "remediation_risk": "safe",
+      "backup_paths": [
+        "/etc/kubernetes/admin.conf",
+        "/etc/kubernetes/super-admin.conf"
+      ]
     },
     {
       "num": "14",
@@ -154,7 +209,12 @@
       "scope": "Check on the control plane node; Command: stat -c %U:%G /etc/kubernetes/admin.conf For Kubernetes 1.29 and later also run: stat -c %a /etc/kubernetes/super-admin.conf Ensure that the owner is set to root:root.",
       "criticality": "HIGH",
       "check_script": "Kubernetes",
-      "match_pattern": "RULE14=(.*)"
+      "match_pattern": "RULE14=(.*)",
+      "remediation_risk": "safe",
+      "backup_paths": [
+        "/etc/kubernetes/admin.conf",
+        "/etc/kubernetes/super-admin.conf"
+      ]
     },
     {
       "num": "15",
@@ -165,7 +225,11 @@
       "scope": "Verification on the control plane node; Command: stat -c %a /etc/kubernetes/scheduler.conf Ensure that permissions are set to 600 or more restrictive.",
       "criticality": "MEDIUM",
       "check_script": "Kubernetes",
-      "match_pattern": "RULE15=(.*)"
+      "match_pattern": "RULE15=(.*)",
+      "remediation_risk": "safe",
+      "backup_paths": [
+        "/etc/kubernetes/scheduler.conf"
+      ]
     },
     {
       "num": "16",
@@ -176,7 +240,11 @@
       "scope": "Check on the control plane node; Command: stat -c %U:%G /etc/kubernetes/scheduler.conf Ensure that the owner is set to root:root.",
       "criticality": "HIGH",
       "check_script": "Kubernetes",
-      "match_pattern": "RULE16=(.*)"
+      "match_pattern": "RULE16=(.*)",
+      "remediation_risk": "safe",
+      "backup_paths": [
+        "/etc/kubernetes/scheduler.conf"
+      ]
     },
     {
       "num": "17",
@@ -187,7 +255,11 @@
       "scope": "Audit on the control plane node; Command: stat -c %a /etc/kubernetes/controller-manager.conf Ensure that permissions are set to 600 or more restrictive.",
       "criticality": "MEDIUM",
       "check_script": "Kubernetes",
-      "match_pattern": "RULE17=(.*)"
+      "match_pattern": "RULE17=(.*)",
+      "remediation_risk": "safe",
+      "backup_paths": [
+        "/etc/kubernetes/controller-manager.conf"
+      ]
     },
     {
       "num": "18",
@@ -198,7 +270,11 @@
       "scope": "Verification on the control plane node; Command: stat -c %U:%G /etc/kubernetes/controller-manager.conf Ensure that the owner is set to root:root.",
       "criticality": "HIGH",
       "check_script": "Kubernetes",
-      "match_pattern": "RULE18=(.*)"
+      "match_pattern": "RULE18=(.*)",
+      "remediation_risk": "safe",
+      "backup_paths": [
+        "/etc/kubernetes/controller-manager.conf"
+      ]
     },
     {
       "num": "19",
@@ -209,7 +285,11 @@
       "scope": "Verification on the control plane node; Command: ls -laR /etc/kubernetes/pki/ Ensure that the owner of all files and directories in the hierarchy is root:root.",
       "criticality": "HIGH",
       "check_script": "Kubernetes",
-      "match_pattern": "RULE19=(.*)"
+      "match_pattern": "RULE19=(.*)",
+      "remediation_risk": "safe",
+      "backup_paths": [
+        "/etc/kubernetes/pki/"
+      ]
     },
     {
       "num": "20",
@@ -220,7 +300,12 @@
       "scope": "Check on the control-plane node; Command: stat -c '%a' /etc/kubernetes/pki/*.crt Ensure that permissions are set to 600 or more restrictive. or ls -l /etc/kubernetes/pki/*.crt — ensure -rw-------.",
       "criticality": "MEDIUM",
       "check_script": "Kubernetes",
-      "match_pattern": "RULE20=(.*)"
+      "match_pattern": "RULE20=(.*)",
+      "remediation_risk": "safe",
+      "backup_paths": [
+        "/etc/kubernetes/pki/*.crt",
+        "/etc/kubernetes/pki/"
+      ]
     },
     {
       "num": "21",
@@ -231,7 +316,12 @@
       "scope": "Check on the control-plane node; Command: stat -c '%a' /etc/kubernetes/pki/*.key Ensure that permissions are set to 600 or more restrictive. or ls -l /etc/kubernetes/pki/*.key — ensure -rw-------.",
       "criticality": "MEDIUM",
       "check_script": "Kubernetes",
-      "match_pattern": "RULE21=(.*)"
+      "match_pattern": "RULE21=(.*)",
+      "remediation_risk": "safe",
+      "backup_paths": [
+        "/etc/kubernetes/pki/*.key",
+        "/etc/kubernetes/pki/"
+      ]
     },
     {
       "num": "22",
@@ -242,7 +332,12 @@
       "scope": "Check on a control plane node; Command: ps -ef | grep kube-apiserver Ensure that the --anonymous-auth argument is set to false. Alternative check: kubectl get pod -nkube-system -lcomponent=kube-apiserver -o=jsonpath='{range.items[]}{.spec.containers[].command} {\"\\n\"}{end}' | grep '--anonymous-auth' | grep -i false If the return code is 1, the control is missing or has failed.",
       "criticality": "HIGH",
       "check_script": "Kubernetes",
-      "match_pattern": "RULE22=(.*)"
+      "match_pattern": "RULE22=(.*)",
+      "remediation_risk": "service_restart",
+      "backup_paths": [
+        "/etc/kubernetes",
+        "/var/lib/kubelet/config.yaml"
+      ]
     },
     {
       "num": "23",
@@ -253,7 +348,12 @@
       "scope": "Control plane node check; Command: ps -ef | grep kube-apiserver Ensure that the --token-auth-file argument is absent. Alternative check: kubectl get pod -nkube-system -lcomponent=kube-apiserver -o=jsonpath='{range.items[]}{.spec.containers[].command} {\"\\n\"}{end}' | grep '--token-auth-file' | grep -i false If the return code is 1, the control is absent or failed.",
       "criticality": "MEDIUM",
       "check_script": "Kubernetes",
-      "match_pattern": "RULE23=(.*)"
+      "match_pattern": "RULE23=(.*)",
+      "remediation_risk": "service_restart",
+      "backup_paths": [
+        "/etc/kubernetes",
+        "/var/lib/kubelet/config.yaml"
+      ]
     },
     {
       "num": "24",
@@ -261,10 +361,15 @@
       "title": "The DenyServiceExternalIPs admission controller is enabled",
       "explanation": "DenyServiceExternalIPs is an admission controller that rejects new use of the Service.externalIPs field, which can otherwise route traffic to attacker-controlled destinations.",
       "impact": "Unrestricted externalIPs usage can enable network interception or redirection. Enabling this admission controller reduces that risk unless a controlled exception policy is required.",
-      "scope": "Audit on the control plane node; Command: ps -ef | grep kube-apiserver Ensure that DenyServiceExternalIPs is present in --disable-admission-plugins.",
+      "scope": "Audit on the control plane node; Command: ps -ef | grep kube-apiserver Ensure that DenyServiceExternalIPs is present in --enable-admission-plugins and not listed in --disable-admission-plugins.",
       "criticality": "HIGH",
       "check_script": "Kubernetes",
-      "match_pattern": "RULE24=(.*)"
+      "match_pattern": "RULE24=(.*)",
+      "remediation_risk": "service_restart",
+      "backup_paths": [
+        "/etc/kubernetes",
+        "/var/lib/kubelet/config.yaml"
+      ]
     },
     {
       "num": "25",
@@ -275,7 +380,12 @@
       "scope": "Check on a control plane node; Command: ps -ef | grep kube-apiserver Ensure that the --kubelet-client-certificate and --kubelet-client-key arguments are set appropriately. Alternative check: kubectl get pod -nkube-system -lcomponent=kube-apiserver -o=jsonpath='{range.items[]}{.spec.containers[].command} {\"\\n\"}{end}' | grep '--kubelet-client-certificate' | grep -i false If the return code is 1, the control is absent or has failed.",
       "criticality": "MEDIUM",
       "check_script": "Kubernetes",
-      "match_pattern": "RULE25=(.*)"
+      "match_pattern": "RULE25=(.*)",
+      "remediation_risk": "service_restart",
+      "backup_paths": [
+        "/etc/kubernetes",
+        "/var/lib/kubelet/config.yaml"
+      ]
     },
     {
       "num": "26",
@@ -286,7 +396,12 @@
       "scope": "Check on the control plane node; Command: ps -ef | grep kube-apiserver Ensure that the --kubelet-certificate-authority argument is set appropriately. Alternative check: kubectl get pod -nkube-system -lcomponent=kube-apiserver -o=jsonpath='{range.items[]}{.spec.containers[].command} {\"\\n\"}{end}' | grep '--kubelet-certificate-Authority' | grep -i false If the return code is 1, the control is absent or has failed.",
       "criticality": "MEDIUM",
       "check_script": "Kubernetes",
-      "match_pattern": "RULE26=(.*)"
+      "match_pattern": "RULE26=(.*)",
+      "remediation_risk": "service_restart",
+      "backup_paths": [
+        "/etc/kubernetes",
+        "/var/lib/kubelet/config.yaml"
+      ]
     },
     {
       "num": "27",
@@ -297,7 +412,12 @@
       "scope": "Verification on the control plane node; Command: ps -ef | grep kube-apiserver Ensure that the --authorization-mode argument is set and is not AlwaysAllow.",
       "criticality": "HIGH",
       "check_script": "Kubernetes",
-      "match_pattern": "RULE27=(.*)"
+      "match_pattern": "RULE27=(.*)",
+      "remediation_risk": "safe",
+      "backup_paths": [
+        "/etc/kubernetes",
+        "/var/lib/kubelet/config.yaml"
+      ]
     },
     {
       "num": "28",
@@ -308,7 +428,12 @@
       "scope": "Check on the control plane node; Command: ps -ef | grep kube-apiserver Ensure that the --authorization-mode argument includes Node.",
       "criticality": "MEDIUM",
       "check_script": "Kubernetes",
-      "match_pattern": "RULE28=(.*)"
+      "match_pattern": "RULE28=(.*)",
+      "remediation_risk": "safe",
+      "backup_paths": [
+        "/etc/kubernetes",
+        "/var/lib/kubelet/config.yaml"
+      ]
     },
     {
       "num": "29",
@@ -319,7 +444,12 @@
       "scope": "Check on the control plane node; Command: ps -ef | grep kube-apiserver Ensure that the --authorization-mode argument includes RBAC.",
       "criticality": "MEDIUM",
       "check_script": "Kubernetes",
-      "match_pattern": "RULE29=(.*)"
+      "match_pattern": "RULE29=(.*)",
+      "remediation_risk": "safe",
+      "backup_paths": [
+        "/etc/kubernetes",
+        "/var/lib/kubelet/config.yaml"
+      ]
     },
     {
       "num": "30",
@@ -330,7 +460,12 @@
       "scope": "Verify on the control plane node; Command: ps -ef | grep kube-apiserver Ensure that --enable-admission-plugins includes EventRateLimit.",
       "criticality": "MEDIUM",
       "check_script": "Kubernetes",
-      "match_pattern": "RULE30=(.*)"
+      "match_pattern": "RULE30=(.*)",
+      "remediation_risk": "service_restart",
+      "backup_paths": [
+        "/etc/kubernetes",
+        "/var/lib/kubelet/config.yaml"
+      ]
     },
     {
       "num": "31",
@@ -341,7 +476,12 @@
       "scope": "Verify on the control plane node; Command: ps -ef | grep kube-apiserver Ensure that --enable-admission-plugins does not include AlwaysAdmit.",
       "criticality": "MEDIUM",
       "check_script": "Kubernetes",
-      "match_pattern": "RULE31=(.*)"
+      "match_pattern": "RULE31=(.*)",
+      "remediation_risk": "service_restart",
+      "backup_paths": [
+        "/etc/kubernetes",
+        "/var/lib/kubelet/config.yaml"
+      ]
     },
     {
       "num": "32",
@@ -352,7 +492,12 @@
       "scope": "Verify on the control plane node; Command: ps -ef | grep kube-apiserver Ensure that --enable-admission-plugins includes AlwaysPullImages.",
       "criticality": "MEDIUM",
       "check_script": "Kubernetes",
-      "match_pattern": "RULE32=(.*)"
+      "match_pattern": "RULE32=(.*)",
+      "remediation_risk": "service_restart",
+      "backup_paths": [
+        "/etc/kubernetes",
+        "/var/lib/kubelet/config.yaml"
+      ]
     },
     {
       "num": "33",
@@ -363,7 +508,12 @@
       "scope": "Verification on the control plane node; Command: ps -ef | grep kube-apiserver Ensure that --disable-admission-plugins does not include ServiceAccount.",
       "criticality": "MEDIUM",
       "check_script": "Kubernetes",
-      "match_pattern": "RULE33=(.*)"
+      "match_pattern": "RULE33=(.*)",
+      "remediation_risk": "service_restart",
+      "backup_paths": [
+        "/etc/kubernetes",
+        "/var/lib/kubelet/config.yaml"
+      ]
     },
     {
       "num": "34",
@@ -374,7 +524,12 @@
       "scope": "Verify on a control plane node; Command: ps -ef | grep kube-apiserver Ensure that --disable-admission-plugins does not include NamespaceLifecycle.",
       "criticality": "MEDIUM",
       "check_script": "Kubernetes",
-      "match_pattern": "RULE34=(.*)"
+      "match_pattern": "RULE34=(.*)",
+      "remediation_risk": "service_restart",
+      "backup_paths": [
+        "/etc/kubernetes",
+        "/var/lib/kubelet/config.yaml"
+      ]
     },
     {
       "num": "35",
@@ -385,7 +540,12 @@
       "scope": "Verify on the control plane node; Command: ps -ef | grep kube-apiserver Ensure that --enable-admission-plugins includes NodeRestriction.",
       "criticality": "MEDIUM",
       "check_script": "Kubernetes",
-      "match_pattern": "RULE35=(.*)"
+      "match_pattern": "RULE35=(.*)",
+      "remediation_risk": "service_restart",
+      "backup_paths": [
+        "/etc/kubernetes",
+        "/var/lib/kubelet/config.yaml"
+      ]
     },
     {
       "num": "36",
@@ -396,7 +556,12 @@
       "scope": "Verify on the control plane node; Command: ps -ef | grep kube-apiserver Ensure that the --profiling argument is set to false.",
       "criticality": "MEDIUM",
       "check_script": "Kubernetes",
-      "match_pattern": "RULE36=(.*)"
+      "match_pattern": "RULE36=(.*)",
+      "remediation_risk": "service_restart",
+      "backup_paths": [
+        "/etc/kubernetes",
+        "/var/lib/kubelet/config.yaml"
+      ]
     },
     {
       "num": "37",
@@ -407,7 +572,12 @@
       "scope": "Verify on the control plane node; Command: ps -ef | grep kube-apiserver Ensure that the --audit-log-path argument is set appropriately.",
       "criticality": "MEDIUM",
       "check_script": "Kubernetes",
-      "match_pattern": "RULE37=(.*)"
+      "match_pattern": "RULE37=(.*)",
+      "remediation_risk": "service_restart",
+      "backup_paths": [
+        "/etc/kubernetes",
+        "/var/lib/kubelet/config.yaml"
+      ]
     },
     {
       "num": "38",
@@ -418,7 +588,12 @@
       "scope": "Audit on the control plane node; Command: ps -ef | grep kube-apiserver Ensure that --audit-log-maxage is set to 30 or another appropriate value.",
       "criticality": "MEDIUM",
       "check_script": "Kubernetes",
-      "match_pattern": "RULE38=(.*)"
+      "match_pattern": "RULE38=(.*)",
+      "remediation_risk": "service_restart",
+      "backup_paths": [
+        "/etc/kubernetes",
+        "/var/lib/kubelet/config.yaml"
+      ]
     },
     {
       "num": "39",
@@ -429,7 +604,12 @@
       "scope": "Verify on the control plane node; Command: ps -ef | grep kube-apiserver Ensure that --audit-log-maxbackup is set to 10 or another appropriate value.",
       "criticality": "LOW",
       "check_script": "Kubernetes",
-      "match_pattern": "RULE39=(.*)"
+      "match_pattern": "RULE39=(.*)",
+      "remediation_risk": "service_restart",
+      "backup_paths": [
+        "/etc/kubernetes",
+        "/var/lib/kubelet/config.yaml"
+      ]
     },
     {
       "num": "40",
@@ -440,7 +620,12 @@
       "scope": "Audit on the control plane node; Command: ps -ef | grep kube-apiserver Ensure that --audit-log-maxsize is set to 100 or another appropriate value.",
       "criticality": "MEDIUM",
       "check_script": "Kubernetes",
-      "match_pattern": "RULE40=(.*)"
+      "match_pattern": "RULE40=(.*)",
+      "remediation_risk": "service_restart",
+      "backup_paths": [
+        "/etc/kubernetes",
+        "/var/lib/kubelet/config.yaml"
+      ]
     },
     {
       "num": "41",
@@ -451,7 +636,12 @@
       "scope": "Audit on the control plane node; Command: ps -ef | grep kube-apiserver Ensure that --request-timeout is not set or is set to an appropriate value.",
       "criticality": "LOW",
       "check_script": "Kubernetes",
-      "match_pattern": "RULE41=(.*)"
+      "match_pattern": "RULE41=(.*)",
+      "remediation_risk": "service_restart",
+      "backup_paths": [
+        "/etc/kubernetes",
+        "/var/lib/kubelet/config.yaml"
+      ]
     },
     {
       "num": "42",
@@ -462,7 +652,12 @@
       "scope": "Verification on the control plane node; Command: ps -ef | grep kube-apiserver Ensure that if --service-account-lookup is set, it is set to true.",
       "criticality": "MEDIUM",
       "check_script": "Kubernetes",
-      "match_pattern": "RULE42=(.*)"
+      "match_pattern": "RULE42=(.*)",
+      "remediation_risk": "service_restart",
+      "backup_paths": [
+        "/etc/kubernetes",
+        "/var/lib/kubelet/config.yaml"
+      ]
     },
     {
       "num": "43",
@@ -473,7 +668,12 @@
       "scope": "Verify on the control plane node; Command: ps -ef | grep kube-apiserver Ensure that --service-account-key-file is set appropriately.",
       "criticality": "MEDIUM",
       "check_script": "Kubernetes",
-      "match_pattern": "RULE43=(.*)"
+      "match_pattern": "RULE43=(.*)",
+      "remediation_risk": "service_restart",
+      "backup_paths": [
+        "/etc/kubernetes",
+        "/var/lib/kubelet/config.yaml"
+      ]
     },
     {
       "num": "44",
@@ -484,7 +684,12 @@
       "scope": "Verify on a control plane node; Command: ps -ef | grep kube-apiserver Ensure that --etcd-certfile and --etcd-keyfile are set appropriately.",
       "criticality": "MEDIUM",
       "check_script": "Kubernetes",
-      "match_pattern": "RULE44=(.*)"
+      "match_pattern": "RULE44=(.*)",
+      "remediation_risk": "service_restart",
+      "backup_paths": [
+        "/etc/kubernetes",
+        "/var/lib/kubelet/config.yaml"
+      ]
     },
     {
       "num": "45",
@@ -495,7 +700,12 @@
       "scope": "Audit on the control plane node; Command: ps -ef | grep kube-apiserver Ensure that --tls-cert-file and --tls-private-key-file are set appropriately.",
       "criticality": "MEDIUM",
       "check_script": "Kubernetes",
-      "match_pattern": "RULE45=(.*)"
+      "match_pattern": "RULE45=(.*)",
+      "remediation_risk": "service_restart",
+      "backup_paths": [
+        "/etc/kubernetes",
+        "/var/lib/kubelet/config.yaml"
+      ]
     },
     {
       "num": "46",
@@ -506,7 +716,12 @@
       "scope": "Check on the control plane node; Command: ps -ef | grep kube-apiserver Ensure that --client-ca-file is set appropriately.",
       "criticality": "HIGH",
       "check_script": "Kubernetes",
-      "match_pattern": "RULE46=(.*)"
+      "match_pattern": "RULE46=(.*)",
+      "remediation_risk": "service_restart",
+      "backup_paths": [
+        "/etc/kubernetes",
+        "/var/lib/kubelet/config.yaml"
+      ]
     },
     {
       "num": "47",
@@ -517,7 +732,12 @@
       "scope": "Verify on the control plane node; Command: ps -ef | grep kube-apiserver Ensure that --etcd-cafile is set appropriately.",
       "criticality": "HIGH",
       "check_script": "Kubernetes",
-      "match_pattern": "RULE47=(.*)"
+      "match_pattern": "RULE47=(.*)",
+      "remediation_risk": "service_restart",
+      "backup_paths": [
+        "/etc/kubernetes",
+        "/var/lib/kubelet/config.yaml"
+      ]
     },
     {
       "num": "48",
@@ -528,7 +748,12 @@
       "scope": "Check on a control plane node; Command: ps -ef | grep kube-apiserver Ensure that --encryption-provider-config points to an EncryptionConfig file. Additionally, ensure that EncryptionConfig covers all required resources, especially secrets.",
       "criticality": "HIGH",
       "check_script": "Kubernetes",
-      "match_pattern": "RULE48=(.*)"
+      "match_pattern": "RULE48=(.*)",
+      "remediation_risk": "service_restart",
+      "backup_paths": [
+        "/etc/kubernetes",
+        "/var/lib/kubelet/config.yaml"
+      ]
     },
     {
       "num": "49",
@@ -539,7 +764,12 @@
       "scope": "Check on the control plane node; Command: ps -ef | grep kube-apiserver Obtain the EncryptionConfig file specified in --encryption-provider-config. Ensure that for all required resources the encryption provider is set to aescbc, kms, or secretbox.",
       "criticality": "HIGH",
       "check_script": "Kubernetes",
-      "match_pattern": "RULE49=(.*)"
+      "match_pattern": "RULE49=(.*)",
+      "remediation_risk": "service_restart",
+      "backup_paths": [
+        "/etc/kubernetes",
+        "/var/lib/kubelet/config.yaml"
+      ]
     },
     {
       "num": "50",
@@ -550,7 +780,12 @@
       "scope": "Verification on the control plane node; Command: ps -ef | grep kube-apiserver Ensure that --tls-cipher-suites is set according to the remediation procedure.",
       "criticality": "HIGH",
       "check_script": "Kubernetes",
-      "match_pattern": "RULE50=(.*)"
+      "match_pattern": "RULE50=(.*)",
+      "remediation_risk": "service_restart",
+      "backup_paths": [
+        "/etc/kubernetes",
+        "/var/lib/kubelet/config.yaml"
+      ]
     },
     {
       "num": "51",
@@ -561,7 +796,12 @@
       "scope": "Audit on the control plane node; Command: ps -ef | grep kube-controller-manager Ensure that --terminated-pod-gc-threshold is set appropriately.",
       "criticality": "LOW",
       "check_script": "Kubernetes",
-      "match_pattern": "RULE51=(.*)"
+      "match_pattern": "RULE51=(.*)",
+      "remediation_risk": "service_restart",
+      "backup_paths": [
+        "/etc/kubernetes",
+        "/var/lib/kubelet/config.yaml"
+      ]
     },
     {
       "num": "52",
@@ -572,7 +812,12 @@
       "scope": "Verify on the control plane node; Command: ps -ef | grep kube-controller-manager Ensure that the --profiling argument is set to false.",
       "criticality": "LOW",
       "check_script": "Kubernetes",
-      "match_pattern": "RULE52=(.*)"
+      "match_pattern": "RULE52=(.*)",
+      "remediation_risk": "service_restart",
+      "backup_paths": [
+        "/etc/kubernetes",
+        "/var/lib/kubelet/config.yaml"
+      ]
     },
     {
       "num": "53",
@@ -583,7 +828,12 @@
       "scope": "Verify on a control plane node; Command: ps -ef | grep kube-controller-manager Ensure that --use-service-account-credentials is set to true.",
       "criticality": "MEDIUM",
       "check_script": "Kubernetes",
-      "match_pattern": "RULE53=(.*)"
+      "match_pattern": "RULE53=(.*)",
+      "remediation_risk": "service_restart",
+      "backup_paths": [
+        "/etc/kubernetes",
+        "/var/lib/kubelet/config.yaml"
+      ]
     },
     {
       "num": "54",
@@ -594,7 +844,12 @@
       "scope": "Verify on the control plane node; Command: ps -ef | grep kube-controller-manager Ensure that --service-account-private-key-file is set appropriately.",
       "criticality": "MEDIUM",
       "check_script": "Kubernetes",
-      "match_pattern": "RULE54=(.*)"
+      "match_pattern": "RULE54=(.*)",
+      "remediation_risk": "service_restart",
+      "backup_paths": [
+        "/etc/kubernetes",
+        "/var/lib/kubelet/config.yaml"
+      ]
     },
     {
       "num": "55",
@@ -605,7 +860,12 @@
       "scope": "Check on the control-plane node; Command: ps -ef | grep kube-controller-manager Ensure that --root-ca-file points to a certificate bundle with the root certificate for the API server serving certificate.",
       "criticality": "MEDIUM",
       "check_script": "Kubernetes",
-      "match_pattern": "RULE55=(.*)"
+      "match_pattern": "RULE55=(.*)",
+      "remediation_risk": "service_restart",
+      "backup_paths": [
+        "/etc/kubernetes",
+        "/var/lib/kubelet/config.yaml"
+      ]
     },
     {
       "num": "56",
@@ -616,7 +876,12 @@
       "scope": "Audit on the control plane node; Command: ps -ef | grep kube-controller-manager Ensure that the RotateKubeletServerCertificate argument is set and equals true.",
       "criticality": "MEDIUM",
       "check_script": "Kubernetes",
-      "match_pattern": "RULE56=(.*)"
+      "match_pattern": "RULE56=(.*)",
+      "remediation_risk": "service_restart",
+      "backup_paths": [
+        "/etc/kubernetes",
+        "/var/lib/kubelet/config.yaml"
+      ]
     },
     {
       "num": "57",
@@ -627,7 +892,12 @@
       "scope": "Check on the control plane node; Command: ps -ef | grep kube-controller-manager Ensure that --bind-address is set to 127.0.0.1.",
       "criticality": "HIGH",
       "check_script": "Kubernetes",
-      "match_pattern": "RULE57=(.*)"
+      "match_pattern": "RULE57=(.*)",
+      "remediation_risk": "service_restart",
+      "backup_paths": [
+        "/etc/kubernetes",
+        "/var/lib/kubelet/config.yaml"
+      ]
     },
     {
       "num": "58",
@@ -638,7 +908,12 @@
       "scope": "Verify on the control plane node; Command: ps -ef | grep kube-scheduler Ensure that the --profiling argument is set to false.",
       "criticality": "LOW",
       "check_script": "Kubernetes",
-      "match_pattern": "RULE58=(.*)"
+      "match_pattern": "RULE58=(.*)",
+      "remediation_risk": "service_restart",
+      "backup_paths": [
+        "/etc/kubernetes",
+        "/var/lib/kubelet/config.yaml"
+      ]
     },
     {
       "num": "59",
@@ -649,7 +924,12 @@
       "scope": "Verify on the control plane node; Command: ps -ef | grep kube-scheduler Ensure that --bind-address is set to 127.0.0.1.",
       "criticality": "HIGH",
       "check_script": "Kubernetes",
-      "match_pattern": "RULE59=(.*)"
+      "match_pattern": "RULE59=(.*)",
+      "remediation_risk": "service_restart",
+      "backup_paths": [
+        "/etc/kubernetes",
+        "/var/lib/kubelet/config.yaml"
+      ]
     },
     {
       "num": "60",
@@ -660,7 +940,12 @@
       "scope": "Check on a control plane node; Command: ps -ef | grep kube-apiserver Ensure that the --anonymous-auth argument is set to false. Alternative check: kubectl get pod -nkube-system -lcomponent=kube-apiserver -o=jsonpath='{range.items[]}{.spec.containers[].command} {\"\\n\"}{end}' | grep '--anonymous-auth' | grep -i false If the return code is 1, the control is missing or has failed.",
       "criticality": "HIGH",
       "check_script": "Kubernetes",
-      "match_pattern": "RULE60=(.*)"
+      "match_pattern": "RULE60=(.*)",
+      "remediation_risk": "service_restart",
+      "backup_paths": [
+        "/etc/kubernetes",
+        "/var/lib/kubelet/config.yaml"
+      ]
     },
     {
       "num": "61",
@@ -671,7 +956,12 @@
       "scope": "Control plane node check; Command: ps -ef | grep kube-apiserver Ensure that the --token-auth-file argument is absent. Alternative check: kubectl get pod -nkube-system -lcomponent=kube-apiserver -o=jsonpath='{range.items[]}{.spec.containers[].command} {\"\\n\"}{end}' | grep '--token-auth-file' | grep -i false If the return code is 1, the control is absent or failed.",
       "criticality": "MEDIUM",
       "check_script": "Kubernetes",
-      "match_pattern": "RULE61=(.*)"
+      "match_pattern": "RULE61=(.*)",
+      "remediation_risk": "service_restart",
+      "backup_paths": [
+        "/etc/kubernetes",
+        "/var/lib/kubelet/config.yaml"
+      ]
     },
     {
       "num": "62",
@@ -679,10 +969,15 @@
       "title": "The DenyServiceExternalIPs admission controller is enabled",
       "explanation": "DenyServiceExternalIPs rejects Services that specify externalIPs, a field rarely required and commonly abused for traffic redirection.",
       "impact": "Enabling this admission controller prevents unauthorized external IP routing unless an organization intentionally allows it under separate policy.",
-      "scope": "Audit on the control plane node; Command: ps -ef | grep kube-apiserver Ensure that DenyServiceExternalIPs is present in --disable-admission-plugins.",
+      "scope": "Audit on the control plane node; Command: ps -ef | grep kube-apiserver Ensure that DenyServiceExternalIPs is present in --enable-admission-plugins and not listed in --disable-admission-plugins.",
       "criticality": "HIGH",
       "check_script": "Kubernetes",
-      "match_pattern": "RULE62=(.*)"
+      "match_pattern": "RULE62=(.*)",
+      "remediation_risk": "service_restart",
+      "backup_paths": [
+        "/etc/kubernetes",
+        "/var/lib/kubelet/config.yaml"
+      ]
     },
     {
       "num": "63",
@@ -693,7 +988,12 @@
       "scope": "Check on a control plane node; Command: ps -ef | grep kube-apiserver Ensure that the --kubelet-client-certificate and --kubelet-client-key arguments are set appropriately. Alternative check: kubectl get pod -nkube-system -lcomponent=kube-apiserver -o=jsonpath='{range.items[]}{.spec.containers[].command} {\"\\n\"}{end}' | grep '--kubelet-client-certificate' | grep -i false If the return code is 1, the control is absent or has failed.",
       "criticality": "HIGH",
       "check_script": "Kubernetes",
-      "match_pattern": "RULE63=(.*)"
+      "match_pattern": "RULE63=(.*)",
+      "remediation_risk": "service_restart",
+      "backup_paths": [
+        "/etc/kubernetes",
+        "/var/lib/kubelet/config.yaml"
+      ]
     },
     {
       "num": "64",
@@ -704,7 +1004,12 @@
       "scope": "Check on the control plane node; Command: ps -ef | grep kube-apiserver Ensure that the --kubelet-certificate-authority argument is set appropriately. Alternative check: kubectl get pod -nkube-system -lcomponent=kube-apiserver -o=jsonpath='{range.items[]}{.spec.containers[].command} {\"\\n\"}{end}' | grep '--kubelet-certificate-Authority' | grep -i false If the return code is 1, the control is absent or has failed.",
       "criticality": "MEDIUM",
       "check_script": "Kubernetes",
-      "match_pattern": "RULE64=(.*)"
+      "match_pattern": "RULE64=(.*)",
+      "remediation_risk": "service_restart",
+      "backup_paths": [
+        "/etc/kubernetes",
+        "/var/lib/kubelet/config.yaml"
+      ]
     },
     {
       "num": "65",
@@ -715,7 +1020,12 @@
       "scope": "Verification on the control plane node; Command: ps -ef | grep kube-apiserver Ensure that the --authorization-mode argument is set and is not AlwaysAllow.",
       "criticality": "MEDIUM",
       "check_script": "Kubernetes",
-      "match_pattern": "RULE65=(.*)"
+      "match_pattern": "RULE65=(.*)",
+      "remediation_risk": "safe",
+      "backup_paths": [
+        "/etc/kubernetes",
+        "/var/lib/kubelet/config.yaml"
+      ]
     },
     {
       "num": "66",
@@ -726,7 +1036,12 @@
       "scope": "Check on the control plane node; Command: ps -ef | grep kube-apiserver Ensure that the --authorization-mode argument includes Node.",
       "criticality": "MEDIUM",
       "check_script": "Kubernetes",
-      "match_pattern": "RULE66=(.*)"
+      "match_pattern": "RULE66=(.*)",
+      "remediation_risk": "safe",
+      "backup_paths": [
+        "/etc/kubernetes",
+        "/var/lib/kubelet/config.yaml"
+      ]
     },
     {
       "num": "67",
@@ -737,7 +1052,12 @@
       "scope": "Review user access to the cluster and ensure that Kubernetes client certificates are not used for user authentication.",
       "criticality": "MEDIUM",
       "check_script": "Kubernetes",
-      "match_pattern": "RULE67=(.*)"
+      "match_pattern": "RULE67=(.*)",
+      "remediation_risk": "service_restart",
+      "backup_paths": [
+        "/etc/kubernetes",
+        "/var/lib/kubelet/config.yaml"
+      ]
     },
     {
       "num": "68",
@@ -748,7 +1068,12 @@
       "scope": "Review user access to the cluster and ensure that a service account token is not used for user authentication.",
       "criticality": "MEDIUM",
       "check_script": "Kubernetes",
-      "match_pattern": "RULE68=(.*)"
+      "match_pattern": "RULE68=(.*)",
+      "remediation_risk": "service_restart",
+      "backup_paths": [
+        "/etc/kubernetes",
+        "/var/lib/kubelet/config.yaml"
+      ]
     },
     {
       "num": "69",
@@ -759,7 +1084,12 @@
       "scope": "Review user access to the cluster and ensure that bootstrap tokens are not used for user authentication.",
       "criticality": "MEDIUM",
       "check_script": "Kubernetes",
-      "match_pattern": "RULE69=(.*)"
+      "match_pattern": "RULE69=(.*)",
+      "remediation_risk": "service_restart",
+      "backup_paths": [
+        "/etc/kubernetes",
+        "/var/lib/kubelet/config.yaml"
+      ]
     },
     {
       "num": "70",
@@ -770,7 +1100,12 @@
       "scope": "Check on one of the master cluster nodes; Command: ps -ef | grep kube-apiserver Ensure that --audit-policy-file is set. Check the file contents and ensure that the audit policy is correct.",
       "criticality": "MEDIUM",
       "check_script": "Kubernetes",
-      "match_pattern": "RULE70=(.*)"
+      "match_pattern": "RULE70=(.*)",
+      "remediation_risk": "service_restart",
+      "backup_paths": [
+        "/etc/kubernetes",
+        "/var/lib/kubelet/config.yaml"
+      ]
     },
     {
       "num": "71",
@@ -781,7 +1116,12 @@
       "scope": "Review the cluster audit policy and ensure that it covers at least the following areas: • Access to secrets managed by the cluster. Care should be taken to log metadata only for requests to Secrets, ConfigMaps, and TokenReviews to avoid the risk of logging sensitive data. • Modification of pods and deployment objects. • Use of pods/exec, pods/portforward, pods/proxy, and services/proxy. For most requests, the recommended minimum is metadata-level logging (the most basic logging level).",
       "criticality": "MEDIUM",
       "check_script": "Kubernetes",
-      "match_pattern": "RULE71=(.*)"
+      "match_pattern": "RULE71=(.*)",
+      "remediation_risk": "service_restart",
+      "backup_paths": [
+        "/etc/kubernetes",
+        "/var/lib/kubelet/config.yaml"
+      ]
     },
     {
       "num": "72",
@@ -792,7 +1132,12 @@
       "scope": "To manage the audit, set the kubelet_service_config variable using the kubelet service file, for example: Export kubelet_service_config=/etc/systemd/system/kubelet.service.d/kubeadm.conf. Manual check: Verify on each worker node; Command: stat -c %a /etc/systemd/system/kubelet.service.d/10-kubeadm.conf Ensure that permissions are set to 600 or more restrictive.",
       "criticality": "HIGH",
       "check_script": "Kubernetes",
-      "match_pattern": "RULE72=(.*)"
+      "match_pattern": "RULE72=(.*)",
+      "remediation_risk": "safe",
+      "backup_paths": [
+        "/etc/systemd/system/kubelet.service.d/kubeadm.conf",
+        "/etc/systemd/system/kubelet.service.d/10-kubeadm.conf"
+      ]
     },
     {
       "num": "73",
@@ -803,7 +1148,12 @@
       "scope": "To manage the audit, set the kubelet_service_config variable using the kubelet service file, for example: Export kubelet_service_config=/etc/systemd/system/kubelet.service.d/kubeadm.conf. Manual check: Verify on each worker node; Command: stat -c %U:%G /etc/systemd/system/kubelet.service.d/10-kubeadm.conf Ensure that the owner is set to root:root.",
       "criticality": "HIGH",
       "check_script": "Kubernetes",
-      "match_pattern": "RULE73=(.*)"
+      "match_pattern": "RULE73=(.*)",
+      "remediation_risk": "safe",
+      "backup_paths": [
+        "/etc/systemd/system/kubelet.service.d/kubeadm.conf",
+        "/etc/systemd/system/kubelet.service.d/10-kubeadm.conf"
+      ]
     },
     {
       "num": "74",
@@ -814,7 +1164,12 @@
       "scope": "Identify the kubeconfig file used by kube-proxy; Command: ps -ef | grep kube-proxy If kube-proxy is running, determine the kubeconfig location from the --kubeconfig parameter. Audit: Audit on each worker node; Command: stat -c %a <path><filename> Ensure that the file is specified, exists, and has permissions of 600 or more restrictive.",
       "criticality": "MEDIUM",
       "check_script": "Kubernetes",
-      "match_pattern": "RULE74=(.*)"
+      "match_pattern": "RULE74=(.*)",
+      "remediation_risk": "safe",
+      "backup_paths": [
+        "/etc/kubernetes",
+        "/var/lib/kubelet/config.yaml"
+      ]
     },
     {
       "num": "75",
@@ -825,7 +1180,12 @@
       "scope": "Identify the kubeconfig file used by kube-proxy; Command: ps -ef | grep kube-proxy If kube-proxy is running, determine the kubeconfig location from the --kubeconfig parameter. Verification: Check on each worker node; Command: stat -c %U:%G <path><filename> Ensure that the owner is set to root:root.",
       "criticality": "MEDIUM",
       "check_script": "Kubernetes",
-      "match_pattern": "RULE75=(.*)"
+      "match_pattern": "RULE75=(.*)",
+      "remediation_risk": "safe",
+      "backup_paths": [
+        "/etc/kubernetes",
+        "/var/lib/kubelet/config.yaml"
+      ]
     },
     {
       "num": "76",
@@ -836,7 +1196,11 @@
       "scope": "To manage auditing, set the kubelet_config variable to the path of kubelet.conf, for example: Export kubelet_config=/etc/kubernetes/kubelet.conf. Manual check: Verify on each worker node; Command: stat -c %a /etc/kubernetes/kubelet.conf Ensure that the owner is set to root:root. Ensure that permissions are set to 600 or more restrictive.",
       "criticality": "HIGH",
       "check_script": "Kubernetes",
-      "match_pattern": "RULE76=(.*)"
+      "match_pattern": "RULE76=(.*)",
+      "remediation_risk": "safe",
+      "backup_paths": [
+        "/etc/kubernetes/kubelet.conf"
+      ]
     },
     {
       "num": "77",
@@ -847,7 +1211,11 @@
       "scope": "For audit management, set the kubelet_config variable to the path of kubelet.conf, for example: Export kubelet_config=/etc/kubernetes/kubelet.conf. Manual verification: Check on each worker node; Command: stat -c %U:%G /etc/kubernetes/kubelet.conf Ensure that the owner is set to root:root.",
       "criticality": "HIGH",
       "check_script": "Kubernetes",
-      "match_pattern": "RULE77=(.*)"
+      "match_pattern": "RULE77=(.*)",
+      "remediation_risk": "safe",
+      "backup_paths": [
+        "/etc/kubernetes/kubelet.conf"
+      ]
     },
     {
       "num": "78",
@@ -858,7 +1226,12 @@
       "scope": "Command: ps -ef | grep kubelet Find the file specified by the --client-ca-file argument. Command: stat -c %a <filename> Ensure that permissions are set to 644 or more restrictive.",
       "criticality": "HIGH",
       "check_script": "Kubernetes",
-      "match_pattern": "RULE78=(.*)"
+      "match_pattern": "RULE78=(.*)",
+      "remediation_risk": "safe",
+      "backup_paths": [
+        "/etc/kubernetes",
+        "/var/lib/kubelet/config.yaml"
+      ]
     },
     {
       "num": "79",
@@ -869,7 +1242,12 @@
       "scope": "Command: ps -ef | grep kubelet Find the file specified by the --client-ca-file argument. Command: stat -c %U:%G <filename> Ensure that the owner is set to root:root.",
       "criticality": "HIGH",
       "check_script": "Kubernetes",
-      "match_pattern": "RULE79=(.*)"
+      "match_pattern": "RULE79=(.*)",
+      "remediation_risk": "safe",
+      "backup_paths": [
+        "/etc/kubernetes",
+        "/var/lib/kubelet/config.yaml"
+      ]
     },
     {
       "num": "80",
@@ -880,7 +1258,11 @@
       "scope": "To manage auditing, set the kubelet_config_yaml variable using the kubelet config.yaml, for example: Export kubelet_config_yaml=/var/lib/kubelet/config.yaml. Manual verification: Verify on each worker node; Command: stat -c %a /var/lib/kubelet/config.yaml Ensure that permissions are set to 600 or more restrictive.",
       "criticality": "HIGH",
       "check_script": "Kubernetes",
-      "match_pattern": "RULE80=(.*)"
+      "match_pattern": "RULE80=(.*)",
+      "remediation_risk": "safe",
+      "backup_paths": [
+        "/var/lib/kubelet/config.yaml"
+      ]
     },
     {
       "num": "81",
@@ -891,7 +1273,11 @@
       "scope": "To manage auditing, set the kubelet_config_yaml variable using the kubelet config.yaml, for example: Export kubelet_config_yaml=/var/lib/kubelet/config.yaml. Manual verification: Verify on each worker node; Command: stat -c %aU %G /var/lib/kubelet/config.yaml ```Verify that the ownership is set to `root:root`.",
       "criticality": "HIGH",
       "check_script": "Kubernetes",
-      "match_pattern": "RULE81=(.*)"
+      "match_pattern": "RULE81=(.*)",
+      "remediation_risk": "safe",
+      "backup_paths": [
+        "/var/lib/kubelet/config.yaml"
+      ]
     },
     {
       "num": "82",
@@ -902,7 +1288,12 @@
       "scope": "When using a kubelet configuration file, ensure that authentication.anonymous.enabled=false. Verify on each node; Command: ps -ef | grep kubelet Ensure that the --anonymous-auth argument is set to false. The argument may be omitted if the corresponding value is set to false in the kubelet configuration file.",
       "criticality": "HIGH",
       "check_script": "Kubernetes",
-      "match_pattern": "RULE82=(.*)"
+      "match_pattern": "RULE82=(.*)",
+      "remediation_risk": "service_restart",
+      "backup_paths": [
+        "/etc/kubernetes",
+        "/var/lib/kubelet/config.yaml"
+      ]
     },
     {
       "num": "83",
@@ -913,7 +1304,12 @@
       "scope": "Check on each node; Command: ps -ef | grep kubelet If the --authorization-mode argument is present check that it is not set to AlwaysAllow. If it is not present check that there is a Kubelet config file specified by --config, and that file sets authorization: mode to something other than AlwaysAllow. You can also inspect the current kubelet configuration via the /configz endpoint on the kubelet API port (typically 10250/TCP) with appropriate credentials.",
       "criticality": "HIGH",
       "check_script": "Kubernetes",
-      "match_pattern": "RULE83=(.*)"
+      "match_pattern": "RULE83=(.*)",
+      "remediation_risk": "safe",
+      "backup_paths": [
+        "/etc/kubernetes",
+        "/var/lib/kubelet/config.yaml"
+      ]
     },
     {
       "num": "84",
@@ -924,7 +1320,12 @@
       "scope": "Verify on each node; Command: ps -ef | grep kubelet Ensure that --client-ca-file points to the client certificate CA file. If the --client-ca-file argument is absent, check the kubelet configuration file (--config) and ensure that authentication.x509.clientCAFile points to the client certificate CA file.",
       "criticality": "HIGH",
       "check_script": "Kubernetes",
-      "match_pattern": "RULE84=(.*)"
+      "match_pattern": "RULE84=(.*)",
+      "remediation_risk": "service_restart",
+      "backup_paths": [
+        "/etc/kubernetes",
+        "/var/lib/kubelet/config.yaml"
+      ]
     },
     {
       "num": "85",
@@ -935,7 +1336,12 @@
       "scope": "Verify on each node; Command: ps -ef | grep kubelet Ensure that --read-only-port is set and equal to 0. If the --read-only-port argument is absent, check the kubelet configuration file (--config) and ensure that readOnlyPort is 0.",
       "criticality": "HIGH",
       "check_script": "Kubernetes",
-      "match_pattern": "RULE85=(.*)"
+      "match_pattern": "RULE85=(.*)",
+      "remediation_risk": "service_restart",
+      "backup_paths": [
+        "/etc/kubernetes",
+        "/var/lib/kubelet/config.yaml"
+      ]
     },
     {
       "num": "86",
@@ -946,7 +1352,12 @@
       "scope": "Check on each node; Command: ps -ef | grep kubelet Ensure that --streaming-connection-idle-timeout is not equal to 0. If the argument is absent and a kubelet configuration file is specified (--config), ensure that streamingConnectionIdleTimeout is not equal to 0.",
       "criticality": "HIGH",
       "check_script": "Kubernetes",
-      "match_pattern": "RULE86=(.*)"
+      "match_pattern": "RULE86=(.*)",
+      "remediation_risk": "service_restart",
+      "backup_paths": [
+        "/etc/kubernetes",
+        "/var/lib/kubelet/config.yaml"
+      ]
     },
     {
       "num": "87",
@@ -957,7 +1368,12 @@
       "scope": "Verify on each node; Command: ps -ef | grep kubelet Ensure that if --make-iptables-util-chains is set, it is equal to true. If the --make-iptables-util-chains argument is absent and a kubelet configuration file (--config) is specified, ensure that makeIPTablesUtilChains is not equal to false.",
       "criticality": "HIGH",
       "check_script": "Kubernetes",
-      "match_pattern": "RULE87=(.*)"
+      "match_pattern": "RULE87=(.*)",
+      "remediation_risk": "service_restart",
+      "backup_paths": [
+        "/etc/kubernetes",
+        "/var/lib/kubelet/config.yaml"
+      ]
     },
     {
       "num": "88",
@@ -968,7 +1384,12 @@
       "scope": "Check on each node; Command: ps -ef | grep kubelet Ensure that the --hostname-override argument is absent. Note: this parameter cannot be set via the kubelet configuration file.",
       "criticality": "MEDIUM",
       "check_script": "Kubernetes",
-      "match_pattern": "RULE88=(.*)"
+      "match_pattern": "RULE88=(.*)",
+      "remediation_risk": "service_restart",
+      "backup_paths": [
+        "/etc/kubernetes",
+        "/var/lib/kubelet/config.yaml"
+      ]
     },
     {
       "num": "89",
@@ -979,7 +1400,11 @@
       "scope": "Audit on each node; Command: sudo grep \"eventRecordQPS\" /etc/systemd/system/kubelet.service.d/10- kubeadm.conf Review the value set for the argument and determine whether this has been set to an appropriate level for the cluster. If the argument is absent, check the kubelet configuration file (--config) and the value in it.",
       "criticality": "MEDIUM",
       "check_script": "Kubernetes",
-      "match_pattern": "RULE89=(.*)"
+      "match_pattern": "RULE89=(.*)",
+      "remediation_risk": "service_restart",
+      "backup_paths": [
+        "/etc/systemd/system/kubelet.service.d/10-"
+      ]
     },
     {
       "num": "90",
@@ -990,7 +1415,12 @@
       "scope": "Verify on each node; Command: ps -ef | grep kubelet Ensure that --tls-cert-file and --tls-private-key-file are set appropriately. If the arguments are absent, check the kubelet configuration file (--config) and ensure that tlsCertFile and tlsPrivateKeyFile are set.",
       "criticality": "HIGH",
       "check_script": "Kubernetes",
-      "match_pattern": "RULE90=(.*)"
+      "match_pattern": "RULE90=(.*)",
+      "remediation_risk": "service_restart",
+      "backup_paths": [
+        "/etc/kubernetes",
+        "/var/lib/kubelet/config.yaml"
+      ]
     },
     {
       "num": "91",
@@ -1001,7 +1431,12 @@
       "scope": "Verify on each node; Command: ps -ef | grep kubelet Ensure that --rotate-certificates is absent or set to true. If the --rotate-certificates argument is absent, check the kubelet configuration file (--config) and ensure that rotateCertificates is not set to false.",
       "criticality": "HIGH",
       "check_script": "Kubernetes",
-      "match_pattern": "RULE91=(.*)"
+      "match_pattern": "RULE91=(.*)",
+      "remediation_risk": "service_restart",
+      "backup_paths": [
+        "/etc/kubernetes",
+        "/var/lib/kubelet/config.yaml"
+      ]
     },
     {
       "num": "92",
@@ -1012,7 +1447,12 @@
       "scope": "Skip this check if serverTLSBootstrap=true in the kubelet configuration or the --rotate-server-certificates parameter is set. Check on each node; Command: ps -ef | grep kubelet Ensure that the RotateKubeletServerCertificate argument is set and equal to true.",
       "criticality": "HIGH",
       "check_script": "Kubernetes",
-      "match_pattern": "RULE92=(.*)"
+      "match_pattern": "RULE92=(.*)",
+      "remediation_risk": "service_restart",
+      "backup_paths": [
+        "/etc/kubernetes",
+        "/var/lib/kubelet/config.yaml"
+      ]
     },
     {
       "num": "93",
@@ -1023,7 +1463,12 @@
       "scope": "Cipher suites considered secure: • TLS_ECDHE_ECDSA_WITH_AES_128_GCM_SHA256 • TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256 • TLS_ECDHE_ECDSA_WITH_CHACHA20_POLY1305 • TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384 • TLS_ECDHE_RSA_WITH_CHACHA20_POLY1305 • TLS_ECDHE_ECDSA_WITH_AES_256_GCM_SHA384 • TLS_RSA_WITH_AES_256_GCM_SHA384 • TLS_RSA_WITH_AES_128_GCM_SHA256 Verify on each node; Command: ps -ef | grep kubelet If --tls-cipher-suites is set, ensure that it contains only values from the specified set. If the argument is absent, check the kubelet configuration file (--config) and the TLSCipherSuites parameter.",
       "criticality": "HIGH",
       "check_script": "Kubernetes",
-      "match_pattern": "RULE93=(.*)"
+      "match_pattern": "RULE93=(.*)",
+      "remediation_risk": "service_restart",
+      "backup_paths": [
+        "/etc/kubernetes",
+        "/var/lib/kubelet/config.yaml"
+      ]
     },
     {
       "num": "94",
@@ -1034,7 +1479,12 @@
       "scope": "Check the kubelet startup parameters (--pod-max-pids) and the kubelet configuration file (PodPidsLimit). If neither value is set, no limit is in place.",
       "criticality": "MEDIUM",
       "check_script": "Kubernetes",
-      "match_pattern": "RULE94=(.*)"
+      "match_pattern": "RULE94=(.*)",
+      "remediation_risk": "service_restart",
+      "backup_paths": [
+        "/etc/kubernetes",
+        "/var/lib/kubelet/config.yaml"
+      ]
     },
     {
       "num": "95",
@@ -1045,7 +1495,12 @@
       "scope": "Check the flag and start kube-proxy; Command: ps -ef | grep -i kube-proxy Ensure that --metrics-bind-address is not set to a value other than 127.0.0.1. From the command output, determine the path from the --config parameter. Check the file and ensure that metricsBindAddress is not set to a value other than 127.0.0.1.",
       "criticality": "HIGH",
       "check_script": "Kubernetes",
-      "match_pattern": "RULE95=(.*)"
+      "match_pattern": "RULE95=(.*)",
+      "remediation_risk": "service_restart",
+      "backup_paths": [
+        "/etc/kubernetes",
+        "/var/lib/kubelet/config.yaml"
+      ]
     },
     {
       "num": "96",
@@ -1056,7 +1511,12 @@
       "scope": "Obtain a list of subjects with access to the cluster-admin role; Command: kubectl get clusterrolebindings -o=custom- columns=NAME:.metadata.name,ROLE:.roleRef.name,SUBJECT:.subjects[*].name Review each listed subject and ensure that cluster-admin privileges are truly required.",
       "criticality": "HIGH",
       "check_script": "Kubernetes",
-      "match_pattern": "RULE96=(.*)"
+      "match_pattern": "RULE96=(.*)",
+      "remediation_risk": "service_restart",
+      "backup_paths": [
+        "/etc/kubernetes",
+        "/var/lib/kubelet/config.yaml"
+      ]
     },
     {
       "num": "97",
@@ -1067,7 +1527,12 @@
       "scope": "Audit users with permissions to get, list, or view object secrets in the Kubernetes API.",
       "criticality": "HIGH",
       "check_script": "Kubernetes",
-      "match_pattern": "RULE97=(.*)"
+      "match_pattern": "RULE97=(.*)",
+      "remediation_risk": "safe",
+      "backup_paths": [
+        "/etc/kubernetes",
+        "/var/lib/kubelet/config.yaml"
+      ]
     },
     {
       "num": "98",
@@ -1078,7 +1543,12 @@
       "scope": "Obtain roles in all namespaces and check for wildcards; Command: kubectl get roles --all-namespaces -o yaml Obtain cluster roles and check for wildcards; Command: kubectl get clusterroles -o yaml",
       "criticality": "HIGH",
       "check_script": "Kubernetes",
-      "match_pattern": "RULE98=(.*)"
+      "match_pattern": "RULE98=(.*)",
+      "remediation_risk": "service_restart",
+      "backup_paths": [
+        "/etc/kubernetes",
+        "/var/lib/kubelet/config.yaml"
+      ]
     },
     {
       "num": "99",
@@ -1089,7 +1559,12 @@
       "scope": "Review users with permission to create object modules in the Kubernetes API.",
       "criticality": "HIGH",
       "check_script": "Kubernetes",
-      "match_pattern": "RULE99=(.*)"
+      "match_pattern": "RULE99=(.*)",
+      "remediation_risk": "safe",
+      "backup_paths": [
+        "/etc/kubernetes",
+        "/var/lib/kubelet/config.yaml"
+      ]
     },
     {
       "num": "100",
@@ -1100,7 +1575,12 @@
       "scope": "For each namespace, verify the default service account permissions and ensure that no restrictions other than the defaults are applied to it. Also ensure that automountServiceAccountToken: false is set for each default service account.",
       "criticality": "HIGH",
       "check_script": "Kubernetes",
-      "match_pattern": "RULE100=(.*)"
+      "match_pattern": "RULE100=(.*)",
+      "remediation_risk": "safe",
+      "backup_paths": [
+        "/etc/kubernetes",
+        "/var/lib/kubelet/config.yaml"
+      ]
     },
     {
       "num": "101",
@@ -1111,7 +1591,12 @@
       "scope": "Review pod objects and the service account in the cluster and ensure that automountServiceAccountToken: false is set if API access is not explicitly required.",
       "criticality": "HIGH",
       "check_script": "Kubernetes",
-      "match_pattern": "RULE101=(.*)"
+      "match_pattern": "RULE101=(.*)",
+      "remediation_risk": "service_restart",
+      "backup_paths": [
+        "/etc/kubernetes",
+        "/var/lib/kubelet/config.yaml"
+      ]
     },
     {
       "num": "102",
@@ -1122,7 +1607,12 @@
       "scope": "Review all credentials with cluster access and ensure that the system:masters group is not used.",
       "criticality": "HIGH",
       "check_script": "Kubernetes",
-      "match_pattern": "RULE102=(.*)"
+      "match_pattern": "RULE102=(.*)",
+      "remediation_risk": "service_restart",
+      "backup_paths": [
+        "/etc/kubernetes",
+        "/var/lib/kubelet/config.yaml"
+      ]
     },
     {
       "num": "103",
@@ -1133,7 +1623,12 @@
       "scope": "Review users who have access to cluster roles or roles with impersonate, bind, or escalate privileges.",
       "criticality": "HIGH",
       "check_script": "Kubernetes",
-      "match_pattern": "RULE103=(.*)"
+      "match_pattern": "RULE103=(.*)",
+      "remediation_risk": "safe",
+      "backup_paths": [
+        "/etc/kubernetes",
+        "/var/lib/kubelet/config.yaml"
+      ]
     },
     {
       "num": "104",
@@ -1144,7 +1639,12 @@
       "scope": "Review users with permission to create PersistentVolume objects in the Kubernetes API.",
       "criticality": "HIGH",
       "check_script": "Kubernetes",
-      "match_pattern": "RULE104=(.*)"
+      "match_pattern": "RULE104=(.*)",
+      "remediation_risk": "safe",
+      "backup_paths": [
+        "/etc/kubernetes",
+        "/var/lib/kubelet/config.yaml"
+      ]
     },
     {
       "num": "105",
@@ -1155,7 +1655,12 @@
       "scope": "Review users who have access to the nodes/proxy subresource in the Kubernetes API.",
       "criticality": "HIGH",
       "check_script": "Kubernetes",
-      "match_pattern": "RULE105=(.*)"
+      "match_pattern": "RULE105=(.*)",
+      "remediation_risk": "service_restart",
+      "backup_paths": [
+        "/etc/kubernetes",
+        "/var/lib/kubelet/config.yaml"
+      ]
     },
     {
       "num": "106",
@@ -1166,7 +1671,12 @@
       "scope": "Review users who have access to the updated subresource for approving certificate signing request objects in the Kubernetes API.",
       "criticality": "HIGH",
       "check_script": "Kubernetes",
-      "match_pattern": "RULE106=(.*)"
+      "match_pattern": "RULE106=(.*)",
+      "remediation_risk": "service_restart",
+      "backup_paths": [
+        "/etc/kubernetes",
+        "/var/lib/kubelet/config.yaml"
+      ]
     },
     {
       "num": "107",
@@ -1177,7 +1687,12 @@
       "scope": "Review users who have access to objects by inspecting webhook configurations or by modifying webhook configurations in the Kubernetes API.",
       "criticality": "HIGH",
       "check_script": "Kubernetes",
-      "match_pattern": "RULE107=(.*)"
+      "match_pattern": "RULE107=(.*)",
+      "remediation_risk": "service_restart",
+      "backup_paths": [
+        "/etc/kubernetes",
+        "/var/lib/kubelet/config.yaml"
+      ]
     },
     {
       "num": "108",
@@ -1188,7 +1703,12 @@
       "scope": "Review users with access to create tokens for the serviceaccount object subresource in the Kubernetes API.",
       "criticality": "HIGH",
       "check_script": "Kubernetes",
-      "match_pattern": "RULE108=(.*)"
+      "match_pattern": "RULE108=(.*)",
+      "remediation_risk": "safe",
+      "backup_paths": [
+        "/etc/kubernetes",
+        "/var/lib/kubelet/config.yaml"
+      ]
     },
     {
       "num": "109",
@@ -1199,7 +1719,12 @@
       "scope": "Review the cluster workload and ensure that a security admission controller or an external control system is used.",
       "criticality": "HIGH",
       "check_script": "Kubernetes",
-      "match_pattern": "RULE109=(.*)"
+      "match_pattern": "RULE109=(.*)",
+      "remediation_risk": "service_restart",
+      "backup_paths": [
+        "/etc/kubernetes",
+        "/var/lib/kubelet/config.yaml"
+      ]
     },
     {
       "num": "110",
@@ -1210,7 +1735,12 @@
       "scope": "Command: get pods -A -o=jsonpath=$'{range.items[*]}{@.metadata.name}: {@..securityContext}\\n{end}' It will produce an inventory of all the privileged use on the cluster, if any (please, refer to a sample below). Further grepping can be done to automate each specific violation detection. calico-kube-controllers-57b57c56f-jtmk4: {} << No Elevated Privileges calico-node- c4xv4: {} {\"privileged\":true} {\"privileged\":true} {\"privileged\":true} {\"privileged\":true} << Violates 5.2.2 dashboard-metrics-scraper-7bc864c59-2m2xw: {\"seccompProfile\":{\"type\":\"RuntimeDefault\"}} {\"allowPrivilegeEscalation\":false,\"readOnlyRootFilesystem\":true,\"runAsGroup\":2001,\"ru nAsUser\":1001}",
       "criticality": "HIGH",
       "check_script": "Kubernetes",
-      "match_pattern": "RULE110=(.*)"
+      "match_pattern": "RULE110=(.*)",
+      "remediation_risk": "service_restart",
+      "backup_paths": [
+        "/etc/kubernetes",
+        "/var/lib/kubelet/config.yaml"
+      ]
     },
     {
       "num": "111",
@@ -1221,7 +1751,12 @@
       "scope": "List the policy in each namespace and ensure that the policy denies admission of containers using HostPID.",
       "criticality": "HIGH",
       "check_script": "Kubernetes",
-      "match_pattern": "RULE111=(.*)"
+      "match_pattern": "RULE111=(.*)",
+      "remediation_risk": "service_restart",
+      "backup_paths": [
+        "/etc/kubernetes",
+        "/var/lib/kubelet/config.yaml"
+      ]
     },
     {
       "num": "112",
@@ -1232,7 +1767,12 @@
       "scope": "Enumerate the policy in each namespace and ensure that the policy denies admission of containers with host IPC.",
       "criticality": "HIGH",
       "check_script": "Kubernetes",
-      "match_pattern": "RULE112=(.*)"
+      "match_pattern": "RULE112=(.*)",
+      "remediation_risk": "service_restart",
+      "backup_paths": [
+        "/etc/kubernetes",
+        "/var/lib/kubelet/config.yaml"
+      ]
     },
     {
       "num": "113",
@@ -1243,7 +1783,12 @@
       "scope": "Enumerate the policy in each namespace and ensure that the policy denies admission of containers with host networking.",
       "criticality": "HIGH",
       "check_script": "Kubernetes",
-      "match_pattern": "RULE113=(.*)"
+      "match_pattern": "RULE113=(.*)",
+      "remediation_risk": "service_restart",
+      "backup_paths": [
+        "/etc/kubernetes",
+        "/var/lib/kubelet/config.yaml"
+      ]
     },
     {
       "num": "114",
@@ -1254,7 +1799,12 @@
       "scope": "List the policy in each namespace and ensure that the policy denies admission of containers with allowPrivilegeEscalation.",
       "criticality": "HIGH",
       "check_script": "Kubernetes",
-      "match_pattern": "RULE114=(.*)"
+      "match_pattern": "RULE114=(.*)",
+      "remediation_risk": "service_restart",
+      "backup_paths": [
+        "/etc/kubernetes",
+        "/var/lib/kubelet/config.yaml"
+      ]
     },
     {
       "num": "115",
@@ -1265,7 +1815,12 @@
       "scope": "List the policy in each namespace and ensure that the policy restricts running root containers via MustRunAsNonRoot or MustRunAs with a UID range that excludes 0.",
       "criticality": "HIGH",
       "check_script": "Kubernetes",
-      "match_pattern": "RULE115=(.*)"
+      "match_pattern": "RULE115=(.*)",
+      "remediation_risk": "service_restart",
+      "backup_paths": [
+        "/etc/kubernetes",
+        "/var/lib/kubelet/config.yaml"
+      ]
     },
     {
       "num": "116",
@@ -1276,7 +1831,12 @@
       "scope": "Enumerate the policy in each namespace and ensure that at least one denies admission of containers with the NET_RAW capability.",
       "criticality": "HIGH",
       "check_script": "Kubernetes",
-      "match_pattern": "RULE116=(.*)"
+      "match_pattern": "RULE116=(.*)",
+      "remediation_risk": "service_restart",
+      "backup_paths": [
+        "/etc/kubernetes",
+        "/var/lib/kubelet/config.yaml"
+      ]
     },
     {
       "num": "117",
@@ -1287,7 +1847,12 @@
       "scope": "List the policy in each namespace and ensure that the policy does not allow setting permitted capabilities to any value other than an empty array.",
       "criticality": "HIGH",
       "check_script": "Kubernetes",
-      "match_pattern": "RULE117=(.*)"
+      "match_pattern": "RULE117=(.*)",
+      "remediation_risk": "service_restart",
+      "backup_paths": [
+        "/etc/kubernetes",
+        "/var/lib/kubelet/config.yaml"
+      ]
     },
     {
       "num": "118",
@@ -1298,7 +1863,12 @@
       "scope": "Recount the policy in each namespace and ensure that at least one requires the capability to be dropped by all containers.",
       "criticality": "HIGH",
       "check_script": "Kubernetes",
-      "match_pattern": "RULE118=(.*)"
+      "match_pattern": "RULE118=(.*)",
+      "remediation_risk": "service_restart",
+      "backup_paths": [
+        "/etc/kubernetes",
+        "/var/lib/kubelet/config.yaml"
+      ]
     },
     {
       "num": "119",
@@ -1309,7 +1879,12 @@
       "scope": "Enumerate the policy in each namespace and ensure that the policy denies admission of host-process containers.",
       "criticality": "HIGH",
       "check_script": "Kubernetes",
-      "match_pattern": "RULE119=(.*)"
+      "match_pattern": "RULE119=(.*)",
+      "remediation_risk": "service_restart",
+      "backup_paths": [
+        "/etc/kubernetes",
+        "/var/lib/kubelet/config.yaml"
+      ]
     },
     {
       "num": "120",
@@ -1320,7 +1895,12 @@
       "scope": "List the policy in each namespace and ensure that the policy denies admission of containers with HostPath volumes.",
       "criticality": "HIGH",
       "check_script": "Kubernetes",
-      "match_pattern": "RULE120=(.*)"
+      "match_pattern": "RULE120=(.*)",
+      "remediation_risk": "service_restart",
+      "backup_paths": [
+        "/etc/kubernetes",
+        "/var/lib/kubelet/config.yaml"
+      ]
     },
     {
       "num": "121",
@@ -1331,7 +1911,12 @@
       "scope": "Enumerate the policy in each namespace and ensure that the policy denies admission of containers with a hostPort section.",
       "criticality": "HIGH",
       "check_script": "Kubernetes",
-      "match_pattern": "RULE121=(.*)"
+      "match_pattern": "RULE121=(.*)",
+      "remediation_risk": "service_restart",
+      "backup_paths": [
+        "/etc/kubernetes",
+        "/var/lib/kubelet/config.yaml"
+      ]
     },
     {
       "num": "122",
@@ -1342,7 +1927,12 @@
       "scope": "Review the documentation for the CNI plugin used in the cluster and ensure that it supports ingress and egress network policies.",
       "criticality": "HIGH",
       "check_script": "Kubernetes",
-      "match_pattern": "RULE122=(.*)"
+      "match_pattern": "RULE122=(.*)",
+      "remediation_risk": "service_restart",
+      "backup_paths": [
+        "/etc/kubernetes",
+        "/var/lib/kubelet/config.yaml"
+      ]
     },
     {
       "num": "123",
@@ -1353,7 +1943,12 @@
       "scope": "Check NetworkPolicy objects in the cluster; Command: kubectl get networkpolicy --all-namespaces Ensure that at least one network policy is defined for each namespace in the cluster.",
       "criticality": "HIGH",
       "check_script": "Kubernetes",
-      "match_pattern": "RULE123=(.*)"
+      "match_pattern": "RULE123=(.*)",
+      "remediation_risk": "service_restart",
+      "backup_paths": [
+        "/etc/kubernetes",
+        "/var/lib/kubelet/config.yaml"
+      ]
     },
     {
       "num": "124",
@@ -1364,7 +1959,12 @@
       "scope": "Search for objects that use environment variables from secrets; Command: kubectl get all -o jsonpath='{range.items[?(@..secretKeyRef)]} {.kind} {.metadata.name} {\"\\n\"}{end}' -A",
       "criticality": "HIGH",
       "check_script": "Kubernetes",
-      "match_pattern": "RULE124=(.*)"
+      "match_pattern": "RULE124=(.*)",
+      "remediation_risk": "service_restart",
+      "backup_paths": [
+        "/etc/kubernetes",
+        "/var/lib/kubelet/config.yaml"
+      ]
     },
     {
       "num": "125",
@@ -1375,7 +1975,12 @@
       "scope": "Review the organization's secrets management implementation.",
       "criticality": "HIGH",
       "check_script": "Kubernetes",
-      "match_pattern": "RULE125=(.*)"
+      "match_pattern": "RULE125=(.*)",
+      "remediation_risk": "service_restart",
+      "backup_paths": [
+        "/etc/kubernetes",
+        "/var/lib/kubelet/config.yaml"
+      ]
     },
     {
       "num": "126",
@@ -1386,7 +1991,12 @@
       "scope": "Review pod definitions in the cluster and ensure that image provenance is configured appropriately.",
       "criticality": "HIGH",
       "check_script": "Kubernetes",
-      "match_pattern": "RULE126=(.*)"
+      "match_pattern": "RULE126=(.*)",
+      "remediation_risk": "service_restart",
+      "backup_paths": [
+        "/etc/kubernetes",
+        "/var/lib/kubelet/config.yaml"
+      ]
     },
     {
       "num": "127",
@@ -1397,7 +2007,12 @@
       "scope": "Review namespaces in the cluster; Command: kubectl get namespaces Ensure that these namespaces meet requirements and are managed appropriately.",
       "criticality": "HIGH",
       "check_script": "Kubernetes",
-      "match_pattern": "RULE127=(.*)"
+      "match_pattern": "RULE127=(.*)",
+      "remediation_risk": "reboot_required",
+      "backup_paths": [
+        "/etc/kubernetes",
+        "/var/lib/kubelet/config.yaml"
+      ]
     },
     {
       "num": "128",
@@ -1408,7 +2023,12 @@
       "scope": "Verify the definition module in the cluster. The following changes must be used: SecurityContext: seccompProfile: type: RuntimeDefault.",
       "criticality": "HIGH",
       "check_script": "Kubernetes",
-      "match_pattern": "RULE128=(.*)"
+      "match_pattern": "RULE128=(.*)",
+      "remediation_risk": "service_restart",
+      "backup_paths": [
+        "/etc/kubernetes",
+        "/var/lib/kubelet/config.yaml"
+      ]
     },
     {
       "num": "129",
@@ -1419,7 +2039,12 @@
       "scope": "Review the definition module in the cluster and ensure that the security context is configured appropriately.",
       "criticality": "HIGH",
       "check_script": "Kubernetes",
-      "match_pattern": "RULE129=(.*)"
+      "match_pattern": "RULE129=(.*)",
+      "remediation_risk": "service_restart",
+      "backup_paths": [
+        "/etc/kubernetes",
+        "/var/lib/kubelet/config.yaml"
+      ]
     },
     {
       "num": "130",
@@ -1430,7 +2055,12 @@
       "scope": "Check objects in the default namespace; Command: kubectl get $( kubectl api-resources --verbs=list --namespaced=true -o name | paste -sd, -) --ignore-not-found -n default The list should contain only system resources, for example the kubernetes service.",
       "criticality": "HIGH",
       "check_script": "Kubernetes",
-      "match_pattern": "RULE130=(.*)"
+      "match_pattern": "RULE130=(.*)",
+      "remediation_risk": "service_restart",
+      "backup_paths": [
+        "/etc/kubernetes",
+        "/var/lib/kubelet/config.yaml"
+      ]
     }
   ]
 }

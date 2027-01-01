@@ -1212,7 +1212,8 @@ sec_audit_rename_fn() {
 	declare -f "$src" >/dev/null 2>&1 || return 1
 	declare -f "$dst" >/dev/null 2>&1 && return 0
 	body=$(declare -f "$src") || return 1
-	eval "${body/#"$src"/"$dst"}"
+	body=${body/#$src/$dst}
+	eval "$body"
 }
 
 sed() {

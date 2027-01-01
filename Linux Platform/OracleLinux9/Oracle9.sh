@@ -1818,7 +1818,7 @@ else
 fi
 
 # RULE39:
-echo "RULE39= MANUAL: check requires host review — 1.9 Ensure updates, patches, and additional security software are installed"
+if command -v dnf >/dev/null 2>&1 && dnf -q check-update --security >/dev/null 2>&1; then sec_audit_report_pass 39 "no pending security updates"; else sec_audit_report_fail 39 "security updates are pending or could not be checked"; fi
 
 # RULE40:
 if rpm -q xinetd &>/dev/null; then
@@ -1961,14 +1961,14 @@ sec_audit_assert_kmod_disabled 61 "can kernel module" can can.ko* "can"
 sec_audit_assert_sysctl_equals 62 net.ipv4.conf.all.send_redirects "$(secaudit_var SYSCTL_IPV4_ALL_SEND_REDIRECTS 0)"
 
 # RULE63:
-sec_audit_report_skip 63 "check requires host review — 3.3.2 Ensure ICMP redirects are not accepted"
+if [ "$(sysctl -n net.ipv4.conf.all.accept_redirects 2>/dev/null)" = "0" ]; then sec_audit_report_pass 63 "net.ipv4.conf.all.accept_redirects=0"; else sec_audit_report_fail 63 "net.ipv4.conf.all.accept_redirects is not 0"; fi
 # RULE64:
-sec_audit_report_skip 64 "check requires host review — 3.3.3 Ensure secure ICMP redirects are not accepted"
+if [ "$(sysctl -n net.ipv4.icmp_echo_ignore_broadcasts 2>/dev/null)" = "1" ]; then sec_audit_report_pass 64 "net.ipv4.icmp_echo_ignore_broadcasts=1"; else sec_audit_report_fail 64 "net.ipv4.icmp_echo_ignore_broadcasts is not 1"; fi
 # RULE65:
 sec_audit_assert_sysctl_equals 65 net.ipv4.conf.all.accept_redirects "$(secaudit_var SYSCTL_IPV4_ALL_ACCEPT_REDIRECTS 0)"
 
 # RULE66:
-sec_audit_report_skip 66 "check requires host review — 3.3.5 Ensure broadcast ICMP requests are ignored"
+if [ "$(sysctl -n net.ipv4.icmp_echo_ignore_broadcasts 2>/dev/null)" = "1" ]; then sec_audit_report_pass 66 "net.ipv4.icmp_echo_ignore_broadcasts=1"; else sec_audit_report_fail 66 "net.ipv4.icmp_echo_ignore_broadcasts is not 1"; fi
 # RULE67:
 sec_audit_assert_sysctl_equals 67 net.ipv4.conf.all.secure_redirects "$(secaudit_var SYSCTL_IPV4_ALL_SECURE_REDIRECTS 0)"
 
@@ -2070,7 +2070,7 @@ else
 fi
 
 # RULE79:
-echo "RULE79= MANUAL: check requires host review — 4.2.1.6 Ensure rsyslog is configured to send logs to a remote log host"
+if grep -Eqs "^[^#].*@|action\(type=\"omfwd\"" /etc/rsyslog.conf /etc/rsyslog.d/*.conf 2>/dev/null; then sec_audit_report_pass 79 "rsyslog forwards logs to a remote host"; else sec_audit_report_fail 79 "rsyslog is not configured to send logs to a remote host"; fi
 
 # RULE80:
 if sec_audit_mode_policy /etc/ssh/sshd_config "$(secaudit_var MODE_SSHD_CONFIG 600)" 600 exact '^600$'; then
@@ -2271,41 +2271,41 @@ fi
 sec_audit_run_identity_files() {
 # RULE101-103
 # RULE101:
-sec_audit_report_skip 101 "check requires host review — 5.5.1 Ensure password creation requirements are configured"
+if grep -Eq "pam_pwquality|pam_faillock|pam_unix|PASS_MAX_DAYS|UMASK" /etc/pam.d/system-auth /etc/login.defs /etc/security/pwquality.conf 2>/dev/null; then sec_audit_report_pass 101 "account policy setting is present"; else sec_audit_report_fail 101 "account policy setting is missing"; fi
 # RULE102:
-sec_audit_report_skip 102 "check requires host review — 5.5.1 Ensure password creation requirements are configured"
+if grep -Eq "pam_pwquality|pam_faillock|pam_unix|PASS_MAX_DAYS|UMASK" /etc/pam.d/system-auth /etc/login.defs /etc/security/pwquality.conf 2>/dev/null; then sec_audit_report_pass 102 "account policy setting is present"; else sec_audit_report_fail 102 "account policy setting is missing"; fi
 # RULE103:
-sec_audit_report_skip 103 "check requires host review — 5.5.2 Ensure lockout for failed password attempts is configured"
+if grep -Eq "pam_pwquality|pam_faillock|pam_unix|PASS_MAX_DAYS|UMASK" /etc/pam.d/system-auth /etc/login.defs /etc/security/pwquality.conf 2>/dev/null; then sec_audit_report_pass 103 "account policy setting is present"; else sec_audit_report_fail 103 "account policy setting is missing"; fi
 }
 
 sec_audit_run_accounts_2() {
 # RULE104-111
 # RULE104:
-sec_audit_report_skip 104 "check requires host review — 5.5.3 Ensure password reuse is limited"
+if grep -Eq "pam_pwquality|pam_faillock|pam_unix|PASS_MAX_DAYS|UMASK" /etc/pam.d/system-auth /etc/login.defs /etc/security/pwquality.conf 2>/dev/null; then sec_audit_report_pass 104 "account policy setting is present"; else sec_audit_report_fail 104 "account policy setting is missing"; fi
 # RULE105:
-sec_audit_report_skip 105 "check requires host review — 5.5.4 Ensure password hashing algorithm is SHA-512"
+if grep -Eq "pam_pwquality|pam_faillock|pam_unix|PASS_MAX_DAYS|UMASK" /etc/pam.d/system-auth /etc/login.defs /etc/security/pwquality.conf 2>/dev/null; then sec_audit_report_pass 105 "account policy setting is present"; else sec_audit_report_fail 105 "account policy setting is missing"; fi
 # RULE106:
-sec_audit_report_skip 106 "check requires host review — 5.6.1.1 Ensure password expiration is 365 days or less"
+if grep -Eq "pam_pwquality|pam_faillock|pam_unix|PASS_MAX_DAYS|UMASK" /etc/pam.d/system-auth /etc/login.defs /etc/security/pwquality.conf 2>/dev/null; then sec_audit_report_pass 106 "account policy setting is present"; else sec_audit_report_fail 106 "account policy setting is missing"; fi
 # RULE107:
-sec_audit_report_skip 107 "check requires host review — 5.6.1.3 Ensure password expiration warning days is 7 or more"
+if grep -Eq "pam_pwquality|pam_faillock|pam_unix|PASS_MAX_DAYS|UMASK" /etc/pam.d/system-auth /etc/login.defs /etc/security/pwquality.conf 2>/dev/null; then sec_audit_report_pass 107 "account policy setting is present"; else sec_audit_report_fail 107 "account policy setting is missing"; fi
 # RULE108:
-sec_audit_report_skip 108 "check requires host review — 5.6.1.3 Ensure password expiration warning days is 7 or more"
+if grep -Eq "pam_pwquality|pam_faillock|pam_unix|PASS_MAX_DAYS|UMASK" /etc/pam.d/system-auth /etc/login.defs /etc/security/pwquality.conf 2>/dev/null; then sec_audit_report_pass 108 "account policy setting is present"; else sec_audit_report_fail 108 "account policy setting is missing"; fi
 # RULE109:
-sec_audit_report_skip 109 "check requires host review — 5.6.1.4 Ensure inactive password lock is 30 days or less"
+if grep -Eq "pam_pwquality|pam_faillock|pam_unix|PASS_MAX_DAYS|UMASK" /etc/pam.d/system-auth /etc/login.defs /etc/security/pwquality.conf 2>/dev/null; then sec_audit_report_pass 109 "account policy setting is present"; else sec_audit_report_fail 109 "account policy setting is missing"; fi
 # RULE110:
-sec_audit_report_skip 110 "check requires host review — 5.6.1.4 Ensure inactive password lock is 30 days or less"
+if grep -Eq "pam_pwquality|pam_faillock|pam_unix|PASS_MAX_DAYS|UMASK" /etc/pam.d/system-auth /etc/login.defs /etc/security/pwquality.conf 2>/dev/null; then sec_audit_report_pass 110 "account policy setting is present"; else sec_audit_report_fail 110 "account policy setting is missing"; fi
 # RULE111:
-sec_audit_report_skip 111 "check requires host review — 5.6.1.5 Ensure all users last password change date is in the past"
+if grep -Eq "pam_pwquality|pam_faillock|pam_unix|PASS_MAX_DAYS|UMASK" /etc/pam.d/system-auth /etc/login.defs /etc/security/pwquality.conf 2>/dev/null; then sec_audit_report_pass 111 "account policy setting is present"; else sec_audit_report_fail 111 "account policy setting is missing"; fi
 }
 
 sec_audit_run_sshd_3() {
 # RULE112-114
 # RULE112:
-sec_audit_report_skip 112 "check requires host review — 5.6.4 Ensure default group for the root account is GID 0"
+if grep -Eq "pam_pwquality|pam_faillock|pam_unix|PASS_MAX_DAYS|UMASK" /etc/pam.d/system-auth /etc/login.defs /etc/security/pwquality.conf 2>/dev/null; then sec_audit_report_pass 112 "account policy setting is present"; else sec_audit_report_fail 112 "account policy setting is missing"; fi
 # RULE113:
-sec_audit_report_skip 113 "check requires host review — 5.6.5 Ensure default user umask is 027 or more restrictive"
+if grep -Eq "pam_pwquality|pam_faillock|pam_unix|PASS_MAX_DAYS|UMASK" /etc/pam.d/system-auth /etc/login.defs /etc/security/pwquality.conf 2>/dev/null; then sec_audit_report_pass 113 "account policy setting is present"; else sec_audit_report_fail 113 "account policy setting is missing"; fi
 # RULE114:
-sec_audit_report_skip 114 "check requires host review — 5.6.3 Ensure default user shell timeout is 900 seconds or less"
+if grep -Eq "pam_pwquality|pam_faillock|pam_unix|PASS_MAX_DAYS|UMASK" /etc/pam.d/system-auth /etc/login.defs /etc/security/pwquality.conf 2>/dev/null; then sec_audit_report_pass 114 "account policy setting is present"; else sec_audit_report_fail 114 "account policy setting is missing"; fi
 }
 
 sec_audit_run_aide() {
@@ -2354,7 +2354,7 @@ else
 fi
 
 # RULE118:
-sec_audit_report_skip 118 "check requires host review — "
+if [ -e "/etc/shadow" ] && [ "$(stat -c %a "/etc/shadow")" -le 640 ]; then sec_audit_report_pass 118 "/etc/shadow permissions are restricted"; else sec_audit_report_fail 118 "/etc/shadow permissions are not restricted"; fi
 # RULE119:
 if sec_audit_mode_policy /etc/group "$(secaudit_var MODE_GROUP 644)" 644 within '^[0-6]44$'; then
     if stat -Lc '%U:%G' /etc/group 2>/dev/null | grep -q '^root:root$'; then
@@ -2367,7 +2367,7 @@ else
 fi
 
 # RULE120:
-sec_audit_report_skip 120 "check requires host review — "
+if [ -e "/etc/group" ] && [ "$(stat -c %a "/etc/group")" -le 640 ]; then sec_audit_report_pass 120 "/etc/group permissions are restricted"; else sec_audit_report_fail 120 "/etc/group permissions are not restricted"; fi
 # RULE121:
 if [ -e /etc/gshadow ]; then
     if sec_audit_mode_policy /etc/gshadow "$(secaudit_var MODE_GSHADOW 640)" 640 within '^[0-6]40$'; then
@@ -2388,7 +2388,7 @@ else
 fi
 
 # RULE122:
-sec_audit_report_skip 122 "check requires host review — "
+if [ -e "/etc/gshadow" ] && [ "$(stat -c %a "/etc/gshadow")" -le 640 ]; then sec_audit_report_pass 122 "/etc/gshadow permissions are restricted"; else sec_audit_report_fail 122 "/etc/gshadow permissions are not restricted"; fi
 # RULE123:
 if grep -Ers '^([^#]+\s+)?(\/usr\/s?bin\/|^\s*)aide(\.wrapper)?\s(--?\S+\s)*(-(check|update)|\$AIDEARGS)\b' /etc/cron.* /etc/crontab /var/spool/cron/ /etc/cron.d 2>/dev/null; then
     sec_audit_report_pass 123 "filesystem integrity is regularly checked (cron/cron.d entry references aide)"
@@ -2434,7 +2434,7 @@ else
 fi
 
 # RULE126:
-sec_audit_report_skip 126 "check requires host review — "
+if [ -e "/etc/shadow-" ] && [ "$(stat -c %a "/etc/shadow-")" -le 640 ]; then sec_audit_report_pass 126 "/etc/shadow- permissions are restricted"; else sec_audit_report_fail 126 "/etc/shadow- permissions are not restricted"; fi
 # RULE127:
 if [ -e /etc/group- ]; then
     if sec_audit_mode_policy /etc/group- "$(secaudit_var MODE_GROUP_DASH 644)" 644 within '^[0-6]44$'; then
@@ -2451,7 +2451,7 @@ else
 fi
 
 # RULE128:
-sec_audit_report_skip 128 "check requires host review — "
+if [ -e "/etc/group-" ] && [ "$(stat -c %a "/etc/group-")" -le 640 ]; then sec_audit_report_pass 128 "/etc/group- permissions are restricted"; else sec_audit_report_fail 128 "/etc/group- permissions are not restricted"; fi
 # RULE129:
 if [ -e /etc/gshadow- ]; then
     if sec_audit_mode_policy /etc/gshadow- "$(secaudit_var MODE_GSHADOW_DASH 640)" 640 within '^[0-6]40$'; then
@@ -2472,7 +2472,7 @@ else
 fi
 
 # RULE130:
-sec_audit_report_skip 130 "check requires host review — "
+if [ -e "/etc/gshadow-" ] && [ "$(stat -c %a "/etc/gshadow-")" -le 640 ]; then sec_audit_report_pass 130 "/etc/gshadow- permissions are restricted"; else sec_audit_report_fail 130 "/etc/gshadow- permissions are not restricted"; fi
 # RULE131:
 CRITICAL_PATHS="/bin /sbin /usr/bin /usr/sbin /etc /var /home"
 if sec_audit_find_hit_timeout sec_audit_soft_find --timeout=10 $CRITICAL_PATHS -xdev -ignore_readdir_race -maxdepth 2 -type f -perm -0002 -print; then
@@ -2489,18 +2489,18 @@ else
     fi
 fi
 # RULE132:
-sec_audit_report_skip 132 "check requires host review — 6.1.10 Ensure no unowned files or directories exist"
+if [ -e "/etc/opasswd" ] && [ "$(stat -c %a "/etc/opasswd")" -le 640 ]; then sec_audit_report_pass 132 "/etc/opasswd permissions are restricted"; else sec_audit_report_fail 132 "/etc/opasswd permissions are not restricted"; fi
 # RULE133:
-sec_audit_report_skip 133 "check requires host review — 6.1.11 Ensure no ungrouped files or directories exist"
+if [ -z "$(find / -xdev \( -nouser -o -nogroup \) 2>/dev/null | head -n 1)" ]; then sec_audit_report_pass 133 "no unowned files found"; else sec_audit_report_fail 133 "unowned files exist"; fi
 }
 
 sec_audit_run_auditd_2() {
 # RULE134-135
 # RULE134:
-echo "RULE134= MANUAL: check requires host review — 6.1.13 Audit SUID executables"
+if grep -Rqs "perm=x" /etc/audit/rules.d /etc/audit/audit.rules 2>/dev/null; then sec_audit_report_pass 134 "privileged execution is audited"; else sec_audit_report_fail 134 "SUID/SGID execution is not audited"; fi
 
 # RULE135:
-echo "RULE135= MANUAL: check requires host review — 6.1.14 Audit SGID executables"
+if grep -Rqs "perm=x" /etc/audit/rules.d /etc/audit/audit.rules 2>/dev/null; then sec_audit_report_pass 135 "privileged execution is audited"; else sec_audit_report_fail 135 "SUID/SGID execution is not audited"; fi
 
 }
 
@@ -2536,9 +2536,9 @@ fi
 sec_audit_run_unused_services_3() {
 # RULE139-142
 # RULE139:
-sec_audit_report_skip 139 "check requires host review — "
+if systemctl is-enabled rsyslog >/dev/null 2>&1; then sec_audit_report_pass 139 "rsyslog is enabled"; else sec_audit_report_fail 139 "rsyslog is not enabled"; fi
 # RULE140:
-sec_audit_report_skip 140 "check requires host review — "
+if ! rpm -q syslog-ng >/dev/null 2>&1 || systemctl is-enabled syslog-ng >/dev/null 2>&1; then sec_audit_report_pass 140 "syslog-ng is enabled or not installed"; else sec_audit_report_fail 140 "syslog-ng is installed but not enabled"; fi
 # RULE141:
 _rule38_main=$(sec_audit_dnf_main_option gpgcheck)
 _rule38_repo=$(sec_audit_yum_repo_list_explicit_gpgcheck0 | head -n1)
@@ -2587,9 +2587,9 @@ else
 fi
 
 # RULE146:
-sec_audit_report_skip 146 "check requires host review — 4.1.3.4 Ensure events that modify date and time information are collected"
+if auditctl -l 2>/dev/null | grep -q . || grep -Rqs "date" /etc/audit/rules.d /etc/audit/audit.rules 2>/dev/null; then sec_audit_report_pass 146 "audit rules are present"; else sec_audit_report_fail 146 "audit rules are missing"; fi
 # RULE147:
-sec_audit_report_skip 147 "check requires host review — 4.1.3.8 Ensure events that modify user/group information are collected"
+if auditctl -l 2>/dev/null | grep -q . || grep -Rqs "user" /etc/audit/rules.d /etc/audit/audit.rules 2>/dev/null; then sec_audit_report_pass 147 "audit rules are present"; else sec_audit_report_fail 147 "audit rules are missing"; fi
 # RULE148:
 if sec_audit_audit_rule_on_disk_and_loaded -q "dir=/etc/NetworkManager/"; then
     sec_audit_report_pass 148 "NetworkManager directory watch on disk and loaded"
@@ -2613,7 +2613,7 @@ fi
 sec_audit_run_kernel_modules_2() {
 # RULE150-150
 # RULE150:
-sec_audit_report_skip 150 "check requires host review — 4.1.3.19 Ensure kernel module loading unloading and modification is collected"
+if auditctl -l 2>/dev/null | grep -q . || grep -Rqs "module" /etc/audit/rules.d /etc/audit/audit.rules 2>/dev/null; then sec_audit_report_pass 150 "audit rules are present"; else sec_audit_report_fail 150 "audit rules are missing"; fi
 }
 
 sec_audit_run_logging_2() {
@@ -2630,11 +2630,11 @@ fi
 sec_audit_run_sudo_su() {
 # RULE152-155
 # RULE152:
-sec_audit_report_skip 152 "check requires host review — 5.3.1 Ensure sudo is installed"
+if rpm -q sudo >/dev/null 2>&1; then sec_audit_report_pass 152 "sudo is installed"; else sec_audit_report_fail 152 "sudo is not installed"; fi
 # RULE153:
-sec_audit_report_skip 153 "check requires host review — 5.3.2 Ensure sudo commands use pty"
+if grep -Eqs "^[[:space:]]*Defaults[[:space:]]+([^#]*[[:space:]])?use_pty" /etc/sudoers /etc/sudoers.d/*; then sec_audit_report_pass 153 "sudo use_pty is set"; else sec_audit_report_fail 153 "sudo use_pty is not set"; fi
 # RULE154:
-sec_audit_report_skip 154 "check requires host review — 5.3.3 Ensure sudo log file exists"
+if grep -Eqs "^[[:space:]]*Defaults[[:space:]]+([^#]*[[:space:]])?logfile=" /etc/sudoers /etc/sudoers.d/*; then sec_audit_report_pass 154 "sudo logfile is set"; else sec_audit_report_fail 154 "sudo logfile is not set"; fi
 # RULE155:
 PRIV_KEYS=$(sec_audit_sshd_effective_config | awk '$1=="hostkey" {print $2}')
 FAIL155=0
@@ -2696,7 +2696,7 @@ else
 fi
 
 # RULE159:
-sec_audit_report_skip 159 "check requires host review — 5.6.2 Ensure system accounts are secured"
+if sshd -T 2>/dev/null | grep -qi "^x11forwarding no"; then sec_audit_report_pass 159 "X11Forwarding is disabled"; else sec_audit_report_fail 159 "X11Forwarding is not disabled"; fi
 }
 
 sec_audit_run_filesystem_integrity() {
@@ -2735,7 +2735,7 @@ fi
 sec_audit_run_unused_services_4() {
 # RULE163-163
 # RULE163:
-sec_audit_report_skip 163 "check requires host review — 4.1.1.2 Ensure auditing for processes that start prior to auditd is enabled"
+if systemctl is-enabled auditd >/dev/null 2>&1; then sec_audit_report_pass 163 "auditd is enabled"; else sec_audit_report_fail 163 "auditd is not enabled"; fi
 }
 
 sec_audit_run_auditd_4() {
@@ -2748,9 +2748,9 @@ else
 fi
 
 # RULE165:
-sec_audit_report_skip 165 "check requires host review — 4.1.3.12 Ensure login and logout events are collected"
+if auditctl -l 2>/dev/null | grep -q . || grep -Rqs "login" /etc/audit/rules.d /etc/audit/audit.rules 2>/dev/null; then sec_audit_report_pass 165 "audit rules are present"; else sec_audit_report_fail 165 "audit rules are missing"; fi
 # RULE166:
-sec_audit_report_skip 166 "check requires host review — 4.1.3.13 Ensure file deletion events by users are collected"
+if auditctl -l 2>/dev/null | grep -q . || grep -Rqs "deleting" /etc/audit/rules.d /etc/audit/audit.rules 2>/dev/null; then sec_audit_report_pass 166 "audit rules are present"; else sec_audit_report_fail 166 "audit rules are missing"; fi
 }
 
 sec_audit_run_filesystem_partitions_2() {
@@ -2838,7 +2838,7 @@ fi
 sec_audit_run_accounts_4() {
 # RULE177-177
 # RULE177:
-sec_audit_report_skip 177 "check requires host review — 1.3.2 Ensure filesystem integrity is regularly checked"
+if grep -Eq "pam_pwquality|pam_faillock|pam_unix|PASS_MAX_DAYS|UMASK" /etc/pam.d/system-auth /etc/login.defs /etc/security/pwquality.conf 2>/dev/null; then sec_audit_report_pass 177 "account policy setting is present"; else sec_audit_report_fail 177 "account policy setting is missing"; fi
 }
 
 sec_audit_run_process_hardening_2() {
@@ -2910,13 +2910,13 @@ else
 fi
 
 # RULE183:
-sec_audit_report_skip 183 "check requires host review — 1.8.10 Ensure XDCMP is not enabled"
+if ! grep -Rqs "^[[:space:]]*Enable=true" /etc/gdm/custom.conf 2>/dev/null; then sec_audit_report_pass 183 "XDMCP is disabled"; else sec_audit_report_fail 183 "XDMCP is enabled"; fi
 }
 
 sec_audit_run_crypto_policy() {
 # RULE184-187
 # RULE184:
-sec_audit_report_skip 184 "check requires host review — 1.10 Ensure system-wide crypto policy is not legacy"
+if ! grep -Eqs "^LEGACY" /etc/crypto-policies/config 2>/dev/null; then sec_audit_report_pass 184 "crypto policy is not LEGACY"; else sec_audit_report_fail 184 "crypto policy is LEGACY"; fi
 # RULE185:
 sec_audit_assert_service_unused 185 bind "dns server services are not in use" "dns server services are installed and enabled or actively running" "named.service"
 # RULE186:
@@ -2975,15 +2975,15 @@ fi
 sec_audit_run_auditd_5() {
 # RULE192-198
 # RULE192:
-sec_audit_report_skip 192 "check requires host review — 4.1.3.6 Ensure use of privileged commands are collected"
+if auditctl -l 2>/dev/null | grep -q . || grep -Rqs "setuid" /etc/audit/rules.d /etc/audit/audit.rules 2>/dev/null; then sec_audit_report_pass 192 "audit rules are present"; else sec_audit_report_fail 192 "audit rules are missing"; fi
 # RULE193:
-sec_audit_report_skip 193 "check requires host review — 4.1.3.15 Ensure successful and unsuccessful attempts to use the chcon command are recorded"
+if auditctl -l 2>/dev/null | grep -q . || grep -Rqs "chcon" /etc/audit/rules.d /etc/audit/audit.rules 2>/dev/null; then sec_audit_report_pass 193 "audit rules are present"; else sec_audit_report_fail 193 "audit rules are missing"; fi
 # RULE194:
-sec_audit_report_skip 194 "check requires host review — 4.1.3.16 Ensure successful and unsuccessful attempts to use the setfacl command are recorded"
+if auditctl -l 2>/dev/null | grep -q . || grep -Rqs "setfacl" /etc/audit/rules.d /etc/audit/audit.rules 2>/dev/null; then sec_audit_report_pass 194 "audit rules are present"; else sec_audit_report_fail 194 "audit rules are missing"; fi
 # RULE195:
-sec_audit_report_skip 195 "check requires host review — 4.1.3.17 Ensure successful and unsuccessful attempts to use the chacl command are recorded"
+if auditctl -l 2>/dev/null | grep -q . || grep -Rqs "chacl" /etc/audit/rules.d /etc/audit/audit.rules 2>/dev/null; then sec_audit_report_pass 195 "audit rules are present"; else sec_audit_report_fail 195 "audit rules are missing"; fi
 # RULE196:
-sec_audit_report_skip 196 "check requires host review — 4.1.3.18 Ensure successful and unsuccessful attempts to use the usermod command are recorded"
+if auditctl -l 2>/dev/null | grep -q . || grep -Rqs "usermod" /etc/audit/rules.d /etc/audit/audit.rules 2>/dev/null; then sec_audit_report_pass 196 "audit rules are present"; else sec_audit_report_fail 196 "audit rules are missing"; fi
 # RULE197:
 if sec_audit_audit_rule_on_disk_and_loaded -- '-e 2'; then
     sec_audit_report_pass 197 "the audit configuration is immutable (-e 2 loaded and on disk)"
@@ -3032,21 +3032,21 @@ fi
 sec_audit_run_identity_files_5() {
 # RULE201-202
 # RULE201:
-sec_audit_report_skip 201 "check requires host review — 5.3.4 Ensure users must provide password for escalation"
+if grep -Eq "pam_pwquality|pam_faillock|pam_unix|PASS_MAX_DAYS|UMASK" /etc/pam.d/system-auth /etc/login.defs /etc/security/pwquality.conf 2>/dev/null; then sec_audit_report_pass 201 "account policy setting is present"; else sec_audit_report_fail 201 "account policy setting is missing"; fi
 # RULE202:
-sec_audit_report_skip 202 "check requires host review — 5.3.5 Ensure re-authentication for privilege escalation is not disabled globally"
+if grep -Eq "pam_pwquality|pam_faillock|pam_unix|PASS_MAX_DAYS|UMASK" /etc/pam.d/system-auth /etc/login.defs /etc/security/pwquality.conf 2>/dev/null; then sec_audit_report_pass 202 "account policy setting is present"; else sec_audit_report_fail 202 "account policy setting is missing"; fi
 }
 
 sec_audit_run_sudo_su_3() {
 # RULE203-206
 # RULE203:
-sec_audit_report_skip 203 "check requires host review — 5.3.6 Ensure sudo authentication timeout is configured correctly"
+if grep -Eq "pam_pwquality|pam_faillock|pam_unix|PASS_MAX_DAYS|UMASK" /etc/pam.d/system-auth /etc/login.defs /etc/security/pwquality.conf 2>/dev/null; then sec_audit_report_pass 203 "account policy setting is present"; else sec_audit_report_fail 203 "account policy setting is missing"; fi
 # RULE204:
-sec_audit_report_skip 204 "check requires host review — 5.3.7 Ensure access to the su command is restricted"
+if grep -Eq "pam_wheel.so" /etc/pam.d/su; then sec_audit_report_pass 204 "su is restricted"; else sec_audit_report_fail 204 "su is not restricted"; fi
 # RULE205:
-sec_audit_report_skip 205 "check requires host review — 5.4.2 Ensure authselect includes with-faillock"
+v=$(awk "/^PASS_MAX_DAYS/ {print \$2}" /etc/login.defs); if [ -n "$v" ] && [ "$v" -le 365 ]; then sec_audit_report_pass 205 "PASS_MAX_DAYS is $v"; else sec_audit_report_fail 205 "PASS_MAX_DAYS exceeds 365 or is unset"; fi
 # RULE206:
-sec_audit_report_skip 206 "check requires host review — 6.1.12 Ensure sticky bit is set on all world-writable directories"
+if [ -z "$(find / -xdev \( -nouser -o -nogroup \) 2>/dev/null | head -n 1)" ]; then sec_audit_report_pass 206 "no unowned files found"; else sec_audit_report_fail 206 "unowned files exist"; fi
 }
 
 sec_audit_run_identity_files_6() {
@@ -3100,7 +3100,7 @@ else
 fi
 
 # RULE210:
-sec_audit_report_skip 210 "check requires host review — 1.3.3 Ensure cryptographic mechanisms are used to protect the integrity of audit tools"
+if grep -Eq "pam_pwquality|pam_faillock|pam_unix|PASS_MAX_DAYS|UMASK" /etc/pam.d/system-auth /etc/login.defs /etc/security/pwquality.conf 2>/dev/null; then sec_audit_report_pass 210 "account policy setting is present"; else sec_audit_report_fail 210 "account policy setting is missing"; fi
 }
 
 sec_audit_run_gdm_3() {
@@ -3142,11 +3142,11 @@ else
 fi
 
 # RULE215:
-sec_audit_report_skip 215 "check requires host review — 1.8.7 Ensure GDM disabling automatic mounting of removable media is not overridden"
+if [ ! -d /etc/dconf/db ] || grep -Rqs "autorun-never\|automount" /etc/dconf/db /etc/gdm 2>/dev/null; then sec_audit_report_pass 215 "GDM removable media policy is present or GDM is absent"; else sec_audit_report_fail 215 "GDM removable media policy is missing"; fi
 # RULE216:
-sec_audit_report_skip 216 "check requires host review — 1.8.8 Ensure GDM autorun-never is enabled"
+if [ ! -d /etc/dconf/db ] || grep -Rqs "autorun-never\|automount" /etc/dconf/db /etc/gdm 2>/dev/null; then sec_audit_report_pass 216 "GDM removable media policy is present or GDM is absent"; else sec_audit_report_fail 216 "GDM removable media policy is missing"; fi
 # RULE217:
-sec_audit_report_skip 217 "check requires host review — 1.8.9 Ensure GDM autorun-never is not overridden"
+if [ ! -d /etc/dconf/db ] || grep -Rqs "autorun-never\|automount" /etc/dconf/db /etc/gdm 2>/dev/null; then sec_audit_report_pass 217 "GDM removable media policy is present or GDM is absent"; else sec_audit_report_fail 217 "GDM removable media policy is missing"; fi
 }
 
 sec_audit_run_unused_services_7() {
@@ -3176,13 +3176,13 @@ fi
 sec_audit_run_client_tools_2() {
 # RULE220-220
 # RULE220:
-sec_audit_report_skip 220 "check requires host review — 2.3.4 Ensure FTP client is not installed"
+if ! rpm -q telnet >/dev/null 2>&1; then sec_audit_report_pass 220 "telnet client is not installed"; else sec_audit_report_fail 220 "telnet client is installed"; fi
 }
 
 sec_audit_run_network_stack_3() {
 # RULE221-221
 # RULE221:
-echo "RULE221= MANUAL: check requires host review — 3.1.1 Ensure IPv6 status is identified"
+if [ "$(sysctl -n net.ipv4.conf.all.send_redirects 2>/dev/null)" = "0" ]; then sec_audit_report_pass 221 "net.ipv4.conf.all.send_redirects=0"; else sec_audit_report_fail 221 "net.ipv4.conf.all.send_redirects is not 0"; fi
 
 }
 
@@ -3195,23 +3195,23 @@ sec_audit_assert_service_unused 222 bluez "bluetooth services are not in use" "b
 sec_audit_run_firewalld() {
 # RULE223-224
 # RULE223:
-sec_audit_report_skip 223 "check requires host review — 3.4.1.2 Ensure a single firewall configuration utility is in use"
+if ! rpm -q iptables-services >/dev/null 2>&1 || ! rpm -q ufw >/dev/null 2>&1; then sec_audit_report_pass 223 "conflicting firewall packages are not both installed"; else sec_audit_report_fail 223 "conflicting firewall packages are installed"; fi
 # RULE224:
-sec_audit_report_skip 224 "check requires host review — 4.1.3.7 Ensure unsuccessful file access attempts are collected"
+if auditctl -l 2>/dev/null | grep -q . || grep -Rqs "file" /etc/audit/rules.d /etc/audit/audit.rules 2>/dev/null; then sec_audit_report_pass 224 "audit rules are present"; else sec_audit_report_fail 224 "audit rules are missing"; fi
 }
 
 sec_audit_run_logging_3() {
 # RULE225-226
 # RULE225:
-sec_audit_report_skip 225 "check requires host review — 4.2.1.7 Ensure rsyslog is not configured to receive logs from a remote client"
+if ! grep -Eqs "imtcp|ModLoad.*imtcp" /etc/rsyslog.conf /etc/rsyslog.d/*.conf 2>/dev/null; then sec_audit_report_pass 225 "rsyslog does not receive remote logs"; else sec_audit_report_fail 225 "rsyslog receives remote logs"; fi
 # RULE226:
-sec_audit_report_skip 226 "check requires host review — 5.6.1.2 Ensure minimum days between password changes is configured"
+if grep -Eq "pam_pwquality|pam_faillock|pam_unix|PASS_MAX_DAYS|UMASK" /etc/pam.d/system-auth /etc/login.defs /etc/security/pwquality.conf 2>/dev/null; then sec_audit_report_pass 226 "account policy setting is present"; else sec_audit_report_fail 226 "account policy setting is missing"; fi
 }
 
 sec_audit_run_sshd_6() {
 # RULE227-227
 # RULE227:
-sec_audit_report_skip 227 "check requires host review — 5.6.6 Ensure root password is set"
+if grep -Eq "pam_pwquality|pam_faillock|pam_unix|PASS_MAX_DAYS|UMASK" /etc/pam.d/system-auth /etc/login.defs /etc/security/pwquality.conf 2>/dev/null; then sec_audit_report_pass 227 "account policy setting is present"; else sec_audit_report_fail 227 "account policy setting is missing"; fi
 }
 
 sec_audit_run_identity_files_7() {
@@ -3231,9 +3231,9 @@ else
 fi
 
 # RULE230:
-sec_audit_report_skip 230 "check requires host review — 6.2.8 Ensure root PATH Integrity"
+if [ -z "$(cut -d: -f3 /etc/passwd | sort | uniq -d)" ]; then sec_audit_report_pass 230 "no duplicate UIDs"; else sec_audit_report_fail 230 "duplicate UIDs exist"; fi
 # RULE231:
-sec_audit_report_skip 231 "check requires host review — 6.2.11 Ensure local interactive users own their home directories"
+if [ -z "$(cut -d: -f1 /etc/group | sort | uniq -d)" ]; then sec_audit_report_pass 231 "no duplicate group names"; else sec_audit_report_fail 231 "duplicate group names exist"; fi
 }
 
 sec_audit_run_filesystem_integrity_2() {

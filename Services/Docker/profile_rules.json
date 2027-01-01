@@ -11,7 +11,13 @@
       "scope": "Setting in /proc/mounts and /var/lib/docker",
       "criticality": "MEDIUM",
       "check_script": "Docker",
-      "match_pattern": "RULE1=(.*)"
+      "match_pattern": "RULE1=(.*)",
+      "remediation_risk": "reboot_required",
+      "backup_paths": [
+        "/proc/mounts",
+        "/var/lib/docker",
+        "/var"
+      ]
     },
     {
       "num": "2",
@@ -22,7 +28,13 @@
       "scope": "Setting in /proc/mounts and /var/lib/docker",
       "criticality": "MEDIUM",
       "check_script": "Docker",
-      "match_pattern": "RULE2=(.*)"
+      "match_pattern": "RULE2=(.*)",
+      "remediation_risk": "reboot_required",
+      "backup_paths": [
+        "/proc/mounts",
+        "/var/lib/docker",
+        "/var"
+      ]
     },
     {
       "num": "3",
@@ -33,7 +45,12 @@
       "scope": "Docker group parameter",
       "criticality": "HIGH",
       "check_script": "Docker",
-      "match_pattern": "RULE3=(.*)"
+      "match_pattern": "RULE3=(.*)",
+      "remediation_risk": "safe",
+      "backup_paths": [
+        "/etc/docker/daemon.json",
+        "/etc/docker"
+      ]
     },
     {
       "num": "4",
@@ -44,7 +61,11 @@
       "scope": "Setting in /etc/audit/rules.d/audit.rules",
       "criticality": "MEDIUM",
       "check_script": "Docker",
-      "match_pattern": "RULE4=(.*)"
+      "match_pattern": "RULE4=(.*)",
+      "remediation_risk": "service_restart",
+      "backup_paths": [
+        "/etc/audit/rules.d/audit.rules"
+      ]
     },
     {
       "num": "5",
@@ -55,7 +76,11 @@
       "scope": "Setting in /run/containerd",
       "criticality": "MEDIUM",
       "check_script": "Docker",
-      "match_pattern": "RULE5=(.*)"
+      "match_pattern": "RULE5=(.*)",
+      "remediation_risk": "service_restart",
+      "backup_paths": [
+        "/run/containerd"
+      ]
     },
     {
       "num": "6",
@@ -66,7 +91,11 @@
       "scope": "Setting in /var/lib/docker",
       "criticality": "MEDIUM",
       "check_script": "Docker",
-      "match_pattern": "RULE6=(.*)"
+      "match_pattern": "RULE6=(.*)",
+      "remediation_risk": "service_restart",
+      "backup_paths": [
+        "/var/lib/docker"
+      ]
     },
     {
       "num": "7",
@@ -77,7 +106,11 @@
       "scope": "Setting in /etc/docker",
       "criticality": "MEDIUM",
       "check_script": "Docker",
-      "match_pattern": "RULE7=(.*)"
+      "match_pattern": "RULE7=(.*)",
+      "remediation_risk": "service_restart",
+      "backup_paths": [
+        "/etc/docker"
+      ]
     },
     {
       "num": "8",
@@ -88,7 +121,12 @@
       "scope": "Setting in docker.service",
       "criticality": "MEDIUM",
       "check_script": "Docker",
-      "match_pattern": "RULE8=(.*)"
+      "match_pattern": "RULE8=(.*)",
+      "remediation_risk": "service_restart",
+      "backup_paths": [
+        "/etc/docker/daemon.json",
+        "/etc/docker"
+      ]
     },
     {
       "num": "9",
@@ -99,7 +137,11 @@
       "scope": "Setting in /etc/containerd/config.toml",
       "criticality": "MEDIUM",
       "check_script": "Docker",
-      "match_pattern": "RULE9=(.*)"
+      "match_pattern": "RULE9=(.*)",
+      "remediation_risk": "service_restart",
+      "backup_paths": [
+        "/etc/containerd/config.toml"
+      ]
     },
     {
       "num": "10",
@@ -110,7 +152,12 @@
       "scope": "Setting in docker.socket",
       "criticality": "MEDIUM",
       "check_script": "Docker",
-      "match_pattern": "RULE10=(.*)"
+      "match_pattern": "RULE10=(.*)",
+      "remediation_risk": "service_restart",
+      "backup_paths": [
+        "/etc/docker/daemon.json",
+        "/etc/docker"
+      ]
     },
     {
       "num": "11",
@@ -121,7 +168,11 @@
       "scope": "Setting in /etc/default/docker",
       "criticality": "MEDIUM",
       "check_script": "Docker",
-      "match_pattern": "RULE11=(.*)"
+      "match_pattern": "RULE11=(.*)",
+      "remediation_risk": "service_restart",
+      "backup_paths": [
+        "/etc/default/docker"
+      ]
     },
     {
       "num": "12",
@@ -132,7 +183,11 @@
       "scope": "Setting in /etc/docker/daemon.json",
       "criticality": "MEDIUM",
       "check_script": "Docker",
-      "match_pattern": "RULE12=(.*)"
+      "match_pattern": "RULE12=(.*)",
+      "remediation_risk": "service_restart",
+      "backup_paths": [
+        "/etc/docker/daemon.json"
+      ]
     },
     {
       "num": "13",
@@ -143,7 +198,11 @@
       "scope": "Setting in /etc/containerd/config.toml",
       "criticality": "MEDIUM",
       "check_script": "Docker",
-      "match_pattern": "RULE13=(.*)"
+      "match_pattern": "RULE13=(.*)",
+      "remediation_risk": "service_restart",
+      "backup_paths": [
+        "/etc/containerd/config.toml"
+      ]
     },
     {
       "num": "14",
@@ -154,7 +213,11 @@
       "scope": "Setting in /etc/sysconfig/docker",
       "criticality": "MEDIUM",
       "check_script": "Docker",
-      "match_pattern": "RULE14=(.*)"
+      "match_pattern": "RULE14=(.*)",
+      "remediation_risk": "service_restart",
+      "backup_paths": [
+        "/etc/sysconfig/docker"
+      ]
     },
     {
       "num": "15",
@@ -165,7 +228,11 @@
       "scope": "Setting in /usr/bin/containerd",
       "criticality": "MEDIUM",
       "check_script": "Docker",
-      "match_pattern": "RULE15=(.*)"
+      "match_pattern": "RULE15=(.*)",
+      "remediation_risk": "service_restart",
+      "backup_paths": [
+        "/usr/bin/containerd"
+      ]
     },
     {
       "num": "16",
@@ -176,7 +243,11 @@
       "scope": "Setting in /usr/bin/containerd-shim",
       "criticality": "MEDIUM",
       "check_script": "Docker",
-      "match_pattern": "RULE16=(.*)"
+      "match_pattern": "RULE16=(.*)",
+      "remediation_risk": "service_restart",
+      "backup_paths": [
+        "/usr/bin/containerd-shim"
+      ]
     },
     {
       "num": "17",
@@ -187,7 +258,11 @@
       "scope": "Setting in /usr/bin/containerd-shim-runc-v1",
       "criticality": "MEDIUM",
       "check_script": "Docker",
-      "match_pattern": "RULE17=(.*)"
+      "match_pattern": "RULE17=(.*)",
+      "remediation_risk": "service_restart",
+      "backup_paths": [
+        "/usr/bin/containerd-shim-runc-v1"
+      ]
     },
     {
       "num": "18",
@@ -198,7 +273,11 @@
       "scope": "Setting in /usr/bin/containerd-shim-runc-v2",
       "criticality": "MEDIUM",
       "check_script": "Docker",
-      "match_pattern": "RULE18=(.*)"
+      "match_pattern": "RULE18=(.*)",
+      "remediation_risk": "service_restart",
+      "backup_paths": [
+        "/usr/bin/containerd-shim-runc-v2"
+      ]
     },
     {
       "num": "19",
@@ -209,7 +288,11 @@
       "scope": "Setting in /usr/bin/runc",
       "criticality": "MEDIUM",
       "check_script": "Docker",
-      "match_pattern": "RULE19=(.*)"
+      "match_pattern": "RULE19=(.*)",
+      "remediation_risk": "service_restart",
+      "backup_paths": [
+        "/usr/bin/runc"
+      ]
     },
     {
       "num": "20",
@@ -220,7 +303,12 @@
       "scope": "Docker update parameters",
       "criticality": "LOW",
       "check_script": "Docker",
-      "match_pattern": "RULE20=(.*)"
+      "match_pattern": "RULE20=(.*)",
+      "remediation_risk": "service_restart",
+      "backup_paths": [
+        "/etc/docker/daemon.json",
+        "/etc/docker"
+      ]
     },
     {
       "num": "21",
@@ -231,7 +319,12 @@
       "scope": "Docker service startup parameters",
       "criticality": "MEDIUM",
       "check_script": "Docker",
-      "match_pattern": "RULE21=(.*)"
+      "match_pattern": "RULE21=(.*)",
+      "remediation_risk": "service_restart",
+      "backup_paths": [
+        "/etc/docker/daemon.json",
+        "/etc/docker"
+      ]
     },
     {
       "num": "22",
@@ -242,7 +335,12 @@
       "scope": "Docker network parameters",
       "criticality": "MEDIUM",
       "check_script": "Docker",
-      "match_pattern": "RULE22=(.*)"
+      "match_pattern": "RULE22=(.*)",
+      "remediation_risk": "service_restart",
+      "backup_paths": [
+        "/etc/docker/daemon.json",
+        "/etc/docker"
+      ]
     },
     {
       "num": "23",
@@ -253,7 +351,11 @@
       "scope": "Settings in /etc/docker/daemon.json for log-level",
       "criticality": "LOW",
       "check_script": "Docker",
-      "match_pattern": "RULE23=(.*)"
+      "match_pattern": "RULE23=(.*)",
+      "remediation_risk": "service_restart",
+      "backup_paths": [
+        "/etc/docker/daemon.json"
+      ]
     },
     {
       "num": "24",
@@ -264,7 +366,11 @@
       "scope": "Settings in /etc/docker/daemon.json for iptables",
       "criticality": "HIGH",
       "check_script": "Docker",
-      "match_pattern": "RULE24=(.*)"
+      "match_pattern": "RULE24=(.*)",
+      "remediation_risk": "service_restart",
+      "backup_paths": [
+        "/etc/docker/daemon.json"
+      ]
     },
     {
       "num": "25",
@@ -275,7 +381,12 @@
       "scope": "Settings in /etc/docker/certs.d/",
       "criticality": "HIGH",
       "check_script": "Docker",
-      "match_pattern": "RULE25=(.*)"
+      "match_pattern": "RULE25=(.*)",
+      "remediation_risk": "service_restart",
+      "backup_paths": [
+        "/etc/docker/certs.d/",
+        "/etc/docker/certs.d/<registry-name>/"
+      ]
     },
     {
       "num": "26",
@@ -286,7 +397,12 @@
       "scope": "Settings in Storage Driver for docker",
       "criticality": "HIGH",
       "check_script": "Docker",
-      "match_pattern": "RULE26=(.*)"
+      "match_pattern": "RULE26=(.*)",
+      "remediation_risk": "service_restart",
+      "backup_paths": [
+        "/etc/docker/daemon.json",
+        "/etc/docker"
+      ]
     },
     {
       "num": "27",
@@ -297,7 +413,11 @@
       "scope": "Settings in /etc/docker/daemon.json",
       "criticality": "HIGH",
       "check_script": "Docker",
-      "match_pattern": "RULE27=(.*)"
+      "match_pattern": "RULE27=(.*)",
+      "remediation_risk": "service_restart",
+      "backup_paths": [
+        "/etc/docker/daemon.json"
+      ]
     },
     {
       "num": "28",
@@ -308,7 +428,11 @@
       "scope": "Settings in /etc/docker/daemon.json for authorization-plugin",
       "criticality": "MEDIUM",
       "check_script": "Docker",
-      "match_pattern": "RULE28=(.*)"
+      "match_pattern": "RULE28=(.*)",
+      "remediation_risk": "service_restart",
+      "backup_paths": [
+        "/etc/docker/daemon.json"
+      ]
     },
     {
       "num": "29",
@@ -319,7 +443,11 @@
       "scope": "Settings in /etc/docker/daemon.json for log-driver",
       "criticality": "MEDIUM",
       "check_script": "Docker",
-      "match_pattern": "RULE29=(.*)"
+      "match_pattern": "RULE29=(.*)",
+      "remediation_risk": "service_restart",
+      "backup_paths": [
+        "/etc/docker/daemon.json"
+      ]
     },
     {
       "num": "30",
@@ -330,7 +458,11 @@
       "scope": "Settings in /etc/docker/daemon.json for no-new-privileges",
       "criticality": "HIGH",
       "check_script": "Docker",
-      "match_pattern": "RULE30=(.*)"
+      "match_pattern": "RULE30=(.*)",
+      "remediation_risk": "service_restart",
+      "backup_paths": [
+        "/etc/docker/daemon.json"
+      ]
     },
     {
       "num": "31",
@@ -341,7 +473,11 @@
       "scope": "Settings in /etc/docker/daemon.json for userland-proxy",
       "criticality": "MEDIUM",
       "check_script": "Docker",
-      "match_pattern": "RULE31=(.*)"
+      "match_pattern": "RULE31=(.*)",
+      "remediation_risk": "service_restart",
+      "backup_paths": [
+        "/etc/docker/daemon.json"
+      ]
     },
     {
       "num": "32",
@@ -352,7 +488,12 @@
       "scope": "Settings in SecurityOptions for docker",
       "criticality": "MEDIUM",
       "check_script": "Docker",
-      "match_pattern": "RULE32=(.*)"
+      "match_pattern": "RULE32=(.*)",
+      "remediation_risk": "service_restart",
+      "backup_paths": [
+        "/etc/docker/daemon.json",
+        "/etc/docker"
+      ]
     },
     {
       "num": "33",
@@ -363,7 +504,12 @@
       "scope": "Settings in Server.Experimental for docker",
       "criticality": "MEDIUM",
       "check_script": "Docker",
-      "match_pattern": "RULE33=(.*)"
+      "match_pattern": "RULE33=(.*)",
+      "remediation_risk": "service_restart",
+      "backup_paths": [
+        "/etc/docker/daemon.json",
+        "/etc/docker"
+      ]
     },
     {
       "num": "34",
@@ -374,7 +520,11 @@
       "scope": "Settings in /usr/lib/systemd/system/docker.service",
       "criticality": "MEDIUM",
       "check_script": "Docker",
-      "match_pattern": "RULE34=(.*)"
+      "match_pattern": "RULE34=(.*)",
+      "remediation_risk": "safe",
+      "backup_paths": [
+        "/usr/lib/systemd/system/docker.service"
+      ]
     },
     {
       "num": "35",
@@ -385,7 +535,11 @@
       "scope": "Settings in /usr/lib/systemd/system/docker.service",
       "criticality": "MEDIUM",
       "check_script": "Docker",
-      "match_pattern": "RULE35=(.*)"
+      "match_pattern": "RULE35=(.*)",
+      "remediation_risk": "safe",
+      "backup_paths": [
+        "/usr/lib/systemd/system/docker.service"
+      ]
     },
     {
       "num": "36",
@@ -396,7 +550,11 @@
       "scope": "Settings in /usr/lib/systemd/system/docker.socket",
       "criticality": "MEDIUM",
       "check_script": "Docker",
-      "match_pattern": "RULE36=(.*)"
+      "match_pattern": "RULE36=(.*)",
+      "remediation_risk": "safe",
+      "backup_paths": [
+        "/usr/lib/systemd/system/docker.socket"
+      ]
     },
     {
       "num": "37",
@@ -407,7 +565,11 @@
       "scope": "Settings in /usr/lib/systemd/system/docker.socket",
       "criticality": "MEDIUM",
       "check_script": "Docker",
-      "match_pattern": "RULE37=(.*)"
+      "match_pattern": "RULE37=(.*)",
+      "remediation_risk": "safe",
+      "backup_paths": [
+        "/usr/lib/systemd/system/docker.socket"
+      ]
     },
     {
       "num": "38",
@@ -418,7 +580,11 @@
       "scope": "Settings in /etc/docker",
       "criticality": "MEDIUM",
       "check_script": "Docker",
-      "match_pattern": "RULE38=(.*)"
+      "match_pattern": "RULE38=(.*)",
+      "remediation_risk": "safe",
+      "backup_paths": [
+        "/etc/docker"
+      ]
     },
     {
       "num": "39",
@@ -429,7 +595,11 @@
       "scope": "Settings in /etc/docker",
       "criticality": "MEDIUM",
       "check_script": "Docker",
-      "match_pattern": "RULE39=(.*)"
+      "match_pattern": "RULE39=(.*)",
+      "remediation_risk": "safe",
+      "backup_paths": [
+        "/etc/docker"
+      ]
     },
     {
       "num": "40",
@@ -440,7 +610,12 @@
       "scope": "Settings in /etc/docker/certs.d/",
       "criticality": "MEDIUM",
       "check_script": "Docker",
-      "match_pattern": "RULE40=(.*)"
+      "match_pattern": "RULE40=(.*)",
+      "remediation_risk": "safe",
+      "backup_paths": [
+        "/etc/docker/certs.d/",
+        "/etc/docker/certs.d/<registry-name>/"
+      ]
     },
     {
       "num": "41",
@@ -451,7 +626,12 @@
       "scope": "Settings in /etc/docker/certs.d/",
       "criticality": "MEDIUM",
       "check_script": "Docker",
-      "match_pattern": "RULE41=(.*)"
+      "match_pattern": "RULE41=(.*)",
+      "remediation_risk": "safe",
+      "backup_paths": [
+        "/etc/docker/certs.d/",
+        "/etc/docker/certs.d/<registry-name>/"
+      ]
     },
     {
       "num": "42",
@@ -462,7 +642,11 @@
       "scope": "Settings in /etc/docker/certs.d/",
       "criticality": "MEDIUM",
       "check_script": "Docker",
-      "match_pattern": "RULE42=(.*)"
+      "match_pattern": "RULE42=(.*)",
+      "remediation_risk": "safe",
+      "backup_paths": [
+        "/etc/docker/certs.d/"
+      ]
     },
     {
       "num": "43",
@@ -473,7 +657,11 @@
       "scope": "Settings in /etc/docker/certs.d/",
       "criticality": "MEDIUM",
       "check_script": "Docker",
-      "match_pattern": "RULE43=(.*)"
+      "match_pattern": "RULE43=(.*)",
+      "remediation_risk": "safe",
+      "backup_paths": [
+        "/etc/docker/certs.d/"
+      ]
     },
     {
       "num": "44",
@@ -484,7 +672,11 @@
       "scope": "Settings in /etc/docker/certs.d/",
       "criticality": "MEDIUM",
       "check_script": "Docker",
-      "match_pattern": "RULE44=(.*)"
+      "match_pattern": "RULE44=(.*)",
+      "remediation_risk": "safe",
+      "backup_paths": [
+        "/etc/docker/certs.d/"
+      ]
     },
     {
       "num": "45",
@@ -495,7 +687,11 @@
       "scope": "Settings in /etc/docker/certs.d/",
       "criticality": "MEDIUM",
       "check_script": "Docker",
-      "match_pattern": "RULE45=(.*)"
+      "match_pattern": "RULE45=(.*)",
+      "remediation_risk": "safe",
+      "backup_paths": [
+        "/etc/docker/certs.d/"
+      ]
     },
     {
       "num": "46",
@@ -506,7 +702,11 @@
       "scope": "Settings in /etc/docker/certs.d/",
       "criticality": "MEDIUM",
       "check_script": "Docker",
-      "match_pattern": "RULE46=(.*)"
+      "match_pattern": "RULE46=(.*)",
+      "remediation_risk": "safe",
+      "backup_paths": [
+        "/etc/docker/certs.d/"
+      ]
     },
     {
       "num": "47",
@@ -517,7 +717,11 @@
       "scope": "Settings in /etc/docker/certs.d/",
       "criticality": "MEDIUM",
       "check_script": "Docker",
-      "match_pattern": "RULE47=(.*)"
+      "match_pattern": "RULE47=(.*)",
+      "remediation_risk": "safe",
+      "backup_paths": [
+        "/etc/docker/certs.d/"
+      ]
     },
     {
       "num": "48",
@@ -528,7 +732,11 @@
       "scope": "Settings in /var/run/docker.sock",
       "criticality": "HIGH",
       "check_script": "Docker",
-      "match_pattern": "RULE48=(.*)"
+      "match_pattern": "RULE48=(.*)",
+      "remediation_risk": "safe",
+      "backup_paths": [
+        "/var/run/docker.sock"
+      ]
     },
     {
       "num": "49",
@@ -539,7 +747,11 @@
       "scope": "Settings in /var/run/docker.sock",
       "criticality": "HIGH",
       "check_script": "Docker",
-      "match_pattern": "RULE49=(.*)"
+      "match_pattern": "RULE49=(.*)",
+      "remediation_risk": "safe",
+      "backup_paths": [
+        "/var/run/docker.sock"
+      ]
     },
     {
       "num": "50",
@@ -550,7 +762,11 @@
       "scope": "Settings in /etc/docker/daemon.json",
       "criticality": "HIGH",
       "check_script": "Docker",
-      "match_pattern": "RULE50=(.*)"
+      "match_pattern": "RULE50=(.*)",
+      "remediation_risk": "safe",
+      "backup_paths": [
+        "/etc/docker/daemon.json"
+      ]
     },
     {
       "num": "51",
@@ -561,7 +777,11 @@
       "scope": "Settings in /etc/docker/daemon.json",
       "criticality": "HIGH",
       "check_script": "Docker",
-      "match_pattern": "RULE51=(.*)"
+      "match_pattern": "RULE51=(.*)",
+      "remediation_risk": "safe",
+      "backup_paths": [
+        "/etc/docker/daemon.json"
+      ]
     },
     {
       "num": "52",
@@ -572,7 +792,11 @@
       "scope": "Settings in /etc/default/docker",
       "criticality": "MEDIUM",
       "check_script": "Docker",
-      "match_pattern": "RULE52=(.*)"
+      "match_pattern": "RULE52=(.*)",
+      "remediation_risk": "safe",
+      "backup_paths": [
+        "/etc/default/docker"
+      ]
     },
     {
       "num": "53",
@@ -583,7 +807,11 @@
       "scope": "Settings in /etc/default/docker",
       "criticality": "MEDIUM",
       "check_script": "Docker",
-      "match_pattern": "RULE53=(.*)"
+      "match_pattern": "RULE53=(.*)",
+      "remediation_risk": "safe",
+      "backup_paths": [
+        "/etc/default/docker"
+      ]
     },
     {
       "num": "54",
@@ -594,7 +822,11 @@
       "scope": "Settings in /etc/sysconfig/docker",
       "criticality": "MEDIUM",
       "check_script": "Docker",
-      "match_pattern": "RULE54=(.*)"
+      "match_pattern": "RULE54=(.*)",
+      "remediation_risk": "safe",
+      "backup_paths": [
+        "/etc/sysconfig/docker"
+      ]
     },
     {
       "num": "55",
@@ -605,7 +837,11 @@
       "scope": "Settings in /etc/sysconfig/docker",
       "criticality": "MEDIUM",
       "check_script": "Docker",
-      "match_pattern": "RULE55=(.*)"
+      "match_pattern": "RULE55=(.*)",
+      "remediation_risk": "safe",
+      "backup_paths": [
+        "/etc/sysconfig/docker"
+      ]
     },
     {
       "num": "56",
@@ -616,7 +852,11 @@
       "scope": "Settings in /run/containerd/containerd.sock",
       "criticality": "HIGH",
       "check_script": "Docker",
-      "match_pattern": "RULE56=(.*)"
+      "match_pattern": "RULE56=(.*)",
+      "remediation_risk": "safe",
+      "backup_paths": [
+        "/run/containerd/containerd.sock"
+      ]
     },
     {
       "num": "57",
@@ -627,7 +867,11 @@
       "scope": "Settings in /run/containerd/containerd.sock",
       "criticality": "HIGH",
       "check_script": "Docker",
-      "match_pattern": "RULE57=(.*)"
+      "match_pattern": "RULE57=(.*)",
+      "remediation_risk": "safe",
+      "backup_paths": [
+        "/run/containerd/containerd.sock"
+      ]
     },
     {
       "num": "58",
@@ -638,7 +882,12 @@
       "scope": "Parameter for the Docker container user",
       "criticality": "MEDIUM",
       "check_script": "Docker",
-      "match_pattern": "RULE58=(.*)"
+      "match_pattern": "RULE58=(.*)",
+      "remediation_risk": "service_restart",
+      "backup_paths": [
+        "/etc/docker/daemon.json",
+        "/etc/docker"
+      ]
     },
     {
       "num": "59",
@@ -649,7 +898,12 @@
       "scope": "Parameter for $DOCKER_CONTENT_TRUST",
       "criticality": "MEDIUM",
       "check_script": "Docker",
-      "match_pattern": "RULE59=(.*)"
+      "match_pattern": "RULE59=(.*)",
+      "remediation_risk": "service_restart",
+      "backup_paths": [
+        "/etc/docker/daemon.json",
+        "/etc/docker"
+      ]
     },
     {
       "num": "60",
@@ -660,7 +914,12 @@
       "scope": "AppArmor parameter for Docker",
       "criticality": "MEDIUM",
       "check_script": "Docker",
-      "match_pattern": "RULE60=(.*)"
+      "match_pattern": "RULE60=(.*)",
+      "remediation_risk": "service_restart",
+      "backup_paths": [
+        "/etc/docker/daemon.json",
+        "/etc/docker"
+      ]
     },
     {
       "num": "61",
@@ -671,7 +930,12 @@
       "scope": "SELinux parameter for Docker",
       "criticality": "MEDIUM",
       "check_script": "Docker",
-      "match_pattern": "RULE61=(.*)"
+      "match_pattern": "RULE61=(.*)",
+      "remediation_risk": "service_restart",
+      "backup_paths": [
+        "/etc/docker/daemon.json",
+        "/etc/docker"
+      ]
     },
     {
       "num": "62",
@@ -682,7 +946,12 @@
       "scope": "HostConfig.CapAdd HostConfig.CapDrop parameter for Docker",
       "criticality": "MEDIUM",
       "check_script": "Docker",
-      "match_pattern": "RULE62=(.*)"
+      "match_pattern": "RULE62=(.*)",
+      "remediation_risk": "service_restart",
+      "backup_paths": [
+        "/etc/docker/daemon.json",
+        "/etc/docker"
+      ]
     },
     {
       "num": "63",
@@ -693,7 +962,12 @@
       "scope": "HostConfig.Privileged parameter for Docker",
       "criticality": "MEDIUM",
       "check_script": "Docker",
-      "match_pattern": "RULE63=(.*)"
+      "match_pattern": "RULE63=(.*)",
+      "remediation_risk": "safe",
+      "backup_paths": [
+        "/etc/docker/daemon.json",
+        "/etc/docker"
+      ]
     },
     {
       "num": "64",
@@ -704,7 +978,12 @@
       "scope": "Docker Mounts parameter",
       "criticality": "MEDIUM",
       "check_script": "Docker",
-      "match_pattern": "RULE64=(.*)"
+      "match_pattern": "RULE64=(.*)",
+      "remediation_risk": "service_restart",
+      "backup_paths": [
+        "/etc/docker/daemon.json",
+        "/etc/docker"
+      ]
     },
     {
       "num": "65",
@@ -715,7 +994,12 @@
       "scope": "sshd parameter for Docker containers",
       "criticality": "HIGH",
       "check_script": "Docker",
-      "match_pattern": "RULE65=(.*)"
+      "match_pattern": "RULE65=(.*)",
+      "remediation_risk": "safe",
+      "backup_paths": [
+        "/etc/docker/daemon.json",
+        "/etc/docker"
+      ]
     },
     {
       "num": "66",
@@ -726,7 +1010,12 @@
       "scope": "NetworkSettings.Ports parameter for Docker",
       "criticality": "MEDIUM",
       "check_script": "Docker",
-      "match_pattern": "RULE66=(.*)"
+      "match_pattern": "RULE66=(.*)",
+      "remediation_risk": "service_restart",
+      "backup_paths": [
+        "/etc/docker/daemon.json",
+        "/etc/docker"
+      ]
     },
     {
       "num": "67",
@@ -737,7 +1026,12 @@
       "scope": "HostConfig.ReadonlyRootfs parameter for Docker",
       "criticality": "MEDIUM",
       "check_script": "Docker",
-      "match_pattern": "RULE67=(.*)"
+      "match_pattern": "RULE67=(.*)",
+      "remediation_risk": "service_restart",
+      "backup_paths": [
+        "/etc/docker/daemon.json",
+        "/etc/docker"
+      ]
     },
     {
       "num": "68",
@@ -748,7 +1042,12 @@
       "scope": "NetworkSettings.Ports parameter for Docker",
       "criticality": "MEDIUM",
       "check_script": "Docker",
-      "match_pattern": "RULE68=(.*)"
+      "match_pattern": "RULE68=(.*)",
+      "remediation_risk": "service_restart",
+      "backup_paths": [
+        "/etc/docker/daemon.json",
+        "/etc/docker"
+      ]
     },
     {
       "num": "69",
@@ -759,7 +1058,12 @@
       "scope": "PID parameters for processes in Docker containers",
       "criticality": "HIGH",
       "check_script": "Docker",
-      "match_pattern": "RULE69=(.*)"
+      "match_pattern": "RULE69=(.*)",
+      "remediation_risk": "service_restart",
+      "backup_paths": [
+        "/etc/docker/daemon.json",
+        "/etc/docker"
+      ]
     },
     {
       "num": "70",
@@ -770,7 +1074,12 @@
       "scope": "ipc parameters for Docker containers",
       "criticality": "MEDIUM",
       "check_script": "Docker",
-      "match_pattern": "RULE70=(.*)"
+      "match_pattern": "RULE70=(.*)",
+      "remediation_risk": "service_restart",
+      "backup_paths": [
+        "/etc/docker/daemon.json",
+        "/etc/docker"
+      ]
     },
     {
       "num": "71",
@@ -781,7 +1090,12 @@
       "scope": "HostConfig.Devices parameter for Docker",
       "criticality": "MEDIUM",
       "check_script": "Docker",
-      "match_pattern": "RULE71=(.*)"
+      "match_pattern": "RULE71=(.*)",
+      "remediation_risk": "service_restart",
+      "backup_paths": [
+        "/etc/docker/daemon.json",
+        "/etc/docker"
+      ]
     },
     {
       "num": "72",
@@ -792,7 +1106,12 @@
       "scope": "Docker mount parameters",
       "criticality": "MEDIUM",
       "check_script": "Docker",
-      "match_pattern": "RULE72=(.*)"
+      "match_pattern": "RULE72=(.*)",
+      "remediation_risk": "safe",
+      "backup_paths": [
+        "/etc/docker/daemon.json",
+        "/etc/docker"
+      ]
     },
     {
       "num": "73",
@@ -803,7 +1122,12 @@
       "scope": "HostConfig.UTSMode parameter for Docker",
       "criticality": "MEDIUM",
       "check_script": "Docker",
-      "match_pattern": "RULE73=(.*)"
+      "match_pattern": "RULE73=(.*)",
+      "remediation_risk": "safe",
+      "backup_paths": [
+        "/etc/docker/daemon.json",
+        "/etc/docker"
+      ]
     },
     {
       "num": "74",
@@ -814,7 +1138,12 @@
       "scope": "HostConfig.SecurityOpt parameter for Docker",
       "criticality": "MEDIUM",
       "check_script": "Docker",
-      "match_pattern": "RULE74=(.*)"
+      "match_pattern": "RULE74=(.*)",
+      "remediation_risk": "service_restart",
+      "backup_paths": [
+        "/etc/docker/daemon.json",
+        "/etc/docker"
+      ]
     },
     {
       "num": "75",
@@ -825,7 +1154,12 @@
       "scope": "--privileged parameter for Docker",
       "criticality": "MEDIUM",
       "check_script": "Docker",
-      "match_pattern": "RULE75=(.*)"
+      "match_pattern": "RULE75=(.*)",
+      "remediation_risk": "service_restart",
+      "backup_paths": [
+        "/etc/docker/daemon.json",
+        "/etc/docker"
+      ]
     },
     {
       "num": "76",
@@ -836,7 +1170,12 @@
       "scope": "--user=root parameter for Docker",
       "criticality": "MEDIUM",
       "check_script": "Docker",
-      "match_pattern": "RULE76=(.*)"
+      "match_pattern": "RULE76=(.*)",
+      "remediation_risk": "service_restart",
+      "backup_paths": [
+        "/etc/docker/daemon.json",
+        "/etc/docker"
+      ]
     },
     {
       "num": "77",
@@ -847,7 +1186,12 @@
       "scope": "HostConfig.CgroupParent parameter for Docker",
       "criticality": "MEDIUM",
       "check_script": "Docker",
-      "match_pattern": "RULE77=(.*)"
+      "match_pattern": "RULE77=(.*)",
+      "remediation_risk": "service_restart",
+      "backup_paths": [
+        "/etc/docker/daemon.json",
+        "/etc/docker"
+      ]
     },
     {
       "num": "78",
@@ -858,7 +1202,12 @@
       "scope": "HostConfig.SecurityOpt parameter for Docker",
       "criticality": "MEDIUM",
       "check_script": "Docker",
-      "match_pattern": "RULE78=(.*)"
+      "match_pattern": "RULE78=(.*)",
+      "remediation_risk": "service_restart",
+      "backup_paths": [
+        "/etc/docker/daemon.json",
+        "/etc/docker"
+      ]
     },
     {
       "num": "79",
@@ -869,7 +1218,12 @@
       "scope": "Docker network configuration parameters",
       "criticality": "MEDIUM",
       "check_script": "Docker",
-      "match_pattern": "RULE79=(.*)"
+      "match_pattern": "RULE79=(.*)",
+      "remediation_risk": "service_restart",
+      "backup_paths": [
+        "/etc/docker/daemon.json",
+        "/etc/docker"
+      ]
     },
     {
       "num": "80",
@@ -880,7 +1234,12 @@
       "scope": "HostConfig.UsernsMode parameter for Docker",
       "criticality": "MEDIUM",
       "check_script": "Docker",
-      "match_pattern": "RULE80=(.*)"
+      "match_pattern": "RULE80=(.*)",
+      "remediation_risk": "safe",
+      "backup_paths": [
+        "/etc/docker/daemon.json",
+        "/etc/docker"
+      ]
     },
     {
       "num": "81",
@@ -891,7 +1250,12 @@
       "scope": "docker.sock parameters for Docker",
       "criticality": "MEDIUM",
       "check_script": "Docker",
-      "match_pattern": "RULE81=(.*)"
+      "match_pattern": "RULE81=(.*)",
+      "remediation_risk": "service_restart",
+      "backup_paths": [
+        "/etc/docker/daemon.json",
+        "/etc/docker"
+      ]
     },
     {
       "num": "82",
@@ -902,7 +1266,12 @@
       "scope": "--listen-addr parameter for Docker Swarm",
       "criticality": "MEDIUM",
       "check_script": "Docker",
-      "match_pattern": "RULE82=(.*)"
+      "match_pattern": "RULE82=(.*)",
+      "remediation_risk": "service_restart",
+      "backup_paths": [
+        "/etc/docker/daemon.json",
+        "/etc/docker"
+      ]
     },
     {
       "num": "83",
@@ -913,7 +1282,12 @@
       "scope": "--opt encrypted parameter for the Docker Swarm network",
       "criticality": "HIGH",
       "check_script": "Docker",
-      "match_pattern": "RULE83=(.*)"
+      "match_pattern": "RULE83=(.*)",
+      "remediation_risk": "service_restart",
+      "backup_paths": [
+        "/etc/docker/daemon.json",
+        "/etc/docker"
+      ]
     },
     {
       "num": "84",
@@ -924,7 +1298,12 @@
       "scope": "secret parameters for Docker Swarm",
       "criticality": "MEDIUM",
       "check_script": "Docker",
-      "match_pattern": "RULE84=(.*)"
+      "match_pattern": "RULE84=(.*)",
+      "remediation_risk": "service_restart",
+      "backup_paths": [
+        "/etc/docker/daemon.json",
+        "/etc/docker"
+      ]
     },
     {
       "num": "85",
@@ -935,7 +1314,12 @@
       "scope": "--autolock parameter for Docker Swarm",
       "criticality": "MEDIUM",
       "check_script": "Docker",
-      "match_pattern": "RULE85=(.*)"
+      "match_pattern": "RULE85=(.*)",
+      "remediation_risk": "service_restart",
+      "backup_paths": [
+        "/etc/docker/daemon.json",
+        "/etc/docker"
+      ]
     },
     {
       "num": "86",
@@ -946,7 +1330,12 @@
       "scope": "--rotate parameter for Docker Swarm secret",
       "criticality": "HIGH",
       "check_script": "Docker",
-      "match_pattern": "RULE86=(.*)"
+      "match_pattern": "RULE86=(.*)",
+      "remediation_risk": "service_restart",
+      "backup_paths": [
+        "/etc/docker/daemon.json",
+        "/etc/docker"
+      ]
     },
     {
       "num": "87",
@@ -957,7 +1346,12 @@
       "scope": "The --cert-expiry parameter for Docker Swarm certificates",
       "criticality": "HIGH",
       "check_script": "Docker",
-      "match_pattern": "RULE87=(.*)"
+      "match_pattern": "RULE87=(.*)",
+      "remediation_risk": "service_restart",
+      "backup_paths": [
+        "/etc/docker/daemon.json",
+        "/etc/docker"
+      ]
     },
     {
       "num": "88",
@@ -968,7 +1362,12 @@
       "scope": "ca --rotate parameter for Docker Swarm secret",
       "criticality": "HIGH",
       "check_script": "Docker",
-      "match_pattern": "RULE88=(.*)"
+      "match_pattern": "RULE88=(.*)",
+      "remediation_risk": "service_restart",
+      "backup_paths": [
+        "/etc/docker/daemon.json",
+        "/etc/docker"
+      ]
     },
     {
       "num": "89",
@@ -979,7 +1378,12 @@
       "scope": "The swarm init --advertise-addr= --data-path-addr= parameter when initializing Docker Swarm",
       "criticality": "HIGH",
       "check_script": "Docker",
-      "match_pattern": "RULE89=(.*)"
+      "match_pattern": "RULE89=(.*)",
+      "remediation_risk": "service_restart",
+      "backup_paths": [
+        "/etc/docker/daemon.json",
+        "/etc/docker"
+      ]
     },
     {
       "num": "90",
@@ -990,7 +1394,12 @@
       "scope": "Parameters are not specified; follow general host hardening recommendations.",
       "criticality": "HIGH",
       "check_script": "Docker",
-      "match_pattern": "RULE90=(.*)"
+      "match_pattern": "RULE90=(.*)",
+      "remediation_risk": "service_restart",
+      "backup_paths": [
+        "/etc/docker/daemon.json",
+        "/etc/docker"
+      ]
     },
     {
       "num": "91",
@@ -1001,7 +1410,11 @@
       "scope": "Parameter: --default-ulimit. File: /etc/docker/daemon.json.",
       "criticality": "MEDIUM",
       "check_script": "Docker",
-      "match_pattern": "RULE91=(.*)"
+      "match_pattern": "RULE91=(.*)",
+      "remediation_risk": "service_restart",
+      "backup_paths": [
+        "/etc/docker/daemon.json"
+      ]
     },
     {
       "num": "92",
@@ -1012,7 +1425,12 @@
       "scope": "Parameter: --users-remap-default. Files: /etc/subuid, /etc/subgid.",
       "criticality": "MEDIUM",
       "check_script": "Docker",
-      "match_pattern": "RULE92=(.*)"
+      "match_pattern": "RULE92=(.*)",
+      "remediation_risk": "service_restart",
+      "backup_paths": [
+        "/etc/subuid",
+        "/etc/subgid"
+      ]
     },
     {
       "num": "93",
@@ -1023,7 +1441,12 @@
       "scope": "Parameter: --cgroup-parent (must be empty or meet requirements).",
       "criticality": "MEDIUM",
       "check_script": "Docker",
-      "match_pattern": "RULE93=(.*)"
+      "match_pattern": "RULE93=(.*)",
+      "remediation_risk": "service_restart",
+      "backup_paths": [
+        "/etc/docker/daemon.json",
+        "/etc/docker"
+      ]
     },
     {
       "num": "94",
@@ -1034,7 +1457,12 @@
       "scope": "Parameter: --storage-opt dm.basesize (must not be used unless necessary).",
       "criticality": "MEDIUM",
       "check_script": "Docker",
-      "match_pattern": "RULE94=(.*)"
+      "match_pattern": "RULE94=(.*)",
+      "remediation_risk": "service_restart",
+      "backup_paths": [
+        "/etc/docker/daemon.json",
+        "/etc/docker"
+      ]
     },
     {
       "num": "95",
@@ -1045,7 +1473,12 @@
       "scope": "Command: find / -perm /6000 -type f -exec chmod a-s {} \\;.",
       "criticality": "MEDIUM",
       "check_script": "Docker",
-      "match_pattern": "RULE95=(.*)"
+      "match_pattern": "RULE95=(.*)",
+      "remediation_risk": "safe",
+      "backup_paths": [
+        "/etc/docker/daemon.json",
+        "/etc/docker"
+      ]
     },
     {
       "num": "96",
@@ -1056,7 +1489,12 @@
       "scope": "Use of GPG keys or other verification mechanisms.",
       "criticality": "MEDIUM",
       "check_script": "Docker",
-      "match_pattern": "RULE96=(.*)"
+      "match_pattern": "RULE96=(.*)",
+      "remediation_risk": "service_restart",
+      "backup_paths": [
+        "/etc/docker/daemon.json",
+        "/etc/docker"
+      ]
     },
     {
       "num": "97",
@@ -1067,7 +1505,12 @@
       "scope": "Automatic signature verification.",
       "criticality": "MEDIUM",
       "check_script": "Docker",
-      "match_pattern": "RULE97=(.*)"
+      "match_pattern": "RULE97=(.*)",
+      "remediation_risk": "service_restart",
+      "backup_paths": [
+        "/etc/docker/daemon.json",
+        "/etc/docker"
+      ]
     },
     {
       "num": "98",
@@ -1078,7 +1521,12 @@
       "scope": "Parameters: -p or --publish (only required ports).",
       "criticality": "MEDIUM",
       "check_script": "Docker",
-      "match_pattern": "RULE98=(.*)"
+      "match_pattern": "RULE98=(.*)",
+      "remediation_risk": "service_restart",
+      "backup_paths": [
+        "/etc/docker/daemon.json",
+        "/etc/docker"
+      ]
     }
   ]
 }

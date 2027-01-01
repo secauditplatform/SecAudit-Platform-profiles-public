@@ -11,7 +11,11 @@
       "scope": "Settings in files /etc/modprobe.d/*.conf",
       "criticality": "MEDIUM",
       "check_script": "Debian11",
-      "match_pattern": "RULE1=(.*)"
+      "match_pattern": "RULE1=(.*)",
+      "remediation_risk": "reboot_required",
+      "backup_paths": [
+        "/etc/modprobe.d"
+      ]
     },
     {
       "num": "2",
@@ -22,7 +26,11 @@
       "scope": "Configuration in /etc/modprobe.d/squashfs.conf",
       "criticality": "LOW",
       "check_script": "Debian11",
-      "match_pattern": "RULE6=(.*)"
+      "match_pattern": "RULE6=(.*)",
+      "remediation_risk": "reboot_required",
+      "backup_paths": [
+        "/etc/modprobe.d/squashfs.conf"
+      ]
     },
     {
       "num": "3",
@@ -33,7 +41,11 @@
       "scope": "Configuration in /etc/modprobe.d/udf.conf",
       "criticality": "LOW",
       "check_script": "Debian11",
-      "match_pattern": "RULE7=(.*)"
+      "match_pattern": "RULE7=(.*)",
+      "remediation_risk": "reboot_required",
+      "backup_paths": [
+        "/etc/modprobe.d/udf.conf"
+      ]
     },
     {
       "num": "4",
@@ -44,7 +56,11 @@
       "scope": "Configuration in /etc/fstab",
       "criticality": "MEDIUM",
       "check_script": "Debian11",
-      "match_pattern": "RULE8=(.*)"
+      "match_pattern": "RULE8=(.*)",
+      "remediation_risk": "reboot_required",
+      "backup_paths": [
+        "/etc/fstab"
+      ]
     },
     {
       "num": "5",
@@ -55,7 +71,11 @@
       "scope": "Configuration in /etc/fstab",
       "criticality": "MEDIUM",
       "check_script": "Debian11",
-      "match_pattern": "RULE9=(.*)"
+      "match_pattern": "RULE9=(.*)",
+      "remediation_risk": "reboot_required",
+      "backup_paths": [
+        "/etc/fstab"
+      ]
     },
     {
       "num": "6",
@@ -66,7 +86,11 @@
       "scope": "Configuration in /etc/fstab",
       "criticality": "MEDIUM",
       "check_script": "Debian11",
-      "match_pattern": "RULE10=(.*)"
+      "match_pattern": "RULE10=(.*)",
+      "remediation_risk": "reboot_required",
+      "backup_paths": [
+        "/etc/fstab"
+      ]
     },
     {
       "num": "7",
@@ -77,7 +101,11 @@
       "scope": "Configuration in /etc/fstab",
       "criticality": "MEDIUM",
       "check_script": "Debian11",
-      "match_pattern": "RULE11=(.*)"
+      "match_pattern": "RULE11=(.*)",
+      "remediation_risk": "reboot_required",
+      "backup_paths": [
+        "/etc/fstab"
+      ]
     },
     {
       "num": "8",
@@ -88,7 +116,11 @@
       "scope": "Configuration in /etc/fstab",
       "criticality": "LOW",
       "check_script": "Debian11",
-      "match_pattern": "RULE15=(.*)"
+      "match_pattern": "RULE15=(.*)",
+      "remediation_risk": "reboot_required",
+      "backup_paths": [
+        "/etc/fstab"
+      ]
     },
     {
       "num": "9",
@@ -99,7 +131,11 @@
       "scope": "Configuration in /etc/fstab",
       "criticality": "MEDIUM",
       "check_script": "Debian11",
-      "match_pattern": "RULE16=(.*)"
+      "match_pattern": "RULE16=(.*)",
+      "remediation_risk": "reboot_required",
+      "backup_paths": [
+        "/etc/fstab"
+      ]
     },
     {
       "num": "10",
@@ -110,7 +146,12 @@
       "scope": "Configuration in /etc/fstab",
       "criticality": "MEDIUM",
       "check_script": "Debian11",
-      "match_pattern": "RULE17=(.*)"
+      "match_pattern": "RULE17=(.*)",
+      "remediation_risk": "reboot_required",
+      "backup_paths": [
+        "/etc/fstab",
+        "/var/tmp"
+      ]
     },
     {
       "num": "11",
@@ -121,7 +162,12 @@
       "scope": "Configuration in /etc/fstab",
       "criticality": "MEDIUM",
       "check_script": "Debian11",
-      "match_pattern": "RULE18=(.*)"
+      "match_pattern": "RULE18=(.*)",
+      "remediation_risk": "reboot_required",
+      "backup_paths": [
+        "/etc/fstab",
+        "/var/tmp"
+      ]
     },
     {
       "num": "12",
@@ -132,7 +178,12 @@
       "scope": "Configuration in /etc/fstab",
       "criticality": "MEDIUM",
       "check_script": "Debian11",
-      "match_pattern": "RULE19=(.*)"
+      "match_pattern": "RULE19=(.*)",
+      "remediation_risk": "reboot_required",
+      "backup_paths": [
+        "/etc/fstab",
+        "/var/tmp"
+      ]
     },
     {
       "num": "13",
@@ -143,7 +194,12 @@
       "scope": "Configuration in /etc/fstab",
       "criticality": "MEDIUM",
       "check_script": "Debian11",
-      "match_pattern": "RULE20=(.*)"
+      "match_pattern": "RULE20=(.*)",
+      "remediation_risk": "reboot_required",
+      "backup_paths": [
+        "/etc/fstab",
+        "/var/log"
+      ]
     },
     {
       "num": "14",
@@ -154,7 +210,12 @@
       "scope": "Configuration in /etc/fstab",
       "criticality": "MEDIUM",
       "check_script": "Debian11",
-      "match_pattern": "RULE21=(.*)"
+      "match_pattern": "RULE21=(.*)",
+      "remediation_risk": "reboot_required",
+      "backup_paths": [
+        "/etc/fstab",
+        "/var/log/audit"
+      ]
     },
     {
       "num": "15",
@@ -165,7 +226,11 @@
       "scope": "Settings in /etc/fstab",
       "criticality": "LOW",
       "check_script": "Debian11",
-      "match_pattern": "RULE22=(.*)"
+      "match_pattern": "RULE22=(.*)",
+      "remediation_risk": "reboot_required",
+      "backup_paths": [
+        "/etc/fstab"
+      ]
     },
     {
       "num": "16",
@@ -176,7 +241,11 @@
       "scope": "Settings in /etc/fstab",
       "criticality": "LOW",
       "check_script": "Debian11",
-      "match_pattern": "RULE23=(.*)"
+      "match_pattern": "RULE23=(.*)",
+      "remediation_risk": "safe",
+      "backup_paths": [
+        "/etc/fstab"
+      ]
     },
     {
       "num": "17",
@@ -187,7 +256,8 @@
       "scope": "findmnt -kn /dev/shm | grep -w noexec",
       "criticality": "MEDIUM",
       "check_script": "Debian11",
-      "match_pattern": "RULE12=(.*)"
+      "match_pattern": "RULE12=(.*)",
+      "remediation_risk": "reboot_required"
     },
     {
       "num": "18",
@@ -198,7 +268,8 @@
       "scope": "findmnt -kn /dev/shm | grep -w nodev",
       "criticality": "MEDIUM",
       "check_script": "Debian11",
-      "match_pattern": "RULE13=(.*)"
+      "match_pattern": "RULE13=(.*)",
+      "remediation_risk": "reboot_required"
     },
     {
       "num": "19",
@@ -209,7 +280,8 @@
       "scope": "findmnt -kn /dev/shm | grep -w nosuid",
       "criticality": "MEDIUM",
       "check_script": "Debian11",
-      "match_pattern": "RULE14=(.*)"
+      "match_pattern": "RULE14=(.*)",
+      "remediation_risk": "reboot_required"
     },
     {
       "num": "20",
@@ -220,7 +292,8 @@
       "scope": "Package in ps -A",
       "criticality": "MEDIUM",
       "check_script": "Debian11",
-      "match_pattern": "RULE25=(.*)"
+      "match_pattern": "RULE25=(.*)",
+      "remediation_risk": "safe"
     },
     {
       "num": "21",
@@ -231,7 +304,8 @@
       "scope": "GPG keys",
       "criticality": "HIGH",
       "check_script": "Debian11",
-      "match_pattern": "RULE26=(.*)"
+      "match_pattern": "RULE21=(.*)",
+      "remediation_risk": "safe"
     },
     {
       "num": "22",
@@ -242,7 +316,8 @@
       "scope": "Package in ps -A",
       "criticality": "MEDIUM",
       "check_script": "Debian11",
-      "match_pattern": "RULE27=(.*)"
+      "match_pattern": "RULE27=(.*)",
+      "remediation_risk": "safe"
     },
     {
       "num": "23",
@@ -253,7 +328,8 @@
       "scope": "Package in ps -A",
       "criticality": "MEDIUM",
       "check_script": "Debian11",
-      "match_pattern": "RULE28=(.*)"
+      "match_pattern": "RULE28=(.*)",
+      "remediation_risk": "safe"
     },
     {
       "num": "24",
@@ -264,7 +340,8 @@
       "scope": "systemctl is-enabled aidecheck.service",
       "criticality": "MEDIUM",
       "check_script": "Debian11",
-      "match_pattern": "RULE29=(.*)"
+      "match_pattern": "RULE29=(.*)",
+      "remediation_risk": "service_restart"
     },
     {
       "num": "25",
@@ -275,7 +352,12 @@
       "scope": "The Access parameter in /boot/grub2/grub.cfg and permissions on /boot/grub2/grubenv",
       "criticality": "MEDIUM",
       "check_script": "Debian11",
-      "match_pattern": "RULE30=(.*)"
+      "match_pattern": "RULE30=(.*)",
+      "remediation_risk": "reboot_required",
+      "backup_paths": [
+        "/boot/grub2/grub.cfg",
+        "/boot/grub2/grubenv"
+      ]
     },
     {
       "num": "26",
@@ -286,7 +368,11 @@
       "scope": "GRUB2_PASSWORD parameter in /boot/grub2/user.cfg",
       "criticality": "MEDIUM",
       "check_script": "Debian11",
-      "match_pattern": "RULE31=(.*)"
+      "match_pattern": "RULE31=(.*)",
+      "remediation_risk": "reboot_required",
+      "backup_paths": [
+        "/boot/grub2/user.cfg"
+      ]
     },
     {
       "num": "27",
@@ -297,7 +383,11 @@
       "scope": "GRUB2_PASSWORD parameter in /boot/grub2/user.cfg",
       "criticality": "MEDIUM",
       "check_script": "Debian11",
-      "match_pattern": "RULE32=(.*)"
+      "match_pattern": "RULE32=(.*)",
+      "remediation_risk": "reboot_required",
+      "backup_paths": [
+        "/boot/grub2/user.cfg"
+      ]
     },
     {
       "num": "28",
@@ -308,7 +398,12 @@
       "scope": "The /systemd-sulogin-shell parameter in /usr/lib/systemd/system/rescue.service and /usr/lib/systemd/system/emergency.service",
       "criticality": "MEDIUM",
       "check_script": "Debian11",
-      "match_pattern": "RULE37=(.*)"
+      "match_pattern": "RULE37=(.*)",
+      "remediation_risk": "service_restart",
+      "backup_paths": [
+        "/usr/lib/systemd/system/rescue.service",
+        "/usr/lib/systemd/system/emergency.service"
+      ]
     },
     {
       "num": "29",
@@ -319,7 +414,12 @@
       "scope": "Parameters hard core and fs\\.suid_dumpable in /etc/security/limits.conf or /etc/security/limits.d/*",
       "criticality": "MEDIUM",
       "check_script": "Debian11",
-      "match_pattern": "RULE39=(.*)"
+      "match_pattern": "RULE39=(.*)",
+      "remediation_risk": "safe",
+      "backup_paths": [
+        "/etc/security/limits.conf",
+        "/etc/security/limits.d"
+      ]
     },
     {
       "num": "30",
@@ -330,7 +430,12 @@
       "scope": "Parameters hard core and fs\\.suid_dumpable in /etc/security/limits.conf or /etc/security/limits.d/*",
       "criticality": "MEDIUM",
       "check_script": "Debian11",
-      "match_pattern": "RULE391=(.*)"
+      "match_pattern": "RULE391=(.*)",
+      "remediation_risk": "safe",
+      "backup_paths": [
+        "/etc/security/limits.conf",
+        "/etc/security/limits.d"
+      ]
     },
     {
       "num": "31",
@@ -341,7 +446,12 @@
       "scope": "The kernel.randomize_va_space parameter in /etc/sysctl.conf and /etc/sysctl.d/*",
       "criticality": "MEDIUM",
       "check_script": "Debian11",
-      "match_pattern": "RULE35=(.*)"
+      "match_pattern": "RULE35=(.*)",
+      "remediation_risk": "reboot_required",
+      "backup_paths": [
+        "/etc/sysctl.conf",
+        "/etc/sysctl.d"
+      ]
     },
     {
       "num": "32",
@@ -352,7 +462,8 @@
       "scope": "Package in ps -A",
       "criticality": "MEDIUM",
       "check_script": "Debian11",
-      "match_pattern": "RULE38=(.*)"
+      "match_pattern": "RULE38=(.*)",
+      "remediation_risk": "safe"
     },
     {
       "num": "33",
@@ -363,7 +474,8 @@
       "scope": "Package in ps -A",
       "criticality": "HIGH",
       "check_script": "Debian11",
-      "match_pattern": "RULE40=(.*)"
+      "match_pattern": "RULE40=(.*)",
+      "remediation_risk": "reboot_required"
     },
     {
       "num": "34",
@@ -374,7 +486,8 @@
       "scope": "apparmor_status",
       "criticality": "MEDIUM",
       "check_script": "Debian11",
-      "match_pattern": "RULE41=(.*)"
+      "match_pattern": "RULE41=(.*)",
+      "remediation_risk": "reboot_required"
     },
     {
       "num": "35",
@@ -385,7 +498,8 @@
       "scope": "apparmor_status",
       "criticality": "MEDIUM",
       "check_script": "Debian11",
-      "match_pattern": "RULE42=(.*)"
+      "match_pattern": "RULE42=(.*)",
+      "remediation_risk": "reboot_required"
     },
     {
       "num": "36",
@@ -396,7 +510,11 @@
       "scope": "\\v, \\r, \\m, \\s parameters in /etc/motd",
       "criticality": "LOW",
       "check_script": "Debian11",
-      "match_pattern": "RULE43=(.*)"
+      "match_pattern": "RULE43=(.*)",
+      "remediation_risk": "safe",
+      "backup_paths": [
+        "/etc/motd"
+      ]
     },
     {
       "num": "37",
@@ -407,7 +525,11 @@
       "scope": "\\v, \\r, \\m, \\s parameters in /etc/issue",
       "criticality": "MEDIUM",
       "check_script": "Debian11",
-      "match_pattern": "RULE44=(.*)"
+      "match_pattern": "RULE44=(.*)",
+      "remediation_risk": "safe",
+      "backup_paths": [
+        "/etc/issue"
+      ]
     },
     {
       "num": "38",
@@ -418,7 +540,11 @@
       "scope": "Parameters \\v, \\r, \\m, \\s in /etc/issue.net",
       "criticality": "MEDIUM",
       "check_script": "Debian11",
-      "match_pattern": "RULE45=(.*)"
+      "match_pattern": "RULE45=(.*)",
+      "remediation_risk": "service_restart",
+      "backup_paths": [
+        "/etc/issue.net"
+      ]
     },
     {
       "num": "39",
@@ -429,7 +555,11 @@
       "scope": "/etc/motd permissions",
       "criticality": "LOW",
       "check_script": "Debian11",
-      "match_pattern": "RULE46=(.*)"
+      "match_pattern": "RULE46=(.*)",
+      "remediation_risk": "safe",
+      "backup_paths": [
+        "/etc/motd"
+      ]
     },
     {
       "num": "40",
@@ -440,7 +570,11 @@
       "scope": "/etc/issue permissions",
       "criticality": "LOW",
       "check_script": "Debian11",
-      "match_pattern": "RULE47=(.*)"
+      "match_pattern": "RULE47=(.*)",
+      "remediation_risk": "safe",
+      "backup_paths": [
+        "/etc/issue"
+      ]
     },
     {
       "num": "41",
@@ -451,7 +585,11 @@
       "scope": "/etc/issue.net permissions",
       "criticality": "LOW",
       "check_script": "Debian11",
-      "match_pattern": "RULE48=(.*)"
+      "match_pattern": "RULE48=(.*)",
+      "remediation_risk": "service_restart",
+      "backup_paths": [
+        "/etc/issue.net"
+      ]
     },
     {
       "num": "42",
@@ -462,7 +600,8 @@
       "scope": "Information about new updates",
       "criticality": "MEDIUM",
       "check_script": "Debian11",
-      "match_pattern": "RULE49=(.*)"
+      "match_pattern": "RULE42=(.*)",
+      "remediation_risk": "safe"
     },
     {
       "num": "43",
@@ -473,7 +612,8 @@
       "scope": "Package in ps -A",
       "criticality": "MEDIUM",
       "check_script": "Debian11",
-      "match_pattern": "RULE50=(.*)"
+      "match_pattern": "RULE50=(.*)",
+      "remediation_risk": "safe"
     },
     {
       "num": "44",
@@ -484,7 +624,8 @@
       "scope": "Package in ps -A",
       "criticality": "MEDIUM",
       "check_script": "Debian11",
-      "match_pattern": "RULE51=(.*)"
+      "match_pattern": "RULE51=(.*)",
+      "remediation_risk": "safe"
     },
     {
       "num": "45",
@@ -495,7 +636,11 @@
       "scope": "server and pool settings in /etc/ntp.conf",
       "criticality": "MEDIUM",
       "check_script": "Debian11",
-      "match_pattern": "RULE53=(.*)"
+      "match_pattern": "RULE53=(.*)",
+      "remediation_risk": "service_restart",
+      "backup_paths": [
+        "/etc/ntp.conf"
+      ]
     },
     {
       "num": "46",
@@ -506,7 +651,11 @@
       "scope": "server or pool parameter in /etc/chrony.conf",
       "criticality": "MEDIUM",
       "check_script": "Debian11",
-      "match_pattern": "RULE52=(.*)"
+      "match_pattern": "RULE52=(.*)",
+      "remediation_risk": "service_restart",
+      "backup_paths": [
+        "/etc/chrony.conf"
+      ]
     },
     {
       "num": "47",
@@ -517,7 +666,8 @@
       "scope": "Package in ps -A",
       "criticality": "LOW",
       "check_script": "Debian11",
-      "match_pattern": "RULE54=(.*)"
+      "match_pattern": "RULE54=(.*)",
+      "remediation_risk": "safe"
     },
     {
       "num": "48",
@@ -528,7 +678,8 @@
       "scope": "Package in ps -A",
       "criticality": "MEDIUM",
       "check_script": "Debian11",
-      "match_pattern": "RULE55=(.*)"
+      "match_pattern": "RULE55=(.*)",
+      "remediation_risk": "service_restart"
     },
     {
       "num": "49",
@@ -539,7 +690,8 @@
       "scope": "Package in ps -A",
       "criticality": "MEDIUM",
       "check_script": "Debian11",
-      "match_pattern": "RULE56=(.*)"
+      "match_pattern": "RULE56=(.*)",
+      "remediation_risk": "service_restart"
     },
     {
       "num": "50",
@@ -550,7 +702,8 @@
       "scope": "Package in ps -A",
       "criticality": "MEDIUM",
       "check_script": "Debian11",
-      "match_pattern": "RULE57=(.*)"
+      "match_pattern": "RULE57=(.*)",
+      "remediation_risk": "service_restart"
     },
     {
       "num": "51",
@@ -561,7 +714,8 @@
       "scope": "Package in ps -A",
       "criticality": "MEDIUM",
       "check_script": "Debian11",
-      "match_pattern": "RULE58=(.*)"
+      "match_pattern": "RULE58=(.*)",
+      "remediation_risk": "service_restart"
     },
     {
       "num": "52",
@@ -572,7 +726,8 @@
       "scope": "Package in ps -A",
       "criticality": "MEDIUM",
       "check_script": "Debian11",
-      "match_pattern": "RULE59=(.*)"
+      "match_pattern": "RULE59=(.*)",
+      "remediation_risk": "safe"
     },
     {
       "num": "53",
@@ -583,7 +738,8 @@
       "scope": "Package in ps -A",
       "criticality": "MEDIUM",
       "check_script": "Debian11",
-      "match_pattern": "RULE60=(.*)"
+      "match_pattern": "RULE60=(.*)",
+      "remediation_risk": "safe"
     },
     {
       "num": "54",
@@ -594,7 +750,8 @@
       "scope": "Package in ps -A",
       "criticality": "MEDIUM",
       "check_script": "Debian11",
-      "match_pattern": "RULE61=(.*)"
+      "match_pattern": "RULE61=(.*)",
+      "remediation_risk": "safe"
     },
     {
       "num": "55",
@@ -605,7 +762,8 @@
       "scope": "Package in ps -A",
       "criticality": "MEDIUM",
       "check_script": "Debian11",
-      "match_pattern": "RULE62=(.*)"
+      "match_pattern": "RULE62=(.*)",
+      "remediation_risk": "safe"
     },
     {
       "num": "56",
@@ -616,7 +774,8 @@
       "scope": "Package in ps -A",
       "criticality": "MEDIUM",
       "check_script": "Debian11",
-      "match_pattern": "RULE63=(.*)"
+      "match_pattern": "RULE63=(.*)",
+      "remediation_risk": "service_restart"
     },
     {
       "num": "57",
@@ -627,7 +786,8 @@
       "scope": "Package in ps -A",
       "criticality": "MEDIUM",
       "check_script": "Debian11",
-      "match_pattern": "RULE64=(.*)"
+      "match_pattern": "RULE64=(.*)",
+      "remediation_risk": "safe"
     },
     {
       "num": "58",
@@ -638,7 +798,8 @@
       "scope": "Package in ps -A",
       "criticality": "MEDIUM",
       "check_script": "Debian11",
-      "match_pattern": "RULE65=(.*)"
+      "match_pattern": "RULE65=(.*)",
+      "remediation_risk": "safe"
     },
     {
       "num": "59",
@@ -649,7 +810,11 @@
       "scope": "RECEIVING MAIL parameter in /etc/postfix/main.cf",
       "criticality": "MEDIUM",
       "check_script": "Debian11",
-      "match_pattern": "RULE66=(.*)"
+      "match_pattern": "RULE66=(.*)",
+      "remediation_risk": "safe",
+      "backup_paths": [
+        "/etc/postfix/main.cf"
+      ]
     },
     {
       "num": "60",
@@ -660,7 +825,8 @@
       "scope": "Package in ps -A",
       "criticality": "MEDIUM",
       "check_script": "Debian11",
-      "match_pattern": "RULE68=(.*)"
+      "match_pattern": "RULE68=(.*)",
+      "remediation_risk": "service_restart"
     },
     {
       "num": "61",
@@ -671,7 +837,8 @@
       "scope": "Package in ps -A",
       "criticality": "MEDIUM",
       "check_script": "Debian11",
-      "match_pattern": "RULE67=(.*)"
+      "match_pattern": "RULE67=(.*)",
+      "remediation_risk": "service_restart"
     },
     {
       "num": "62",
@@ -682,7 +849,8 @@
       "scope": "Package in ps -A",
       "criticality": "MEDIUM",
       "check_script": "Debian11",
-      "match_pattern": "RULE166=(.*)"
+      "match_pattern": "RULE62=(.*)",
+      "remediation_risk": "service_restart"
     },
     {
       "num": "63",
@@ -693,7 +861,8 @@
       "scope": "Package in ps -A",
       "criticality": "MEDIUM",
       "check_script": "Debian11",
-      "match_pattern": "RULE69=(.*)"
+      "match_pattern": "RULE69=(.*)",
+      "remediation_risk": "service_restart"
     },
     {
       "num": "64",
@@ -704,7 +873,8 @@
       "scope": "Package in ps -A",
       "criticality": "MEDIUM",
       "check_script": "Debian11",
-      "match_pattern": "RULE70=(.*)"
+      "match_pattern": "RULE70=(.*)",
+      "remediation_risk": "service_restart"
     },
     {
       "num": "65",
@@ -715,7 +885,8 @@
       "scope": "Package in ps -A",
       "criticality": "MEDIUM",
       "check_script": "Debian11",
-      "match_pattern": "RULE71=(.*)"
+      "match_pattern": "RULE71=(.*)",
+      "remediation_risk": "safe"
     },
     {
       "num": "66",
@@ -726,7 +897,8 @@
       "scope": "Package in ps -A",
       "criticality": "LOW",
       "check_script": "Debian11",
-      "match_pattern": "RULE72=(.*)"
+      "match_pattern": "RULE72=(.*)",
+      "remediation_risk": "safe"
     },
     {
       "num": "67",
@@ -737,7 +909,8 @@
       "scope": "Package in ps -A",
       "criticality": "LOW",
       "check_script": "Debian11",
-      "match_pattern": "RULE73=(.*)"
+      "match_pattern": "RULE73=(.*)",
+      "remediation_risk": "service_restart"
     },
     {
       "num": "68",
@@ -748,7 +921,13 @@
       "scope": "The net\\.ipv4\\.ip_forward parameter in /etc/sysctl.conf and /etc/sysctl.d/*.conf and /usr/lib/sysctl.d/*.conf or /run/sysctl.d/*.conf",
       "criticality": "MEDIUM",
       "check_script": "Debian11",
-      "match_pattern": "RULE74=(.*)"
+      "match_pattern": "RULE74=(.*)",
+      "remediation_risk": "reboot_required",
+      "backup_paths": [
+        "/etc/sysctl.conf",
+        "/etc/sysctl.d",
+        "/usr/lib/sysctl.d"
+      ]
     },
     {
       "num": "69",
@@ -759,7 +938,12 @@
       "scope": "The net\\.ipv4\\.conf\\.all\\.send_redirects and net\\.ipv4\\.conf\\.default\\.send_redirects parameters in /etc/sysctl.conf or /etc/sysctl.d/*",
       "criticality": "MEDIUM",
       "check_script": "Debian11",
-      "match_pattern": "RULE75=(.*)"
+      "match_pattern": "RULE75=(.*)",
+      "remediation_risk": "reboot_required",
+      "backup_paths": [
+        "/etc/sysctl.conf",
+        "/etc/sysctl.d"
+      ]
     },
     {
       "num": "70",
@@ -770,7 +954,12 @@
       "scope": "The parameters net.ipv4.conf.all.accept_source_route and net.ipv4.conf.default.accept_source_route or net.ipv6.conf.all.accept_source_route and net.ipv6.conf.default.accept_source_route in /etc/sysctl.conf or /etc/sysctl.d/*",
       "criticality": "MEDIUM",
       "check_script": "Debian11",
-      "match_pattern": "RULE76=(.*)"
+      "match_pattern": "RULE76=(.*)",
+      "remediation_risk": "reboot_required",
+      "backup_paths": [
+        "/etc/sysctl.conf",
+        "/etc/sysctl.d"
+      ]
     },
     {
       "num": "71",
@@ -781,7 +970,12 @@
       "scope": "The net.ipv4.conf.all.accept_redirects and net.ipv4.conf.default.accept_redirects parameters, or net.ipv6.conf.all.accept_redirects and net.ipv6.conf.default.accept_redirects, in /etc/sysctl.conf or /etc/sysctl.d/*",
       "criticality": "MEDIUM",
       "check_script": "Debian11",
-      "match_pattern": "RULE77=(.*)"
+      "match_pattern": "RULE77=(.*)",
+      "remediation_risk": "reboot_required",
+      "backup_paths": [
+        "/etc/sysctl.conf",
+        "/etc/sysctl.d"
+      ]
     },
     {
       "num": "72",
@@ -792,7 +986,12 @@
       "scope": "The net.ipv4.conf.all.secure_redirects and net.ipv4.conf.default.secure_redirects parameters in /etc/sysctl.conf or /etc/sysctl.d/*",
       "criticality": "MEDIUM",
       "check_script": "Debian11",
-      "match_pattern": "RULE78=(.*)"
+      "match_pattern": "RULE78=(.*)",
+      "remediation_risk": "reboot_required",
+      "backup_paths": [
+        "/etc/sysctl.conf",
+        "/etc/sysctl.d"
+      ]
     },
     {
       "num": "73",
@@ -803,7 +1002,12 @@
       "scope": "Parameters net.ipv4.conf.all.log_martians and net.ipv4.conf.default.log_martians in /etc/sysctl.conf or /etc/sysctl.d/*",
       "criticality": "MEDIUM",
       "check_script": "Debian11",
-      "match_pattern": "RULE79=(.*)"
+      "match_pattern": "RULE79=(.*)",
+      "remediation_risk": "reboot_required",
+      "backup_paths": [
+        "/etc/sysctl.conf",
+        "/etc/sysctl.d"
+      ]
     },
     {
       "num": "74",
@@ -814,7 +1018,13 @@
       "scope": "The net\\.ipv4\\.icmp_echo_ignore_broadcasts parameter in /etc/sysctl.conf or /etc/sysctl.d/*.conf or /usr/lib/sysctl.d/*.conf or /run/sysctl.d/*.conf",
       "criticality": "MEDIUM",
       "check_script": "Debian11",
-      "match_pattern": "RULE80=(.*)"
+      "match_pattern": "RULE80=(.*)",
+      "remediation_risk": "reboot_required",
+      "backup_paths": [
+        "/etc/sysctl.conf",
+        "/etc/sysctl.d",
+        "/usr/lib/sysctl.d"
+      ]
     },
     {
       "num": "75",
@@ -825,7 +1035,13 @@
       "scope": "The net\\.ipv4\\.icmp_ignore_bogus_error_responses parameter in /etc/sysctl.conf or /etc/sysctl.d/*.conf or /usr/lib/sysctl.d/*.conf or /run/sysctl.d/*.conf",
       "criticality": "MEDIUM",
       "check_script": "Debian11",
-      "match_pattern": "RULE81=(.*)"
+      "match_pattern": "RULE81=(.*)",
+      "remediation_risk": "reboot_required",
+      "backup_paths": [
+        "/etc/sysctl.conf",
+        "/etc/sysctl.d",
+        "/usr/lib/sysctl.d"
+      ]
     },
     {
       "num": "76",
@@ -836,7 +1052,13 @@
       "scope": "The net\\.ipv4\\.conf\\.all\\.rp_filter parameter in /etc/sysctl.conf or /etc/sysctl.d/*.conf or /usr/lib/sysctl.d/*.conf or /run/sysctl.d/*.conf",
       "criticality": "MEDIUM",
       "check_script": "Debian11",
-      "match_pattern": "RULE82=(.*)"
+      "match_pattern": "RULE82=(.*)",
+      "remediation_risk": "reboot_required",
+      "backup_paths": [
+        "/etc/sysctl.conf",
+        "/etc/sysctl.d",
+        "/usr/lib/sysctl.d"
+      ]
     },
     {
       "num": "77",
@@ -847,7 +1069,13 @@
       "scope": "Parameter net\\.ipv4\\.tcp_syncookies in /etc/sysctl.conf or /etc/sysctl.d/*.conf or /usr/lib/sysctl.d/*.conf or /run/sysctl.d/*.conf",
       "criticality": "MEDIUM",
       "check_script": "Debian11",
-      "match_pattern": "RULE83=(.*)"
+      "match_pattern": "RULE83=(.*)",
+      "remediation_risk": "reboot_required",
+      "backup_paths": [
+        "/etc/sysctl.conf",
+        "/etc/sysctl.d",
+        "/usr/lib/sysctl.d"
+      ]
     },
     {
       "num": "78",
@@ -858,7 +1086,12 @@
       "scope": "Parameters net.ipv6.conf.all.accept_ra and net.ipv6.conf.default.accept_ra in /etc/sysctl.conf or /etc/sysctl.d/*",
       "criticality": "MEDIUM",
       "check_script": "Debian11",
-      "match_pattern": "RULE84=(.*)"
+      "match_pattern": "RULE84=(.*)",
+      "remediation_risk": "reboot_required",
+      "backup_paths": [
+        "/etc/sysctl.conf",
+        "/etc/sysctl.d"
+      ]
     },
     {
       "num": "79",
@@ -869,7 +1102,11 @@
       "scope": "install dccp parameter in /etc/modprobe.d/dccp.conf",
       "criticality": "LOW",
       "check_script": "Debian11",
-      "match_pattern": "RULE85=(.*)"
+      "match_pattern": "RULE85=(.*)",
+      "remediation_risk": "safe",
+      "backup_paths": [
+        "/etc/modprobe.d/dccp.conf"
+      ]
     },
     {
       "num": "80",
@@ -880,7 +1117,11 @@
       "scope": "install sctp parameter in /etc/modprobe.d/sctp.conf",
       "criticality": "LOW",
       "check_script": "Debian11",
-      "match_pattern": "RULE86=(.*)"
+      "match_pattern": "RULE86=(.*)",
+      "remediation_risk": "safe",
+      "backup_paths": [
+        "/etc/modprobe.d/sctp.conf"
+      ]
     },
     {
       "num": "81",
@@ -891,7 +1132,11 @@
       "scope": "install rds parameter in /etc/modprobe.d/rds.conf",
       "criticality": "LOW",
       "check_script": "Debian11",
-      "match_pattern": "RULE87=(.*)"
+      "match_pattern": "RULE87=(.*)",
+      "remediation_risk": "safe",
+      "backup_paths": [
+        "/etc/modprobe.d/rds.conf"
+      ]
     },
     {
       "num": "82",
@@ -902,7 +1147,11 @@
       "scope": "install tipc parameter in /etc/modprobe.d/tipc.conf",
       "criticality": "LOW",
       "check_script": "Debian11",
-      "match_pattern": "RULE88=(.*)"
+      "match_pattern": "RULE88=(.*)",
+      "remediation_risk": "safe",
+      "backup_paths": [
+        "/etc/modprobe.d/tipc.conf"
+      ]
     },
     {
       "num": "83",
@@ -913,7 +1162,8 @@
       "scope": "Package in ps -A",
       "criticality": "MEDIUM",
       "check_script": "Debian11",
-      "match_pattern": "RULE89=(.*)"
+      "match_pattern": "RULE89=(.*)",
+      "remediation_risk": "safe"
     },
     {
       "num": "84",
@@ -924,7 +1174,11 @@
       "scope": "action_mail_acct and admin_space_left_action parameters in /etc/audit/auditd.conf",
       "criticality": "MEDIUM",
       "check_script": "Debian11",
-      "match_pattern": "RULE92=(.*)"
+      "match_pattern": "RULE92=(.*)",
+      "remediation_risk": "service_restart",
+      "backup_paths": [
+        "/etc/audit/auditd.conf"
+      ]
     },
     {
       "num": "85",
@@ -935,7 +1189,11 @@
       "scope": "max_log_file parameter in /etc/audit/auditd.conf",
       "criticality": "LOW",
       "check_script": "Debian11",
-      "match_pattern": "RULE91=(.*)"
+      "match_pattern": "RULE91=(.*)",
+      "remediation_risk": "service_restart",
+      "backup_paths": [
+        "/etc/audit/auditd.conf"
+      ]
     },
     {
       "num": "86",
@@ -946,7 +1204,11 @@
       "scope": "Parameters space_left_action, action_mail_acct, and admin_space_left_action in /etc/audit/auditd.conf",
       "criticality": "LOW",
       "check_script": "Debian11",
-      "match_pattern": "RULE93=(.*)"
+      "match_pattern": "RULE93=(.*)",
+      "remediation_risk": "service_restart",
+      "backup_paths": [
+        "/etc/audit/auditd.conf"
+      ]
     },
     {
       "num": "87",
@@ -957,7 +1219,11 @@
       "scope": "Parameters space_left_action, action_mail_acct, and admin_space_left_action in /etc/audit/auditd.conf",
       "criticality": "LOW",
       "check_script": "Debian11",
-      "match_pattern": "RULE95=(.*)"
+      "match_pattern": "RULE95=(.*)",
+      "remediation_risk": "service_restart",
+      "backup_paths": [
+        "/etc/audit/auditd.conf"
+      ]
     },
     {
       "num": "88",
@@ -968,7 +1234,11 @@
       "scope": "Parameters space_left_action, action_mail_acct, and admin_space_left_action in /etc/audit/auditd.conf",
       "criticality": "LOW",
       "check_script": "Debian11",
-      "match_pattern": "RULE94=(.*)"
+      "match_pattern": "RULE94=(.*)",
+      "remediation_risk": "service_restart",
+      "backup_paths": [
+        "/etc/audit/auditd.conf"
+      ]
     },
     {
       "num": "89",
@@ -979,7 +1249,8 @@
       "scope": "Package in ps -A",
       "criticality": "HIGH",
       "check_script": "Debian11",
-      "match_pattern": "RULE90=(.*)"
+      "match_pattern": "RULE90=(.*)",
+      "remediation_risk": "service_restart"
     },
     {
       "num": "90",
@@ -990,7 +1261,8 @@
       "scope": "Package in ps -A",
       "criticality": "HIGH",
       "check_script": "Debian11",
-      "match_pattern": "RULE96=(.*)"
+      "match_pattern": "RULE96=(.*)",
+      "remediation_risk": "service_restart"
     },
     {
       "num": "91",
@@ -1001,7 +1273,12 @@
       "scope": "FileCreateMode parameter in /etc/rsyslog.conf and /etc/rsyslog.d/*.conf",
       "criticality": "MEDIUM",
       "check_script": "Debian11",
-      "match_pattern": "RULE97=(.*)"
+      "match_pattern": "RULE97=(.*)",
+      "remediation_risk": "service_restart",
+      "backup_paths": [
+        "/etc/rsyslog.conf",
+        "/etc/rsyslog.d"
+      ]
     },
     {
       "num": "92",
@@ -1012,7 +1289,12 @@
       "scope": "The *.* @@ parameter in /etc/rsyslog.conf and /etc/rsyslog.d/*.conf",
       "criticality": "MEDIUM",
       "check_script": "Debian11",
-      "match_pattern": "RULE98=(.*)"
+      "match_pattern": "RULE98=(.*)",
+      "remediation_risk": "service_restart",
+      "backup_paths": [
+        "/etc/rsyslog.conf",
+        "/etc/rsyslog.d"
+      ]
     },
     {
       "num": "93",
@@ -1023,7 +1305,12 @@
       "scope": "ModLoad imtcp parameter in /etc/rsyslog.conf and /etc/rsyslog.d/*.conf",
       "criticality": "MEDIUM",
       "check_script": "Debian11",
-      "match_pattern": "RULE99=(.*)"
+      "match_pattern": "RULE99=(.*)",
+      "remediation_risk": "service_restart",
+      "backup_paths": [
+        "/etc/rsyslog.conf",
+        "/etc/rsyslog.d"
+      ]
     },
     {
       "num": "94",
@@ -1034,7 +1321,8 @@
       "scope": "Package in ps -A",
       "criticality": "MEDIUM",
       "check_script": "Debian11",
-      "match_pattern": "RULE100=(.*)"
+      "match_pattern": "RULE100=(.*)",
+      "remediation_risk": "service_restart"
     },
     {
       "num": "95",
@@ -1045,7 +1333,11 @@
       "scope": "/etc/crontab permissions",
       "criticality": "MEDIUM",
       "check_script": "Debian11",
-      "match_pattern": "RULE101=(.*)"
+      "match_pattern": "RULE101=(.*)",
+      "remediation_risk": "safe",
+      "backup_paths": [
+        "/etc/crontab"
+      ]
     },
     {
       "num": "96",
@@ -1056,7 +1348,11 @@
       "scope": "/etc/cron.hourly permissions",
       "criticality": "MEDIUM",
       "check_script": "Debian11",
-      "match_pattern": "RULE102=(.*)"
+      "match_pattern": "RULE102=(.*)",
+      "remediation_risk": "safe",
+      "backup_paths": [
+        "/etc/cron.hourly"
+      ]
     },
     {
       "num": "97",
@@ -1067,7 +1363,11 @@
       "scope": "/etc/cron.daily permissions",
       "criticality": "MEDIUM",
       "check_script": "Debian11",
-      "match_pattern": "RULE103=(.*)"
+      "match_pattern": "RULE103=(.*)",
+      "remediation_risk": "safe",
+      "backup_paths": [
+        "/etc/cron.daily"
+      ]
     },
     {
       "num": "98",
@@ -1078,7 +1378,11 @@
       "scope": "/etc/cron.weekly permissions",
       "criticality": "MEDIUM",
       "check_script": "Debian11",
-      "match_pattern": "RULE104=(.*)"
+      "match_pattern": "RULE104=(.*)",
+      "remediation_risk": "safe",
+      "backup_paths": [
+        "/etc/cron.weekly"
+      ]
     },
     {
       "num": "99",
@@ -1089,7 +1393,11 @@
       "scope": "/etc/cron.monthly permissions",
       "criticality": "MEDIUM",
       "check_script": "Debian11",
-      "match_pattern": "RULE105=(.*)"
+      "match_pattern": "RULE105=(.*)",
+      "remediation_risk": "safe",
+      "backup_paths": [
+        "/etc/cron.monthly"
+      ]
     },
     {
       "num": "100",
@@ -1100,7 +1408,11 @@
       "scope": "/etc/cron.d permissions",
       "criticality": "MEDIUM",
       "check_script": "Debian11",
-      "match_pattern": "RULE106=(.*)"
+      "match_pattern": "RULE106=(.*)",
+      "remediation_risk": "safe",
+      "backup_paths": [
+        "/etc/cron.d"
+      ]
     },
     {
       "num": "101",
@@ -1111,7 +1423,11 @@
       "scope": "/etc/cron.deny permissions",
       "criticality": "MEDIUM",
       "check_script": "Debian11",
-      "match_pattern": "RULE107=(.*)"
+      "match_pattern": "RULE107=(.*)",
+      "remediation_risk": "service_restart",
+      "backup_paths": [
+        "/etc/cron.deny"
+      ]
     },
     {
       "num": "102",
@@ -1122,7 +1438,11 @@
       "scope": "/etc/ssh/sshd_config permissions",
       "criticality": "MEDIUM",
       "check_script": "Debian11",
-      "match_pattern": "RULE108=(.*)"
+      "match_pattern": "RULE108=(.*)",
+      "remediation_risk": "service_restart",
+      "backup_paths": [
+        "/etc/ssh/sshd_config"
+      ]
     },
     {
       "num": "103",
@@ -1133,7 +1453,11 @@
       "scope": "Protocol parameter in /etc/ssh/sshd_config",
       "criticality": "MEDIUM",
       "check_script": "Debian11",
-      "match_pattern": "RULE109=(.*)"
+      "match_pattern": "RULE109=(.*)",
+      "remediation_risk": "service_restart",
+      "backup_paths": [
+        "/etc/ssh/sshd_config"
+      ]
     },
     {
       "num": "104",
@@ -1144,7 +1468,11 @@
       "scope": "loglevel parameter in /etc/ssh/sshd_config",
       "criticality": "MEDIUM",
       "check_script": "Debian11",
-      "match_pattern": "RULE110=(.*)"
+      "match_pattern": "RULE110=(.*)",
+      "remediation_risk": "service_restart",
+      "backup_paths": [
+        "/etc/ssh/sshd_config"
+      ]
     },
     {
       "num": "105",
@@ -1155,7 +1483,11 @@
       "scope": "x11forwarding parameter in /etc/ssh/sshd_config",
       "criticality": "MEDIUM",
       "check_script": "Debian11",
-      "match_pattern": "RULE111=(.*)"
+      "match_pattern": "RULE111=(.*)",
+      "remediation_risk": "service_restart",
+      "backup_paths": [
+        "/etc/ssh/sshd_config"
+      ]
     },
     {
       "num": "106",
@@ -1166,7 +1498,11 @@
       "scope": "maxauthtries parameter in /etc/ssh/sshd_config",
       "criticality": "MEDIUM",
       "check_script": "Debian11",
-      "match_pattern": "RULE112=(.*)"
+      "match_pattern": "RULE112=(.*)",
+      "remediation_risk": "service_restart",
+      "backup_paths": [
+        "/etc/ssh/sshd_config"
+      ]
     },
     {
       "num": "107",
@@ -1177,7 +1513,11 @@
       "scope": "ignorerhosts parameter in /etc/ssh/sshd_config",
       "criticality": "HIGH",
       "check_script": "Debian11",
-      "match_pattern": "RULE113=(.*)"
+      "match_pattern": "RULE113=(.*)",
+      "remediation_risk": "service_restart",
+      "backup_paths": [
+        "/etc/ssh/sshd_config"
+      ]
     },
     {
       "num": "108",
@@ -1188,7 +1528,11 @@
       "scope": "The hostbasedauthentication parameter in /etc/ssh/sshd_config",
       "criticality": "MEDIUM",
       "check_script": "Debian11",
-      "match_pattern": "RULE114=(.*)"
+      "match_pattern": "RULE114=(.*)",
+      "remediation_risk": "service_restart",
+      "backup_paths": [
+        "/etc/ssh/sshd_config"
+      ]
     },
     {
       "num": "109",
@@ -1199,7 +1543,11 @@
       "scope": "permitrootlogin parameter in /etc/ssh/sshd_config",
       "criticality": "HIGH",
       "check_script": "Debian11",
-      "match_pattern": "RULE115=(.*)"
+      "match_pattern": "RULE115=(.*)",
+      "remediation_risk": "service_restart",
+      "backup_paths": [
+        "/etc/ssh/sshd_config"
+      ]
     },
     {
       "num": "110",
@@ -1210,7 +1558,11 @@
       "scope": "permitemptypasswords parameter in /etc/ssh/sshd_config",
       "criticality": "MEDIUM",
       "check_script": "Debian11",
-      "match_pattern": "RULE116=(.*)"
+      "match_pattern": "RULE116=(.*)",
+      "remediation_risk": "service_restart",
+      "backup_paths": [
+        "/etc/ssh/sshd_config"
+      ]
     },
     {
       "num": "111",
@@ -1221,7 +1573,11 @@
       "scope": "The permituserenvironment parameter in /etc/ssh/sshd_config",
       "criticality": "MEDIUM",
       "check_script": "Debian11",
-      "match_pattern": "RULE117=(.*)"
+      "match_pattern": "RULE117=(.*)",
+      "remediation_risk": "service_restart",
+      "backup_paths": [
+        "/etc/ssh/sshd_config"
+      ]
     },
     {
       "num": "112",
@@ -1232,7 +1588,11 @@
       "scope": "MACs parameter in /etc/crypto-policies/back-ends/opensshserver.config",
       "criticality": "MEDIUM",
       "check_script": "Debian11",
-      "match_pattern": "RULE118=(.*)"
+      "match_pattern": "RULE118=(.*)",
+      "remediation_risk": "safe",
+      "backup_paths": [
+        "/etc/crypto-policies/back-ends/opensshserver.config"
+      ]
     },
     {
       "num": "113",
@@ -1243,7 +1603,11 @@
       "scope": "clientaliveinterval and clientalivecountmax parameters in /etc/ssh/sshd_config",
       "criticality": "MEDIUM",
       "check_script": "Debian11",
-      "match_pattern": "RULE119=(.*)"
+      "match_pattern": "RULE119=(.*)",
+      "remediation_risk": "service_restart",
+      "backup_paths": [
+        "/etc/ssh/sshd_config"
+      ]
     },
     {
       "num": "114",
@@ -1254,7 +1618,11 @@
       "scope": "logingracetime parameter in /etc/ssh/sshd_config",
       "criticality": "MEDIUM",
       "check_script": "Debian11",
-      "match_pattern": "RULE1191=(.*)"
+      "match_pattern": "RULE1191=(.*)",
+      "remediation_risk": "service_restart",
+      "backup_paths": [
+        "/etc/ssh/sshd_config"
+      ]
     },
     {
       "num": "115",
@@ -1265,7 +1633,11 @@
       "scope": "AllowUsers or AllowGroups or DenyUsers or DenyGroups settings in /etc/ssh/sshd_config",
       "criticality": "MEDIUM",
       "check_script": "Debian11",
-      "match_pattern": "RULE120=(.*)"
+      "match_pattern": "RULE120=(.*)",
+      "remediation_risk": "service_restart",
+      "backup_paths": [
+        "/etc/ssh/sshd_config"
+      ]
     },
     {
       "num": "116",
@@ -1276,7 +1648,11 @@
       "scope": "banner parameter in /etc/ssh/sshd_config",
       "criticality": "LOW",
       "check_script": "Debian11",
-      "match_pattern": "RULE121=(.*)"
+      "match_pattern": "RULE121=(.*)",
+      "remediation_risk": "service_restart",
+      "backup_paths": [
+        "/etc/ssh/sshd_config"
+      ]
     },
     {
       "num": "117",
@@ -1287,7 +1663,11 @@
       "scope": "Parameters dcredit, ucredit, ocredit, lcredit, minlen, minclass in /etc/security/pwquality.conf",
       "criticality": "MEDIUM",
       "check_script": "Debian11",
-      "match_pattern": "RULE122=(.*)"
+      "match_pattern": "RULE122=(.*)",
+      "remediation_risk": "safe",
+      "backup_paths": [
+        "/etc/security/pwquality.conf"
+      ]
     },
     {
       "num": "118",
@@ -1298,7 +1678,11 @@
       "scope": "remember parameter in /etc/pam.d/system-auth",
       "criticality": "MEDIUM",
       "check_script": "Debian11",
-      "match_pattern": "RULE124=(.*)"
+      "match_pattern": "RULE124=(.*)",
+      "remediation_risk": "safe",
+      "backup_paths": [
+        "/etc/pam.d/system-auth"
+      ]
     },
     {
       "num": "119",
@@ -1309,7 +1693,11 @@
       "scope": "yescrypt parameter in /etc/pam.d/password-common",
       "criticality": "MEDIUM",
       "check_script": "Debian11",
-      "match_pattern": "RULE125=(.*)"
+      "match_pattern": "RULE125=(.*)",
+      "remediation_risk": "safe",
+      "backup_paths": [
+        "/etc/pam.d/password-common"
+      ]
     },
     {
       "num": "120",
@@ -1320,7 +1708,11 @@
       "scope": "PASS_MAX_DAYS parameter in /etc/login.defs",
       "criticality": "MEDIUM",
       "check_script": "Debian11",
-      "match_pattern": "RULE127=(.*)"
+      "match_pattern": "RULE127=(.*)",
+      "remediation_risk": "safe",
+      "backup_paths": [
+        "/etc/login.defs"
+      ]
     },
     {
       "num": "121",
@@ -1331,7 +1723,11 @@
       "scope": "PASS_MIN_DAYS parameter in /etc/login.defs",
       "criticality": "MEDIUM",
       "check_script": "Debian11",
-      "match_pattern": "RULE128=(.*)"
+      "match_pattern": "RULE128=(.*)",
+      "remediation_risk": "safe",
+      "backup_paths": [
+        "/etc/login.defs"
+      ]
     },
     {
       "num": "122",
@@ -1342,7 +1738,11 @@
       "scope": "PASS_WARN_AGE parameter in /etc/login.defs",
       "criticality": "MEDIUM",
       "check_script": "Debian11",
-      "match_pattern": "RULE126=(.*)"
+      "match_pattern": "RULE126=(.*)",
+      "remediation_risk": "safe",
+      "backup_paths": [
+        "/etc/login.defs"
+      ]
     },
     {
       "num": "123",
@@ -1353,7 +1753,11 @@
       "scope": "INACTIVE parameter for users in /etc/shadow",
       "criticality": "MEDIUM",
       "check_script": "Debian11",
-      "match_pattern": "RULE129=(.*)"
+      "match_pattern": "RULE129=(.*)",
+      "remediation_risk": "safe",
+      "backup_paths": [
+        "/etc/shadow"
+      ]
     },
     {
       "num": "124",
@@ -1364,7 +1768,11 @@
       "scope": "INACTIVE parameter for users in /etc/shadow",
       "criticality": "MEDIUM",
       "check_script": "Debian11",
-      "match_pattern": "RULE1291=(.*)"
+      "match_pattern": "RULE124=(.*)",
+      "remediation_risk": "safe",
+      "backup_paths": [
+        "/etc/shadow"
+      ]
     },
     {
       "num": "125",
@@ -1375,7 +1783,11 @@
       "scope": "Password change date in /etc/passwd",
       "criticality": "MEDIUM",
       "check_script": "Debian11",
-      "match_pattern": "RULE1000=(.*)"
+      "match_pattern": "RULE125=(.*)",
+      "remediation_risk": "safe",
+      "backup_paths": [
+        "/etc/passwd"
+      ]
     },
     {
       "num": "126",
@@ -1386,7 +1798,11 @@
       "scope": "root parameter in /etc/passwd",
       "criticality": "HIGH",
       "check_script": "Debian11",
-      "match_pattern": "RULE131=(.*)"
+      "match_pattern": "RULE131=(.*)",
+      "remediation_risk": "safe",
+      "backup_paths": [
+        "/etc/passwd"
+      ]
     },
     {
       "num": "127",
@@ -1397,7 +1813,11 @@
       "scope": "umask parameter in /etc/bashrc",
       "criticality": "MEDIUM",
       "check_script": "Debian11",
-      "match_pattern": "RULE132=(.*)"
+      "match_pattern": "RULE127=(.*)",
+      "remediation_risk": "safe",
+      "backup_paths": [
+        "/etc/bashrc"
+      ]
     },
     {
       "num": "128",
@@ -1408,7 +1828,13 @@
       "scope": "TMOUT parameter in /etc/bashrc and /etc/profile and /etc/profile.d/*.sh",
       "criticality": "MEDIUM",
       "check_script": "Debian11",
-      "match_pattern": "RULE133=(.*)"
+      "match_pattern": "RULE128=(.*)",
+      "remediation_risk": "safe",
+      "backup_paths": [
+        "/etc/bashrc",
+        "/etc/profile",
+        "/etc/profile.d"
+      ]
     },
     {
       "num": "129",
@@ -1419,7 +1845,11 @@
       "scope": "/etc/passwd permissions",
       "criticality": "HIGH",
       "check_script": "Debian11",
-      "match_pattern": "RULE134=(.*)"
+      "match_pattern": "RULE134=(.*)",
+      "remediation_risk": "safe",
+      "backup_paths": [
+        "/etc/passwd"
+      ]
     },
     {
       "num": "130",
@@ -1430,7 +1860,11 @@
       "scope": "/etc/passwd permissions",
       "criticality": "MEDIUM",
       "check_script": "Debian11",
-      "match_pattern": "RULE1341=(.*)"
+      "match_pattern": "RULE1341=(.*)",
+      "remediation_risk": "safe",
+      "backup_paths": [
+        "/etc/passwd"
+      ]
     },
     {
       "num": "131",
@@ -1441,7 +1875,11 @@
       "scope": "/etc/shadow permissions",
       "criticality": "HIGH",
       "check_script": "Debian11",
-      "match_pattern": "RULE138=(.*)"
+      "match_pattern": "RULE138=(.*)",
+      "remediation_risk": "safe",
+      "backup_paths": [
+        "/etc/shadow"
+      ]
     },
     {
       "num": "132",
@@ -1452,7 +1890,11 @@
       "scope": "/etc/shadow permissions",
       "criticality": "MEDIUM",
       "check_script": "Debian11",
-      "match_pattern": "RULE1381=(.*)"
+      "match_pattern": "RULE1381=(.*)",
+      "remediation_risk": "safe",
+      "backup_paths": [
+        "/etc/shadow"
+      ]
     },
     {
       "num": "133",
@@ -1463,7 +1905,11 @@
       "scope": "/etc/group permissions",
       "criticality": "MEDIUM",
       "check_script": "Debian11",
-      "match_pattern": "RULE136=(.*)"
+      "match_pattern": "RULE136=(.*)",
+      "remediation_risk": "safe",
+      "backup_paths": [
+        "/etc/group"
+      ]
     },
     {
       "num": "134",
@@ -1474,7 +1920,11 @@
       "scope": "/etc/group permissions",
       "criticality": "MEDIUM",
       "check_script": "Debian11",
-      "match_pattern": "RULE1361=(.*)"
+      "match_pattern": "RULE1361=(.*)",
+      "remediation_risk": "safe",
+      "backup_paths": [
+        "/etc/group"
+      ]
     },
     {
       "num": "135",
@@ -1485,7 +1935,11 @@
       "scope": "/etc/gshadow permissions",
       "criticality": "LOW",
       "check_script": "Debian11",
-      "match_pattern": "RULE140=(.*)"
+      "match_pattern": "RULE140=(.*)",
+      "remediation_risk": "safe",
+      "backup_paths": [
+        "/etc/gshadow"
+      ]
     },
     {
       "num": "136",
@@ -1496,7 +1950,11 @@
       "scope": "/etc/gshadow permissions",
       "criticality": "MEDIUM",
       "check_script": "Debian11",
-      "match_pattern": "RULE1401=(.*)"
+      "match_pattern": "RULE1401=(.*)",
+      "remediation_risk": "safe",
+      "backup_paths": [
+        "/etc/gshadow"
+      ]
     },
     {
       "num": "137",
@@ -1507,7 +1965,11 @@
       "scope": "/etc/passwd- permissions",
       "criticality": "MEDIUM",
       "check_script": "Debian11",
-      "match_pattern": "RULE135=(.*)"
+      "match_pattern": "RULE135=(.*)",
+      "remediation_risk": "safe",
+      "backup_paths": [
+        "/etc/passwd-"
+      ]
     },
     {
       "num": "138",
@@ -1518,7 +1980,11 @@
       "scope": "/etc/passwd- permissions",
       "criticality": "MEDIUM",
       "check_script": "Debian11",
-      "match_pattern": "RULE1351=(.*)"
+      "match_pattern": "RULE1351=(.*)",
+      "remediation_risk": "safe",
+      "backup_paths": [
+        "/etc/passwd-"
+      ]
     },
     {
       "num": "139",
@@ -1529,7 +1995,12 @@
       "scope": "/etc/shadow- permissions",
       "criticality": "MEDIUM",
       "check_script": "Debian11",
-      "match_pattern": "RULE139=(.*)"
+      "match_pattern": "RULE139=(.*)",
+      "remediation_risk": "safe",
+      "backup_paths": [
+        "/etc/shadow-",
+        "/etc/passwd-"
+      ]
     },
     {
       "num": "140",
@@ -1540,7 +2011,11 @@
       "scope": "/etc/shadow- permissions",
       "criticality": "MEDIUM",
       "check_script": "Debian11",
-      "match_pattern": "RULE1391=(.*)"
+      "match_pattern": "RULE1391=(.*)",
+      "remediation_risk": "safe",
+      "backup_paths": [
+        "/etc/shadow-"
+      ]
     },
     {
       "num": "141",
@@ -1551,7 +2026,12 @@
       "scope": "/etc/group- permissions",
       "criticality": "MEDIUM",
       "check_script": "Debian11",
-      "match_pattern": "RULE137=(.*)"
+      "match_pattern": "RULE137=(.*)",
+      "remediation_risk": "safe",
+      "backup_paths": [
+        "/etc/group-",
+        "/etc/shadow-"
+      ]
     },
     {
       "num": "142",
@@ -1562,7 +2042,11 @@
       "scope": "/etc/group- permissions",
       "criticality": "MEDIUM",
       "check_script": "Debian11",
-      "match_pattern": "RULE1371=(.*)"
+      "match_pattern": "RULE1371=(.*)",
+      "remediation_risk": "safe",
+      "backup_paths": [
+        "/etc/group-"
+      ]
     },
     {
       "num": "143",
@@ -1573,7 +2057,11 @@
       "scope": "/etc/gshadow- permissions",
       "criticality": "LOW",
       "check_script": "Debian11",
-      "match_pattern": "RULE141=(.*)"
+      "match_pattern": "RULE141=(.*)",
+      "remediation_risk": "safe",
+      "backup_paths": [
+        "/etc/gshadow-"
+      ]
     },
     {
       "num": "144",
@@ -1584,7 +2072,11 @@
       "scope": "/etc/gshadow- permissions",
       "criticality": "MEDIUM",
       "check_script": "Debian11",
-      "match_pattern": "RULE1411=(.*)"
+      "match_pattern": "RULE1411=(.*)",
+      "remediation_risk": "safe",
+      "backup_paths": [
+        "/etc/gshadow-"
+      ]
     },
     {
       "num": "145",
@@ -1595,7 +2087,8 @@
       "scope": "World-writable permissions on all files",
       "criticality": "MEDIUM",
       "check_script": "Debian11",
-      "match_pattern": "RULE142=(.*)"
+      "match_pattern": "RULE142=(.*)",
+      "remediation_risk": "safe"
     },
     {
       "num": "146",
@@ -1606,7 +2099,8 @@
       "scope": "Owner of all files",
       "criticality": "MEDIUM",
       "check_script": "Debian11",
-      "match_pattern": "RULE143=(.*)"
+      "match_pattern": "RULE143=(.*)",
+      "remediation_risk": "safe"
     },
     {
       "num": "147",
@@ -1617,7 +2111,8 @@
       "scope": "Group ownership of all files",
       "criticality": "MEDIUM",
       "check_script": "Debian11",
-      "match_pattern": "RULE144=(.*)"
+      "match_pattern": "RULE144=(.*)",
+      "remediation_risk": "safe"
     },
     {
       "num": "148",
@@ -1628,7 +2123,8 @@
       "scope": "SUID executable files",
       "criticality": "HIGH",
       "check_script": "Debian11",
-      "match_pattern": "RULE145=(.*)"
+      "match_pattern": "RULE145=(.*)",
+      "remediation_risk": "safe"
     },
     {
       "num": "149",
@@ -1639,7 +2135,8 @@
       "scope": "SGID executable files",
       "criticality": "HIGH",
       "check_script": "Debian11",
-      "match_pattern": "RULE146=(.*)"
+      "match_pattern": "RULE146=(.*)",
+      "remediation_risk": "safe"
     },
     {
       "num": "150",
@@ -1650,7 +2147,11 @@
       "scope": "Missing user password in /etc/shadow",
       "criticality": "HIGH",
       "check_script": "Debian11",
-      "match_pattern": "RULE147=(.*)"
+      "match_pattern": "RULE147=(.*)",
+      "remediation_risk": "safe",
+      "backup_paths": [
+        "/etc/shadow"
+      ]
     },
     {
       "num": "151",
@@ -1661,7 +2162,11 @@
       "scope": "UID 0 parameter in /etc/passwd",
       "criticality": "HIGH",
       "check_script": "Debian11",
-      "match_pattern": "RULE148=(.*)"
+      "match_pattern": "RULE148=(.*)",
+      "remediation_risk": "safe",
+      "backup_paths": [
+        "/etc/passwd"
+      ]
     },
     {
       "num": "152",
@@ -1672,7 +2177,8 @@
       "scope": "Package in ps -A",
       "criticality": "MEDIUM",
       "check_script": "Debian11",
-      "match_pattern": "RULE149=(.*)"
+      "match_pattern": "RULE152=(.*)",
+      "remediation_risk": "safe"
     },
     {
       "num": "153",
@@ -1683,7 +2189,11 @@
       "scope": "yescrypt parameter in /etc/shadow",
       "criticality": "HIGH",
       "check_script": "Debian11",
-      "match_pattern": "RULE154=(.*)"
+      "match_pattern": "RULE153=(.*)",
+      "remediation_risk": "safe",
+      "backup_paths": [
+        "/etc/shadow"
+      ]
     },
     {
       "num": "154",
@@ -1694,7 +2204,8 @@
       "scope": "Package in ps -A",
       "criticality": "MEDIUM",
       "check_script": "Debian11",
-      "match_pattern": "RULE151=(.*)"
+      "match_pattern": "RULE154=(.*)",
+      "remediation_risk": "service_restart"
     },
     {
       "num": "155",
@@ -1705,7 +2216,8 @@
       "scope": "Package in ps -A",
       "criticality": "MEDIUM",
       "check_script": "Debian11",
-      "match_pattern": "RULE152=(.*)"
+      "match_pattern": "RULE155=(.*)",
+      "remediation_risk": "service_restart"
     },
     {
       "num": "156",
@@ -1716,7 +2228,8 @@
       "scope": "Package in ps -A",
       "criticality": "MEDIUM",
       "check_script": "Debian11",
-      "match_pattern": "RULE153=(.*)"
+      "match_pattern": "RULE156=(.*)",
+      "remediation_risk": "safe"
     },
     {
       "num": "157",
@@ -1727,7 +2240,8 @@
       "scope": "Package in ps -A",
       "criticality": "MEDIUM",
       "check_script": "Debian11",
-      "match_pattern": "RULE159=(.*)"
+      "match_pattern": "RULE157=(.*)",
+      "remediation_risk": "safe"
     },
     {
       "num": "158",
@@ -1738,7 +2252,11 @@
       "scope": "Parameters dcredit, ucredit, ocredit, lcredit, minlen, minclass in /etc/security/pwquality.conf",
       "criticality": "MEDIUM",
       "check_script": "Debian11",
-      "match_pattern": "RULE1223=(.*)"
+      "match_pattern": "RULE1223=(.*)",
+      "remediation_risk": "safe",
+      "backup_paths": [
+        "/etc/security/pwquality.conf"
+      ]
     },
     {
       "num": "159",
@@ -1749,7 +2267,11 @@
       "scope": "Parameters dcredit, ucredit, ocredit, lcredit, minlen, minclass in /etc/security/pwquality.conf",
       "criticality": "MEDIUM",
       "check_script": "Debian11",
-      "match_pattern": "RULE1224=(.*)"
+      "match_pattern": "RULE1224=(.*)",
+      "remediation_risk": "safe",
+      "backup_paths": [
+        "/etc/security/pwquality.conf"
+      ]
     },
     {
       "num": "160",
@@ -1760,7 +2282,11 @@
       "scope": "Parameters dcredit, ucredit, ocredit, lcredit, minlen, minclass in /etc/security/pwquality.conf",
       "criticality": "MEDIUM",
       "check_script": "Debian11",
-      "match_pattern": "RULE1225=(.*)"
+      "match_pattern": "RULE1225=(.*)",
+      "remediation_risk": "safe",
+      "backup_paths": [
+        "/etc/security/pwquality.conf"
+      ]
     },
     {
       "num": "161",
@@ -1771,7 +2297,11 @@
       "scope": "Parameters dcredit, ucredit, ocredit, lcredit, minlen, minclass in /etc/security/pwquality.conf",
       "criticality": "MEDIUM",
       "check_script": "Debian11",
-      "match_pattern": "RULE1222=(.*)"
+      "match_pattern": "RULE1222=(.*)",
+      "remediation_risk": "safe",
+      "backup_paths": [
+        "/etc/security/pwquality.conf"
+      ]
     },
     {
       "num": "162",
@@ -1782,7 +2312,11 @@
       "scope": "Parameters dcredit, ucredit, ocredit, lcredit, minlen, minclass in /etc/security/pwquality.conf",
       "criticality": "MEDIUM",
       "check_script": "Debian11",
-      "match_pattern": "RULE123=(.*)"
+      "match_pattern": "RULE123=(.*)",
+      "remediation_risk": "safe",
+      "backup_paths": [
+        "/etc/security/pwquality.conf"
+      ]
     },
     {
       "num": "163",
@@ -1793,7 +2327,11 @@
       "scope": "Parameters dcredit, ucredit, ocredit, lcredit, minlen, minclass in /etc/security/pwquality.conf",
       "criticality": "MEDIUM",
       "check_script": "Debian11",
-      "match_pattern": "RULE1221=(.*)"
+      "match_pattern": "RULE163=(.*)",
+      "remediation_risk": "safe",
+      "backup_paths": [
+        "/etc/security/pwquality.conf"
+      ]
     },
     {
       "num": "164",
@@ -1804,7 +2342,12 @@
       "scope": "ModLoad imtcp parameter in /etc/rsyslog.conf and /etc/rsyslog.d/*.conf",
       "criticality": "MEDIUM",
       "check_script": "Debian11",
-      "match_pattern": "RULE991=(.*)"
+      "match_pattern": "RULE164=(.*)",
+      "remediation_risk": "service_restart",
+      "backup_paths": [
+        "/etc/rsyslog.conf",
+        "/etc/rsyslog.d"
+      ]
     },
     {
       "num": "165",
@@ -1815,7 +2358,11 @@
       "scope": "restrict parameters in /etc/ntp.conf",
       "criticality": "MEDIUM",
       "check_script": "Debian11",
-      "match_pattern": "RULE531=(.*)"
+      "match_pattern": "RULE165=(.*)",
+      "remediation_risk": "service_restart",
+      "backup_paths": [
+        "/etc/ntp.conf"
+      ]
     },
     {
       "num": "166",
@@ -1826,7 +2373,11 @@
       "scope": "\\v, \\r, \\m, \\s parameters in /etc/issue",
       "criticality": "LOW",
       "check_script": "Debian11",
-      "match_pattern": "RULE441=(.*)"
+      "match_pattern": "RULE166=(.*)",
+      "remediation_risk": "safe",
+      "backup_paths": [
+        "/etc/issue"
+      ]
     },
     {
       "num": "167",
@@ -1837,7 +2388,11 @@
       "scope": "\\v, \\r, \\m, \\s parameters in /etc/issue",
       "criticality": "LOW",
       "check_script": "Debian11",
-      "match_pattern": "RULE442=(.*)"
+      "match_pattern": "RULE167=(.*)",
+      "remediation_risk": "safe",
+      "backup_paths": [
+        "/etc/issue"
+      ]
     },
     {
       "num": "168",
@@ -1848,7 +2403,11 @@
       "scope": "\\v, \\r, \\m, \\s parameters in /etc/issue",
       "criticality": "LOW",
       "check_script": "Debian11",
-      "match_pattern": "RULE443=(.*)"
+      "match_pattern": "RULE168=(.*)",
+      "remediation_risk": "safe",
+      "backup_paths": [
+        "/etc/issue"
+      ]
     },
     {
       "num": "169",
@@ -1859,7 +2418,11 @@
       "scope": "\\v, \\r, \\m, \\s parameters in /etc/issue",
       "criticality": "LOW",
       "check_script": "Debian11",
-      "match_pattern": "RULE444=(.*)"
+      "match_pattern": "RULE169=(.*)",
+      "remediation_risk": "safe",
+      "backup_paths": [
+        "/etc/issue"
+      ]
     },
     {
       "num": "170",
@@ -1870,7 +2433,11 @@
       "scope": "\\v, \\r, \\m, \\s parameters in /etc/motd",
       "criticality": "LOW",
       "check_script": "Debian11",
-      "match_pattern": "RULE431=(.*)"
+      "match_pattern": "RULE170=(.*)",
+      "remediation_risk": "safe",
+      "backup_paths": [
+        "/etc/motd"
+      ]
     },
     {
       "num": "171",
@@ -1881,7 +2448,11 @@
       "scope": "\\v, \\r, \\m, \\s parameters in /etc/motd",
       "criticality": "LOW",
       "check_script": "Debian11",
-      "match_pattern": "RULE432=(.*)"
+      "match_pattern": "RULE171=(.*)",
+      "remediation_risk": "safe",
+      "backup_paths": [
+        "/etc/motd"
+      ]
     },
     {
       "num": "172",
@@ -1892,7 +2463,11 @@
       "scope": "\\v, \\r, \\m, \\s parameters in /etc/motd",
       "criticality": "LOW",
       "check_script": "Debian11",
-      "match_pattern": "RULE433=(.*)"
+      "match_pattern": "RULE172=(.*)",
+      "remediation_risk": "safe",
+      "backup_paths": [
+        "/etc/motd"
+      ]
     },
     {
       "num": "173",
@@ -1903,7 +2478,11 @@
       "scope": "\\v, \\r, \\m, \\s parameters in /etc/motd",
       "criticality": "LOW",
       "check_script": "Debian11",
-      "match_pattern": "RULE434=(.*)"
+      "match_pattern": "RULE173=(.*)",
+      "remediation_risk": "safe",
+      "backup_paths": [
+        "/etc/motd"
+      ]
     },
     {
       "num": "174",
@@ -1914,7 +2493,11 @@
       "scope": "Parameters \\v, \\r, \\m, \\s in /etc/issue.net",
       "criticality": "LOW",
       "check_script": "Debian11",
-      "match_pattern": "RULE451=(.*)"
+      "match_pattern": "RULE174=(.*)",
+      "remediation_risk": "service_restart",
+      "backup_paths": [
+        "/etc/issue.net"
+      ]
     },
     {
       "num": "175",
@@ -1925,7 +2508,11 @@
       "scope": "Parameters \\v, \\r, \\m, \\s in /etc/issue.net",
       "criticality": "LOW",
       "check_script": "Debian11",
-      "match_pattern": "RULE452=(.*)"
+      "match_pattern": "RULE175=(.*)",
+      "remediation_risk": "service_restart",
+      "backup_paths": [
+        "/etc/issue.net"
+      ]
     },
     {
       "num": "176",
@@ -1936,7 +2523,11 @@
       "scope": "Parameters \\v, \\r, \\m, \\s in /etc/issue.net",
       "criticality": "LOW",
       "check_script": "Debian11",
-      "match_pattern": "RULE453=(.*)"
+      "match_pattern": "RULE176=(.*)",
+      "remediation_risk": "service_restart",
+      "backup_paths": [
+        "/etc/issue.net"
+      ]
     },
     {
       "num": "177",
@@ -1947,7 +2538,11 @@
       "scope": "Parameters \\v, \\r, \\m, \\s in /etc/issue.net",
       "criticality": "LOW",
       "check_script": "Debian11",
-      "match_pattern": "RULE454=(.*)"
+      "match_pattern": "RULE177=(.*)",
+      "remediation_risk": "service_restart",
+      "backup_paths": [
+        "/etc/issue.net"
+      ]
     },
     {
       "num": "178",
@@ -1958,7 +2553,11 @@
       "scope": "Configuration in /etc/fstab",
       "criticality": "MEDIUM",
       "check_script": "Debian11",
-      "match_pattern": "RULE455=(.*)"
+      "match_pattern": "RULE455=(.*)",
+      "remediation_risk": "reboot_required",
+      "backup_paths": [
+        "/etc/fstab"
+      ]
     },
     {
       "num": "179",
@@ -1969,7 +2568,11 @@
       "scope": "Configuration in /etc/fstab",
       "criticality": "MEDIUM",
       "check_script": "Debian11",
-      "match_pattern": "RULE456=(.*)"
+      "match_pattern": "RULE456=(.*)",
+      "remediation_risk": "reboot_required",
+      "backup_paths": [
+        "/etc/fstab"
+      ]
     },
     {
       "num": "180",
@@ -1980,7 +2583,12 @@
       "scope": "Configuration in /etc/fstab",
       "criticality": "MEDIUM",
       "check_script": "Debian11",
-      "match_pattern": "RULE457=(.*)"
+      "match_pattern": "RULE457=(.*)",
+      "remediation_risk": "reboot_required",
+      "backup_paths": [
+        "/etc/fstab",
+        "/var/log"
+      ]
     },
     {
       "num": "181",
@@ -1991,7 +2599,12 @@
       "scope": "Configuration in /etc/fstab",
       "criticality": "MEDIUM",
       "check_script": "Debian11",
-      "match_pattern": "RULE458=(.*)"
+      "match_pattern": "RULE458=(.*)",
+      "remediation_risk": "reboot_required",
+      "backup_paths": [
+        "/etc/fstab",
+        "/var/log"
+      ]
     },
     {
       "num": "182",
@@ -2002,7 +2615,12 @@
       "scope": "Configuration in /etc/fstab",
       "criticality": "MEDIUM",
       "check_script": "Debian11",
-      "match_pattern": "RULE459=(.*)"
+      "match_pattern": "RULE459=(.*)",
+      "remediation_risk": "reboot_required",
+      "backup_paths": [
+        "/etc/fstab",
+        "/var/log"
+      ]
     },
     {
       "num": "183",
@@ -2013,7 +2631,12 @@
       "scope": "Configuration in /etc/fstab",
       "criticality": "MEDIUM",
       "check_script": "Debian11",
-      "match_pattern": "RULE460=(.*)"
+      "match_pattern": "RULE460=(.*)",
+      "remediation_risk": "reboot_required",
+      "backup_paths": [
+        "/etc/fstab",
+        "/var/log/audit"
+      ]
     },
     {
       "num": "184",
@@ -2024,7 +2647,12 @@
       "scope": "Configuration in /etc/fstab",
       "criticality": "MEDIUM",
       "check_script": "Debian11",
-      "match_pattern": "RULE461=(.*)"
+      "match_pattern": "RULE461=(.*)",
+      "remediation_risk": "reboot_required",
+      "backup_paths": [
+        "/etc/fstab",
+        "/var/log/audit"
+      ]
     },
     {
       "num": "185",
@@ -2035,7 +2663,12 @@
       "scope": "Configuration in /etc/fstab",
       "criticality": "MEDIUM",
       "check_script": "Debian11",
-      "match_pattern": "RULE462=(.*)"
+      "match_pattern": "RULE462=(.*)",
+      "remediation_risk": "reboot_required",
+      "backup_paths": [
+        "/etc/fstab",
+        "/var/log/audit"
+      ]
     },
     {
       "num": "186",
@@ -2046,7 +2679,11 @@
       "scope": "Configuration in /etc/fstab",
       "criticality": "MEDIUM",
       "check_script": "Debian11",
-      "match_pattern": "RULE463=(.*)"
+      "match_pattern": "RULE463=(.*)",
+      "remediation_risk": "reboot_required",
+      "backup_paths": [
+        "/etc/fstab"
+      ]
     },
     {
       "num": "187",
@@ -2057,7 +2694,12 @@
       "scope": "The *.* @@ parameter in /etc/rsyslog.conf and /etc/rsyslog.d/*.conf",
       "criticality": "MEDIUM",
       "check_script": "Debian11",
-      "match_pattern": "RULE464=(.*)"
+      "match_pattern": "RULE187=(.*)",
+      "remediation_risk": "service_restart",
+      "backup_paths": [
+        "/etc/rsyslog.conf",
+        "/etc/rsyslog.d"
+      ]
     },
     {
       "num": "188",
@@ -2068,7 +2710,8 @@
       "scope": "Parameters /lib/modules/5.15.0-60-generic/kernel/drivers/usb/storage/usb-storage.ko",
       "criticality": "MEDIUM",
       "check_script": "Debian11",
-      "match_pattern": "RULE216=(.*)"
+      "match_pattern": "RULE188=(.*)",
+      "remediation_risk": "service_restart"
     },
     {
       "num": "189",
@@ -2079,7 +2722,8 @@
       "scope": "auditd parameters",
       "criticality": "HIGH",
       "check_script": "Debian11",
-      "match_pattern": "RULE187=(.*)"
+      "match_pattern": "RULE187=(.*)",
+      "remediation_risk": "service_restart"
     },
     {
       "num": "190",
@@ -2090,7 +2734,11 @@
       "scope": "Parameters in /etc/default/grub, GRUB_CMDLINE_LINUX=\"audit=1\"",
       "criticality": "MEDIUM",
       "check_script": "Debian11",
-      "match_pattern": "RULE188=(.*)"
+      "match_pattern": "RULE188=(.*)",
+      "remediation_risk": "reboot_required",
+      "backup_paths": [
+        "/etc/default/grub"
+      ]
     },
     {
       "num": "191",
@@ -2101,7 +2749,11 @@
       "scope": "Parameters /etc/default/grub, GRUB_CMDLINE_LINUX=\"audit_backlog_limit=8192\"",
       "criticality": "LOW",
       "check_script": "Debian11",
-      "match_pattern": "RULE189=(.*)"
+      "match_pattern": "RULE189=(.*)",
+      "remediation_risk": "reboot_required",
+      "backup_paths": [
+        "/etc/default/grub"
+      ]
     },
     {
       "num": "192",
@@ -2112,7 +2764,11 @@
       "scope": "/etc/audit/rules.d/*.rules parameters for date/time",
       "criticality": "MEDIUM",
       "check_script": "Debian11",
-      "match_pattern": "RULE190=(.*)"
+      "match_pattern": "RULE192=(.*)",
+      "remediation_risk": "service_restart",
+      "backup_paths": [
+        "/etc/audit/rules.d"
+      ]
     },
     {
       "num": "193",
@@ -2123,7 +2779,11 @@
       "scope": "Parameters in /etc/audit/rules.d/*.rules for /etc/{group,passwd,shadow,gshadow,oppaswd}",
       "criticality": "MEDIUM",
       "check_script": "Debian11",
-      "match_pattern": "RULE191=(.*)"
+      "match_pattern": "RULE193=(.*)",
+      "remediation_risk": "safe",
+      "backup_paths": [
+        "/etc/audit/rules.d"
+      ]
     },
     {
       "num": "194",
@@ -2134,7 +2794,12 @@
       "scope": "Parameters in /etc/audit/rules.d/*.rules for /var/run/{lastlog,faillock}",
       "criticality": "HIGH",
       "check_script": "Debian11",
-      "match_pattern": "RULE192=(.*)"
+      "match_pattern": "RULE194=(.*)",
+      "remediation_risk": "safe",
+      "backup_paths": [
+        "/etc/audit/rules.d",
+        "/var/run"
+      ]
     },
     {
       "num": "195",
@@ -2145,7 +2810,12 @@
       "scope": "/etc/audit/rules.d/*.rules settings for /var/run/{utmp,wtmp,btmp}",
       "criticality": "MEDIUM",
       "check_script": "Debian11",
-      "match_pattern": "RULE193=(.*)"
+      "match_pattern": "RULE195=(.*)",
+      "remediation_risk": "safe",
+      "backup_paths": [
+        "/etc/audit/rules.d",
+        "/var/run"
+      ]
     },
     {
       "num": "196",
@@ -2156,7 +2826,11 @@
       "scope": "/etc/audit/rules.d/*.rules parameters for setuid and/or setgid",
       "criticality": "LOW",
       "check_script": "Debian11",
-      "match_pattern": "RULE194=(.*)"
+      "match_pattern": "RULE196=(.*)",
+      "remediation_risk": "service_restart",
+      "backup_paths": [
+        "/etc/audit/rules.d"
+      ]
     },
     {
       "num": "197",
@@ -2167,7 +2841,11 @@
       "scope": "Parameters in /etc/audit/rules.d/*.rules for unlink,unlinkat,rename,renameat",
       "criticality": "MEDIUM",
       "check_script": "Debian11",
-      "match_pattern": "RULE195=(.*)"
+      "match_pattern": "RULE197=(.*)",
+      "remediation_risk": "safe",
+      "backup_paths": [
+        "/etc/audit/rules.d"
+      ]
     },
     {
       "num": "198",
@@ -2178,7 +2856,11 @@
       "scope": "/etc/audit/rules.d/*.rules parameters for sudoers",
       "criticality": "LOW",
       "check_script": "Debian11",
-      "match_pattern": "RULE196=(.*)"
+      "match_pattern": "RULE198=(.*)",
+      "remediation_risk": "service_restart",
+      "backup_paths": [
+        "/etc/audit/rules.d"
+      ]
     },
     {
       "num": "199",
@@ -2189,7 +2871,8 @@
       "scope": "rsyslog package parameters",
       "criticality": "HIGH",
       "check_script": "Debian11",
-      "match_pattern": "RULE198=(.*)"
+      "match_pattern": "RULE199=(.*)",
+      "remediation_risk": "service_restart"
     },
     {
       "num": "200",
@@ -2200,7 +2883,11 @@
       "scope": "/etc/ssh parameters",
       "criticality": "MEDIUM",
       "check_script": "Debian11",
-      "match_pattern": "RULE200=(.*)"
+      "match_pattern": "RULE200=(.*)",
+      "remediation_risk": "safe",
+      "backup_paths": [
+        "/etc/ssh"
+      ]
     },
     {
       "num": "201",
@@ -2211,7 +2898,11 @@
       "scope": "/etc/ssh parameters",
       "criticality": "MEDIUM",
       "check_script": "Debian11",
-      "match_pattern": "RULE201=(.*)"
+      "match_pattern": "RULE201=(.*)",
+      "remediation_risk": "safe",
+      "backup_paths": [
+        "/etc/ssh"
+      ]
     },
     {
       "num": "202",
@@ -2222,7 +2913,12 @@
       "scope": "Settings in /etc/passwd and /etc/login.defs",
       "criticality": "MEDIUM",
       "check_script": "Debian11",
-      "match_pattern": "RULE203=(.*)"
+      "match_pattern": "RULE202=(.*)",
+      "remediation_risk": "safe",
+      "backup_paths": [
+        "/etc/passwd",
+        "/etc/login.defs"
+      ]
     },
     {
       "num": "203",
@@ -2233,7 +2929,11 @@
       "scope": "/etc/pam.d/su parameters",
       "criticality": "MEDIUM",
       "check_script": "Debian11",
-      "match_pattern": "RULE204=(.*)"
+      "match_pattern": "RULE203=(.*)",
+      "remediation_risk": "safe",
+      "backup_paths": [
+        "/etc/pam.d/su"
+      ]
     },
     {
       "num": "204",
@@ -2244,7 +2944,8 @@
       "scope": "root environment parameters",
       "criticality": "MEDIUM",
       "check_script": "Debian11",
-      "match_pattern": "RULE205=(.*)"
+      "match_pattern": "RULE204=(.*)",
+      "remediation_risk": "safe"
     },
     {
       "num": "205",
@@ -2255,7 +2956,11 @@
       "scope": "/etc/passwd parameters",
       "criticality": "MEDIUM",
       "check_script": "Debian11",
-      "match_pattern": "RULE208=(.*)"
+      "match_pattern": "RULE205=(.*)",
+      "remediation_risk": "safe",
+      "backup_paths": [
+        "/etc/passwd"
+      ]
     },
     {
       "num": "206",
@@ -2266,7 +2971,11 @@
       "scope": "/etc/passwd parameters",
       "criticality": "HIGH",
       "check_script": "Debian11",
-      "match_pattern": "RULE209=(.*)"
+      "match_pattern": "RULE206=(.*)",
+      "remediation_risk": "safe",
+      "backup_paths": [
+        "/etc/passwd"
+      ]
     },
     {
       "num": "207",
@@ -2277,7 +2986,11 @@
       "scope": "/etc/passwd parameters",
       "criticality": "HIGH",
       "check_script": "Debian11",
-      "match_pattern": "RULE210=(.*)"
+      "match_pattern": "RULE207=(.*)",
+      "remediation_risk": "safe",
+      "backup_paths": [
+        "/etc/passwd"
+      ]
     },
     {
       "num": "208",
@@ -2288,7 +3001,11 @@
       "scope": "/etc/passwd parameters",
       "criticality": "HIGH",
       "check_script": "Debian11",
-      "match_pattern": "RULE211=(.*)"
+      "match_pattern": "RULE208=(.*)",
+      "remediation_risk": "safe",
+      "backup_paths": [
+        "/etc/passwd"
+      ]
     },
     {
       "num": "209",
@@ -2299,7 +3016,11 @@
       "scope": "/etc/group parameters",
       "criticality": "HIGH",
       "check_script": "Debian11",
-      "match_pattern": "RULE212=(.*)"
+      "match_pattern": "RULE209=(.*)",
+      "remediation_risk": "safe",
+      "backup_paths": [
+        "/etc/group"
+      ]
     },
     {
       "num": "210",
@@ -2310,7 +3031,12 @@
       "scope": "/etc/shadow and /etc/group parameters",
       "criticality": "HIGH",
       "check_script": "Debian11",
-      "match_pattern": "RULE213=(.*)"
+      "match_pattern": "RULE210=(.*)",
+      "remediation_risk": "safe",
+      "backup_paths": [
+        "/etc/shadow",
+        "/etc/group"
+      ]
     },
     {
       "num": "211",
@@ -2321,7 +3047,8 @@
       "scope": "nmcli radio all parameters",
       "criticality": "LOW",
       "check_script": "Debian11",
-      "match_pattern": "RULE214=(.*)"
+      "match_pattern": "RULE211=(.*)",
+      "remediation_risk": "safe"
     },
     {
       "num": "212",
@@ -2332,7 +3059,12 @@
       "scope": "Settings in /etc/ssh/sshd_config and /etc/hosts",
       "criticality": "MEDIUM",
       "check_script": "Debian11",
-      "match_pattern": "RULE215=(.*)"
+      "match_pattern": "RULE215=(.*)",
+      "remediation_risk": "service_restart",
+      "backup_paths": [
+        "/etc/ssh/sshd_config",
+        "/etc/hosts"
+      ]
     },
     {
       "num": "213",
@@ -2343,7 +3075,11 @@
       "scope": "Settings in /etc/modprobe.d/",
       "criticality": "LOW",
       "check_script": "Debian11",
-      "match_pattern": "RULE217=(.*)"
+      "match_pattern": "RULE217=(.*)",
+      "remediation_risk": "reboot_required",
+      "backup_paths": [
+        "/etc/modprobe.d"
+      ]
     },
     {
       "num": "214",
@@ -2354,7 +3090,11 @@
       "scope": "Settings in /etc/modprobe.d/",
       "criticality": "LOW",
       "check_script": "Debian11",
-      "match_pattern": "RULE218=(.*)"
+      "match_pattern": "RULE218=(.*)",
+      "remediation_risk": "reboot_required",
+      "backup_paths": [
+        "/etc/modprobe.d"
+      ]
     },
     {
       "num": "215",
@@ -2365,7 +3105,11 @@
       "scope": "Settings in /etc/modprobe.d/",
       "criticality": "LOW",
       "check_script": "Debian11",
-      "match_pattern": "RULE219=(.*)"
+      "match_pattern": "RULE219=(.*)",
+      "remediation_risk": "reboot_required",
+      "backup_paths": [
+        "/etc/modprobe.d"
+      ]
     },
     {
       "num": "216",
@@ -2376,7 +3120,11 @@
       "scope": "Settings in /etc/modprobe.d/",
       "criticality": "LOW",
       "check_script": "Debian11",
-      "match_pattern": "RULE220=(.*)"
+      "match_pattern": "RULE220=(.*)",
+      "remediation_risk": "reboot_required",
+      "backup_paths": [
+        "/etc/modprobe.d"
+      ]
     },
     {
       "num": "217",
@@ -2387,7 +3135,11 @@
       "scope": "Settings in /etc/modprobe.d/",
       "criticality": "MEDIUM",
       "check_script": "Debian11",
-      "match_pattern": "RULE221=(.*)"
+      "match_pattern": "RULE221=(.*)",
+      "remediation_risk": "reboot_required",
+      "backup_paths": [
+        "/etc/modprobe.d"
+      ]
     },
     {
       "num": "218",
@@ -2398,7 +3150,11 @@
       "scope": "Settings in /etc/fstab",
       "criticality": "MEDIUM",
       "check_script": "Debian11",
-      "match_pattern": "RULE222=(.*)"
+      "match_pattern": "RULE222=(.*)",
+      "remediation_risk": "reboot_required",
+      "backup_paths": [
+        "/etc/fstab"
+      ]
     },
     {
       "num": "219",
@@ -2409,7 +3165,12 @@
       "scope": "Settings in /boot/grub/grub.cfg and /etc/grub.d/",
       "criticality": "MEDIUM",
       "check_script": "Debian11",
-      "match_pattern": "RULE223=(.*)"
+      "match_pattern": "RULE223=(.*)",
+      "remediation_risk": "reboot_required",
+      "backup_paths": [
+        "/boot/grub/grub.cfg",
+        "/etc/grub.d"
+      ]
     },
     {
       "num": "220",
@@ -2420,7 +3181,11 @@
       "scope": "Settings in /etc/sysctl.d/10-ptrace.conf",
       "criticality": "MEDIUM",
       "check_script": "Debian11",
-      "match_pattern": "RULE224=(.*)"
+      "match_pattern": "RULE220=(.*)",
+      "remediation_risk": "reboot_required",
+      "backup_paths": [
+        "/etc/sysctl.d/10-ptrace.conf"
+      ]
     },
     {
       "num": "221",
@@ -2431,7 +3196,11 @@
       "scope": "Settings in /etc/default/apport",
       "criticality": "MEDIUM",
       "check_script": "Debian11",
-      "match_pattern": "RULE225=(.*)"
+      "match_pattern": "RULE225=(.*)",
+      "remediation_risk": "safe",
+      "backup_paths": [
+        "/etc/default/apport"
+      ]
     },
     {
       "num": "222",
@@ -2442,7 +3211,8 @@
       "scope": "dnsmasq parameters",
       "criticality": "MEDIUM",
       "check_script": "Debian11",
-      "match_pattern": "RULE226=(.*)"
+      "match_pattern": "RULE226=(.*)",
+      "remediation_risk": "service_restart"
     },
     {
       "num": "223",
@@ -2453,7 +3223,8 @@
       "scope": "dovecot parameters",
       "criticality": "MEDIUM",
       "check_script": "Debian11",
-      "match_pattern": "RULE227=(.*)"
+      "match_pattern": "RULE227=(.*)",
+      "remediation_risk": "service_restart"
     },
     {
       "num": "224",
@@ -2464,7 +3235,8 @@
       "scope": "rpcbind parameters",
       "criticality": "MEDIUM",
       "check_script": "Debian11",
-      "match_pattern": "RULE228=(.*)"
+      "match_pattern": "RULE228=(.*)",
+      "remediation_risk": "service_restart"
     },
     {
       "num": "225",
@@ -2475,7 +3247,8 @@
       "scope": "tftpd parameters",
       "criticality": "MEDIUM",
       "check_script": "Debian11",
-      "match_pattern": "RULE229=(.*)"
+      "match_pattern": "RULE229=(.*)",
+      "remediation_risk": "safe"
     },
     {
       "num": "226",
@@ -2486,7 +3259,8 @@
       "scope": "xinetd parameters",
       "criticality": "MEDIUM",
       "check_script": "Debian11",
-      "match_pattern": "RULE230=(.*)"
+      "match_pattern": "RULE230=(.*)",
+      "remediation_risk": "service_restart"
     },
     {
       "num": "227",
@@ -2497,7 +3271,8 @@
       "scope": "ftp, lftp parameters",
       "criticality": "MEDIUM",
       "check_script": "Debian11",
-      "match_pattern": "RULE232=(.*)"
+      "match_pattern": "RULE232=(.*)",
+      "remediation_risk": "safe"
     },
     {
       "num": "228",
@@ -2508,7 +3283,8 @@
       "scope": "Bluetooth parameters",
       "criticality": "MEDIUM",
       "check_script": "Debian11",
-      "match_pattern": "RULE233=(.*)"
+      "match_pattern": "RULE233=(.*)",
+      "remediation_risk": "service_restart"
     },
     {
       "num": "229",
@@ -2519,7 +3295,8 @@
       "scope": "net.ipv4.tcp_syncookies parameters",
       "criticality": "MEDIUM",
       "check_script": "Debian11",
-      "match_pattern": "RULE234=(.*)"
+      "match_pattern": "RULE234=(.*)",
+      "remediation_risk": "safe"
     },
     {
       "num": "230",
@@ -2530,7 +3307,11 @@
       "scope": "Settings in /etc/ssh/sshd_config",
       "criticality": "MEDIUM",
       "check_script": "Debian11",
-      "match_pattern": "RULE235=(.*)"
+      "match_pattern": "RULE235=(.*)",
+      "remediation_risk": "service_restart",
+      "backup_paths": [
+        "/etc/ssh/sshd_config"
+      ]
     },
     {
       "num": "231",
@@ -2541,7 +3322,11 @@
       "scope": "Settings in /etc/ssh/sshd_config",
       "criticality": "HIGH",
       "check_script": "Debian11",
-      "match_pattern": "RULE236=(.*)"
+      "match_pattern": "RULE236=(.*)",
+      "remediation_risk": "service_restart",
+      "backup_paths": [
+        "/etc/ssh/sshd_config"
+      ]
     },
     {
       "num": "232",
@@ -2552,7 +3337,11 @@
       "scope": "Settings in /etc/ssh/sshd_config",
       "criticality": "HIGH",
       "check_script": "Debian11",
-      "match_pattern": "RULE237=(.*)"
+      "match_pattern": "RULE237=(.*)",
+      "remediation_risk": "service_restart",
+      "backup_paths": [
+        "/etc/ssh/sshd_config"
+      ]
     },
     {
       "num": "233",
@@ -2563,7 +3352,11 @@
       "scope": "Settings in /etc/ssh/sshd_config",
       "criticality": "HIGH",
       "check_script": "Debian11",
-      "match_pattern": "RULE238=(.*)"
+      "match_pattern": "RULE238=(.*)",
+      "remediation_risk": "service_restart",
+      "backup_paths": [
+        "/etc/ssh/sshd_config"
+      ]
     },
     {
       "num": "234",
@@ -2574,7 +3367,11 @@
       "scope": "Settings in /etc/ssh/sshd_config",
       "criticality": "HIGH",
       "check_script": "Debian11",
-      "match_pattern": "RULE239=(.*)"
+      "match_pattern": "RULE239=(.*)",
+      "remediation_risk": "service_restart",
+      "backup_paths": [
+        "/etc/ssh/sshd_config"
+      ]
     },
     {
       "num": "235",
@@ -2585,7 +3382,11 @@
       "scope": "Settings in /etc/ssh/sshd_config",
       "criticality": "HIGH",
       "check_script": "Debian11",
-      "match_pattern": "RULE240=(.*)"
+      "match_pattern": "RULE240=(.*)",
+      "remediation_risk": "service_restart",
+      "backup_paths": [
+        "/etc/ssh/sshd_config"
+      ]
     },
     {
       "num": "236",
@@ -2596,7 +3397,11 @@
       "scope": "File: /etc/security/faillock.conf, parameters: deny=5, unlock_time=900",
       "criticality": "HIGH",
       "check_script": "Debian11",
-      "match_pattern": "RULE241=(.*)"
+      "match_pattern": "RULE241=(.*)",
+      "remediation_risk": "safe",
+      "backup_paths": [
+        "/etc/security/faillock.conf"
+      ]
     },
     {
       "num": "237",
@@ -2607,7 +3412,11 @@
       "scope": "File: /etc/security/faillock.conf, parameter: unlock_time=1800",
       "criticality": "HIGH",
       "check_script": "Debian11",
-      "match_pattern": "RULE242=(.*)"
+      "match_pattern": "RULE242=(.*)",
+      "remediation_risk": "safe",
+      "backup_paths": [
+        "/etc/security/faillock.conf"
+      ]
     },
     {
       "num": "238",
@@ -2618,7 +3427,11 @@
       "scope": "File: /etc/security/faillock.conf, parameter: even_deny_root",
       "criticality": "HIGH",
       "check_script": "Debian11",
-      "match_pattern": "RULE243=(.*)"
+      "match_pattern": "RULE243=(.*)",
+      "remediation_risk": "safe",
+      "backup_paths": [
+        "/etc/security/faillock.conf"
+      ]
     },
     {
       "num": "239",
@@ -2629,7 +3442,11 @@
       "scope": "File: /etc/security/pwquality.conf, parameter: difok=8",
       "criticality": "HIGH",
       "check_script": "Debian11",
-      "match_pattern": "RULE244=(.*)"
+      "match_pattern": "RULE244=(.*)",
+      "remediation_risk": "safe",
+      "backup_paths": [
+        "/etc/security/pwquality.conf"
+      ]
     },
     {
       "num": "240",
@@ -2640,7 +3457,11 @@
       "scope": "File: /etc/security/pwquality.conf, parameter: minlen=14",
       "criticality": "HIGH",
       "check_script": "Debian11",
-      "match_pattern": "RULE245=(.*)"
+      "match_pattern": "RULE245=(.*)",
+      "remediation_risk": "safe",
+      "backup_paths": [
+        "/etc/security/pwquality.conf"
+      ]
     },
     {
       "num": "241",
@@ -2651,7 +3472,11 @@
       "scope": "File: /etc/security/pwquality.conf, parameters: minclass=4",
       "criticality": "HIGH",
       "check_script": "Debian11",
-      "match_pattern": "RULE246=(.*)"
+      "match_pattern": "RULE246=(.*)",
+      "remediation_risk": "safe",
+      "backup_paths": [
+        "/etc/security/pwquality.conf"
+      ]
     },
     {
       "num": "242",
@@ -2662,7 +3487,11 @@
       "scope": "File: /etc/security/pwquality.conf, parameter: maxrepeat=3",
       "criticality": "HIGH",
       "check_script": "Debian11",
-      "match_pattern": "RULE247=(.*)"
+      "match_pattern": "RULE247=(.*)",
+      "remediation_risk": "safe",
+      "backup_paths": [
+        "/etc/security/pwquality.conf"
+      ]
     },
     {
       "num": "243",
@@ -2673,7 +3502,11 @@
       "scope": "File: /etc/security/pwquality.conf, parameter: maxsequence=4",
       "criticality": "HIGH",
       "check_script": "Debian11",
-      "match_pattern": "RULE248=(.*)"
+      "match_pattern": "RULE248=(.*)",
+      "remediation_risk": "safe",
+      "backup_paths": [
+        "/etc/security/pwquality.conf"
+      ]
     },
     {
       "num": "244",
@@ -2684,7 +3517,11 @@
       "scope": "File: /etc/security/pwquality.conf, parameter: dictcheck=1",
       "criticality": "HIGH",
       "check_script": "Debian11",
-      "match_pattern": "RULE249=(.*)"
+      "match_pattern": "RULE249=(.*)",
+      "remediation_risk": "safe",
+      "backup_paths": [
+        "/etc/security/pwquality.conf"
+      ]
     },
     {
       "num": "245",
@@ -2695,7 +3532,11 @@
       "scope": "File: /etc/pam.d/common-password, line: password requisite pam_pwquality.so",
       "criticality": "HIGH",
       "check_script": "Debian11",
-      "match_pattern": "RULE250=(.*)"
+      "match_pattern": "RULE250=(.*)",
+      "remediation_risk": "safe",
+      "backup_paths": [
+        "/etc/pam.d/common-password"
+      ]
     },
     {
       "num": "246",
@@ -2706,7 +3547,11 @@
       "scope": "File: /etc/security/pwquality.conf, parameter: enforce_for_root",
       "criticality": "HIGH",
       "check_script": "Debian11",
-      "match_pattern": "RULE251=(.*)"
+      "match_pattern": "RULE251=(.*)",
+      "remediation_risk": "safe",
+      "backup_paths": [
+        "/etc/security/pwquality.conf"
+      ]
     },
     {
       "num": "247",
@@ -2717,7 +3562,11 @@
       "scope": "File: /etc/security/pwhistory.conf, parameter: remember=5",
       "criticality": "HIGH",
       "check_script": "Debian11",
-      "match_pattern": "RULE252=(.*)"
+      "match_pattern": "RULE252=(.*)",
+      "remediation_risk": "safe",
+      "backup_paths": [
+        "/etc/security/pwhistory.conf"
+      ]
     },
     {
       "num": "248",
@@ -2728,7 +3577,11 @@
       "scope": "File: /etc/security/pwhistory.conf, parameter: remember=5",
       "criticality": "HIGH",
       "check_script": "Debian11",
-      "match_pattern": "RULE253=(.*)"
+      "match_pattern": "RULE253=(.*)",
+      "remediation_risk": "safe",
+      "backup_paths": [
+        "/etc/security/pwhistory.conf"
+      ]
     },
     {
       "num": "249",
@@ -2739,7 +3592,11 @@
       "scope": "File: /etc/pam.d/common-password, line: password required pam_pwhistory.so use_authtok",
       "criticality": "HIGH",
       "check_script": "Debian11",
-      "match_pattern": "RULE254=(.*)"
+      "match_pattern": "RULE254=(.*)",
+      "remediation_risk": "safe",
+      "backup_paths": [
+        "/etc/pam.d/common-password"
+      ]
     },
     {
       "num": "250",
@@ -2750,7 +3607,11 @@
       "scope": "File: /etc/pam.d/common-auth, verify absence of nullok",
       "criticality": "HIGH",
       "check_script": "Debian11",
-      "match_pattern": "RULE255=(.*)"
+      "match_pattern": "RULE255=(.*)",
+      "remediation_risk": "safe",
+      "backup_paths": [
+        "/etc/pam.d/common-auth"
+      ]
     },
     {
       "num": "251",
@@ -2761,7 +3622,11 @@
       "scope": "File: /etc/pam.d/common-auth, verify absence of remember",
       "criticality": "HIGH",
       "check_script": "Debian11",
-      "match_pattern": "RULE256=(.*)"
+      "match_pattern": "RULE256=(.*)",
+      "remediation_risk": "safe",
+      "backup_paths": [
+        "/etc/pam.d/common-auth"
+      ]
     },
     {
       "num": "252",
@@ -2772,7 +3637,11 @@
       "scope": "File: /etc/pam.d/common-password, parameter: sha512",
       "criticality": "HIGH",
       "check_script": "Debian11",
-      "match_pattern": "RULE257=(.*)"
+      "match_pattern": "RULE257=(.*)",
+      "remediation_risk": "safe",
+      "backup_paths": [
+        "/etc/pam.d/common-password"
+      ]
     },
     {
       "num": "253",
@@ -2783,7 +3652,11 @@
       "scope": "File: /etc/pam.d/common-password, line: password required pam_unix.so use_authtok",
       "criticality": "HIGH",
       "check_script": "Debian11",
-      "match_pattern": "RULE258=(.*)"
+      "match_pattern": "RULE258=(.*)",
+      "remediation_risk": "safe",
+      "backup_paths": [
+        "/etc/pam.d/common-password"
+      ]
     },
     {
       "num": "254",
@@ -2794,7 +3667,11 @@
       "scope": "Command: awk -F: '($3 == 0) { print $1 }' /etc/passwd",
       "criticality": "HIGH",
       "check_script": "Debian11",
-      "match_pattern": "RULE259=(.*)"
+      "match_pattern": "RULE259=(.*)",
+      "remediation_risk": "safe",
+      "backup_paths": [
+        "/etc/passwd"
+      ]
     },
     {
       "num": "255",
@@ -2805,7 +3682,11 @@
       "scope": "Command: awk -F: '($3 == 0) { print $1 }' /etc/group",
       "criticality": "HIGH",
       "check_script": "Debian11",
-      "match_pattern": "RULE260=(.*)"
+      "match_pattern": "RULE260=(.*)",
+      "remediation_risk": "safe",
+      "backup_paths": [
+        "/etc/group"
+      ]
     },
     {
       "num": "256",
@@ -2816,7 +3697,8 @@
       "scope": "Command: passwd -S root",
       "criticality": "HIGH",
       "check_script": "Debian11",
-      "match_pattern": "RULE261=(.*)"
+      "match_pattern": "RULE261=(.*)",
+      "remediation_risk": "safe"
     },
     {
       "num": "257",
@@ -2827,7 +3709,12 @@
       "scope": "File: /etc/profile or /etc/bashrc, parameter: umask 027",
       "criticality": "HIGH",
       "check_script": "Debian11",
-      "match_pattern": "RULE262=(.*)"
+      "match_pattern": "RULE262=(.*)",
+      "remediation_risk": "safe",
+      "backup_paths": [
+        "/etc/profile",
+        "/etc/bashrc"
+      ]
     },
     {
       "num": "258",
@@ -2838,7 +3725,11 @@
       "scope": "Command: awk -F: '($1!=\"root\" && $3<1000) { print $1 \":\" $3 \":\" $7 }' /etc/passwd",
       "criticality": "HIGH",
       "check_script": "Debian11",
-      "match_pattern": "RULE263=(.*)"
+      "match_pattern": "RULE263=(.*)",
+      "remediation_risk": "safe",
+      "backup_paths": [
+        "/etc/passwd"
+      ]
     },
     {
       "num": "259",
@@ -2849,7 +3740,11 @@
       "scope": "Command: `awk -F: '($7 == \"/usr/sbin/nologin\"",
       "criticality": "HIGH",
       "check_script": "Debian11",
-      "match_pattern": "RULE264=(.*)"
+      "match_pattern": "RULE264=(.*)",
+      "remediation_risk": "safe",
+      "backup_paths": [
+        "/usr/sbin/nologin"
+      ]
     },
     {
       "num": "260",
@@ -2860,7 +3755,12 @@
       "scope": "File: /etc/shells, verify absence of /usr/sbin/nologin",
       "criticality": "HIGH",
       "check_script": "Debian11",
-      "match_pattern": "RULE265=(.*)"
+      "match_pattern": "RULE265=(.*)",
+      "remediation_risk": "safe",
+      "backup_paths": [
+        "/etc/shells",
+        "/usr/sbin/nologin"
+      ]
     },
     {
       "num": "261",
@@ -2871,7 +3771,12 @@
       "scope": "The /etc/group and /etc/passwd files.",
       "criticality": "HIGH",
       "check_script": "Debian11",
-      "match_pattern": "RULE266=(.*)"
+      "match_pattern": "RULE266=(.*)",
+      "remediation_risk": "safe",
+      "backup_paths": [
+        "/etc/group",
+        "/etc/passwd"
+      ]
     },
     {
       "num": "262",
@@ -2882,7 +3787,11 @@
       "scope": "The /etc/group file.",
       "criticality": "HIGH",
       "check_script": "Debian11",
-      "match_pattern": "RULE267=(.*)"
+      "match_pattern": "RULE267=(.*)",
+      "remediation_risk": "safe",
+      "backup_paths": [
+        "/etc/group"
+      ]
     },
     {
       "num": "263",
@@ -2893,7 +3802,11 @@
       "scope": "The /etc/shadow file.",
       "criticality": "HIGH",
       "check_script": "Debian11",
-      "match_pattern": "RULE268=(.*)"
+      "match_pattern": "RULE268=(.*)",
+      "remediation_risk": "safe",
+      "backup_paths": [
+        "/etc/shadow"
+      ]
     },
     {
       "num": "264",
@@ -2904,7 +3817,12 @@
       "scope": "Files /etc/profile, /etc/bashrc, or the root user shell settings.",
       "criticality": "HIGH",
       "check_script": "Debian11",
-      "match_pattern": "RULE269=(.*)"
+      "match_pattern": "RULE269=(.*)",
+      "remediation_risk": "safe",
+      "backup_paths": [
+        "/etc/profile",
+        "/etc/bashrc"
+      ]
     },
     {
       "num": "265",
@@ -2915,7 +3833,11 @@
       "scope": "The /etc/passwd file.",
       "criticality": "HIGH",
       "check_script": "Debian11",
-      "match_pattern": "RULE270=(.*)"
+      "match_pattern": "RULE270=(.*)",
+      "remediation_risk": "service_restart",
+      "backup_paths": [
+        "/etc/passwd"
+      ]
     },
     {
       "num": "266",
@@ -2926,7 +3848,12 @@
       "scope": "The /etc/passwd and /etc/shadow files.",
       "criticality": "HIGH",
       "check_script": "Debian11",
-      "match_pattern": "RULE271=(.*)"
+      "match_pattern": "RULE271=(.*)",
+      "remediation_risk": "safe",
+      "backup_paths": [
+        "/etc/passwd",
+        "/etc/shadow"
+      ]
     },
     {
       "num": "267",
@@ -2937,7 +3864,11 @@
       "scope": "The /etc/shells file.",
       "criticality": "HIGH",
       "check_script": "Debian11",
-      "match_pattern": "RULE272=(.*)"
+      "match_pattern": "RULE272=(.*)",
+      "remediation_risk": "safe",
+      "backup_paths": [
+        "/etc/shells"
+      ]
     },
     {
       "num": "268",
@@ -2948,7 +3879,11 @@
       "scope": "Audit tool files (for example, /sbin/auditctl) and their hashes in /etc/crontab or other locations.",
       "criticality": "HIGH",
       "check_script": "Debian11",
-      "match_pattern": "RULE273=(.*)"
+      "match_pattern": "RULE273=(.*)",
+      "remediation_risk": "safe",
+      "backup_paths": [
+        "/etc/crontab"
+      ]
     },
     {
       "num": "269",
@@ -2959,7 +3894,12 @@
       "scope": "Log files in /var/log/journal/ and settings in /etc/systemd/journald.conf.",
       "criticality": "MEDIUM",
       "check_script": "Debian11",
-      "match_pattern": "RULE274=(.*)"
+      "match_pattern": "RULE274=(.*)",
+      "remediation_risk": "service_restart",
+      "backup_paths": [
+        "/var/log/journal",
+        "/etc/systemd/journald.conf."
+      ]
     },
     {
       "num": "270",
@@ -2970,7 +3910,11 @@
       "scope": "File /etc/systemd/journald.conf (SystemMaxUse, SystemMaxFileSize parameters).",
       "criticality": "MEDIUM",
       "check_script": "Debian11",
-      "match_pattern": "RULE275=(.*)"
+      "match_pattern": "RULE275=(.*)",
+      "remediation_risk": "service_restart",
+      "backup_paths": [
+        "/etc/systemd/journald.conf"
+      ]
     },
     {
       "num": "271",
@@ -2981,7 +3925,11 @@
       "scope": "File /etc/systemd/journald.conf (parameter ForwardToSyslog=no).",
       "criticality": "MEDIUM",
       "check_script": "Debian11",
-      "match_pattern": "RULE276=(.*)"
+      "match_pattern": "RULE276=(.*)",
+      "remediation_risk": "service_restart",
+      "backup_paths": [
+        "/etc/systemd/journald.conf"
+      ]
     },
     {
       "num": "272",
@@ -2992,7 +3940,11 @@
       "scope": "File /etc/systemd/journald.conf (parameter Storage=persistent).",
       "criticality": "MEDIUM",
       "check_script": "Debian11",
-      "match_pattern": "RULE277=(.*)"
+      "match_pattern": "RULE277=(.*)",
+      "remediation_risk": "service_restart",
+      "backup_paths": [
+        "/etc/systemd/journald.conf"
+      ]
     },
     {
       "num": "273",
@@ -3003,7 +3955,11 @@
       "scope": "File /etc/systemd/journald.conf (parameter Compress=yes).",
       "criticality": "MEDIUM",
       "check_script": "Debian11",
-      "match_pattern": "RULE278=(.*)"
+      "match_pattern": "RULE278=(.*)",
+      "remediation_risk": "service_restart",
+      "backup_paths": [
+        "/etc/systemd/journald.conf"
+      ]
     },
     {
       "num": "274",
@@ -3014,7 +3970,11 @@
       "scope": "File /etc/systemd/journal-remote.conf and TLS/SSL settings.",
       "criticality": "MEDIUM",
       "check_script": "Debian11",
-      "match_pattern": "RULE279=(.*)"
+      "match_pattern": "RULE279=(.*)",
+      "remediation_risk": "service_restart",
+      "backup_paths": [
+        "/etc/systemd/journal-remote.conf"
+      ]
     },
     {
       "num": "275",
@@ -3025,7 +3985,8 @@
       "scope": "Command systemctl is-enabled systemd-journal-upload.",
       "criticality": "MEDIUM",
       "check_script": "Debian11",
-      "match_pattern": "RULE280=(.*)"
+      "match_pattern": "RULE280=(.*)",
+      "remediation_risk": "service_restart"
     },
     {
       "num": "276",
@@ -3036,7 +3997,8 @@
       "scope": "Command systemctl is-enabled systemd-journal-remote.",
       "criticality": "MEDIUM",
       "check_script": "Debian11",
-      "match_pattern": "RULE281=(.*)"
+      "match_pattern": "RULE281=(.*)",
+      "remediation_risk": "service_restart"
     },
     {
       "num": "277",
@@ -3047,7 +4009,11 @@
       "scope": "Log files in /var/log/ and their permissions.",
       "criticality": "MEDIUM",
       "check_script": "Debian11",
-      "match_pattern": "RULE282=(.*)"
+      "match_pattern": "RULE282=(.*)",
+      "remediation_risk": "safe",
+      "backup_paths": [
+        "/var/log"
+      ]
     },
     {
       "num": "278",
@@ -3058,7 +4024,11 @@
       "scope": "The /etc/audit/auditd.conf file (space_left, space_left_action parameters).",
       "criticality": "MEDIUM",
       "check_script": "Debian11",
-      "match_pattern": "RULE283=(.*)"
+      "match_pattern": "RULE283=(.*)",
+      "remediation_risk": "service_restart",
+      "backup_paths": [
+        "/etc/audit/auditd.conf"
+      ]
     },
     {
       "num": "279",
@@ -3069,7 +4039,11 @@
       "scope": "The /etc/shells file.",
       "criticality": "HIGH",
       "check_script": "Debian11",
-      "match_pattern": "RULE284=(.*)"
+      "match_pattern": "RULE284=(.*)",
+      "remediation_risk": "safe",
+      "backup_paths": [
+        "/etc/shells"
+      ]
     },
     {
       "num": "280",
@@ -3080,7 +4054,11 @@
       "scope": "The /etc/security/opasswd file.",
       "criticality": "HIGH",
       "check_script": "Debian11",
-      "match_pattern": "RULE285=(.*)"
+      "match_pattern": "RULE285=(.*)",
+      "remediation_risk": "safe",
+      "backup_paths": [
+        "/etc/security/opasswd"
+      ]
     },
     {
       "num": "281",
@@ -3091,7 +4069,8 @@
       "scope": "Dot files in user home directories (for example, /home/*/.*).",
       "criticality": "HIGH",
       "check_script": "Debian11",
-      "match_pattern": "RULE286=(.*)"
+      "match_pattern": "RULE286=(.*)",
+      "remediation_risk": "safe"
     }
   ]
 }

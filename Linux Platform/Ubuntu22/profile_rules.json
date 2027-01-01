@@ -11,7 +11,11 @@
       "scope": "/etc/modprobe.d/cramfs.conf",
       "criticality": "LOW",
       "check_script": "Ubuntu22",
-      "match_pattern": "RULE1=(.*)"
+      "match_pattern": "RULE1=(.*)",
+      "remediation_risk": "reboot_required",
+      "backup_paths": [
+        "/etc/modprobe.d/cramfs.conf"
+      ]
     },
     {
       "num": "2",
@@ -22,7 +26,11 @@
       "scope": "/etc/modprobe.d/freevxfs.conf",
       "criticality": "LOW",
       "check_script": "Ubuntu22",
-      "match_pattern": "RULE2=(.*)"
+      "match_pattern": "RULE2=(.*)",
+      "remediation_risk": "reboot_required",
+      "backup_paths": [
+        "/etc/modprobe.d/freevxfs.conf"
+      ]
     },
     {
       "num": "3",
@@ -33,7 +41,11 @@
       "scope": "/etc/modprobe.d/hfs.conf",
       "criticality": "LOW",
       "check_script": "Ubuntu22",
-      "match_pattern": "RULE3=(.*)"
+      "match_pattern": "RULE3=(.*)",
+      "remediation_risk": "reboot_required",
+      "backup_paths": [
+        "/etc/modprobe.d/hfs.conf"
+      ]
     },
     {
       "num": "4",
@@ -44,7 +56,11 @@
       "scope": "/etc/modprobe.d/hfsplus.conf",
       "criticality": "LOW",
       "check_script": "Ubuntu22",
-      "match_pattern": "RULE4=(.*)"
+      "match_pattern": "RULE4=(.*)",
+      "remediation_risk": "reboot_required",
+      "backup_paths": [
+        "/etc/modprobe.d/hfsplus.conf"
+      ]
     },
     {
       "num": "5",
@@ -55,7 +71,11 @@
       "scope": "/etc/modprobe.d/jffs2.conf",
       "criticality": "LOW",
       "check_script": "Ubuntu22",
-      "match_pattern": "RULE5=(.*)"
+      "match_pattern": "RULE5=(.*)",
+      "remediation_risk": "reboot_required",
+      "backup_paths": [
+        "/etc/modprobe.d/jffs2.conf"
+      ]
     },
     {
       "num": "6",
@@ -66,7 +86,11 @@
       "scope": "Settings in /etc/modprobe.d/*.conf",
       "criticality": "LOW",
       "check_script": "Ubuntu22",
-      "match_pattern": "RULE6=(.*)"
+      "match_pattern": "RULE6=(.*)",
+      "remediation_risk": "reboot_required",
+      "backup_paths": [
+        "/etc/modprobe.d"
+      ]
     },
     {
       "num": "7",
@@ -77,7 +101,11 @@
       "scope": "Settings in /etc/modprobe.d/*.conf",
       "criticality": "LOW",
       "check_script": "Ubuntu22",
-      "match_pattern": "RULE7=(.*)"
+      "match_pattern": "RULE7=(.*)",
+      "remediation_risk": "reboot_required",
+      "backup_paths": [
+        "/etc/modprobe.d"
+      ]
     },
     {
       "num": "8",
@@ -88,7 +116,8 @@
       "scope": "See section 1.1.1.8 in CentOS Linux 7 v4.0.0 (Audit/Remediation).",
       "criticality": "MEDIUM",
       "check_script": "Ubuntu22",
-      "match_pattern": "RULE8=(.*)"
+      "match_pattern": "RULE8=(.*)",
+      "remediation_risk": "reboot_required"
     },
     {
       "num": "9",
@@ -99,7 +128,11 @@
       "scope": "/etc/fstab",
       "criticality": "MEDIUM",
       "check_script": "Ubuntu22",
-      "match_pattern": "RULE9=(.*)"
+      "match_pattern": "RULE9=(.*)",
+      "remediation_risk": "reboot_required",
+      "backup_paths": [
+        "/etc/fstab"
+      ]
     },
     {
       "num": "10",
@@ -110,7 +143,11 @@
       "scope": "/etc/fstab",
       "criticality": "MEDIUM",
       "check_script": "Ubuntu22",
-      "match_pattern": "RULE10=(.*)"
+      "match_pattern": "RULE10=(.*)",
+      "remediation_risk": "safe",
+      "backup_paths": [
+        "/etc/fstab"
+      ]
     },
     {
       "num": "11",
@@ -121,7 +158,11 @@
       "scope": "/etc/fstab",
       "criticality": "MEDIUM",
       "check_script": "Ubuntu22",
-      "match_pattern": "RULE11=(.*)"
+      "match_pattern": "RULE11=(.*)",
+      "remediation_risk": "safe",
+      "backup_paths": [
+        "/etc/fstab"
+      ]
     },
     {
       "num": "12",
@@ -132,7 +173,11 @@
       "scope": "/etc/fstab",
       "criticality": "HIGH",
       "check_script": "Ubuntu22",
-      "match_pattern": "RULE12=(.*)"
+      "match_pattern": "RULE12=(.*)",
+      "remediation_risk": "safe",
+      "backup_paths": [
+        "/etc/fstab"
+      ]
     },
     {
       "num": "13",
@@ -143,7 +188,11 @@
       "scope": "/etc/fstab",
       "criticality": "MEDIUM",
       "check_script": "Ubuntu22",
-      "match_pattern": "RULE13=(.*)"
+      "match_pattern": "RULE13=(.*)",
+      "remediation_risk": "reboot_required",
+      "backup_paths": [
+        "/etc/fstab"
+      ]
     },
     {
       "num": "14",
@@ -154,7 +203,11 @@
       "scope": "/etc/fstab",
       "criticality": "MEDIUM",
       "check_script": "Ubuntu22",
-      "match_pattern": "RULE14=(.*)"
+      "match_pattern": "RULE14=(.*)",
+      "remediation_risk": "safe",
+      "backup_paths": [
+        "/etc/fstab"
+      ]
     },
     {
       "num": "15",
@@ -165,7 +218,11 @@
       "scope": "/etc/fstab",
       "criticality": "MEDIUM",
       "check_script": "Ubuntu22",
-      "match_pattern": "RULE15=(.*)"
+      "match_pattern": "RULE15=(.*)",
+      "remediation_risk": "safe",
+      "backup_paths": [
+        "/etc/fstab"
+      ]
     },
     {
       "num": "16",
@@ -176,7 +233,11 @@
       "scope": "/etc/fstab",
       "criticality": "HIGH",
       "check_script": "Ubuntu22",
-      "match_pattern": "RULE16=(.*)"
+      "match_pattern": "RULE16=(.*)",
+      "remediation_risk": "safe",
+      "backup_paths": [
+        "/etc/fstab"
+      ]
     },
     {
       "num": "17",
@@ -187,7 +248,11 @@
       "scope": "/etc/fstab",
       "criticality": "MEDIUM",
       "check_script": "Ubuntu22",
-      "match_pattern": "RULE17=(.*)"
+      "match_pattern": "RULE17=(.*)",
+      "remediation_risk": "reboot_required",
+      "backup_paths": [
+        "/etc/fstab"
+      ]
     },
     {
       "num": "18",
@@ -198,7 +263,11 @@
       "scope": "/etc/fstab",
       "criticality": "LOW",
       "check_script": "Ubuntu22",
-      "match_pattern": "RULE18=(.*)"
+      "match_pattern": "RULE18=(.*)",
+      "remediation_risk": "safe",
+      "backup_paths": [
+        "/etc/fstab"
+      ]
     },
     {
       "num": "19",
@@ -209,7 +278,11 @@
       "scope": "/etc/fstab",
       "criticality": "MEDIUM",
       "check_script": "Ubuntu22",
-      "match_pattern": "RULE19=(.*)"
+      "match_pattern": "RULE19=(.*)",
+      "remediation_risk": "safe",
+      "backup_paths": [
+        "/etc/fstab"
+      ]
     },
     {
       "num": "20",
@@ -220,7 +293,11 @@
       "scope": "/etc/fstab",
       "criticality": "MEDIUM",
       "check_script": "Ubuntu22",
-      "match_pattern": "RULE20=(.*)"
+      "match_pattern": "RULE20=(.*)",
+      "remediation_risk": "reboot_required",
+      "backup_paths": [
+        "/etc/fstab"
+      ]
     },
     {
       "num": "21",
@@ -231,7 +308,11 @@
       "scope": "/etc/fstab",
       "criticality": "LOW",
       "check_script": "Ubuntu22",
-      "match_pattern": "RULE21=(.*)"
+      "match_pattern": "RULE21=(.*)",
+      "remediation_risk": "safe",
+      "backup_paths": [
+        "/etc/fstab"
+      ]
     },
     {
       "num": "22",
@@ -242,7 +323,11 @@
       "scope": "/etc/fstab",
       "criticality": "MEDIUM",
       "check_script": "Ubuntu22",
-      "match_pattern": "RULE22=(.*)"
+      "match_pattern": "RULE22=(.*)",
+      "remediation_risk": "safe",
+      "backup_paths": [
+        "/etc/fstab"
+      ]
     },
     {
       "num": "23",
@@ -253,7 +338,12 @@
       "scope": "/etc/fstab",
       "criticality": "MEDIUM",
       "check_script": "Ubuntu22",
-      "match_pattern": "RULE23=(.*)"
+      "match_pattern": "RULE23=(.*)",
+      "remediation_risk": "reboot_required",
+      "backup_paths": [
+        "/etc/fstab",
+        "/var/tmp"
+      ]
     },
     {
       "num": "24",
@@ -264,7 +354,12 @@
       "scope": "/etc/fstab",
       "criticality": "MEDIUM",
       "check_script": "Ubuntu22",
-      "match_pattern": "RULE24=(.*)"
+      "match_pattern": "RULE24=(.*)",
+      "remediation_risk": "safe",
+      "backup_paths": [
+        "/etc/fstab",
+        "/var/tmp"
+      ]
     },
     {
       "num": "25",
@@ -275,7 +370,12 @@
       "scope": "/etc/fstab",
       "criticality": "MEDIUM",
       "check_script": "Ubuntu22",
-      "match_pattern": "RULE25=(.*)"
+      "match_pattern": "RULE25=(.*)",
+      "remediation_risk": "safe",
+      "backup_paths": [
+        "/etc/fstab",
+        "/var/tmp"
+      ]
     },
     {
       "num": "26",
@@ -286,7 +386,12 @@
       "scope": "/etc/fstab",
       "criticality": "HIGH",
       "check_script": "Ubuntu22",
-      "match_pattern": "RULE26=(.*)"
+      "match_pattern": "RULE26=(.*)",
+      "remediation_risk": "safe",
+      "backup_paths": [
+        "/etc/fstab",
+        "/var/tmp"
+      ]
     },
     {
       "num": "27",
@@ -297,7 +402,12 @@
       "scope": "/etc/fstab",
       "criticality": "HIGH",
       "check_script": "Ubuntu22",
-      "match_pattern": "RULE27=(.*)"
+      "match_pattern": "RULE27=(.*)",
+      "remediation_risk": "reboot_required",
+      "backup_paths": [
+        "/etc/fstab",
+        "/var/log"
+      ]
     },
     {
       "num": "28",
@@ -308,7 +418,12 @@
       "scope": "/etc/fstab",
       "criticality": "LOW",
       "check_script": "Ubuntu22",
-      "match_pattern": "RULE28=(.*)"
+      "match_pattern": "RULE28=(.*)",
+      "remediation_risk": "safe",
+      "backup_paths": [
+        "/etc/fstab",
+        "/var/log"
+      ]
     },
     {
       "num": "29",
@@ -319,7 +434,12 @@
       "scope": "/etc/fstab",
       "criticality": "LOW",
       "check_script": "Ubuntu22",
-      "match_pattern": "RULE29=(.*)"
+      "match_pattern": "RULE29=(.*)",
+      "remediation_risk": "safe",
+      "backup_paths": [
+        "/etc/fstab",
+        "/var/log"
+      ]
     },
     {
       "num": "30",
@@ -330,7 +450,12 @@
       "scope": "/etc/fstab",
       "criticality": "MEDIUM",
       "check_script": "Ubuntu22",
-      "match_pattern": "RULE30=(.*)"
+      "match_pattern": "RULE30=(.*)",
+      "remediation_risk": "safe",
+      "backup_paths": [
+        "/etc/fstab",
+        "/var/log"
+      ]
     },
     {
       "num": "31",
@@ -341,7 +466,12 @@
       "scope": "/etc/fstab",
       "criticality": "HIGH",
       "check_script": "Ubuntu22",
-      "match_pattern": "RULE31=(.*)"
+      "match_pattern": "RULE31=(.*)",
+      "remediation_risk": "reboot_required",
+      "backup_paths": [
+        "/etc/fstab",
+        "/var/log/audit"
+      ]
     },
     {
       "num": "32",
@@ -352,7 +482,12 @@
       "scope": "/etc/fstab",
       "criticality": "LOW",
       "check_script": "Ubuntu22",
-      "match_pattern": "RULE32=(.*)"
+      "match_pattern": "RULE32=(.*)",
+      "remediation_risk": "safe",
+      "backup_paths": [
+        "/etc/fstab",
+        "/var/log/audit"
+      ]
     },
     {
       "num": "33",
@@ -363,7 +498,12 @@
       "scope": "/etc/fstab",
       "criticality": "LOW",
       "check_script": "Ubuntu22",
-      "match_pattern": "RULE33=(.*)"
+      "match_pattern": "RULE33=(.*)",
+      "remediation_risk": "safe",
+      "backup_paths": [
+        "/etc/fstab",
+        "/var/log/audit"
+      ]
     },
     {
       "num": "34",
@@ -374,7 +514,12 @@
       "scope": "/etc/fstab",
       "criticality": "MEDIUM",
       "check_script": "Ubuntu22",
-      "match_pattern": "RULE34=(.*)"
+      "match_pattern": "RULE34=(.*)",
+      "remediation_risk": "safe",
+      "backup_paths": [
+        "/etc/fstab",
+        "/var/log/audit"
+      ]
     },
     {
       "num": "35",
@@ -385,7 +530,12 @@
       "scope": "Settings in /etc/apt/trusted.gpg and /etc/apt/trusted.gpg.d/",
       "criticality": "LOW",
       "check_script": "Ubuntu22",
-      "match_pattern": "RULE35=(.*)"
+      "match_pattern": "RULE35=(.*)",
+      "remediation_risk": "safe",
+      "backup_paths": [
+        "/etc/apt/trusted.gpg",
+        "/etc/apt/trusted.gpg.d"
+      ]
     },
     {
       "num": "36",
@@ -396,7 +546,12 @@
       "scope": "Settings in /etc/apt/sources.list and /etc/apt/sources.list.d/",
       "criticality": "LOW",
       "check_script": "Ubuntu22",
-      "match_pattern": "RULE36=(.*)"
+      "match_pattern": "RULE36=(.*)",
+      "remediation_risk": "safe",
+      "backup_paths": [
+        "/etc/apt/sources.list",
+        "/etc/apt/sources.list.d"
+      ]
     },
     {
       "num": "37",
@@ -407,7 +562,8 @@
       "scope": "OS update parameters",
       "criticality": "LOW",
       "check_script": "Ubuntu22",
-      "match_pattern": "RULE37=(.*)"
+      "match_pattern": "RULE37=(.*)",
+      "remediation_risk": "safe"
     },
     {
       "num": "38",
@@ -418,7 +574,11 @@
       "scope": "/usr/sbin/apparmor_status",
       "criticality": "HIGH",
       "check_script": "Ubuntu22",
-      "match_pattern": "RULE38=(.*)"
+      "match_pattern": "RULE38=(.*)",
+      "remediation_risk": "safe",
+      "backup_paths": [
+        "/usr/sbin/apparmor_status"
+      ]
     },
     {
       "num": "39",
@@ -429,7 +589,11 @@
       "scope": "/etc/default/grub",
       "criticality": "HIGH",
       "check_script": "Ubuntu22",
-      "match_pattern": "RULE39=(.*)"
+      "match_pattern": "RULE39=(.*)",
+      "remediation_risk": "reboot_required",
+      "backup_paths": [
+        "/etc/default/grub"
+      ]
     },
     {
       "num": "40",
@@ -440,7 +604,11 @@
       "scope": "/etc/apparmor.d/",
       "criticality": "HIGH",
       "check_script": "Ubuntu22",
-      "match_pattern": "RULE40=(.*)"
+      "match_pattern": "RULE40=(.*)",
+      "remediation_risk": "safe",
+      "backup_paths": [
+        "/etc/apparmor.d"
+      ]
     },
     {
       "num": "41",
@@ -451,7 +619,11 @@
       "scope": "/etc/apparmor.d/",
       "criticality": "MEDIUM",
       "check_script": "Ubuntu22",
-      "match_pattern": "RULE41=(.*)"
+      "match_pattern": "RULE41=(.*)",
+      "remediation_risk": "safe",
+      "backup_paths": [
+        "/etc/apparmor.d"
+      ]
     },
     {
       "num": "42",
@@ -462,7 +634,12 @@
       "scope": "Parameters net.ipv6.conf.all.accept_ra and net.ipv6.conf.default.accept_ra in /etc/sysctl.conf or /etc/sysctl.d/*",
       "criticality": "HIGH",
       "check_script": "Ubuntu22",
-      "match_pattern": "RULE42=(.*)"
+      "match_pattern": "RULE42=(.*)",
+      "remediation_risk": "reboot_required",
+      "backup_paths": [
+        "/etc/sysctl.conf",
+        "/etc/sysctl.d"
+      ]
     },
     {
       "num": "43",
@@ -473,7 +650,11 @@
       "scope": "/boot/grub/grub.cfg",
       "criticality": "MEDIUM",
       "check_script": "Ubuntu22",
-      "match_pattern": "RULE43=(.*)"
+      "match_pattern": "RULE43=(.*)",
+      "remediation_risk": "reboot_required",
+      "backup_paths": [
+        "/boot/grub/grub.cfg"
+      ]
     },
     {
       "num": "44",
@@ -484,7 +665,11 @@
       "scope": "/etc/sysctl.d/60-kernel_sysctl.conf",
       "criticality": "HIGH",
       "check_script": "Ubuntu22",
-      "match_pattern": "RULE44=(.*)"
+      "match_pattern": "RULE44=(.*)",
+      "remediation_risk": "reboot_required",
+      "backup_paths": [
+        "/etc/sysctl.d/60-kernel_sysctl.conf"
+      ]
     },
     {
       "num": "45",
@@ -495,7 +680,11 @@
       "scope": "/etc/sysctl.d/60-kernel_sysctl.conf",
       "criticality": "HIGH",
       "check_script": "Ubuntu22",
-      "match_pattern": "RULE45=(.*)"
+      "match_pattern": "RULE45=(.*)",
+      "remediation_risk": "reboot_required",
+      "backup_paths": [
+        "/etc/sysctl.d/60-kernel_sysctl.conf"
+      ]
     },
     {
       "num": "46",
@@ -506,7 +695,11 @@
       "scope": "/etc/security/limits.conf",
       "criticality": "MEDIUM",
       "check_script": "Ubuntu22",
-      "match_pattern": "RULE46=(.*)"
+      "match_pattern": "RULE46=(.*)",
+      "remediation_risk": "safe",
+      "backup_paths": [
+        "/etc/security/limits.conf"
+      ]
     },
     {
       "num": "47",
@@ -517,7 +710,11 @@
       "scope": "Configuration in /etc/fstab",
       "criticality": "MEDIUM",
       "check_script": "Ubuntu22",
-      "match_pattern": "RULE47=(.*)"
+      "match_pattern": "RULE47=(.*)",
+      "remediation_risk": "safe",
+      "backup_paths": [
+        "/etc/fstab"
+      ]
     },
     {
       "num": "48",
@@ -528,7 +725,11 @@
       "scope": "/etc/default/apport",
       "criticality": "MEDIUM",
       "check_script": "Ubuntu22",
-      "match_pattern": "RULE48=(.*)"
+      "match_pattern": "RULE48=(.*)",
+      "remediation_risk": "safe",
+      "backup_paths": [
+        "/etc/default/apport"
+      ]
     },
     {
       "num": "49",
@@ -539,7 +740,11 @@
       "scope": "/etc/motd",
       "criticality": "LOW",
       "check_script": "Ubuntu22",
-      "match_pattern": "RULE49=(.*)"
+      "match_pattern": "RULE49=(.*)",
+      "remediation_risk": "safe",
+      "backup_paths": [
+        "/etc/motd"
+      ]
     },
     {
       "num": "50",
@@ -550,7 +755,11 @@
       "scope": "/etc/issue",
       "criticality": "LOW",
       "check_script": "Ubuntu22",
-      "match_pattern": "RULE50=(.*)"
+      "match_pattern": "RULE50=(.*)",
+      "remediation_risk": "safe",
+      "backup_paths": [
+        "/etc/issue"
+      ]
     },
     {
       "num": "51",
@@ -561,7 +770,11 @@
       "scope": "/etc/issue.net",
       "criticality": "LOW",
       "check_script": "Ubuntu22",
-      "match_pattern": "RULE51=(.*)"
+      "match_pattern": "RULE51=(.*)",
+      "remediation_risk": "safe",
+      "backup_paths": [
+        "/etc/issue.net"
+      ]
     },
     {
       "num": "52",
@@ -572,7 +785,11 @@
       "scope": "/etc/motd",
       "criticality": "LOW",
       "check_script": "Ubuntu22",
-      "match_pattern": "RULE52=(.*)"
+      "match_pattern": "RULE52=(.*)",
+      "remediation_risk": "safe",
+      "backup_paths": [
+        "/etc/motd"
+      ]
     },
     {
       "num": "53",
@@ -583,7 +800,11 @@
       "scope": "/etc/issue",
       "criticality": "LOW",
       "check_script": "Ubuntu22",
-      "match_pattern": "RULE53=(.*)"
+      "match_pattern": "RULE53=(.*)",
+      "remediation_risk": "safe",
+      "backup_paths": [
+        "/etc/issue"
+      ]
     },
     {
       "num": "54",
@@ -594,7 +815,11 @@
       "scope": "/etc/issue.net",
       "criticality": "LOW",
       "check_script": "Ubuntu22",
-      "match_pattern": "RULE54=(.*)"
+      "match_pattern": "RULE54=(.*)",
+      "remediation_risk": "service_restart",
+      "backup_paths": [
+        "/etc/issue.net"
+      ]
     },
     {
       "num": "55",
@@ -605,7 +830,11 @@
       "scope": "/usr/sbin/gdm3",
       "criticality": "MEDIUM",
       "check_script": "Ubuntu22",
-      "match_pattern": "RULE55=(.*)"
+      "match_pattern": "RULE55=(.*)",
+      "remediation_risk": "safe",
+      "backup_paths": [
+        "/usr/sbin/gdm3"
+      ]
     },
     {
       "num": "56",
@@ -616,7 +845,11 @@
       "scope": "/etc/dconf/db/local.d/00-login-screen",
       "criticality": "LOW",
       "check_script": "Ubuntu22",
-      "match_pattern": "RULE56=(.*)"
+      "match_pattern": "RULE56=(.*)",
+      "remediation_risk": "safe",
+      "backup_paths": [
+        "/etc/dconf/db/local.d/00-login-screen"
+      ]
     },
     {
       "num": "57",
@@ -627,7 +860,11 @@
       "scope": "/etc/dconf/db/local.d/00-login-screen",
       "criticality": "MEDIUM",
       "check_script": "Ubuntu22",
-      "match_pattern": "RULE57=(.*)"
+      "match_pattern": "RULE57=(.*)",
+      "remediation_risk": "safe",
+      "backup_paths": [
+        "/etc/dconf/db/local.d/00-login-screen"
+      ]
     },
     {
       "num": "58",
@@ -638,7 +875,11 @@
       "scope": "/etc/dconf/db/local.d/00-screensaver",
       "criticality": "MEDIUM",
       "check_script": "Ubuntu22",
-      "match_pattern": "RULE58=(.*)"
+      "match_pattern": "RULE58=(.*)",
+      "remediation_risk": "safe",
+      "backup_paths": [
+        "/etc/dconf/db/local.d/00-screensaver"
+      ]
     },
     {
       "num": "59",
@@ -649,7 +890,11 @@
       "scope": "/etc/dconf/db/local.d/locks/00-screensaver",
       "criticality": "MEDIUM",
       "check_script": "Ubuntu22",
-      "match_pattern": "RULE59=(.*)"
+      "match_pattern": "RULE59=(.*)",
+      "remediation_risk": "safe",
+      "backup_paths": [
+        "/etc/dconf/db/local.d/locks/00-screensaver"
+      ]
     },
     {
       "num": "60",
@@ -660,7 +905,11 @@
       "scope": "/etc/dconf/db/local.d/00-media-automount",
       "criticality": "MEDIUM",
       "check_script": "Ubuntu22",
-      "match_pattern": "RULE60=(.*)"
+      "match_pattern": "RULE60=(.*)",
+      "remediation_risk": "safe",
+      "backup_paths": [
+        "/etc/dconf/db/local.d/00-media-automount"
+      ]
     },
     {
       "num": "61",
@@ -671,7 +920,11 @@
       "scope": "Settings in /etc/gdm3/greeter.dconf-defaults",
       "criticality": "MEDIUM",
       "check_script": "Ubuntu22",
-      "match_pattern": "RULE61=(.*)"
+      "match_pattern": "RULE61=(.*)",
+      "remediation_risk": "safe",
+      "backup_paths": [
+        "/etc/gdm3/greeter.dconf-defaults"
+      ]
     },
     {
       "num": "62",
@@ -682,7 +935,11 @@
       "scope": "/etc/dconf/db/local.d/00-media-automount",
       "criticality": "MEDIUM",
       "check_script": "Ubuntu22",
-      "match_pattern": "RULE62=(.*)"
+      "match_pattern": "RULE62=(.*)",
+      "remediation_risk": "safe",
+      "backup_paths": [
+        "/etc/dconf/db/local.d/00-media-automount"
+      ]
     },
     {
       "num": "63",
@@ -693,7 +950,11 @@
       "scope": "/etc/dconf/db/local.d/locks/00-media-automount",
       "criticality": "MEDIUM",
       "check_script": "Ubuntu22",
-      "match_pattern": "RULE63=(.*)"
+      "match_pattern": "RULE63=(.*)",
+      "remediation_risk": "safe",
+      "backup_paths": [
+        "/etc/dconf/db/local.d/locks/00-media-automount"
+      ]
     },
     {
       "num": "64",
@@ -704,7 +965,11 @@
       "scope": "Settings in /etc/gdm3/custom.conf",
       "criticality": "HIGH",
       "check_script": "Ubuntu22",
-      "match_pattern": "RULE64=(.*)"
+      "match_pattern": "RULE64=(.*)",
+      "remediation_risk": "service_restart",
+      "backup_paths": [
+        "/etc/gdm3/custom.conf"
+      ]
     },
     {
       "num": "65",
@@ -715,7 +980,8 @@
       "scope": "/lib/systemd/system/autofs.service",
       "criticality": "MEDIUM",
       "check_script": "Ubuntu22",
-      "match_pattern": "RULE65=(.*)"
+      "match_pattern": "RULE65=(.*)",
+      "remediation_risk": "service_restart"
     },
     {
       "num": "66",
@@ -726,7 +992,8 @@
       "scope": "/lib/systemd/system/avahi-daemon.service",
       "criticality": "MEDIUM",
       "check_script": "Ubuntu22",
-      "match_pattern": "RULE66=(.*)"
+      "match_pattern": "RULE66=(.*)",
+      "remediation_risk": "service_restart"
     },
     {
       "num": "67",
@@ -737,7 +1004,8 @@
       "scope": "/lib/systemd/system/isc-dhcp-server.service",
       "criticality": "HIGH",
       "check_script": "Ubuntu22",
-      "match_pattern": "RULE67=(.*)"
+      "match_pattern": "RULE67=(.*)",
+      "remediation_risk": "service_restart"
     },
     {
       "num": "68",
@@ -748,7 +1016,8 @@
       "scope": "/lib/systemd/system/named.service",
       "criticality": "MEDIUM",
       "check_script": "Ubuntu22",
-      "match_pattern": "RULE68=(.*)"
+      "match_pattern": "RULE68=(.*)",
+      "remediation_risk": "service_restart"
     },
     {
       "num": "69",
@@ -759,7 +1028,8 @@
       "scope": "/lib/systemd/system/dnsmasq.service",
       "criticality": "MEDIUM",
       "check_script": "Ubuntu22",
-      "match_pattern": "RULE69=(.*)"
+      "match_pattern": "RULE69=(.*)",
+      "remediation_risk": "service_restart"
     },
     {
       "num": "70",
@@ -770,7 +1040,8 @@
       "scope": "/lib/systemd/system/vsftpd.service",
       "criticality": "HIGH",
       "check_script": "Ubuntu22",
-      "match_pattern": "RULE70=(.*)"
+      "match_pattern": "RULE70=(.*)",
+      "remediation_risk": "service_restart"
     },
     {
       "num": "71",
@@ -781,7 +1052,8 @@
       "scope": "/lib/systemd/system/slapd.service",
       "criticality": "MEDIUM",
       "check_script": "Ubuntu22",
-      "match_pattern": "RULE71=(.*)"
+      "match_pattern": "RULE71=(.*)",
+      "remediation_risk": "service_restart"
     },
     {
       "num": "72",
@@ -792,7 +1064,8 @@
       "scope": "/lib/systemd/system/dovecot.service",
       "criticality": "MEDIUM",
       "check_script": "Ubuntu22",
-      "match_pattern": "RULE72=(.*)"
+      "match_pattern": "RULE72=(.*)",
+      "remediation_risk": "service_restart"
     },
     {
       "num": "73",
@@ -803,7 +1076,8 @@
       "scope": "/lib/systemd/system/nfs-server.service",
       "criticality": "MEDIUM",
       "check_script": "Ubuntu22",
-      "match_pattern": "RULE73=(.*)"
+      "match_pattern": "RULE73=(.*)",
+      "remediation_risk": "service_restart"
     },
     {
       "num": "74",
@@ -814,7 +1088,8 @@
       "scope": "/lib/systemd/system/nis.service",
       "criticality": "HIGH",
       "check_script": "Ubuntu22",
-      "match_pattern": "RULE74=(.*)"
+      "match_pattern": "RULE74=(.*)",
+      "remediation_risk": "service_restart"
     },
     {
       "num": "75",
@@ -825,7 +1100,8 @@
       "scope": "/lib/systemd/system/cups.service",
       "criticality": "MEDIUM",
       "check_script": "Ubuntu22",
-      "match_pattern": "RULE75=(.*)"
+      "match_pattern": "RULE75=(.*)",
+      "remediation_risk": "service_restart"
     },
     {
       "num": "76",
@@ -836,7 +1112,8 @@
       "scope": "/lib/systemd/system/rpcbind.service",
       "criticality": "HIGH",
       "check_script": "Ubuntu22",
-      "match_pattern": "RULE76=(.*)"
+      "match_pattern": "RULE76=(.*)",
+      "remediation_risk": "service_restart"
     },
     {
       "num": "77",
@@ -847,7 +1124,8 @@
       "scope": "/lib/systemd/system/rsync.service",
       "criticality": "MEDIUM",
       "check_script": "Ubuntu22",
-      "match_pattern": "RULE77=(.*)"
+      "match_pattern": "RULE77=(.*)",
+      "remediation_risk": "service_restart"
     },
     {
       "num": "78",
@@ -858,7 +1136,8 @@
       "scope": "/lib/systemd/system/smbd.service",
       "criticality": "MEDIUM",
       "check_script": "Ubuntu22",
-      "match_pattern": "RULE78=(.*)"
+      "match_pattern": "RULE78=(.*)",
+      "remediation_risk": "service_restart"
     },
     {
       "num": "79",
@@ -869,7 +1148,8 @@
       "scope": "/lib/systemd/system/snmpd.service",
       "criticality": "HIGH",
       "check_script": "Ubuntu22",
-      "match_pattern": "RULE79=(.*)"
+      "match_pattern": "RULE79=(.*)",
+      "remediation_risk": "service_restart"
     },
     {
       "num": "80",
@@ -880,7 +1160,8 @@
       "scope": "/lib/systemd/system/tftpd-hpa.service",
       "criticality": "HIGH",
       "check_script": "Ubuntu22",
-      "match_pattern": "RULE80=(.*)"
+      "match_pattern": "RULE80=(.*)",
+      "remediation_risk": "service_restart"
     },
     {
       "num": "81",
@@ -891,7 +1172,8 @@
       "scope": "/lib/systemd/system/squid.service",
       "criticality": "MEDIUM",
       "check_script": "Ubuntu22",
-      "match_pattern": "RULE81=(.*)"
+      "match_pattern": "RULE81=(.*)",
+      "remediation_risk": "service_restart"
     },
     {
       "num": "82",
@@ -902,7 +1184,8 @@
       "scope": "/lib/systemd/system/apache2.service",
       "criticality": "MEDIUM",
       "check_script": "Ubuntu22",
-      "match_pattern": "RULE82=(.*)"
+      "match_pattern": "RULE82=(.*)",
+      "remediation_risk": "service_restart"
     },
     {
       "num": "83",
@@ -913,7 +1196,8 @@
       "scope": "/lib/systemd/system/xinetd.service",
       "criticality": "HIGH",
       "check_script": "Ubuntu22",
-      "match_pattern": "RULE83=(.*)"
+      "match_pattern": "RULE83=(.*)",
+      "remediation_risk": "service_restart"
     },
     {
       "num": "84",
@@ -924,7 +1208,8 @@
       "scope": "/lib/systemd/system/x11-common.service",
       "criticality": "MEDIUM",
       "check_script": "Ubuntu22",
-      "match_pattern": "RULE84=(.*)"
+      "match_pattern": "RULE84=(.*)",
+      "remediation_risk": "service_restart"
     },
     {
       "num": "85",
@@ -935,7 +1220,11 @@
       "scope": "/etc/postfix/main.cf",
       "criticality": "MEDIUM",
       "check_script": "Ubuntu22",
-      "match_pattern": "RULE85=(.*)"
+      "match_pattern": "RULE85=(.*)",
+      "remediation_risk": "safe",
+      "backup_paths": [
+        "/etc/postfix/main.cf"
+      ]
     },
     {
       "num": "86",
@@ -946,7 +1235,8 @@
       "scope": "systemd services, packages",
       "criticality": "LOW",
       "check_script": "Ubuntu22",
-      "match_pattern": "RULE86=(.*)"
+      "match_pattern": "RULE86=(.*)",
+      "remediation_risk": "service_restart"
     },
     {
       "num": "87",
@@ -957,7 +1247,11 @@
       "scope": "/var/lib/dpkg/info/nis.list",
       "criticality": "HIGH",
       "check_script": "Ubuntu22",
-      "match_pattern": "RULE87=(.*)"
+      "match_pattern": "RULE87=(.*)",
+      "remediation_risk": "service_restart",
+      "backup_paths": [
+        "/var/lib/dpkg/info/nis.list"
+      ]
     },
     {
       "num": "88",
@@ -968,7 +1262,11 @@
       "scope": "/var/lib/dpkg/info/rsh-client.list",
       "criticality": "HIGH",
       "check_script": "Ubuntu22",
-      "match_pattern": "RULE88=(.*)"
+      "match_pattern": "RULE88=(.*)",
+      "remediation_risk": "service_restart",
+      "backup_paths": [
+        "/var/lib/dpkg/info/rsh-client.list"
+      ]
     },
     {
       "num": "89",
@@ -979,7 +1277,11 @@
       "scope": "/var/lib/dpkg/info/talk.list",
       "criticality": "MEDIUM",
       "check_script": "Ubuntu22",
-      "match_pattern": "RULE89=(.*)"
+      "match_pattern": "RULE89=(.*)",
+      "remediation_risk": "safe",
+      "backup_paths": [
+        "/var/lib/dpkg/info/talk.list"
+      ]
     },
     {
       "num": "90",
@@ -990,7 +1292,11 @@
       "scope": "/var/lib/dpkg/info/telnet.list",
       "criticality": "HIGH",
       "check_script": "Ubuntu22",
-      "match_pattern": "RULE90=(.*)"
+      "match_pattern": "RULE90=(.*)",
+      "remediation_risk": "safe",
+      "backup_paths": [
+        "/var/lib/dpkg/info/telnet.list"
+      ]
     },
     {
       "num": "91",
@@ -1001,7 +1307,11 @@
       "scope": "/var/lib/dpkg/info/ldap-utils.list",
       "criticality": "MEDIUM",
       "check_script": "Ubuntu22",
-      "match_pattern": "RULE91=(.*)"
+      "match_pattern": "RULE91=(.*)",
+      "remediation_risk": "service_restart",
+      "backup_paths": [
+        "/var/lib/dpkg/info/ldap-utils.list"
+      ]
     },
     {
       "num": "92",
@@ -1012,7 +1322,11 @@
       "scope": "/var/lib/dpkg/info/ftp.list",
       "criticality": "MEDIUM",
       "check_script": "Ubuntu22",
-      "match_pattern": "RULE92=(.*)"
+      "match_pattern": "RULE92=(.*)",
+      "remediation_risk": "safe",
+      "backup_paths": [
+        "/var/lib/dpkg/info/ftp.list"
+      ]
     },
     {
       "num": "93",
@@ -1023,7 +1337,8 @@
       "scope": "/lib/systemd/system/systemd-timesyncd.service",
       "criticality": "MEDIUM",
       "check_script": "Ubuntu22",
-      "match_pattern": "RULE93=(.*)"
+      "match_pattern": "RULE93=(.*)",
+      "remediation_risk": "service_restart"
     },
     {
       "num": "94",
@@ -1034,7 +1349,11 @@
       "scope": "/etc/systemd/timesyncd.conf",
       "criticality": "MEDIUM",
       "check_script": "Ubuntu22",
-      "match_pattern": "RULE94=(.*)"
+      "match_pattern": "RULE94=(.*)",
+      "remediation_risk": "service_restart",
+      "backup_paths": [
+        "/etc/systemd/timesyncd.conf"
+      ]
     },
     {
       "num": "95",
@@ -1045,7 +1364,8 @@
       "scope": "/lib/systemd/system/systemd-timesyncd.service",
       "criticality": "MEDIUM",
       "check_script": "Ubuntu22",
-      "match_pattern": "RULE95=(.*)"
+      "match_pattern": "RULE95=(.*)",
+      "remediation_risk": "service_restart"
     },
     {
       "num": "96",
@@ -1056,7 +1376,11 @@
       "scope": "/etc/chrony/chrony.conf",
       "criticality": "LOW",
       "check_script": "Ubuntu22",
-      "match_pattern": "RULE96=(.*)"
+      "match_pattern": "RULE96=(.*)",
+      "remediation_risk": "service_restart",
+      "backup_paths": [
+        "/etc/chrony/chrony.conf"
+      ]
     },
     {
       "num": "97",
@@ -1067,7 +1391,11 @@
       "scope": "/etc/chrony/chrony.conf",
       "criticality": "MEDIUM",
       "check_script": "Ubuntu22",
-      "match_pattern": "RULE97=(.*)"
+      "match_pattern": "RULE97=(.*)",
+      "remediation_risk": "service_restart",
+      "backup_paths": [
+        "/etc/chrony/chrony.conf"
+      ]
     },
     {
       "num": "98",
@@ -1078,7 +1406,8 @@
       "scope": "/lib/systemd/system/chrony.service",
       "criticality": "MEDIUM",
       "check_script": "Ubuntu22",
-      "match_pattern": "RULE98=(.*)"
+      "match_pattern": "RULE98=(.*)",
+      "remediation_risk": "service_restart"
     },
     {
       "num": "99",
@@ -1089,7 +1418,8 @@
       "scope": "/lib/systemd/system/cron.service",
       "criticality": "MEDIUM",
       "check_script": "Ubuntu22",
-      "match_pattern": "RULE99=(.*)"
+      "match_pattern": "RULE99=(.*)",
+      "remediation_risk": "service_restart"
     },
     {
       "num": "100",
@@ -1100,7 +1430,11 @@
       "scope": "/etc/crontab",
       "criticality": "HIGH",
       "check_script": "Ubuntu22",
-      "match_pattern": "RULE100=(.*)"
+      "match_pattern": "RULE100=(.*)",
+      "remediation_risk": "safe",
+      "backup_paths": [
+        "/etc/crontab"
+      ]
     },
     {
       "num": "101",
@@ -1111,7 +1445,11 @@
       "scope": "/etc/cron.hourly/",
       "criticality": "HIGH",
       "check_script": "Ubuntu22",
-      "match_pattern": "RULE101=(.*)"
+      "match_pattern": "RULE101=(.*)",
+      "remediation_risk": "safe",
+      "backup_paths": [
+        "/etc/cron.hourly"
+      ]
     },
     {
       "num": "102",
@@ -1122,7 +1460,11 @@
       "scope": "/etc/cron.daily/",
       "criticality": "HIGH",
       "check_script": "Ubuntu22",
-      "match_pattern": "RULE102=(.*)"
+      "match_pattern": "RULE102=(.*)",
+      "remediation_risk": "safe",
+      "backup_paths": [
+        "/etc/cron.daily"
+      ]
     },
     {
       "num": "103",
@@ -1133,7 +1475,11 @@
       "scope": "/etc/cron.weekly/",
       "criticality": "HIGH",
       "check_script": "Ubuntu22",
-      "match_pattern": "RULE103=(.*)"
+      "match_pattern": "RULE103=(.*)",
+      "remediation_risk": "safe",
+      "backup_paths": [
+        "/etc/cron.weekly"
+      ]
     },
     {
       "num": "104",
@@ -1144,7 +1490,11 @@
       "scope": "/etc/cron.monthly/",
       "criticality": "HIGH",
       "check_script": "Ubuntu22",
-      "match_pattern": "RULE104=(.*)"
+      "match_pattern": "RULE104=(.*)",
+      "remediation_risk": "safe",
+      "backup_paths": [
+        "/etc/cron.monthly"
+      ]
     },
     {
       "num": "105",
@@ -1155,7 +1505,11 @@
       "scope": "/etc/cron.d/",
       "criticality": "HIGH",
       "check_script": "Ubuntu22",
-      "match_pattern": "RULE105=(.*)"
+      "match_pattern": "RULE105=(.*)",
+      "remediation_risk": "service_restart",
+      "backup_paths": [
+        "/etc/cron.d"
+      ]
     },
     {
       "num": "106",
@@ -1166,7 +1520,11 @@
       "scope": "/etc/cron.allow",
       "criticality": "HIGH",
       "check_script": "Ubuntu22",
-      "match_pattern": "RULE106=(.*)"
+      "match_pattern": "RULE106=(.*)",
+      "remediation_risk": "safe",
+      "backup_paths": [
+        "/etc/cron.allow"
+      ]
     },
     {
       "num": "107",
@@ -1177,7 +1535,11 @@
       "scope": "/etc/at.allow",
       "criticality": "MEDIUM",
       "check_script": "Ubuntu22",
-      "match_pattern": "RULE107=(.*)"
+      "match_pattern": "RULE107=(.*)",
+      "remediation_risk": "safe",
+      "backup_paths": [
+        "/etc/at.allow"
+      ]
     },
     {
       "num": "108",
@@ -1188,7 +1550,8 @@
       "scope": "Settings in /sys/module/ipv6/parameters/disable",
       "criticality": "LOW",
       "check_script": "Ubuntu22",
-      "match_pattern": "RULE108=(.*)"
+      "match_pattern": "RULE108=(.*)",
+      "remediation_risk": "service_restart"
     },
     {
       "num": "109",
@@ -1199,7 +1562,8 @@
       "scope": "3.5.1.3",
       "criticality": "MEDIUM",
       "check_script": "Ubuntu22",
-      "match_pattern": "RULE109=(.*)"
+      "match_pattern": "RULE109=(.*)",
+      "remediation_risk": "safe"
     },
     {
       "num": "110",
@@ -1210,7 +1574,8 @@
       "scope": "/lib/systemd/system/bluetooth.service",
       "criticality": "MEDIUM",
       "check_script": "Ubuntu22",
-      "match_pattern": "RULE110=(.*)"
+      "match_pattern": "RULE110=(.*)",
+      "remediation_risk": "service_restart"
     },
     {
       "num": "111",
@@ -1221,7 +1586,11 @@
       "scope": "/etc/modprobe.d/dccp.conf",
       "criticality": "MEDIUM",
       "check_script": "Ubuntu22",
-      "match_pattern": "RULE111=(.*)"
+      "match_pattern": "RULE111=(.*)",
+      "remediation_risk": "reboot_required",
+      "backup_paths": [
+        "/etc/modprobe.d/dccp.conf"
+      ]
     },
     {
       "num": "112",
@@ -1232,7 +1601,11 @@
       "scope": "Settings in /etc/modprobe.d/*.conf",
       "criticality": "MEDIUM",
       "check_script": "Ubuntu22",
-      "match_pattern": "RULE112=(.*)"
+      "match_pattern": "RULE112=(.*)",
+      "remediation_risk": "reboot_required",
+      "backup_paths": [
+        "/etc/modprobe.d"
+      ]
     },
     {
       "num": "113",
@@ -1243,7 +1616,11 @@
       "scope": "/etc/modprobe.d/rds.conf",
       "criticality": "MEDIUM",
       "check_script": "Ubuntu22",
-      "match_pattern": "RULE113=(.*)"
+      "match_pattern": "RULE113=(.*)",
+      "remediation_risk": "reboot_required",
+      "backup_paths": [
+        "/etc/modprobe.d/rds.conf"
+      ]
     },
     {
       "num": "114",
@@ -1254,7 +1631,11 @@
       "scope": "Settings in /etc/modprobe.d/*.conf",
       "criticality": "MEDIUM",
       "check_script": "Ubuntu22",
-      "match_pattern": "RULE114=(.*)"
+      "match_pattern": "RULE114=(.*)",
+      "remediation_risk": "reboot_required",
+      "backup_paths": [
+        "/etc/modprobe.d"
+      ]
     },
     {
       "num": "115",
@@ -1265,7 +1646,11 @@
       "scope": "/etc/sysctl.d/60-netipv4_sysctl.conf",
       "criticality": "HIGH",
       "check_script": "Ubuntu22",
-      "match_pattern": "RULE115=(.*)"
+      "match_pattern": "RULE115=(.*)",
+      "remediation_risk": "reboot_required",
+      "backup_paths": [
+        "/etc/sysctl.d/60-netipv4_sysctl.conf"
+      ]
     },
     {
       "num": "116",
@@ -1276,7 +1661,11 @@
       "scope": "/etc/sysctl.d/60-netipv4_sysctl.conf",
       "criticality": "MEDIUM",
       "check_script": "Ubuntu22",
-      "match_pattern": "RULE116=(.*)"
+      "match_pattern": "RULE116=(.*)",
+      "remediation_risk": "reboot_required",
+      "backup_paths": [
+        "/etc/sysctl.d/60-netipv4_sysctl.conf"
+      ]
     },
     {
       "num": "117",
@@ -1287,7 +1676,11 @@
       "scope": "/etc/sysctl.d/60-netipv4_sysctl.conf",
       "criticality": "MEDIUM",
       "check_script": "Ubuntu22",
-      "match_pattern": "RULE117=(.*)"
+      "match_pattern": "RULE117=(.*)",
+      "remediation_risk": "reboot_required",
+      "backup_paths": [
+        "/etc/sysctl.d/60-netipv4_sysctl.conf"
+      ]
     },
     {
       "num": "118",
@@ -1298,7 +1691,11 @@
       "scope": "/etc/sysctl.d/60-netipv4_sysctl.conf",
       "criticality": "MEDIUM",
       "check_script": "Ubuntu22",
-      "match_pattern": "RULE118=(.*)"
+      "match_pattern": "RULE118=(.*)",
+      "remediation_risk": "reboot_required",
+      "backup_paths": [
+        "/etc/sysctl.d/60-netipv4_sysctl.conf"
+      ]
     },
     {
       "num": "119",
@@ -1309,7 +1706,11 @@
       "scope": "/etc/sysctl.d/60-netipv4_sysctl.conf",
       "criticality": "HIGH",
       "check_script": "Ubuntu22",
-      "match_pattern": "RULE119=(.*)"
+      "match_pattern": "RULE119=(.*)",
+      "remediation_risk": "reboot_required",
+      "backup_paths": [
+        "/etc/sysctl.d/60-netipv4_sysctl.conf"
+      ]
     },
     {
       "num": "120",
@@ -1320,7 +1721,11 @@
       "scope": "/etc/sysctl.d/60-netipv4_sysctl.conf",
       "criticality": "HIGH",
       "check_script": "Ubuntu22",
-      "match_pattern": "RULE120=(.*)"
+      "match_pattern": "RULE120=(.*)",
+      "remediation_risk": "reboot_required",
+      "backup_paths": [
+        "/etc/sysctl.d/60-netipv4_sysctl.conf"
+      ]
     },
     {
       "num": "121",
@@ -1331,7 +1736,8 @@
       "scope": "1.9",
       "criticality": "HIGH",
       "check_script": "Ubuntu22",
-      "match_pattern": "RULE121=(.*)"
+      "match_pattern": "RULE121=(.*)",
+      "remediation_risk": "safe"
     },
     {
       "num": "122",
@@ -1342,7 +1748,11 @@
       "scope": "/etc/sysctl.d/60-netipv4_sysctl.conf",
       "criticality": "HIGH",
       "check_script": "Ubuntu22",
-      "match_pattern": "RULE122=(.*)"
+      "match_pattern": "RULE122=(.*)",
+      "remediation_risk": "reboot_required",
+      "backup_paths": [
+        "/etc/sysctl.d/60-netipv4_sysctl.conf"
+      ]
     },
     {
       "num": "123",
@@ -1353,7 +1763,11 @@
       "scope": "/etc/sysctl.d/60-netipv4_sysctl.conf",
       "criticality": "MEDIUM",
       "check_script": "Ubuntu22",
-      "match_pattern": "RULE123=(.*)"
+      "match_pattern": "RULE123=(.*)",
+      "remediation_risk": "reboot_required",
+      "backup_paths": [
+        "/etc/sysctl.d/60-netipv4_sysctl.conf"
+      ]
     },
     {
       "num": "124",
@@ -1364,7 +1778,11 @@
       "scope": "/etc/sysctl.d/60-netipv4_sysctl.conf",
       "criticality": "HIGH",
       "check_script": "Ubuntu22",
-      "match_pattern": "RULE124=(.*)"
+      "match_pattern": "RULE124=(.*)",
+      "remediation_risk": "reboot_required",
+      "backup_paths": [
+        "/etc/sysctl.d/60-netipv4_sysctl.conf"
+      ]
     },
     {
       "num": "125",
@@ -1375,7 +1793,11 @@
       "scope": "/etc/sysctl.d/60-netipv6_sysctl.conf",
       "criticality": "HIGH",
       "check_script": "Ubuntu22",
-      "match_pattern": "RULE125=(.*)"
+      "match_pattern": "RULE125=(.*)",
+      "remediation_risk": "reboot_required",
+      "backup_paths": [
+        "/etc/sysctl.d/60-netipv6_sysctl.conf"
+      ]
     },
     {
       "num": "126",
@@ -1386,7 +1808,8 @@
       "scope": "Parameters 3.4.1.1",
       "criticality": "HIGH",
       "check_script": "Ubuntu22",
-      "match_pattern": "RULE126=(.*)"
+      "match_pattern": "RULE126=(.*)",
+      "remediation_risk": "safe"
     },
     {
       "num": "127",
@@ -1397,7 +1820,8 @@
       "scope": "Parameters 3.4.1.2",
       "criticality": "MEDIUM",
       "check_script": "Ubuntu22",
-      "match_pattern": "RULE127=(.*)"
+      "match_pattern": "RULE127=(.*)",
+      "remediation_risk": "safe"
     },
     {
       "num": "128",
@@ -1408,7 +1832,8 @@
       "scope": "Parameters 3.4.1.3",
       "criticality": "HIGH",
       "check_script": "Ubuntu22",
-      "match_pattern": "RULE128=(.*)"
+      "match_pattern": "RULE128=(.*)",
+      "remediation_risk": "service_restart"
     },
     {
       "num": "129",
@@ -1419,7 +1844,8 @@
       "scope": "Parameters 3.4.1.4",
       "criticality": "HIGH",
       "check_script": "Ubuntu22",
-      "match_pattern": "RULE129=(.*)"
+      "match_pattern": "RULE129=(.*)",
+      "remediation_risk": "safe"
     },
     {
       "num": "130",
@@ -1430,7 +1856,8 @@
       "scope": "Parameters 3.4.1.5",
       "criticality": "LOW",
       "check_script": "Ubuntu22",
-      "match_pattern": "RULE130=(.*)"
+      "match_pattern": "RULE130=(.*)",
+      "remediation_risk": "safe"
     },
     {
       "num": "131",
@@ -1441,7 +1868,11 @@
       "scope": "Settings in /usr/bin/env",
       "criticality": "MEDIUM",
       "check_script": "Ubuntu22",
-      "match_pattern": "RULE131=(.*)"
+      "match_pattern": "RULE131=(.*)",
+      "remediation_risk": "service_restart",
+      "backup_paths": [
+        "/usr/bin/env"
+      ]
     },
     {
       "num": "132",
@@ -1452,7 +1883,8 @@
       "scope": "Parameters 3.4.1.7",
       "criticality": "MEDIUM",
       "check_script": "Ubuntu22",
-      "match_pattern": "RULE132=(.*)"
+      "match_pattern": "RULE132=(.*)",
+      "remediation_risk": "safe"
     },
     {
       "num": "133",
@@ -1463,7 +1895,8 @@
       "scope": "Parameters 3.4.2.1",
       "criticality": "HIGH",
       "check_script": "Ubuntu22",
-      "match_pattern": "RULE133=(.*)"
+      "match_pattern": "RULE133=(.*)",
+      "remediation_risk": "safe"
     },
     {
       "num": "134",
@@ -1474,7 +1907,8 @@
       "scope": "Parameters 3.4.2.2",
       "criticality": "MEDIUM",
       "check_script": "Ubuntu22",
-      "match_pattern": "RULE134=(.*)"
+      "match_pattern": "RULE134=(.*)",
+      "remediation_risk": "safe"
     },
     {
       "num": "135",
@@ -1485,7 +1919,8 @@
       "scope": "Parameters 3.4.2.3",
       "criticality": "LOW",
       "check_script": "Ubuntu22",
-      "match_pattern": "RULE135=(.*)"
+      "match_pattern": "RULE135=(.*)",
+      "remediation_risk": "safe"
     },
     {
       "num": "136",
@@ -1496,7 +1931,8 @@
       "scope": "Parameters 3.4.2.4",
       "criticality": "MEDIUM",
       "check_script": "Ubuntu22",
-      "match_pattern": "RULE136=(.*)"
+      "match_pattern": "RULE136=(.*)",
+      "remediation_risk": "safe"
     },
     {
       "num": "137",
@@ -1507,7 +1943,8 @@
       "scope": "Parameters 3.4.2.5",
       "criticality": "MEDIUM",
       "check_script": "Ubuntu22",
-      "match_pattern": "RULE137=(.*)"
+      "match_pattern": "RULE137=(.*)",
+      "remediation_risk": "safe"
     },
     {
       "num": "138",
@@ -1518,7 +1955,8 @@
       "scope": "Parameters 3.4.2.6",
       "criticality": "MEDIUM",
       "check_script": "Ubuntu22",
-      "match_pattern": "RULE138=(.*)"
+      "match_pattern": "RULE138=(.*)",
+      "remediation_risk": "safe"
     },
     {
       "num": "139",
@@ -1529,7 +1967,8 @@
       "scope": "Parameters 3.4.2.7",
       "criticality": "LOW",
       "check_script": "Ubuntu22",
-      "match_pattern": "RULE139=(.*)"
+      "match_pattern": "RULE139=(.*)",
+      "remediation_risk": "safe"
     },
     {
       "num": "140",
@@ -1540,7 +1979,8 @@
       "scope": "Parameters 3.4.2.8",
       "criticality": "MEDIUM",
       "check_script": "Ubuntu22",
-      "match_pattern": "RULE140=(.*)"
+      "match_pattern": "RULE140=(.*)",
+      "remediation_risk": "safe"
     },
     {
       "num": "141",
@@ -1551,7 +1991,8 @@
       "scope": "Parameters 3.4.2.9",
       "criticality": "HIGH",
       "check_script": "Ubuntu22",
-      "match_pattern": "RULE141=(.*)"
+      "match_pattern": "RULE141=(.*)",
+      "remediation_risk": "service_restart"
     },
     {
       "num": "142",
@@ -1562,7 +2003,12 @@
       "scope": "Parameters: /etc/nftables.rules, /etc/nftables.conf",
       "criticality": "HIGH",
       "check_script": "Ubuntu22",
-      "match_pattern": "RULE142=(.*)"
+      "match_pattern": "RULE142=(.*)",
+      "remediation_risk": "service_restart",
+      "backup_paths": [
+        "/etc/nftables.rules",
+        "/etc/nftables.conf"
+      ]
     },
     {
       "num": "143",
@@ -1573,7 +2019,8 @@
       "scope": "Parameters 3.4.3.1.1",
       "criticality": "HIGH",
       "check_script": "Ubuntu22",
-      "match_pattern": "RULE143=(.*)"
+      "match_pattern": "RULE143=(.*)",
+      "remediation_risk": "reboot_required"
     },
     {
       "num": "144",
@@ -1584,7 +2031,8 @@
       "scope": "Parameters 3.4.3.1.2",
       "criticality": "MEDIUM",
       "check_script": "Ubuntu22",
-      "match_pattern": "RULE144=(.*)"
+      "match_pattern": "RULE144=(.*)",
+      "remediation_risk": "safe"
     },
     {
       "num": "145",
@@ -1595,7 +2043,8 @@
       "scope": "Parameters 3.4.3.1.3",
       "criticality": "MEDIUM",
       "check_script": "Ubuntu22",
-      "match_pattern": "RULE145=(.*)"
+      "match_pattern": "RULE145=(.*)",
+      "remediation_risk": "safe"
     },
     {
       "num": "146",
@@ -1606,7 +2055,8 @@
       "scope": "Parameters 3.4.3.2.1",
       "criticality": "MEDIUM",
       "check_script": "Ubuntu22",
-      "match_pattern": "RULE146=(.*)"
+      "match_pattern": "RULE146=(.*)",
+      "remediation_risk": "safe"
     },
     {
       "num": "147",
@@ -1617,7 +2067,8 @@
       "scope": "Parameters 3.4.3.2.2",
       "criticality": "MEDIUM",
       "check_script": "Ubuntu22",
-      "match_pattern": "RULE147=(.*)"
+      "match_pattern": "RULE147=(.*)",
+      "remediation_risk": "safe"
     },
     {
       "num": "148",
@@ -1628,7 +2079,8 @@
       "scope": "Parameters 3.4.3.2.3",
       "criticality": "LOW",
       "check_script": "Ubuntu22",
-      "match_pattern": "RULE148=(.*)"
+      "match_pattern": "RULE148=(.*)",
+      "remediation_risk": "safe"
     },
     {
       "num": "149",
@@ -1639,7 +2091,8 @@
       "scope": "Parameters 3.4.3.2.4",
       "criticality": "MEDIUM",
       "check_script": "Ubuntu22",
-      "match_pattern": "RULE149=(.*)"
+      "match_pattern": "RULE149=(.*)",
+      "remediation_risk": "safe"
     },
     {
       "num": "150",
@@ -1650,7 +2103,8 @@
       "scope": "Parameters 3.4.3.2.1",
       "criticality": "MEDIUM",
       "check_script": "Ubuntu22",
-      "match_pattern": "RULE150=(.*)"
+      "match_pattern": "RULE150=(.*)",
+      "remediation_risk": "safe"
     },
     {
       "num": "151",
@@ -1661,7 +2115,8 @@
       "scope": "Parameters 3.4.3.2.2",
       "criticality": "MEDIUM",
       "check_script": "Ubuntu22",
-      "match_pattern": "RULE151=(.*)"
+      "match_pattern": "RULE151=(.*)",
+      "remediation_risk": "safe"
     },
     {
       "num": "152",
@@ -1672,7 +2127,8 @@
       "scope": "Parameters 3.4.3.2.3",
       "criticality": "LOW",
       "check_script": "Ubuntu22",
-      "match_pattern": "RULE152=(.*)"
+      "match_pattern": "RULE152=(.*)",
+      "remediation_risk": "safe"
     },
     {
       "num": "153",
@@ -1683,7 +2139,8 @@
       "scope": "Parameters 3.4.3.2.4",
       "criticality": "MEDIUM",
       "check_script": "Ubuntu22",
-      "match_pattern": "RULE153=(.*)"
+      "match_pattern": "RULE153=(.*)",
+      "remediation_risk": "safe"
     },
     {
       "num": "154",
@@ -1694,7 +2151,11 @@
       "scope": "/etc/ssh/sshd_config",
       "criticality": "HIGH",
       "check_script": "Ubuntu22",
-      "match_pattern": "RULE154=(.*)"
+      "match_pattern": "RULE154=(.*)",
+      "remediation_risk": "service_restart",
+      "backup_paths": [
+        "/etc/ssh/sshd_config"
+      ]
     },
     {
       "num": "155",
@@ -1705,7 +2166,11 @@
       "scope": "/etc/ssh/",
       "criticality": "HIGH",
       "check_script": "Ubuntu22",
-      "match_pattern": "RULE155=(.*)"
+      "match_pattern": "RULE155=(.*)",
+      "remediation_risk": "safe",
+      "backup_paths": [
+        "/etc/ssh"
+      ]
     },
     {
       "num": "156",
@@ -1716,7 +2181,11 @@
       "scope": "/etc/ssh/",
       "criticality": "MEDIUM",
       "check_script": "Ubuntu22",
-      "match_pattern": "RULE156=(.*)"
+      "match_pattern": "RULE156=(.*)",
+      "remediation_risk": "safe",
+      "backup_paths": [
+        "/etc/ssh"
+      ]
     },
     {
       "num": "157",
@@ -1727,7 +2196,11 @@
       "scope": "/etc/ssh/sshd_config",
       "criticality": "HIGH",
       "check_script": "Ubuntu22",
-      "match_pattern": "RULE157=(.*)"
+      "match_pattern": "RULE157=(.*)",
+      "remediation_risk": "service_restart",
+      "backup_paths": [
+        "/etc/ssh/sshd_config"
+      ]
     },
     {
       "num": "158",
@@ -1738,7 +2211,8 @@
       "scope": "See section 4.2.5 in CentOS Linux 7 v4.0.0 (Audit/Remediation).",
       "criticality": "LOW",
       "check_script": "Ubuntu22",
-      "match_pattern": "RULE158=(.*)"
+      "match_pattern": "RULE158=(.*)",
+      "remediation_risk": "safe"
     },
     {
       "num": "159",
@@ -1749,7 +2223,8 @@
       "scope": "See section 4.2.6 in CentOS Linux 7 v4.0.0 (Audit/Remediation).",
       "criticality": "HIGH",
       "check_script": "Ubuntu22",
-      "match_pattern": "RULE159=(.*)"
+      "match_pattern": "RULE159=(.*)",
+      "remediation_risk": "service_restart"
     },
     {
       "num": "160",
@@ -1760,7 +2235,8 @@
       "scope": "See section 4.2.7 in CentOS Linux 7 v4.0.0 (Audit/Remediation).",
       "criticality": "MEDIUM",
       "check_script": "Ubuntu22",
-      "match_pattern": "RULE160=(.*)"
+      "match_pattern": "RULE160=(.*)",
+      "remediation_risk": "safe"
     },
     {
       "num": "161",
@@ -1771,7 +2247,8 @@
       "scope": "See section 4.2.8 in CentOS Linux 7 v4.0.0 (Audit/Remediation).",
       "criticality": "HIGH",
       "check_script": "Ubuntu22",
-      "match_pattern": "RULE161=(.*)"
+      "match_pattern": "RULE161=(.*)",
+      "remediation_risk": "safe"
     },
     {
       "num": "162",
@@ -1782,7 +2259,8 @@
       "scope": "See section 4.2.9 in CentOS Linux 7 v4.0.0 (Audit/Remediation).",
       "criticality": "MEDIUM",
       "check_script": "Ubuntu22",
-      "match_pattern": "RULE162=(.*)"
+      "match_pattern": "RULE162=(.*)",
+      "remediation_risk": "safe"
     },
     {
       "num": "163",
@@ -1793,7 +2271,11 @@
       "scope": "Settings in /etc/ssh/sshd_config",
       "criticality": "HIGH",
       "check_script": "Ubuntu22",
-      "match_pattern": "RULE163=(.*)"
+      "match_pattern": "RULE163=(.*)",
+      "remediation_risk": "service_restart",
+      "backup_paths": [
+        "/etc/ssh/sshd_config"
+      ]
     },
     {
       "num": "164",
@@ -1804,7 +2286,11 @@
       "scope": "Settings in /etc/ssh/sshd_config",
       "criticality": "HIGH",
       "check_script": "Ubuntu22",
-      "match_pattern": "RULE164=(.*)"
+      "match_pattern": "RULE164=(.*)",
+      "remediation_risk": "service_restart",
+      "backup_paths": [
+        "/etc/ssh/sshd_config"
+      ]
     },
     {
       "num": "165",
@@ -1815,7 +2301,8 @@
       "scope": "See section 4.2.12 in CentOS Linux 7 v4.0.0 (Audit/Remediation).",
       "criticality": "MEDIUM",
       "check_script": "Ubuntu22",
-      "match_pattern": "RULE165=(.*)"
+      "match_pattern": "RULE165=(.*)",
+      "remediation_risk": "service_restart"
     },
     {
       "num": "166",
@@ -1826,7 +2313,12 @@
       "scope": "Settings in /etc/ssh/sshd_config, /etc/ssh/sshd_config.d/*.conf",
       "criticality": "MEDIUM",
       "check_script": "Ubuntu22",
-      "match_pattern": "RULE166=(.*)"
+      "match_pattern": "RULE166=(.*)",
+      "remediation_risk": "service_restart",
+      "backup_paths": [
+        "/etc/ssh/sshd_config",
+        "/etc/ssh/sshd_config.d"
+      ]
     },
     {
       "num": "167",
@@ -1837,7 +2329,12 @@
       "scope": "Settings in /etc/ssh/sshd_config, /etc/ssh/sshd_config.d/*.conf",
       "criticality": "MEDIUM",
       "check_script": "Ubuntu22",
-      "match_pattern": "RULE167=(.*)"
+      "match_pattern": "RULE167=(.*)",
+      "remediation_risk": "service_restart",
+      "backup_paths": [
+        "/etc/ssh/sshd_config",
+        "/etc/ssh/sshd_config.d"
+      ]
     },
     {
       "num": "168",
@@ -1848,7 +2345,8 @@
       "scope": "See section 4.2.15 in CentOS Linux 7 v4.0.0 (Audit/Remediation).",
       "criticality": "MEDIUM",
       "check_script": "Ubuntu22",
-      "match_pattern": "RULE168=(.*)"
+      "match_pattern": "RULE168=(.*)",
+      "remediation_risk": "service_restart"
     },
     {
       "num": "169",
@@ -1859,7 +2357,12 @@
       "scope": "Settings in /etc/ssh/sshd_config, /etc/ssh/sshd_config.d/*.conf",
       "criticality": "HIGH",
       "check_script": "Ubuntu22",
-      "match_pattern": "RULE169=(.*)"
+      "match_pattern": "RULE169=(.*)",
+      "remediation_risk": "service_restart",
+      "backup_paths": [
+        "/etc/ssh/sshd_config",
+        "/etc/ssh/sshd_config.d"
+      ]
     },
     {
       "num": "170",
@@ -1870,7 +2373,8 @@
       "scope": "See section 4.2.17 in CentOS Linux 7 v4.0.0 (Audit/Remediation).",
       "criticality": "MEDIUM",
       "check_script": "Ubuntu22",
-      "match_pattern": "RULE170=(.*)"
+      "match_pattern": "RULE170=(.*)",
+      "remediation_risk": "safe"
     },
     {
       "num": "171",
@@ -1881,7 +2385,11 @@
       "scope": "Settings in /etc/ssh/sshd_config",
       "criticality": "MEDIUM",
       "check_script": "Ubuntu22",
-      "match_pattern": "RULE171=(.*)"
+      "match_pattern": "RULE171=(.*)",
+      "remediation_risk": "service_restart",
+      "backup_paths": [
+        "/etc/ssh/sshd_config"
+      ]
     },
     {
       "num": "172",
@@ -1892,7 +2400,11 @@
       "scope": "Settings in /etc/ssh/sshd_config",
       "criticality": "HIGH",
       "check_script": "Ubuntu22",
-      "match_pattern": "RULE172=(.*)"
+      "match_pattern": "RULE172=(.*)",
+      "remediation_risk": "service_restart",
+      "backup_paths": [
+        "/etc/ssh/sshd_config"
+      ]
     },
     {
       "num": "173",
@@ -1903,7 +2415,12 @@
       "scope": "Settings in /etc/ssh/sshd_config, /etc/ssh/sshd_config.d/*.conf",
       "criticality": "HIGH",
       "check_script": "Ubuntu22",
-      "match_pattern": "RULE173=(.*)"
+      "match_pattern": "RULE173=(.*)",
+      "remediation_risk": "service_restart",
+      "backup_paths": [
+        "/etc/ssh/sshd_config",
+        "/etc/ssh/sshd_config.d"
+      ]
     },
     {
       "num": "174",
@@ -1914,7 +2431,11 @@
       "scope": "Settings in /etc/ssh/sshd_config",
       "criticality": "HIGH",
       "check_script": "Ubuntu22",
-      "match_pattern": "RULE174=(.*)"
+      "match_pattern": "RULE174=(.*)",
+      "remediation_risk": "service_restart",
+      "backup_paths": [
+        "/etc/ssh/sshd_config"
+      ]
     },
     {
       "num": "175",
@@ -1925,7 +2446,12 @@
       "scope": "Settings in /etc/ssh/sshd_config, /etc/ssh/sshd_config.d/*.conf",
       "criticality": "HIGH",
       "check_script": "Ubuntu22",
-      "match_pattern": "RULE175=(.*)"
+      "match_pattern": "RULE175=(.*)",
+      "remediation_risk": "service_restart",
+      "backup_paths": [
+        "/etc/ssh/sshd_config",
+        "/etc/ssh/sshd_config.d"
+      ]
     },
     {
       "num": "176",
@@ -1936,7 +2462,11 @@
       "scope": "/var/lib/dpkg/info/sudo.list",
       "criticality": "HIGH",
       "check_script": "Ubuntu22",
-      "match_pattern": "RULE176=(.*)"
+      "match_pattern": "RULE176=(.*)",
+      "remediation_risk": "safe",
+      "backup_paths": [
+        "/var/lib/dpkg/info/sudo.list"
+      ]
     },
     {
       "num": "177",
@@ -1947,7 +2477,11 @@
       "scope": "/etc/sudoers",
       "criticality": "MEDIUM",
       "check_script": "Ubuntu22",
-      "match_pattern": "RULE177=(.*)"
+      "match_pattern": "RULE177=(.*)",
+      "remediation_risk": "safe",
+      "backup_paths": [
+        "/etc/sudoers"
+      ]
     },
     {
       "num": "178",
@@ -1958,7 +2492,11 @@
       "scope": "/etc/sudoers",
       "criticality": "MEDIUM",
       "check_script": "Ubuntu22",
-      "match_pattern": "RULE178=(.*)"
+      "match_pattern": "RULE178=(.*)",
+      "remediation_risk": "safe",
+      "backup_paths": [
+        "/etc/sudoers"
+      ]
     },
     {
       "num": "179",
@@ -1969,7 +2507,11 @@
       "scope": "/etc/sudoers",
       "criticality": "MEDIUM",
       "check_script": "Ubuntu22",
-      "match_pattern": "RULE179=(.*)"
+      "match_pattern": "RULE179=(.*)",
+      "remediation_risk": "safe",
+      "backup_paths": [
+        "/etc/sudoers"
+      ]
     },
     {
       "num": "180",
@@ -1980,7 +2522,11 @@
       "scope": "/etc/sudoers",
       "criticality": "HIGH",
       "check_script": "Ubuntu22",
-      "match_pattern": "RULE180=(.*)"
+      "match_pattern": "RULE180=(.*)",
+      "remediation_risk": "safe",
+      "backup_paths": [
+        "/etc/sudoers"
+      ]
     },
     {
       "num": "181",
@@ -1991,7 +2537,11 @@
       "scope": "/etc/sudoers",
       "criticality": "MEDIUM",
       "check_script": "Ubuntu22",
-      "match_pattern": "RULE181=(.*)"
+      "match_pattern": "RULE181=(.*)",
+      "remediation_risk": "safe",
+      "backup_paths": [
+        "/etc/sudoers"
+      ]
     },
     {
       "num": "182",
@@ -2002,7 +2552,11 @@
       "scope": "Settings in /etc/pam.d/su",
       "criticality": "MEDIUM",
       "check_script": "Ubuntu22",
-      "match_pattern": "RULE182=(.*)"
+      "match_pattern": "RULE182=(.*)",
+      "remediation_risk": "safe",
+      "backup_paths": [
+        "/etc/pam.d/su"
+      ]
     },
     {
       "num": "183",
@@ -2013,7 +2567,11 @@
       "scope": "/var/lib/dpkg/info/libpam-runtime.list",
       "criticality": "MEDIUM",
       "check_script": "Ubuntu22",
-      "match_pattern": "RULE183=(.*)"
+      "match_pattern": "RULE183=(.*)",
+      "remediation_risk": "safe",
+      "backup_paths": [
+        "/var/lib/dpkg/info/libpam-runtime.list"
+      ]
     },
     {
       "num": "184",
@@ -2024,7 +2582,11 @@
       "scope": "/var/lib/dpkg/info/libpam-modules.list",
       "criticality": "HIGH",
       "check_script": "Ubuntu22",
-      "match_pattern": "RULE184=(.*)"
+      "match_pattern": "RULE184=(.*)",
+      "remediation_risk": "safe",
+      "backup_paths": [
+        "/var/lib/dpkg/info/libpam-modules.list"
+      ]
     },
     {
       "num": "185",
@@ -2035,7 +2597,11 @@
       "scope": "/var/lib/dpkg/info/libpam-pwquality.list",
       "criticality": "MEDIUM",
       "check_script": "Ubuntu22",
-      "match_pattern": "RULE185=(.*)"
+      "match_pattern": "RULE185=(.*)",
+      "remediation_risk": "service_restart",
+      "backup_paths": [
+        "/var/lib/dpkg/info/libpam-pwquality.list"
+      ]
     },
     {
       "num": "186",
@@ -2046,7 +2612,11 @@
       "scope": "/etc/pam.d/common-auth",
       "criticality": "HIGH",
       "check_script": "Ubuntu22",
-      "match_pattern": "RULE186=(.*)"
+      "match_pattern": "RULE186=(.*)",
+      "remediation_risk": "service_restart",
+      "backup_paths": [
+        "/etc/pam.d/common-auth"
+      ]
     },
     {
       "num": "187",
@@ -2057,7 +2627,11 @@
       "scope": "/etc/pam.d/common-auth",
       "criticality": "HIGH",
       "check_script": "Ubuntu22",
-      "match_pattern": "RULE187=(.*)"
+      "match_pattern": "RULE187=(.*)",
+      "remediation_risk": "safe",
+      "backup_paths": [
+        "/etc/pam.d/common-auth"
+      ]
     },
     {
       "num": "188",
@@ -2068,7 +2642,11 @@
       "scope": "/etc/pam.d/common-password",
       "criticality": "HIGH",
       "check_script": "Ubuntu22",
-      "match_pattern": "RULE188=(.*)"
+      "match_pattern": "RULE188=(.*)",
+      "remediation_risk": "service_restart",
+      "backup_paths": [
+        "/etc/pam.d/common-password"
+      ]
     },
     {
       "num": "189",
@@ -2079,7 +2657,11 @@
       "scope": "/etc/pam.d/common-password",
       "criticality": "MEDIUM",
       "check_script": "Ubuntu22",
-      "match_pattern": "RULE189=(.*)"
+      "match_pattern": "RULE189=(.*)",
+      "remediation_risk": "safe",
+      "backup_paths": [
+        "/etc/pam.d/common-password"
+      ]
     },
     {
       "num": "190",
@@ -2090,7 +2672,11 @@
       "scope": "/etc/security/faillock.conf",
       "criticality": "HIGH",
       "check_script": "Ubuntu22",
-      "match_pattern": "RULE190=(.*)"
+      "match_pattern": "RULE190=(.*)",
+      "remediation_risk": "safe",
+      "backup_paths": [
+        "/etc/security/faillock.conf"
+      ]
     },
     {
       "num": "191",
@@ -2101,7 +2687,11 @@
       "scope": "/etc/security/faillock.conf",
       "criticality": "HIGH",
       "check_script": "Ubuntu22",
-      "match_pattern": "RULE191=(.*)"
+      "match_pattern": "RULE191=(.*)",
+      "remediation_risk": "reboot_required",
+      "backup_paths": [
+        "/etc/security/faillock.conf"
+      ]
     },
     {
       "num": "192",
@@ -2112,7 +2702,11 @@
       "scope": "/etc/security/faillock.conf",
       "criticality": "MEDIUM",
       "check_script": "Ubuntu22",
-      "match_pattern": "RULE192=(.*)"
+      "match_pattern": "RULE192=(.*)",
+      "remediation_risk": "safe",
+      "backup_paths": [
+        "/etc/security/faillock.conf"
+      ]
     },
     {
       "num": "193",
@@ -2123,7 +2717,11 @@
       "scope": "/etc/security/pwquality.conf",
       "criticality": "MEDIUM",
       "check_script": "Ubuntu22",
-      "match_pattern": "RULE193=(.*)"
+      "match_pattern": "RULE193=(.*)",
+      "remediation_risk": "safe",
+      "backup_paths": [
+        "/etc/security/pwquality.conf"
+      ]
     },
     {
       "num": "194",
@@ -2134,7 +2732,11 @@
       "scope": "/etc/security/pwquality.conf",
       "criticality": "HIGH",
       "check_script": "Ubuntu22",
-      "match_pattern": "RULE194=(.*)"
+      "match_pattern": "RULE194=(.*)",
+      "remediation_risk": "safe",
+      "backup_paths": [
+        "/etc/security/pwquality.conf"
+      ]
     },
     {
       "num": "195",
@@ -2145,7 +2747,11 @@
       "scope": "File: /etc/security/pwhistory.conf, parameter: remember=5",
       "criticality": "LOW",
       "check_script": "Ubuntu22",
-      "match_pattern": "RULE195=(.*)"
+      "match_pattern": "RULE195=(.*)",
+      "remediation_risk": "safe",
+      "backup_paths": [
+        "/etc/security/pwhistory.conf"
+      ]
     },
     {
       "num": "196",
@@ -2156,7 +2762,11 @@
       "scope": "/etc/security/pwquality.conf",
       "criticality": "MEDIUM",
       "check_script": "Ubuntu22",
-      "match_pattern": "RULE196=(.*)"
+      "match_pattern": "RULE196=(.*)",
+      "remediation_risk": "safe",
+      "backup_paths": [
+        "/etc/security/pwquality.conf"
+      ]
     },
     {
       "num": "197",
@@ -2167,7 +2777,11 @@
       "scope": "/etc/security/pwquality.conf",
       "criticality": "MEDIUM",
       "check_script": "Ubuntu22",
-      "match_pattern": "RULE197=(.*)"
+      "match_pattern": "RULE197=(.*)",
+      "remediation_risk": "safe",
+      "backup_paths": [
+        "/etc/security/pwquality.conf"
+      ]
     },
     {
       "num": "198",
@@ -2178,7 +2792,11 @@
       "scope": "/etc/security/pwquality.conf",
       "criticality": "MEDIUM",
       "check_script": "Ubuntu22",
-      "match_pattern": "RULE198=(.*)"
+      "match_pattern": "RULE198=(.*)",
+      "remediation_risk": "safe",
+      "backup_paths": [
+        "/etc/security/pwquality.conf"
+      ]
     },
     {
       "num": "199",
@@ -2189,7 +2807,11 @@
       "scope": "/etc/security/pwquality.conf",
       "criticality": "HIGH",
       "check_script": "Ubuntu22",
-      "match_pattern": "RULE199=(.*)"
+      "match_pattern": "RULE199=(.*)",
+      "remediation_risk": "safe",
+      "backup_paths": [
+        "/etc/security/pwquality.conf"
+      ]
     },
     {
       "num": "200",
@@ -2200,7 +2822,11 @@
       "scope": "/etc/security/pwquality.conf",
       "criticality": "MEDIUM",
       "check_script": "Ubuntu22",
-      "match_pattern": "RULE200=(.*)"
+      "match_pattern": "RULE200=(.*)",
+      "remediation_risk": "safe",
+      "backup_paths": [
+        "/etc/security/pwquality.conf"
+      ]
     },
     {
       "num": "201",
@@ -2211,7 +2837,11 @@
       "scope": "/etc/security/pwhistory.conf",
       "criticality": "MEDIUM",
       "check_script": "Ubuntu22",
-      "match_pattern": "RULE201=(.*)"
+      "match_pattern": "RULE201=(.*)",
+      "remediation_risk": "safe",
+      "backup_paths": [
+        "/etc/security/pwhistory.conf"
+      ]
     },
     {
       "num": "202",
@@ -2222,7 +2852,11 @@
       "scope": "/etc/security/pwhistory.conf",
       "criticality": "HIGH",
       "check_script": "Ubuntu22",
-      "match_pattern": "RULE202=(.*)"
+      "match_pattern": "RULE202=(.*)",
+      "remediation_risk": "safe",
+      "backup_paths": [
+        "/etc/security/pwhistory.conf"
+      ]
     },
     {
       "num": "203",
@@ -2233,7 +2867,11 @@
       "scope": "/etc/pam.d/common-password",
       "criticality": "MEDIUM",
       "check_script": "Ubuntu22",
-      "match_pattern": "RULE203=(.*)"
+      "match_pattern": "RULE203=(.*)",
+      "remediation_risk": "safe",
+      "backup_paths": [
+        "/etc/pam.d/common-password"
+      ]
     },
     {
       "num": "204",
@@ -2244,7 +2882,11 @@
       "scope": "/etc/pam.d/common-auth",
       "criticality": "MEDIUM",
       "check_script": "Ubuntu22",
-      "match_pattern": "RULE204=(.*)"
+      "match_pattern": "RULE204=(.*)",
+      "remediation_risk": "service_restart",
+      "backup_paths": [
+        "/etc/pam.d/common-auth"
+      ]
     },
     {
       "num": "205",
@@ -2255,7 +2897,11 @@
       "scope": "/etc/pam.d/common-password",
       "criticality": "MEDIUM",
       "check_script": "Ubuntu22",
-      "match_pattern": "RULE205=(.*)"
+      "match_pattern": "RULE205=(.*)",
+      "remediation_risk": "safe",
+      "backup_paths": [
+        "/etc/pam.d/common-password"
+      ]
     },
     {
       "num": "206",
@@ -2266,7 +2912,11 @@
       "scope": "/etc/pam.d/common-password",
       "criticality": "HIGH",
       "check_script": "Ubuntu22",
-      "match_pattern": "RULE206=(.*)"
+      "match_pattern": "RULE206=(.*)",
+      "remediation_risk": "safe",
+      "backup_paths": [
+        "/etc/pam.d/common-password"
+      ]
     },
     {
       "num": "207",
@@ -2277,7 +2927,11 @@
       "scope": "/etc/pam.d/common-password",
       "criticality": "MEDIUM",
       "check_script": "Ubuntu22",
-      "match_pattern": "RULE207=(.*)"
+      "match_pattern": "RULE207=(.*)",
+      "remediation_risk": "safe",
+      "backup_paths": [
+        "/etc/pam.d/common-password"
+      ]
     },
     {
       "num": "208",
@@ -2288,7 +2942,11 @@
       "scope": "/etc/login.defs",
       "criticality": "MEDIUM",
       "check_script": "Ubuntu22",
-      "match_pattern": "RULE208=(.*)"
+      "match_pattern": "RULE208=(.*)",
+      "remediation_risk": "safe",
+      "backup_paths": [
+        "/etc/login.defs"
+      ]
     },
     {
       "num": "209",
@@ -2299,7 +2957,12 @@
       "scope": "Settings in /etc/login.defs and in /etc/shadow (field 4)",
       "criticality": "LOW",
       "check_script": "Ubuntu22",
-      "match_pattern": "RULE209=(.*)"
+      "match_pattern": "RULE209=(.*)",
+      "remediation_risk": "safe",
+      "backup_paths": [
+        "/etc/login.defs",
+        "/etc/shadow"
+      ]
     },
     {
       "num": "210",
@@ -2310,7 +2973,11 @@
       "scope": "/etc/login.defs",
       "criticality": "LOW",
       "check_script": "Ubuntu22",
-      "match_pattern": "RULE210=(.*)"
+      "match_pattern": "RULE210=(.*)",
+      "remediation_risk": "safe",
+      "backup_paths": [
+        "/etc/login.defs"
+      ]
     },
     {
       "num": "211",
@@ -2321,7 +2988,11 @@
       "scope": "/etc/login.defs",
       "criticality": "HIGH",
       "check_script": "Ubuntu22",
-      "match_pattern": "RULE211=(.*)"
+      "match_pattern": "RULE211=(.*)",
+      "remediation_risk": "safe",
+      "backup_paths": [
+        "/etc/login.defs"
+      ]
     },
     {
       "num": "212",
@@ -2332,7 +3003,11 @@
       "scope": "/etc/login.defs",
       "criticality": "MEDIUM",
       "check_script": "Ubuntu22",
-      "match_pattern": "RULE212=(.*)"
+      "match_pattern": "RULE212=(.*)",
+      "remediation_risk": "safe",
+      "backup_paths": [
+        "/etc/login.defs"
+      ]
     },
     {
       "num": "213",
@@ -2343,7 +3018,11 @@
       "scope": "/etc/shadow",
       "criticality": "MEDIUM",
       "check_script": "Ubuntu22",
-      "match_pattern": "RULE213=(.*)"
+      "match_pattern": "RULE213=(.*)",
+      "remediation_risk": "safe",
+      "backup_paths": [
+        "/etc/shadow"
+      ]
     },
     {
       "num": "214",
@@ -2354,7 +3033,11 @@
       "scope": "/etc/passwd",
       "criticality": "HIGH",
       "check_script": "Ubuntu22",
-      "match_pattern": "RULE214=(.*)"
+      "match_pattern": "RULE214=(.*)",
+      "remediation_risk": "safe",
+      "backup_paths": [
+        "/etc/passwd"
+      ]
     },
     {
       "num": "215",
@@ -2365,7 +3048,11 @@
       "scope": "/etc/passwd",
       "criticality": "HIGH",
       "check_script": "Ubuntu22",
-      "match_pattern": "RULE215=(.*)"
+      "match_pattern": "RULE215=(.*)",
+      "remediation_risk": "safe",
+      "backup_paths": [
+        "/etc/passwd"
+      ]
     },
     {
       "num": "216",
@@ -2376,7 +3063,11 @@
       "scope": "/etc/group",
       "criticality": "MEDIUM",
       "check_script": "Ubuntu22",
-      "match_pattern": "RULE216=(.*)"
+      "match_pattern": "RULE216=(.*)",
+      "remediation_risk": "safe",
+      "backup_paths": [
+        "/etc/group"
+      ]
     },
     {
       "num": "217",
@@ -2387,7 +3078,8 @@
       "scope": "See section 4.5.2.4 in CentOS Linux 7 v4.0.0 (Audit/Remediation).",
       "criticality": "MEDIUM",
       "check_script": "Ubuntu22",
-      "match_pattern": "RULE217=(.*)"
+      "match_pattern": "RULE217=(.*)",
+      "remediation_risk": "safe"
     },
     {
       "num": "218",
@@ -2398,7 +3090,8 @@
       "scope": "/root/.bash_profile",
       "criticality": "MEDIUM",
       "check_script": "Ubuntu22",
-      "match_pattern": "RULE218=(.*)"
+      "match_pattern": "RULE218=(.*)",
+      "remediation_risk": "safe"
     },
     {
       "num": "219",
@@ -2409,7 +3102,8 @@
       "scope": "/root/.bash_profile",
       "criticality": "MEDIUM",
       "check_script": "Ubuntu22",
-      "match_pattern": "RULE219=(.*)"
+      "match_pattern": "RULE219=(.*)",
+      "remediation_risk": "safe"
     },
     {
       "num": "220",
@@ -2420,7 +3114,11 @@
       "scope": "/etc/passwd",
       "criticality": "HIGH",
       "check_script": "Ubuntu22",
-      "match_pattern": "RULE220=(.*)"
+      "match_pattern": "RULE220=(.*)",
+      "remediation_risk": "service_restart",
+      "backup_paths": [
+        "/etc/passwd"
+      ]
     },
     {
       "num": "221",
@@ -2431,7 +3129,11 @@
       "scope": "/etc/shadow",
       "criticality": "HIGH",
       "check_script": "Ubuntu22",
-      "match_pattern": "RULE221=(.*)"
+      "match_pattern": "RULE221=(.*)",
+      "remediation_risk": "safe",
+      "backup_paths": [
+        "/etc/shadow"
+      ]
     },
     {
       "num": "222",
@@ -2442,7 +3144,11 @@
       "scope": "/etc/shells",
       "criticality": "MEDIUM",
       "check_script": "Ubuntu22",
-      "match_pattern": "RULE222=(.*)"
+      "match_pattern": "RULE222=(.*)",
+      "remediation_risk": "service_restart",
+      "backup_paths": [
+        "/etc/shells"
+      ]
     },
     {
       "num": "223",
@@ -2453,7 +3159,11 @@
       "scope": "/etc/profile.d/99-tmout.sh",
       "criticality": "MEDIUM",
       "check_script": "Ubuntu22",
-      "match_pattern": "RULE223=(.*)"
+      "match_pattern": "RULE223=(.*)",
+      "remediation_risk": "safe",
+      "backup_paths": [
+        "/etc/profile.d/99-tmout.sh"
+      ]
     },
     {
       "num": "224",
@@ -2464,7 +3174,11 @@
       "scope": "/etc/profile.d/99-umask.sh",
       "criticality": "MEDIUM",
       "check_script": "Ubuntu22",
-      "match_pattern": "RULE224=(.*)"
+      "match_pattern": "RULE224=(.*)",
+      "remediation_risk": "safe",
+      "backup_paths": [
+        "/etc/profile.d/99-umask.sh"
+      ]
     },
     {
       "num": "225",
@@ -2475,7 +3189,12 @@
       "scope": "Parameters: /var/lib/aide/aide.db.new, /var/lib/aide/aide.db",
       "criticality": "HIGH",
       "check_script": "Ubuntu22",
-      "match_pattern": "RULE225=(.*)"
+      "match_pattern": "RULE225=(.*)",
+      "remediation_risk": "safe",
+      "backup_paths": [
+        "/var/lib/aide/aide.db.new",
+        "/var/lib/aide/aide.db"
+      ]
     },
     {
       "num": "226",
@@ -2486,7 +3205,13 @@
       "scope": "Parameters: /etc/systemd/system/aidecheck.service, /etc/systemd/system/aidecheck.timer, /etc/systemd/system/aidecheck.*",
       "criticality": "MEDIUM",
       "check_script": "Ubuntu22",
-      "match_pattern": "RULE226=(.*)"
+      "match_pattern": "RULE226=(.*)",
+      "remediation_risk": "service_restart",
+      "backup_paths": [
+        "/etc/systemd/system/aidecheck.service",
+        "/etc/systemd/system/aidecheck.timer",
+        "/etc/systemd/system/aidecheck."
+      ]
     },
     {
       "num": "227",
@@ -2497,7 +3222,12 @@
       "scope": "Parameters: /etc/aide.conf.d/*.conf, /etc/aide/aide.conf.d/*, /etc/aide/aide.conf.d/",
       "criticality": "MEDIUM",
       "check_script": "Ubuntu22",
-      "match_pattern": "RULE227=(.*)"
+      "match_pattern": "RULE227=(.*)",
+      "remediation_risk": "safe",
+      "backup_paths": [
+        "/etc/aide.conf.d",
+        "/etc/aide/aide.conf.d"
+      ]
     },
     {
       "num": "228",
@@ -2508,7 +3238,11 @@
       "criticality": "MEDIUM",
       "check_script": "Ubuntu22",
       "match_pattern": "RULE228=(.*)",
-      "scope": "/etc/systemd/journald.conf"
+      "scope": "/etc/systemd/journald.conf",
+      "remediation_risk": "service_restart",
+      "backup_paths": [
+        "/etc/systemd/journald.conf"
+      ]
     },
     {
       "num": "229",
@@ -2519,7 +3253,11 @@
       "criticality": "LOW",
       "check_script": "Ubuntu22",
       "match_pattern": "RULE229=(.*)",
-      "scope": "/etc/systemd/journald.conf"
+      "scope": "/etc/systemd/journald.conf",
+      "remediation_risk": "service_restart",
+      "backup_paths": [
+        "/etc/systemd/journald.conf"
+      ]
     },
     {
       "num": "230",
@@ -2530,7 +3268,11 @@
       "criticality": "LOW",
       "check_script": "Ubuntu22",
       "match_pattern": "RULE230=(.*)",
-      "scope": "/etc/systemd/journald.conf"
+      "scope": "/etc/systemd/journald.conf",
+      "remediation_risk": "service_restart",
+      "backup_paths": [
+        "/etc/systemd/journald.conf"
+      ]
     },
     {
       "num": "231",
@@ -2541,7 +3283,8 @@
       "scope": "Settings in /journald.conf, /journald.conf.d/*",
       "criticality": "MEDIUM",
       "check_script": "Ubuntu22",
-      "match_pattern": "RULE231=(.*)"
+      "match_pattern": "RULE231=(.*)",
+      "remediation_risk": "safe"
     },
     {
       "num": "232",
@@ -2552,7 +3295,11 @@
       "criticality": "MEDIUM",
       "check_script": "Ubuntu22",
       "match_pattern": "RULE232=(.*)",
-      "scope": "/etc/systemd/journald.conf"
+      "scope": "/etc/systemd/journald.conf",
+      "remediation_risk": "service_restart",
+      "backup_paths": [
+        "/etc/systemd/journald.conf"
+      ]
     },
     {
       "num": "233",
@@ -2563,7 +3310,11 @@
       "criticality": "LOW",
       "check_script": "Ubuntu22",
       "match_pattern": "RULE233=(.*)",
-      "scope": "/etc/systemd/journald.conf"
+      "scope": "/etc/systemd/journald.conf",
+      "remediation_risk": "service_restart",
+      "backup_paths": [
+        "/etc/systemd/journald.conf"
+      ]
     },
     {
       "num": "234",
@@ -2574,7 +3325,8 @@
       "scope": "Parameters 5.1.1.1.1",
       "criticality": "MEDIUM",
       "check_script": "Ubuntu22",
-      "match_pattern": "RULE234=(.*)"
+      "match_pattern": "RULE234=(.*)",
+      "remediation_risk": "service_restart"
     },
     {
       "num": "235",
@@ -2585,7 +3337,11 @@
       "scope": "File /etc/systemd/journal-remote.conf and TLS/SSL settings.",
       "criticality": "LOW",
       "check_script": "Ubuntu22",
-      "match_pattern": "RULE235=(.*)"
+      "match_pattern": "RULE235=(.*)",
+      "remediation_risk": "service_restart",
+      "backup_paths": [
+        "/etc/systemd/journal-remote.conf"
+      ]
     },
     {
       "num": "236",
@@ -2596,7 +3352,8 @@
       "scope": "Command systemctl is-enabled systemd-journal-upload.",
       "criticality": "MEDIUM",
       "check_script": "Ubuntu22",
-      "match_pattern": "RULE236=(.*)"
+      "match_pattern": "RULE236=(.*)",
+      "remediation_risk": "service_restart"
     },
     {
       "num": "237",
@@ -2607,7 +3364,8 @@
       "scope": "Command systemctl is-enabled systemd-journal-remote.",
       "criticality": "MEDIUM",
       "check_script": "Ubuntu22",
-      "match_pattern": "RULE237=(.*)"
+      "match_pattern": "RULE237=(.*)",
+      "remediation_risk": "service_restart"
     },
     {
       "num": "238",
@@ -2618,7 +3376,11 @@
       "scope": "Log files in /var/log/ and their permissions.",
       "criticality": "HIGH",
       "check_script": "Ubuntu22",
-      "match_pattern": "RULE238=(.*)"
+      "match_pattern": "RULE238=(.*)",
+      "remediation_risk": "safe",
+      "backup_paths": [
+        "/var/log"
+      ]
     },
     {
       "num": "239",
@@ -2629,7 +3391,8 @@
       "scope": "Installed OS package parameters",
       "criticality": "HIGH",
       "check_script": "Ubuntu22",
-      "match_pattern": "RULE239=(.*)"
+      "match_pattern": "RULE239=(.*)",
+      "remediation_risk": "service_restart"
     },
     {
       "num": "240",
@@ -2640,7 +3403,8 @@
       "scope": "Parameters 5.2.1.2",
       "criticality": "HIGH",
       "check_script": "Ubuntu22",
-      "match_pattern": "RULE240=(.*)"
+      "match_pattern": "RULE240=(.*)",
+      "remediation_risk": "service_restart"
     },
     {
       "num": "241",
@@ -2651,7 +3415,11 @@
       "scope": "Settings in /etc/default/grub",
       "criticality": "HIGH",
       "check_script": "Ubuntu22",
-      "match_pattern": "RULE241=(.*)"
+      "match_pattern": "RULE241=(.*)",
+      "remediation_risk": "reboot_required",
+      "backup_paths": [
+        "/etc/default/grub"
+      ]
     },
     {
       "num": "242",
@@ -2662,7 +3430,11 @@
       "scope": "Settings in /etc/default/grub",
       "criticality": "MEDIUM",
       "check_script": "Ubuntu22",
-      "match_pattern": "RULE242=(.*)"
+      "match_pattern": "RULE242=(.*)",
+      "remediation_risk": "reboot_required",
+      "backup_paths": [
+        "/etc/default/grub"
+      ]
     },
     {
       "num": "243",
@@ -2673,7 +3445,11 @@
       "scope": "Settings in /etc/audit/auditd.conf",
       "criticality": "MEDIUM",
       "check_script": "Ubuntu22",
-      "match_pattern": "RULE243=(.*)"
+      "match_pattern": "RULE243=(.*)",
+      "remediation_risk": "service_restart",
+      "backup_paths": [
+        "/etc/audit/auditd.conf"
+      ]
     },
     {
       "num": "244",
@@ -2684,7 +3460,11 @@
       "scope": "Settings in /etc/audit/auditd.conf",
       "criticality": "MEDIUM",
       "check_script": "Ubuntu22",
-      "match_pattern": "RULE244=(.*)"
+      "match_pattern": "RULE244=(.*)",
+      "remediation_risk": "service_restart",
+      "backup_paths": [
+        "/etc/audit/auditd.conf"
+      ]
     },
     {
       "num": "245",
@@ -2695,7 +3475,11 @@
       "scope": "Settings in /etc/audit/auditd.conf",
       "criticality": "HIGH",
       "check_script": "Ubuntu22",
-      "match_pattern": "RULE245=(.*)"
+      "match_pattern": "RULE245=(.*)",
+      "remediation_risk": "service_restart",
+      "backup_paths": [
+        "/etc/audit/auditd.conf"
+      ]
     },
     {
       "num": "246",
@@ -2706,7 +3490,11 @@
       "scope": "The /etc/audit/auditd.conf file (space_left, space_left_action parameters).",
       "criticality": "MEDIUM",
       "check_script": "Ubuntu22",
-      "match_pattern": "RULE246=(.*)"
+      "match_pattern": "RULE246=(.*)",
+      "remediation_risk": "service_restart",
+      "backup_paths": [
+        "/etc/audit/auditd.conf"
+      ]
     },
     {
       "num": "247",
@@ -2717,7 +3505,11 @@
       "scope": "Settings in /etc/audit/rules.d/*.rules",
       "criticality": "MEDIUM",
       "check_script": "Ubuntu22",
-      "match_pattern": "RULE247=(.*)"
+      "match_pattern": "RULE247=(.*)",
+      "remediation_risk": "safe",
+      "backup_paths": [
+        "/etc/audit/rules.d"
+      ]
     },
     {
       "num": "248",
@@ -2728,7 +3520,11 @@
       "scope": "Settings in /etc/audit/rules.d/*.rules",
       "criticality": "HIGH",
       "check_script": "Ubuntu22",
-      "match_pattern": "RULE248=(.*)"
+      "match_pattern": "RULE248=(.*)",
+      "remediation_risk": "safe",
+      "backup_paths": [
+        "/etc/audit/rules.d"
+      ]
     },
     {
       "num": "249",
@@ -2739,7 +3535,11 @@
       "scope": "Settings in /etc/audit/rules.d/*.rules",
       "criticality": "MEDIUM",
       "check_script": "Ubuntu22",
-      "match_pattern": "RULE249=(.*)"
+      "match_pattern": "RULE249=(.*)",
+      "remediation_risk": "safe",
+      "backup_paths": [
+        "/etc/audit/rules.d"
+      ]
     },
     {
       "num": "250",
@@ -2750,7 +3550,11 @@
       "scope": "Settings in /etc/audit/rules.d/*.rules",
       "criticality": "MEDIUM",
       "check_script": "Ubuntu22",
-      "match_pattern": "RULE250=(.*)"
+      "match_pattern": "RULE250=(.*)",
+      "remediation_risk": "safe",
+      "backup_paths": [
+        "/etc/audit/rules.d"
+      ]
     },
     {
       "num": "251",
@@ -2761,7 +3565,11 @@
       "scope": "Settings in /etc/audit/rules.d/*.rules",
       "criticality": "MEDIUM",
       "check_script": "Ubuntu22",
-      "match_pattern": "RULE251=(.*)"
+      "match_pattern": "RULE251=(.*)",
+      "remediation_risk": "safe",
+      "backup_paths": [
+        "/etc/audit/rules.d"
+      ]
     },
     {
       "num": "252",
@@ -2772,7 +3580,11 @@
       "scope": "Settings in /etc/audit/rules.d",
       "criticality": "HIGH",
       "check_script": "Ubuntu22",
-      "match_pattern": "RULE252=(.*)"
+      "match_pattern": "RULE252=(.*)",
+      "remediation_risk": "safe",
+      "backup_paths": [
+        "/etc/audit/rules.d"
+      ]
     },
     {
       "num": "253",
@@ -2783,7 +3595,11 @@
       "scope": "Settings in /etc/audit/rules.d/*.rules",
       "criticality": "HIGH",
       "check_script": "Ubuntu22",
-      "match_pattern": "RULE253=(.*)"
+      "match_pattern": "RULE253=(.*)",
+      "remediation_risk": "safe",
+      "backup_paths": [
+        "/etc/audit/rules.d"
+      ]
     },
     {
       "num": "254",
@@ -2794,7 +3610,11 @@
       "scope": "Settings in /etc/audit/rules.d/*.rules",
       "criticality": "MEDIUM",
       "check_script": "Ubuntu22",
-      "match_pattern": "RULE254=(.*)"
+      "match_pattern": "RULE254=(.*)",
+      "remediation_risk": "safe",
+      "backup_paths": [
+        "/etc/audit/rules.d"
+      ]
     },
     {
       "num": "255",
@@ -2805,7 +3625,11 @@
       "scope": "Settings in /etc/audit/rules.d/*.rules",
       "criticality": "MEDIUM",
       "check_script": "Ubuntu22",
-      "match_pattern": "RULE255=(.*)"
+      "match_pattern": "RULE255=(.*)",
+      "remediation_risk": "safe",
+      "backup_paths": [
+        "/etc/audit/rules.d"
+      ]
     },
     {
       "num": "256",
@@ -2816,7 +3640,11 @@
       "scope": "Settings in /etc/audit/rules.d/*.rules",
       "criticality": "MEDIUM",
       "check_script": "Ubuntu22",
-      "match_pattern": "RULE256=(.*)"
+      "match_pattern": "RULE256=(.*)",
+      "remediation_risk": "safe",
+      "backup_paths": [
+        "/etc/audit/rules.d"
+      ]
     },
     {
       "num": "257",
@@ -2827,7 +3655,11 @@
       "scope": "Settings in /etc/audit/rules.d/*.rules",
       "criticality": "HIGH",
       "check_script": "Ubuntu22",
-      "match_pattern": "RULE257=(.*)"
+      "match_pattern": "RULE257=(.*)",
+      "remediation_risk": "safe",
+      "backup_paths": [
+        "/etc/audit/rules.d"
+      ]
     },
     {
       "num": "258",
@@ -2838,7 +3670,11 @@
       "scope": "Settings in /etc/audit/rules.d/*.rules",
       "criticality": "HIGH",
       "check_script": "Ubuntu22",
-      "match_pattern": "RULE258=(.*)"
+      "match_pattern": "RULE258=(.*)",
+      "remediation_risk": "safe",
+      "backup_paths": [
+        "/etc/audit/rules.d"
+      ]
     },
     {
       "num": "259",
@@ -2849,7 +3685,11 @@
       "scope": "Settings in /etc/audit/rules.d/*.rules",
       "criticality": "MEDIUM",
       "check_script": "Ubuntu22",
-      "match_pattern": "RULE259=(.*)"
+      "match_pattern": "RULE259=(.*)",
+      "remediation_risk": "safe",
+      "backup_paths": [
+        "/etc/audit/rules.d"
+      ]
     },
     {
       "num": "260",
@@ -2860,7 +3700,11 @@
       "scope": "Settings in /etc/audit/rules.d/*.rules",
       "criticality": "MEDIUM",
       "check_script": "Ubuntu22",
-      "match_pattern": "RULE260=(.*)"
+      "match_pattern": "RULE260=(.*)",
+      "remediation_risk": "safe",
+      "backup_paths": [
+        "/etc/audit/rules.d"
+      ]
     },
     {
       "num": "261",
@@ -2871,7 +3715,11 @@
       "scope": "Settings in /etc/audit/rules.d/*.rules",
       "criticality": "MEDIUM",
       "check_script": "Ubuntu22",
-      "match_pattern": "RULE261=(.*)"
+      "match_pattern": "RULE261=(.*)",
+      "remediation_risk": "safe",
+      "backup_paths": [
+        "/etc/audit/rules.d"
+      ]
     },
     {
       "num": "262",
@@ -2882,7 +3730,11 @@
       "scope": "Settings in /etc/audit/rules.d/*.rules",
       "criticality": "MEDIUM",
       "check_script": "Ubuntu22",
-      "match_pattern": "RULE262=(.*)"
+      "match_pattern": "RULE262=(.*)",
+      "remediation_risk": "safe",
+      "backup_paths": [
+        "/etc/audit/rules.d"
+      ]
     },
     {
       "num": "263",
@@ -2893,7 +3745,11 @@
       "scope": "Settings in /etc/audit/rules.d/*.rules",
       "criticality": "MEDIUM",
       "check_script": "Ubuntu22",
-      "match_pattern": "RULE263=(.*)"
+      "match_pattern": "RULE263=(.*)",
+      "remediation_risk": "safe",
+      "backup_paths": [
+        "/etc/audit/rules.d"
+      ]
     },
     {
       "num": "264",
@@ -2904,7 +3760,11 @@
       "scope": "Settings in /etc/audit/rules.d/*.rules",
       "criticality": "MEDIUM",
       "check_script": "Ubuntu22",
-      "match_pattern": "RULE264=(.*)"
+      "match_pattern": "RULE264=(.*)",
+      "remediation_risk": "safe",
+      "backup_paths": [
+        "/etc/audit/rules.d"
+      ]
     },
     {
       "num": "265",
@@ -2915,7 +3775,11 @@
       "scope": "Settings in files /etc/modprobe.d/*.conf",
       "criticality": "MEDIUM",
       "check_script": "Ubuntu22",
-      "match_pattern": "RULE265=(.*)"
+      "match_pattern": "RULE265=(.*)",
+      "remediation_risk": "reboot_required",
+      "backup_paths": [
+        "/etc/modprobe.d"
+      ]
     },
     {
       "num": "266",
@@ -2926,7 +3790,11 @@
       "scope": "Settings in /etc/audit/rules.d/*.rules",
       "criticality": "HIGH",
       "check_script": "Ubuntu22",
-      "match_pattern": "RULE266=(.*)"
+      "match_pattern": "RULE266=(.*)",
+      "remediation_risk": "reboot_required",
+      "backup_paths": [
+        "/etc/audit/rules.d"
+      ]
     },
     {
       "num": "267",
@@ -2937,7 +3805,11 @@
       "scope": "Settings in /etc/audit/rules.d",
       "criticality": "LOW",
       "check_script": "Ubuntu22",
-      "match_pattern": "RULE267=(.*)"
+      "match_pattern": "RULE267=(.*)",
+      "remediation_risk": "safe",
+      "backup_paths": [
+        "/etc/audit/rules.d"
+      ]
     },
     {
       "num": "268",
@@ -2948,7 +3820,11 @@
       "scope": "Settings in /var/log/audit/* files",
       "criticality": "MEDIUM",
       "check_script": "Ubuntu22",
-      "match_pattern": "RULE268=(.*)"
+      "match_pattern": "RULE268=(.*)",
+      "remediation_risk": "safe",
+      "backup_paths": [
+        "/var/log/audit"
+      ]
     },
     {
       "num": "269",
@@ -2959,7 +3835,11 @@
       "scope": "Settings in /var/log/audit/* files",
       "criticality": "MEDIUM",
       "check_script": "Ubuntu22",
-      "match_pattern": "RULE269=(.*)"
+      "match_pattern": "RULE269=(.*)",
+      "remediation_risk": "safe",
+      "backup_paths": [
+        "/var/log/audit"
+      ]
     },
     {
       "num": "270",
@@ -2970,7 +3850,12 @@
       "scope": "Settings in /var/log/audit/* files, /etc/audit/auditd.conf",
       "criticality": "MEDIUM",
       "check_script": "Ubuntu22",
-      "match_pattern": "RULE270=(.*)"
+      "match_pattern": "RULE270=(.*)",
+      "remediation_risk": "service_restart",
+      "backup_paths": [
+        "/var/log/audit",
+        "/etc/audit/auditd.conf"
+      ]
     },
     {
       "num": "271",
@@ -2981,7 +3866,11 @@
       "scope": "Settings in /var/log/audit/ directory",
       "criticality": "MEDIUM",
       "check_script": "Ubuntu22",
-      "match_pattern": "RULE271=(.*)"
+      "match_pattern": "RULE271=(.*)",
+      "remediation_risk": "safe",
+      "backup_paths": [
+        "/var/log/audit"
+      ]
     },
     {
       "num": "272",
@@ -2992,7 +3881,12 @@
       "scope": "Settings in /etc/audit/.conf, /etc/audit/rules.d/.rules",
       "criticality": "HIGH",
       "check_script": "Ubuntu22",
-      "match_pattern": "RULE272=(.*)"
+      "match_pattern": "RULE272=(.*)",
+      "remediation_risk": "safe",
+      "backup_paths": [
+        "/etc/audit/.conf",
+        "/etc/audit/rules.d/.rules"
+      ]
     },
     {
       "num": "273",
@@ -3003,7 +3897,12 @@
       "scope": "Settings in /etc/audit/.conf, /etc/audit/rules.d/.rules",
       "criticality": "MEDIUM",
       "check_script": "Ubuntu22",
-      "match_pattern": "RULE273=(.*)"
+      "match_pattern": "RULE273=(.*)",
+      "remediation_risk": "safe",
+      "backup_paths": [
+        "/etc/audit/.conf",
+        "/etc/audit/rules.d/.rules"
+      ]
     },
     {
       "num": "274",
@@ -3014,7 +3913,12 @@
       "scope": "Settings in /etc/audit/.conf, /etc/audit/rules.d/.rules",
       "criticality": "MEDIUM",
       "check_script": "Ubuntu22",
-      "match_pattern": "RULE274=(.*)"
+      "match_pattern": "RULE274=(.*)",
+      "remediation_risk": "safe",
+      "backup_paths": [
+        "/etc/audit/.conf",
+        "/etc/audit/rules.d/.rules"
+      ]
     },
     {
       "num": "275",
@@ -3025,7 +3929,8 @@
       "scope": "/sbin/auditctl",
       "criticality": "MEDIUM",
       "check_script": "Ubuntu22",
-      "match_pattern": "RULE275=(.*)"
+      "match_pattern": "RULE275=(.*)",
+      "remediation_risk": "safe"
     },
     {
       "num": "276",
@@ -3036,7 +3941,8 @@
       "scope": "Settings in /sbin/auditctl, /sbin/aureport, /sbin/ausearch, /sbin/autrace, /sbin/auditd, /sbin/augenrules",
       "criticality": "MEDIUM",
       "check_script": "Ubuntu22",
-      "match_pattern": "RULE276=(.*)"
+      "match_pattern": "RULE276=(.*)",
+      "remediation_risk": "service_restart"
     },
     {
       "num": "277",
@@ -3047,7 +3953,8 @@
       "scope": "Settings in /sbin/auditctl, /sbin/aureport, /sbin/ausearch, /sbin/autrace, /sbin/auditd, /sbin/augenrules",
       "criticality": "MEDIUM",
       "check_script": "Ubuntu22",
-      "match_pattern": "RULE277=(.*)"
+      "match_pattern": "RULE277=(.*)",
+      "remediation_risk": "service_restart"
     },
     {
       "num": "278",
@@ -3058,7 +3965,11 @@
       "scope": "/etc/passwd",
       "criticality": "HIGH",
       "check_script": "Ubuntu22",
-      "match_pattern": "RULE278=(.*)"
+      "match_pattern": "RULE278=(.*)",
+      "remediation_risk": "safe",
+      "backup_paths": [
+        "/etc/passwd"
+      ]
     },
     {
       "num": "279",
@@ -3069,7 +3980,11 @@
       "scope": "/etc/passwd-",
       "criticality": "MEDIUM",
       "check_script": "Ubuntu22",
-      "match_pattern": "RULE279=(.*)"
+      "match_pattern": "RULE279=(.*)",
+      "remediation_risk": "safe",
+      "backup_paths": [
+        "/etc/passwd-"
+      ]
     },
     {
       "num": "280",
@@ -3080,7 +3995,11 @@
       "scope": "/etc/group",
       "criticality": "MEDIUM",
       "check_script": "Ubuntu22",
-      "match_pattern": "RULE280=(.*)"
+      "match_pattern": "RULE280=(.*)",
+      "remediation_risk": "safe",
+      "backup_paths": [
+        "/etc/group"
+      ]
     },
     {
       "num": "281",
@@ -3091,7 +4010,11 @@
       "scope": "/etc/group-",
       "criticality": "MEDIUM",
       "check_script": "Ubuntu22",
-      "match_pattern": "RULE281=(.*)"
+      "match_pattern": "RULE281=(.*)",
+      "remediation_risk": "safe",
+      "backup_paths": [
+        "/etc/group-"
+      ]
     },
     {
       "num": "282",
@@ -3102,7 +4025,11 @@
       "scope": "/etc/shadow",
       "criticality": "HIGH",
       "check_script": "Ubuntu22",
-      "match_pattern": "RULE282=(.*)"
+      "match_pattern": "RULE282=(.*)",
+      "remediation_risk": "safe",
+      "backup_paths": [
+        "/etc/shadow"
+      ]
     },
     {
       "num": "283",
@@ -3113,7 +4040,11 @@
       "scope": "/etc/shadow-",
       "criticality": "HIGH",
       "check_script": "Ubuntu22",
-      "match_pattern": "RULE283=(.*)"
+      "match_pattern": "RULE283=(.*)",
+      "remediation_risk": "safe",
+      "backup_paths": [
+        "/etc/shadow-"
+      ]
     },
     {
       "num": "284",
@@ -3124,7 +4055,11 @@
       "scope": "/etc/gshadow",
       "criticality": "HIGH",
       "check_script": "Ubuntu22",
-      "match_pattern": "RULE284=(.*)"
+      "match_pattern": "RULE284=(.*)",
+      "remediation_risk": "safe",
+      "backup_paths": [
+        "/etc/gshadow"
+      ]
     },
     {
       "num": "285",
@@ -3135,7 +4070,11 @@
       "scope": "/etc/gshadow-",
       "criticality": "HIGH",
       "check_script": "Ubuntu22",
-      "match_pattern": "RULE285=(.*)"
+      "match_pattern": "RULE285=(.*)",
+      "remediation_risk": "safe",
+      "backup_paths": [
+        "/etc/gshadow-"
+      ]
     },
     {
       "num": "286",
@@ -3146,7 +4085,11 @@
       "scope": "/etc/shells",
       "criticality": "MEDIUM",
       "check_script": "Ubuntu22",
-      "match_pattern": "RULE286=(.*)"
+      "match_pattern": "RULE286=(.*)",
+      "remediation_risk": "service_restart",
+      "backup_paths": [
+        "/etc/shells"
+      ]
     },
     {
       "num": "287",
@@ -3157,7 +4100,11 @@
       "scope": "/etc/security/opasswd",
       "criticality": "HIGH",
       "check_script": "Ubuntu22",
-      "match_pattern": "RULE287=(.*)"
+      "match_pattern": "RULE287=(.*)",
+      "remediation_risk": "safe",
+      "backup_paths": [
+        "/etc/security/opasswd"
+      ]
     },
     {
       "num": "288",
@@ -3168,7 +4115,8 @@
       "scope": "/",
       "criticality": "HIGH",
       "check_script": "Ubuntu22",
-      "match_pattern": "RULE288=(.*)"
+      "match_pattern": "RULE288=(.*)",
+      "remediation_risk": "safe"
     },
     {
       "num": "289",
@@ -3179,7 +4127,8 @@
       "scope": "/",
       "criticality": "MEDIUM",
       "check_script": "Ubuntu22",
-      "match_pattern": "RULE289=(.*)"
+      "match_pattern": "RULE289=(.*)",
+      "remediation_risk": "safe"
     },
     {
       "num": "290",
@@ -3190,7 +4139,11 @@
       "scope": "Settings in /usr/bin/env",
       "criticality": "LOW",
       "check_script": "Ubuntu22",
-      "match_pattern": "RULE290=(.*)"
+      "match_pattern": "RULE290=(.*)",
+      "remediation_risk": "safe",
+      "backup_paths": [
+        "/usr/bin/env"
+      ]
     },
     {
       "num": "291",
@@ -3201,7 +4154,11 @@
       "scope": "/etc/passwd",
       "criticality": "HIGH",
       "check_script": "Ubuntu22",
-      "match_pattern": "RULE291=(.*)"
+      "match_pattern": "RULE291=(.*)",
+      "remediation_risk": "safe",
+      "backup_paths": [
+        "/etc/passwd"
+      ]
     },
     {
       "num": "292",
@@ -3212,7 +4169,11 @@
       "scope": "/etc/shadow",
       "criticality": "MEDIUM",
       "check_script": "Ubuntu22",
-      "match_pattern": "RULE292=(.*)"
+      "match_pattern": "RULE292=(.*)",
+      "remediation_risk": "safe",
+      "backup_paths": [
+        "/etc/shadow"
+      ]
     },
     {
       "num": "293",
@@ -3223,7 +4184,12 @@
       "scope": "Parameters: /etc/passwd, /etc/group",
       "criticality": "MEDIUM",
       "check_script": "Ubuntu22",
-      "match_pattern": "RULE293=(.*)"
+      "match_pattern": "RULE293=(.*)",
+      "remediation_risk": "safe",
+      "backup_paths": [
+        "/etc/passwd",
+        "/etc/group"
+      ]
     },
     {
       "num": "294",
@@ -3234,7 +4200,12 @@
       "scope": "Parameters: /etc/passwd, /etc/group",
       "criticality": "MEDIUM",
       "check_script": "Ubuntu22",
-      "match_pattern": "RULE294=(.*)"
+      "match_pattern": "RULE294=(.*)",
+      "remediation_risk": "safe",
+      "backup_paths": [
+        "/etc/passwd",
+        "/etc/group"
+      ]
     },
     {
       "num": "295",
@@ -3245,7 +4216,11 @@
       "scope": "/etc/passwd",
       "criticality": "HIGH",
       "check_script": "Ubuntu22",
-      "match_pattern": "RULE295=(.*)"
+      "match_pattern": "RULE295=(.*)",
+      "remediation_risk": "safe",
+      "backup_paths": [
+        "/etc/passwd"
+      ]
     },
     {
       "num": "296",
@@ -3256,7 +4231,11 @@
       "scope": "/etc/group",
       "criticality": "MEDIUM",
       "check_script": "Ubuntu22",
-      "match_pattern": "RULE296=(.*)"
+      "match_pattern": "RULE296=(.*)",
+      "remediation_risk": "safe",
+      "backup_paths": [
+        "/etc/group"
+      ]
     },
     {
       "num": "297",
@@ -3267,7 +4246,11 @@
       "scope": "/etc/passwd",
       "criticality": "HIGH",
       "check_script": "Ubuntu22",
-      "match_pattern": "RULE297=(.*)"
+      "match_pattern": "RULE297=(.*)",
+      "remediation_risk": "safe",
+      "backup_paths": [
+        "/etc/passwd"
+      ]
     },
     {
       "num": "298",
@@ -3278,7 +4261,11 @@
       "scope": "/etc/group",
       "criticality": "MEDIUM",
       "check_script": "Ubuntu22",
-      "match_pattern": "RULE298=(.*)"
+      "match_pattern": "RULE298=(.*)",
+      "remediation_risk": "safe",
+      "backup_paths": [
+        "/etc/group"
+      ]
     },
     {
       "num": "299",
@@ -3289,7 +4276,8 @@
       "scope": "/home/",
       "criticality": "MEDIUM",
       "check_script": "Ubuntu22",
-      "match_pattern": "RULE299=(.*)"
+      "match_pattern": "RULE299=(.*)",
+      "remediation_risk": "safe"
     },
     {
       "num": "300",
@@ -3300,7 +4288,8 @@
       "scope": "/home/",
       "criticality": "MEDIUM",
       "check_script": "Ubuntu22",
-      "match_pattern": "RULE300=(.*)"
+      "match_pattern": "RULE300=(.*)",
+      "remediation_risk": "safe"
     }
   ]
 }

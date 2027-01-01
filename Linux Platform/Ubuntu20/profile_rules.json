@@ -11,7 +11,11 @@
       "criticality": "LOW",
       "check_script": "Ubuntu20",
       "match_pattern": "RULE1=(.*)",
-      "explanation": "The cramfs filesystem is not required on a general purpose server. The kernel module is blocked so that cramfs images cannot be mounted, intentionally or otherwise."
+      "explanation": "The cramfs filesystem is not required on a general purpose server. The kernel module is blocked so that cramfs images cannot be mounted, intentionally or otherwise.",
+      "remediation_risk": "reboot_required",
+      "backup_paths": [
+        "/etc/modprobe.d/cramfs.conf"
+      ]
     },
     {
       "num": "2",
@@ -22,7 +26,11 @@
       "scope": "/etc/modprobe.d/freevxfs.conf",
       "criticality": "LOW",
       "check_script": "Ubuntu20",
-      "match_pattern": "RULE2=(.*)"
+      "match_pattern": "RULE2=(.*)",
+      "remediation_risk": "safe",
+      "backup_paths": [
+        "/etc/modprobe.d/freevxfs.conf"
+      ]
     },
     {
       "num": "3",
@@ -33,7 +41,11 @@
       "criticality": "LOW",
       "check_script": "Ubuntu20",
       "match_pattern": "RULE3=(.*)",
-      "explanation": "The hfs filesystem is a hierarchical filesystem that allows Macintosh (Mac OS) volumes to be mounted on Linux."
+      "explanation": "The hfs filesystem is a hierarchical filesystem that allows Macintosh (Mac OS) volumes to be mounted on Linux.",
+      "remediation_risk": "reboot_required",
+      "backup_paths": [
+        "/etc/modprobe.d/hfs.conf"
+      ]
     },
     {
       "num": "4",
@@ -44,7 +56,11 @@
       "criticality": "LOW",
       "check_script": "Ubuntu20",
       "match_pattern": "RULE4=(.*)",
-      "explanation": "The hfsplus filesystem is a hierarchical filesystem designed to succeed hfs, enabling Macintosh (Mac OS) volumes to be mounted on Linux."
+      "explanation": "The hfsplus filesystem is a hierarchical filesystem designed to succeed hfs, enabling Macintosh (Mac OS) volumes to be mounted on Linux.",
+      "remediation_risk": "reboot_required",
+      "backup_paths": [
+        "/etc/modprobe.d/hfsplus.conf"
+      ]
     },
     {
       "num": "5",
@@ -55,7 +71,11 @@
       "criticality": "LOW",
       "check_script": "Ubuntu20",
       "match_pattern": "RULE5=(.*)",
-      "explanation": "The jffs2 (Journaling Flash File System 2) filesystem is a journaling filesystem designed for use on flash memory devices."
+      "explanation": "The jffs2 (Journaling Flash File System 2) filesystem is a journaling filesystem designed for use on flash memory devices.",
+      "remediation_risk": "reboot_required",
+      "backup_paths": [
+        "/etc/modprobe.d/jffs2.conf"
+      ]
     },
     {
       "num": "6",
@@ -66,7 +86,11 @@
       "scope": "Settings in /etc/modprobe.d/*.conf",
       "criticality": "MEDIUM",
       "check_script": "Ubuntu20",
-      "match_pattern": "RULE6=(.*)"
+      "match_pattern": "RULE6=(.*)",
+      "remediation_risk": "reboot_required",
+      "backup_paths": [
+        "/etc/modprobe.d"
+      ]
     },
     {
       "num": "7",
@@ -77,7 +101,11 @@
       "criticality": "LOW",
       "check_script": "Ubuntu20",
       "match_pattern": "RULE7=(.*)",
-      "explanation": "The squashfs filesystem is a compressed, read-only filesystem often used for LiveCD and similar images. A squashfs image can be mounted without first decompressing it."
+      "explanation": "The squashfs filesystem is a compressed, read-only filesystem often used for LiveCD and similar images. A squashfs image can be mounted without first decompressing it.",
+      "remediation_risk": "reboot_required",
+      "backup_paths": [
+        "/etc/modprobe.d/squashfs.conf"
+      ]
     },
     {
       "num": "8",
@@ -88,7 +116,11 @@
       "check_script": "Ubuntu20",
       "match_pattern": "RULE8=(.*)",
       "explanation": "The udf file system type is the Universal Disk Format used to implement the ISO/IEC 13346 and ECMA-167 specifications. It is an open-vendor file system type for storing data on a wide range of media. This file system type is required to support DVD writing and newer optical disc formats.",
-      "impact": "Removing support for unused filesystem types reduces the system's local attack surface. If this filesystem type is not needed, disable it."
+      "impact": "Removing support for unused filesystem types reduces the system's local attack surface. If this filesystem type is not needed, disable it.",
+      "remediation_risk": "reboot_required",
+      "backup_paths": [
+        "/etc/modprobe.d"
+      ]
     },
     {
       "num": "9",
@@ -99,7 +131,11 @@
       "criticality": "MEDIUM",
       "check_script": "Ubuntu20",
       "match_pattern": "RULE9=(.*)",
-      "explanation": "The usb-storage kernel module enables the system to use USB mass-storage devices such as flash drives and external disks."
+      "explanation": "The usb-storage kernel module enables the system to use USB mass-storage devices such as flash drives and external disks.",
+      "remediation_risk": "reboot_required",
+      "backup_paths": [
+        "/etc/modprobe.d/usb_storage.conf"
+      ]
     },
     {
       "num": "10",
@@ -110,7 +146,11 @@
       "scope": "Settings in /etc/modprobe.d/*.conf",
       "criticality": "LOW",
       "check_script": "Ubuntu20",
-      "match_pattern": "RULE10=(.*)"
+      "match_pattern": "RULE10=(.*)",
+      "remediation_risk": "reboot_required",
+      "backup_paths": [
+        "/etc/modprobe.d"
+      ]
     },
     {
       "num": "11",
@@ -121,7 +161,11 @@
       "check_script": "Ubuntu20",
       "match_pattern": "RULE11=(.*)",
       "explanation": "The /tmp directory is a world-writable location used for temporary files. Placing it on a dedicated partition or tmpfs enables restrictive mount options and isolates temporary storage from the root filesystem.",
-      "impact": "Isolating /tmp limits the impact of disk-space exhaustion through temporary files and allows protective mount options that harden a frequently abused writable location."
+      "impact": "Isolating /tmp limits the impact of disk-space exhaustion through temporary files and allows protective mount options that harden a frequently abused writable location.",
+      "remediation_risk": "reboot_required",
+      "backup_paths": [
+        "/etc/fstab"
+      ]
     },
     {
       "num": "12",
@@ -132,7 +176,11 @@
       "check_script": "Ubuntu20",
       "match_pattern": "RULE12=(.*)",
       "explanation": "The nodev mount option prevents interpretation of character or block special devices on the mounted filesystem.",
-      "impact": "Because /tmp is world-writable, applying nodev stops users from creating device nodes there that could be used to access hardware or bypass device-access controls."
+      "impact": "Because /tmp is world-writable, applying nodev stops users from creating device nodes there that could be used to access hardware or bypass device-access controls.",
+      "remediation_risk": "safe",
+      "backup_paths": [
+        "/etc/fstab"
+      ]
     },
     {
       "num": "13",
@@ -143,7 +191,11 @@
       "check_script": "Ubuntu20",
       "match_pattern": "RULE13=(.*)",
       "explanation": "The nosuid mount option prevents the kernel from honoring the setuid and setgid bits on files on the mounted filesystem.",
-      "impact": "Because /tmp is world-writable, applying nosuid prevents placement of setuid binaries that could be used for privilege escalation."
+      "impact": "Because /tmp is world-writable, applying nosuid prevents placement of setuid binaries that could be used for privilege escalation.",
+      "remediation_risk": "safe",
+      "backup_paths": [
+        "/etc/fstab"
+      ]
     },
     {
       "num": "14",
@@ -154,7 +206,11 @@
       "check_script": "Ubuntu20",
       "match_pattern": "RULE14=(.*)",
       "explanation": "The noexec mount option prevents execution of binaries on the mounted filesystem.",
-      "impact": "Because /tmp is world-writable, applying noexec reduces the risk that uploaded or staged binaries will be executed directly from temporary storage."
+      "impact": "Because /tmp is world-writable, applying noexec reduces the risk that uploaded or staged binaries will be executed directly from temporary storage.",
+      "remediation_risk": "safe",
+      "backup_paths": [
+        "/etc/fstab"
+      ]
     },
     {
       "num": "15",
@@ -165,7 +221,11 @@
       "check_script": "Ubuntu20",
       "match_pattern": "RULE15=(.*)",
       "explanation": "/dev/shm is a shared-memory filesystem (typically tmpfs) used for inter-process communication. Mounting it separately enables restrictive mount options.",
-      "impact": "Isolating /dev/shm allows protective mount options that reduce abuse of shared memory as a staging area for malicious code or privilege-escalation artifacts."
+      "impact": "Isolating /dev/shm allows protective mount options that reduce abuse of shared memory as a staging area for malicious code or privilege-escalation artifacts.",
+      "remediation_risk": "reboot_required",
+      "backup_paths": [
+        "/etc/fstab"
+      ]
     },
     {
       "num": "16",
@@ -176,7 +236,11 @@
       "check_script": "Ubuntu20",
       "match_pattern": "RULE16=(.*)",
       "explanation": "The nodev mount option prevents interpretation of character or block special devices on the mounted filesystem.",
-      "impact": "Applying nodev on /dev/shm prevents creation of device nodes in shared memory that could bypass device-access controls."
+      "impact": "Applying nodev on /dev/shm prevents creation of device nodes in shared memory that could bypass device-access controls.",
+      "remediation_risk": "safe",
+      "backup_paths": [
+        "/etc/fstab"
+      ]
     },
     {
       "num": "17",
@@ -187,7 +251,11 @@
       "check_script": "Ubuntu20",
       "match_pattern": "RULE17=(.*)",
       "explanation": "The nosuid mount option prevents the kernel from honoring the setuid and setgid bits on files on the mounted filesystem.",
-      "impact": "Applying nosuid on /dev/shm prevents setuid binaries from being executed from shared memory for privilege escalation."
+      "impact": "Applying nosuid on /dev/shm prevents setuid binaries from being executed from shared memory for privilege escalation.",
+      "remediation_risk": "safe",
+      "backup_paths": [
+        "/etc/fstab"
+      ]
     },
     {
       "num": "18",
@@ -198,7 +266,11 @@
       "check_script": "Ubuntu20",
       "match_pattern": "RULE18=(.*)",
       "explanation": "The noexec mount option prevents execution of binaries on the mounted filesystem.",
-      "impact": "Applying noexec on /dev/shm reduces the risk that shared memory will be used as an in-memory execution staging area for malicious code."
+      "impact": "Applying noexec on /dev/shm reduces the risk that shared memory will be used as an in-memory execution staging area for malicious code.",
+      "remediation_risk": "safe",
+      "backup_paths": [
+        "/etc/fstab"
+      ]
     },
     {
       "num": "19",
@@ -209,7 +281,11 @@
       "check_script": "Ubuntu20",
       "match_pattern": "RULE19=(.*)",
       "explanation": "The /home directory holds user home directories and personal data. Placing it on a separate partition isolates user data from system files and supports quotas and protective mount options.",
-      "impact": "Isolating /home limits the impact of disk exhaustion by user data on the root filesystem and enables mount options that harden user-writable storage."
+      "impact": "Isolating /home limits the impact of disk exhaustion by user data on the root filesystem and enables mount options that harden user-writable storage.",
+      "remediation_risk": "reboot_required",
+      "backup_paths": [
+        "/etc/fstab"
+      ]
     },
     {
       "num": "20",
@@ -220,7 +296,11 @@
       "check_script": "Ubuntu20",
       "match_pattern": "RULE20=(.*)",
       "explanation": "The nodev mount option prevents interpretation of character or block special devices on the mounted filesystem.",
-      "impact": "Because /home is intended for user files, applying nodev prevents users from creating device nodes that could be used to access hardware or bypass device-access controls."
+      "impact": "Because /home is intended for user files, applying nodev prevents users from creating device nodes that could be used to access hardware or bypass device-access controls.",
+      "remediation_risk": "safe",
+      "backup_paths": [
+        "/etc/fstab"
+      ]
     },
     {
       "num": "21",
@@ -231,7 +311,11 @@
       "check_script": "Ubuntu20",
       "match_pattern": "RULE21=(.*)",
       "explanation": "The nosuid mount option prevents the kernel from honoring the setuid and setgid bits on files on the mounted filesystem.",
-      "impact": "Because /home is intended for user files, applying nosuid prevents users from creating setuid binaries in /home that could be used for privilege escalation."
+      "impact": "Because /home is intended for user files, applying nosuid prevents users from creating setuid binaries in /home that could be used for privilege escalation.",
+      "remediation_risk": "safe",
+      "backup_paths": [
+        "/etc/fstab"
+      ]
     },
     {
       "num": "22",
@@ -242,7 +326,11 @@
       "check_script": "Ubuntu20",
       "match_pattern": "RULE22=(.*)",
       "explanation": "The /var directory stores variable data such as logs, caches, spools, and application state. Placing it on a separate partition isolates growth of that data from the root filesystem.",
-      "impact": "Isolating /var reduces the risk that log or cache growth will fill the root filesystem and disrupt system services."
+      "impact": "Isolating /var reduces the risk that log or cache growth will fill the root filesystem and disrupt system services.",
+      "remediation_risk": "reboot_required",
+      "backup_paths": [
+        "/etc/fstab"
+      ]
     },
     {
       "num": "23",
@@ -253,7 +341,11 @@
       "check_script": "Ubuntu20",
       "match_pattern": "RULE23=(.*)",
       "explanation": "The nodev mount option prevents interpretation of character or block special devices on the mounted filesystem.",
-      "impact": "Applying nodev on /var prevents creation of device nodes in variable-data directories that could bypass device-access controls."
+      "impact": "Applying nodev on /var prevents creation of device nodes in variable-data directories that could bypass device-access controls.",
+      "remediation_risk": "safe",
+      "backup_paths": [
+        "/etc/fstab"
+      ]
     },
     {
       "num": "24",
@@ -264,7 +356,11 @@
       "check_script": "Ubuntu20",
       "match_pattern": "RULE24=(.*)",
       "explanation": "The nosuid mount option prevents the kernel from honoring the setuid and setgid bits on files on the mounted filesystem.",
-      "impact": "Applying nosuid on /var prevents setuid binaries from being placed or executed under /var if write access is obtained through a compromised service."
+      "impact": "Applying nosuid on /var prevents setuid binaries from being placed or executed under /var if write access is obtained through a compromised service.",
+      "remediation_risk": "safe",
+      "backup_paths": [
+        "/etc/fstab"
+      ]
     },
     {
       "num": "25",
@@ -275,7 +371,12 @@
       "check_script": "Ubuntu20",
       "match_pattern": "RULE25=(.*)",
       "explanation": "/var/tmp provides temporary storage that persists across reboots. Placing it on a separate partition enables restrictive mount options while isolating that storage from the root filesystem.",
-      "impact": "Isolating /var/tmp limits persistence of attacker-controlled temporary files across reboots and allows protective mount options on this writable location."
+      "impact": "Isolating /var/tmp limits persistence of attacker-controlled temporary files across reboots and allows protective mount options on this writable location.",
+      "remediation_risk": "reboot_required",
+      "backup_paths": [
+        "/etc/fstab",
+        "/var/tmp"
+      ]
     },
     {
       "num": "26",
@@ -286,7 +387,12 @@
       "check_script": "Ubuntu20",
       "match_pattern": "RULE26=(.*)",
       "explanation": "The nodev mount option prevents interpretation of character or block special devices on the mounted filesystem.",
-      "impact": "Applying nodev on /var/tmp prevents creation of device nodes in persistent temporary storage that could bypass device-access controls."
+      "impact": "Applying nodev on /var/tmp prevents creation of device nodes in persistent temporary storage that could bypass device-access controls.",
+      "remediation_risk": "safe",
+      "backup_paths": [
+        "/etc/fstab",
+        "/var/tmp"
+      ]
     },
     {
       "num": "27",
@@ -297,7 +403,12 @@
       "check_script": "Ubuntu20",
       "match_pattern": "RULE27=(.*)",
       "explanation": "The nosuid mount option prevents the kernel from honoring the setuid and setgid bits on files on the mounted filesystem.",
-      "impact": "Applying nosuid on /var/tmp prevents setuid binaries from persisting across reboots in temporary storage for privilege escalation."
+      "impact": "Applying nosuid on /var/tmp prevents setuid binaries from persisting across reboots in temporary storage for privilege escalation.",
+      "remediation_risk": "safe",
+      "backup_paths": [
+        "/etc/fstab",
+        "/var/tmp"
+      ]
     },
     {
       "num": "28",
@@ -308,7 +419,12 @@
       "check_script": "Ubuntu20",
       "match_pattern": "RULE28=(.*)",
       "explanation": "The noexec mount option prevents execution of binaries on the mounted filesystem.",
-      "impact": "Applying noexec on /var/tmp reduces the risk that persistent temporary storage will be used to stage and execute malicious binaries across reboots."
+      "impact": "Applying noexec on /var/tmp reduces the risk that persistent temporary storage will be used to stage and execute malicious binaries across reboots.",
+      "remediation_risk": "safe",
+      "backup_paths": [
+        "/etc/fstab",
+        "/var/tmp"
+      ]
     },
     {
       "num": "29",
@@ -319,7 +435,12 @@
       "check_script": "Ubuntu20",
       "match_pattern": "RULE29=(.*)",
       "explanation": "The /var/log directory stores system and application logs. Placing it on a separate partition isolates log growth from the root filesystem and helps preserve logging capacity.",
-      "impact": "Isolating /var/log reduces the risk that log growth will fill the root filesystem and disrupt services, and helps protect log availability for investigation."
+      "impact": "Isolating /var/log reduces the risk that log growth will fill the root filesystem and disrupt services, and helps protect log availability for investigation.",
+      "remediation_risk": "reboot_required",
+      "backup_paths": [
+        "/etc/fstab",
+        "/var/log"
+      ]
     },
     {
       "num": "30",
@@ -330,7 +451,12 @@
       "check_script": "Ubuntu20",
       "match_pattern": "RULE30=(.*)",
       "explanation": "The nodev mount option prevents interpretation of character or block special devices on the mounted filesystem.",
-      "impact": "Applying nodev on /var/log prevents creation of device nodes in the log directory that could bypass device-access controls."
+      "impact": "Applying nodev on /var/log prevents creation of device nodes in the log directory that could bypass device-access controls.",
+      "remediation_risk": "safe",
+      "backup_paths": [
+        "/etc/fstab",
+        "/var/log"
+      ]
     },
     {
       "num": "31",
@@ -341,7 +467,12 @@
       "check_script": "Ubuntu20",
       "match_pattern": "RULE31=(.*)",
       "explanation": "The nosuid mount option prevents the kernel from honoring the setuid and setgid bits on files on the mounted filesystem.",
-      "impact": "Applying nosuid on /var/log prevents setuid binaries from being executed from the log directory if write access is obtained."
+      "impact": "Applying nosuid on /var/log prevents setuid binaries from being executed from the log directory if write access is obtained.",
+      "remediation_risk": "safe",
+      "backup_paths": [
+        "/etc/fstab",
+        "/var/log"
+      ]
     },
     {
       "num": "32",
@@ -352,7 +483,12 @@
       "check_script": "Ubuntu20",
       "match_pattern": "RULE32=(.*)",
       "explanation": "The noexec mount option prevents execution of binaries on the mounted filesystem.",
-      "impact": "Applying noexec on /var/log ensures the log partition remains storage-only and reduces the risk of executing binaries planted in log directories."
+      "impact": "Applying noexec on /var/log ensures the log partition remains storage-only and reduces the risk of executing binaries planted in log directories.",
+      "remediation_risk": "safe",
+      "backup_paths": [
+        "/etc/fstab",
+        "/var/log"
+      ]
     },
     {
       "num": "33",
@@ -363,7 +499,12 @@
       "check_script": "Ubuntu20",
       "match_pattern": "RULE33=(.*)",
       "explanation": "The /var/log/audit directory stores audit daemon logs. Placing it on a separate partition isolates audit storage from other log growth and supports compliance retention.",
-      "impact": "Isolating /var/log/audit helps preserve audit records when other logs grow rapidly and reduces the chance that audit capacity will be exhausted by unrelated logging."
+      "impact": "Isolating /var/log/audit helps preserve audit records when other logs grow rapidly and reduces the chance that audit capacity will be exhausted by unrelated logging.",
+      "remediation_risk": "reboot_required",
+      "backup_paths": [
+        "/etc/fstab",
+        "/var/log/audit"
+      ]
     },
     {
       "num": "34",
@@ -374,7 +515,12 @@
       "check_script": "Ubuntu20",
       "match_pattern": "RULE34=(.*)",
       "explanation": "The nodev mount option prevents interpretation of character or block special devices on the mounted filesystem.",
-      "impact": "Applying nodev on /var/log/audit prevents creation of device nodes in audit log storage that could bypass device-access controls."
+      "impact": "Applying nodev on /var/log/audit prevents creation of device nodes in audit log storage that could bypass device-access controls.",
+      "remediation_risk": "safe",
+      "backup_paths": [
+        "/etc/fstab",
+        "/var/log/audit"
+      ]
     },
     {
       "num": "35",
@@ -385,7 +531,12 @@
       "check_script": "Ubuntu20",
       "match_pattern": "RULE35=(.*)",
       "explanation": "The nosuid mount option prevents the kernel from honoring the setuid and setgid bits on files on the mounted filesystem.",
-      "impact": "Applying nosuid on /var/log/audit prevents setuid binaries from being executed from the audit log partition."
+      "impact": "Applying nosuid on /var/log/audit prevents setuid binaries from being executed from the audit log partition.",
+      "remediation_risk": "safe",
+      "backup_paths": [
+        "/etc/fstab",
+        "/var/log/audit"
+      ]
     },
     {
       "num": "36",
@@ -396,7 +547,12 @@
       "check_script": "Ubuntu20",
       "match_pattern": "RULE36=(.*)",
       "explanation": "The noexec mount option prevents execution of binaries on the mounted filesystem.",
-      "impact": "Applying noexec on /var/log/audit keeps the audit partition storage-only and reduces the risk of executing binaries planted among audit logs."
+      "impact": "Applying noexec on /var/log/audit keeps the audit partition storage-only and reduces the risk of executing binaries planted among audit logs.",
+      "remediation_risk": "safe",
+      "backup_paths": [
+        "/etc/fstab",
+        "/var/log/audit"
+      ]
     },
     {
       "num": "37",
@@ -407,7 +563,12 @@
       "check_script": "Ubuntu20",
       "match_pattern": "RULE37=(.*)",
       "explanation": "Package metadata and packages are installed only from repositories whose signatures are verified. Unsigned or third-party repositories let anyone who controls the mirror decide what is installed as root.",
-      "impact": "When the check fails the host deviates from the Ubuntu hardening baseline and the corresponding weakness remains exploitable until it is corrected."
+      "impact": "When the check fails the host deviates from the Ubuntu hardening baseline and the corresponding weakness remains exploitable until it is corrected.",
+      "remediation_risk": "safe",
+      "backup_paths": [
+        "/etc/apt/trusted.gpg",
+        "/etc/apt/trusted.gpg.d"
+      ]
     },
     {
       "num": "38",
@@ -418,7 +579,12 @@
       "check_script": "Ubuntu20",
       "match_pattern": "RULE38=(.*)",
       "explanation": "Package metadata and packages are installed only from repositories whose signatures are verified. Unsigned or third-party repositories let anyone who controls the mirror decide what is installed as root.",
-      "impact": "When the check fails the host deviates from the Ubuntu hardening baseline and the corresponding weakness remains exploitable until it is corrected."
+      "impact": "When the check fails the host deviates from the Ubuntu hardening baseline and the corresponding weakness remains exploitable until it is corrected.",
+      "remediation_risk": "safe",
+      "backup_paths": [
+        "/etc/apt/sources.list",
+        "/etc/apt/sources.list.d"
+      ]
     },
     {
       "num": "39",
@@ -429,7 +595,8 @@
       "check_script": "Ubuntu20",
       "match_pattern": "RULE39=(.*)",
       "explanation": "The package provides controls the rest of the baseline depends on; it must be installed and kept current through the distribution repositories.",
-      "impact": "When the check fails the host deviates from the Ubuntu hardening baseline and the corresponding weakness remains exploitable until it is corrected."
+      "impact": "When the check fails the host deviates from the Ubuntu hardening baseline and the corresponding weakness remains exploitable until it is corrected.",
+      "remediation_risk": "safe"
     },
     {
       "num": "40",
@@ -440,7 +607,11 @@
       "criticality": "MEDIUM",
       "check_script": "Ubuntu20",
       "match_pattern": "RULE40=(.*)",
-      "scope": "/etc/apparmor.d"
+      "scope": "/etc/apparmor.d",
+      "remediation_risk": "safe",
+      "backup_paths": [
+        "/etc/apparmor.d"
+      ]
     },
     {
       "num": "41",
@@ -451,7 +622,11 @@
       "check_script": "Ubuntu20",
       "match_pattern": "RULE41=(.*)",
       "explanation": "AppArmor is enabled for early boot by passing kernel parameters such as apparmor=1 and security=apparmor through the bootloader configuration.",
-      "impact": "If AppArmor is not enabled at boot, confinement profiles are not applied during system startup, leaving processes unprotected until AppArmor is activated later."
+      "impact": "If AppArmor is not enabled at boot, confinement profiles are not applied during system startup, leaving processes unprotected until AppArmor is activated later.",
+      "remediation_risk": "reboot_required",
+      "backup_paths": [
+        "/etc/default/grub"
+      ]
     },
     {
       "num": "42",
@@ -462,7 +637,11 @@
       "scope": "Settings in /etc/apparmor.d/",
       "criticality": "MEDIUM",
       "check_script": "Ubuntu20",
-      "match_pattern": "RULE42=(.*)"
+      "match_pattern": "RULE42=(.*)",
+      "remediation_risk": "safe",
+      "backup_paths": [
+        "/etc/apparmor.d"
+      ]
     },
     {
       "num": "43",
@@ -473,7 +652,11 @@
       "check_script": "Ubuntu20",
       "match_pattern": "RULE43=(.*)",
       "explanation": "AppArmor profiles define which resources applications may access.",
-      "impact": "When the check fails the host deviates from the Ubuntu hardening baseline and the corresponding weakness remains exploitable until it is corrected."
+      "impact": "When the check fails the host deviates from the Ubuntu hardening baseline and the corresponding weakness remains exploitable until it is corrected.",
+      "remediation_risk": "safe",
+      "backup_paths": [
+        "/etc/apparmor.d"
+      ]
     },
     {
       "num": "44",
@@ -484,7 +667,12 @@
       "check_script": "Ubuntu20",
       "match_pattern": "RULE44=(.*)",
       "explanation": "A GRUB bootloader password restricts unauthorized modification of boot parameters and menu entries before the operating system starts.",
-      "impact": "Without a bootloader password, an attacker with physical console access can alter boot parameters (for example to obtain a root shell) and bypass normal authentication."
+      "impact": "Without a bootloader password, an attacker with physical console access can alter boot parameters (for example to obtain a root shell) and bypass normal authentication.",
+      "remediation_risk": "reboot_required",
+      "backup_paths": [
+        "/etc/sysctl.conf",
+        "/etc/sysctl.d"
+      ]
     },
     {
       "num": "45",
@@ -495,7 +683,11 @@
       "scope": "/boot/grub/grub.cfg",
       "criticality": "HIGH",
       "check_script": "Ubuntu20",
-      "match_pattern": "RULE45=(.*)"
+      "match_pattern": "RULE45=(.*)",
+      "remediation_risk": "reboot_required",
+      "backup_paths": [
+        "/boot/grub/grub.cfg"
+      ]
     },
     {
       "num": "46",
@@ -506,7 +698,11 @@
       "scope": "/etc/sysctl.d/60-kernel_sysctl.conf",
       "criticality": "MEDIUM",
       "check_script": "Ubuntu20",
-      "match_pattern": "RULE46=(.*)"
+      "match_pattern": "RULE46=(.*)",
+      "remediation_risk": "reboot_required",
+      "backup_paths": [
+        "/etc/sysctl.d/60-kernel_sysctl.conf"
+      ]
     },
     {
       "num": "47",
@@ -517,7 +713,11 @@
       "scope": "/etc/sysctl.d/60-kernel_sysctl.conf",
       "criticality": "HIGH",
       "check_script": "Ubuntu20",
-      "match_pattern": "RULE47=(.*)"
+      "match_pattern": "RULE47=(.*)",
+      "remediation_risk": "reboot_required",
+      "backup_paths": [
+        "/etc/sysctl.d/60-kernel_sysctl.conf"
+      ]
     },
     {
       "num": "48",
@@ -528,7 +728,11 @@
       "scope": "/etc/security/limits.conf",
       "criticality": "MEDIUM",
       "check_script": "Ubuntu20",
-      "match_pattern": "RULE48=(.*)"
+      "match_pattern": "RULE48=(.*)",
+      "remediation_risk": "safe",
+      "backup_paths": [
+        "/etc/security/limits.conf"
+      ]
     },
     {
       "num": "49",
@@ -539,7 +743,11 @@
       "scope": "Configuration in /etc/fstab",
       "criticality": "MEDIUM",
       "check_script": "Ubuntu20",
-      "match_pattern": "RULE49=(.*)"
+      "match_pattern": "RULE49=(.*)",
+      "remediation_risk": "safe",
+      "backup_paths": [
+        "/etc/fstab"
+      ]
     },
     {
       "num": "50",
@@ -550,7 +758,11 @@
       "scope": "/etc/default/apport",
       "criticality": "LOW",
       "check_script": "Ubuntu20",
-      "match_pattern": "RULE50=(.*)"
+      "match_pattern": "RULE50=(.*)",
+      "remediation_risk": "service_restart",
+      "backup_paths": [
+        "/etc/default/apport"
+      ]
     },
     {
       "num": "51",
@@ -561,7 +773,12 @@
       "check_script": "Ubuntu20",
       "match_pattern": "RULE51=(.*)",
       "explanation": "The /etc/motd banner is shown to every user who logs in. It must carry the authorisation warning and must not disclose the operating system release.",
-      "impact": "When the check fails the host deviates from the Ubuntu hardening baseline and the corresponding weakness remains exploitable until it is corrected."
+      "impact": "When the check fails the host deviates from the Ubuntu hardening baseline and the corresponding weakness remains exploitable until it is corrected.",
+      "remediation_risk": "safe",
+      "backup_paths": [
+        "/etc/motd",
+        "/etc/motd.d"
+      ]
     },
     {
       "num": "52",
@@ -572,7 +789,11 @@
       "check_script": "Ubuntu20",
       "match_pattern": "RULE52=(.*)",
       "explanation": "The /etc/issue banner is shown to every user who logs in. It must carry the authorisation warning and must not disclose the operating system release.",
-      "impact": "When the check fails the host deviates from the Ubuntu hardening baseline and the corresponding weakness remains exploitable until it is corrected."
+      "impact": "When the check fails the host deviates from the Ubuntu hardening baseline and the corresponding weakness remains exploitable until it is corrected.",
+      "remediation_risk": "safe",
+      "backup_paths": [
+        "/etc/issue"
+      ]
     },
     {
       "num": "53",
@@ -583,7 +804,11 @@
       "check_script": "Ubuntu20",
       "match_pattern": "RULE53=(.*)",
       "explanation": "The /etc/issue.net banner is shown to every user who logs in. It must carry the authorisation warning and must not disclose the operating system release.",
-      "impact": "When the check fails the host deviates from the Ubuntu hardening baseline and the corresponding weakness remains exploitable until it is corrected."
+      "impact": "When the check fails the host deviates from the Ubuntu hardening baseline and the corresponding weakness remains exploitable until it is corrected.",
+      "remediation_risk": "safe",
+      "backup_paths": [
+        "/etc/issue.net"
+      ]
     },
     {
       "num": "54",
@@ -594,7 +819,11 @@
       "scope": "/etc/motd",
       "criticality": "LOW",
       "check_script": "Ubuntu20",
-      "match_pattern": "RULE54=(.*)"
+      "match_pattern": "RULE54=(.*)",
+      "remediation_risk": "safe",
+      "backup_paths": [
+        "/etc/motd"
+      ]
     },
     {
       "num": "55",
@@ -605,7 +834,11 @@
       "scope": "/etc/issue",
       "criticality": "LOW",
       "check_script": "Ubuntu20",
-      "match_pattern": "RULE55=(.*)"
+      "match_pattern": "RULE55=(.*)",
+      "remediation_risk": "safe",
+      "backup_paths": [
+        "/etc/issue"
+      ]
     },
     {
       "num": "56",
@@ -616,7 +849,11 @@
       "scope": "/etc/issue.net",
       "criticality": "LOW",
       "check_script": "Ubuntu20",
-      "match_pattern": "RULE56=(.*)"
+      "match_pattern": "RULE56=(.*)",
+      "remediation_risk": "service_restart",
+      "backup_paths": [
+        "/etc/issue.net"
+      ]
     },
     {
       "num": "57",
@@ -627,7 +864,12 @@
       "scope": "/usr/sbin/gdm3",
       "criticality": "LOW",
       "check_script": "Ubuntu20",
-      "match_pattern": "RULE57=(.*)"
+      "match_pattern": "RULE57=(.*)",
+      "remediation_risk": "safe",
+      "backup_paths": [
+        "/usr/sbin/gdm3",
+        "/etc/motd"
+      ]
     },
     {
       "num": "58",
@@ -638,7 +880,12 @@
       "scope": "/etc/dconf/db/local.d/00-login-screen",
       "criticality": "MEDIUM",
       "check_script": "Ubuntu20",
-      "match_pattern": "RULE58=(.*)"
+      "match_pattern": "RULE58=(.*)",
+      "remediation_risk": "safe",
+      "backup_paths": [
+        "/etc/dconf/db/local.d/00-login-screen",
+        "/etc/issue"
+      ]
     },
     {
       "num": "59",
@@ -649,7 +896,11 @@
       "scope": "/etc/dconf/db/local.d/00-login-screen",
       "criticality": "LOW",
       "check_script": "Ubuntu20",
-      "match_pattern": "RULE59=(.*)"
+      "match_pattern": "RULE59=(.*)",
+      "remediation_risk": "service_restart",
+      "backup_paths": [
+        "/etc/dconf/db/local.d/00-login-screen"
+      ]
     },
     {
       "num": "60",
@@ -660,7 +911,12 @@
       "scope": "/etc/dconf/db/local.d/00-screensaver",
       "criticality": "LOW",
       "check_script": "Ubuntu20",
-      "match_pattern": "RULE60=(.*)"
+      "match_pattern": "RULE60=(.*)",
+      "remediation_risk": "safe",
+      "backup_paths": [
+        "/etc/dconf/db/local.d/00-screensaver",
+        "/etc/motd"
+      ]
     },
     {
       "num": "61",
@@ -671,7 +927,12 @@
       "scope": "/etc/dconf/db/local.d/locks/00-screensaver",
       "criticality": "LOW",
       "check_script": "Ubuntu20",
-      "match_pattern": "RULE61=(.*)"
+      "match_pattern": "RULE61=(.*)",
+      "remediation_risk": "safe",
+      "backup_paths": [
+        "/etc/dconf/db/local.d/locks/00-screensaver",
+        "/etc/issue"
+      ]
     },
     {
       "num": "62",
@@ -682,7 +943,11 @@
       "criticality": "LOW",
       "check_script": "Ubuntu20",
       "match_pattern": "RULE62=(.*)",
-      "explanation": "The setting is turned off so that the feature it enables cannot be used against the host."
+      "explanation": "The setting is turned off so that the feature it enables cannot be used against the host.",
+      "remediation_risk": "safe",
+      "backup_paths": [
+        "/etc/dconf/db/local.d/00-media-automount"
+      ]
     },
     {
       "num": "63",
@@ -693,7 +958,11 @@
       "criticality": "LOW",
       "check_script": "Ubuntu20",
       "match_pattern": "RULE63=(.*)",
-      "explanation": "GNOME is prevented from mounting removable media automatically so that untrusted filesystems are not attached without the user asking for it."
+      "explanation": "GNOME is prevented from mounting removable media automatically so that untrusted filesystems are not attached without the user asking for it.",
+      "remediation_risk": "safe",
+      "backup_paths": [
+        "/etc/gdm3/greeter.dconf-defaults"
+      ]
     },
     {
       "num": "64",
@@ -704,7 +973,11 @@
       "scope": "/etc/dconf/db/local.d/00-media-automount",
       "criticality": "LOW",
       "check_script": "Ubuntu20",
-      "match_pattern": "RULE64=(.*)"
+      "match_pattern": "RULE64=(.*)",
+      "remediation_risk": "safe",
+      "backup_paths": [
+        "/etc/dconf/db/local.d/00-media-automount"
+      ]
     },
     {
       "num": "65",
@@ -715,7 +988,11 @@
       "scope": "/etc/dconf/db/local.d/locks/00-media-automount",
       "criticality": "LOW",
       "check_script": "Ubuntu20",
-      "match_pattern": "RULE65=(.*)"
+      "match_pattern": "RULE65=(.*)",
+      "remediation_risk": "safe",
+      "backup_paths": [
+        "/etc/dconf/db/local.d/locks/00-media-automount"
+      ]
     },
     {
       "num": "66",
@@ -726,7 +1003,11 @@
       "check_script": "Ubuntu20",
       "match_pattern": "RULE66=(.*)",
       "explanation": "XDMCP (X Display Manager Control Protocol) enables remote graphical display-manager access. It is an older protocol with weak security properties compared with modern remote-access methods.",
-      "impact": "Enabled XDMCP expands remote attack surface for graphical sessions and can expose display-manager services over the network without modern encryption and authentication."
+      "impact": "Enabled XDMCP expands remote attack surface for graphical sessions and can expose display-manager services over the network without modern encryption and authentication.",
+      "remediation_risk": "safe",
+      "backup_paths": [
+        "/etc/gdm3/custom.conf"
+      ]
     },
     {
       "num": "67",
@@ -737,7 +1018,8 @@
       "check_script": "Ubuntu20",
       "match_pattern": "RULE67=(.*)",
       "explanation": "autofs automatically mounts filesystems on demand when paths are accessed. It is used for on-demand mounting of local or network filesystems.",
-      "impact": "If on-demand automounting is not required, retaining autofs increases the attack surface and may allow unintended mounting of network or local resources."
+      "impact": "If on-demand automounting is not required, retaining autofs increases the attack surface and may allow unintended mounting of network or local resources.",
+      "remediation_risk": "service_restart"
     },
     {
       "num": "68",
@@ -748,7 +1030,8 @@
       "scope": "/lib/systemd/system/avahi-daemon.service",
       "criticality": "LOW",
       "check_script": "Ubuntu20",
-      "match_pattern": "RULE68=(.*)"
+      "match_pattern": "RULE68=(.*)",
+      "remediation_risk": "service_restart"
     },
     {
       "num": "69",
@@ -759,7 +1042,8 @@
       "scope": "See section 2.2.4 in CentOS Linux 7 v3.1.2 (Audit/Remediation).",
       "criticality": "MEDIUM",
       "check_script": "Ubuntu20",
-      "match_pattern": "RULE69=(.*)"
+      "match_pattern": "RULE69=(.*)",
+      "remediation_risk": "service_restart"
     },
     {
       "num": "70",
@@ -770,7 +1054,8 @@
       "scope": "/lib/systemd/system/named.service",
       "criticality": "MEDIUM",
       "check_script": "Ubuntu20",
-      "match_pattern": "RULE70=(.*)"
+      "match_pattern": "RULE70=(.*)",
+      "remediation_risk": "service_restart"
     },
     {
       "num": "71",
@@ -781,7 +1066,8 @@
       "scope": "/lib/systemd/system/dnsmasq.service",
       "criticality": "MEDIUM",
       "check_script": "Ubuntu20",
-      "match_pattern": "RULE71=(.*)"
+      "match_pattern": "RULE71=(.*)",
+      "remediation_risk": "service_restart"
     },
     {
       "num": "72",
@@ -792,7 +1078,8 @@
       "scope": "/lib/systemd/system/vsftpd.service",
       "criticality": "MEDIUM",
       "check_script": "Ubuntu20",
-      "match_pattern": "RULE72=(.*)"
+      "match_pattern": "RULE72=(.*)",
+      "remediation_risk": "service_restart"
     },
     {
       "num": "73",
@@ -803,7 +1090,8 @@
       "scope": "/lib/systemd/system/slapd.service",
       "criticality": "MEDIUM",
       "check_script": "Ubuntu20",
-      "match_pattern": "RULE73=(.*)"
+      "match_pattern": "RULE73=(.*)",
+      "remediation_risk": "service_restart"
     },
     {
       "num": "74",
@@ -814,7 +1102,8 @@
       "scope": "/lib/systemd/system/dovecot.service",
       "criticality": "MEDIUM",
       "check_script": "Ubuntu20",
-      "match_pattern": "RULE74=(.*)"
+      "match_pattern": "RULE74=(.*)",
+      "remediation_risk": "service_restart"
     },
     {
       "num": "75",
@@ -825,7 +1114,8 @@
       "scope": "/lib/systemd/system/nfs-server.service",
       "criticality": "MEDIUM",
       "check_script": "Ubuntu20",
-      "match_pattern": "RULE75=(.*)"
+      "match_pattern": "RULE75=(.*)",
+      "remediation_risk": "service_restart"
     },
     {
       "num": "76",
@@ -836,7 +1126,8 @@
       "scope": "/lib/systemd/system/nis.service",
       "criticality": "MEDIUM",
       "check_script": "Ubuntu20",
-      "match_pattern": "RULE76=(.*)"
+      "match_pattern": "RULE76=(.*)",
+      "remediation_risk": "service_restart"
     },
     {
       "num": "77",
@@ -847,7 +1138,8 @@
       "scope": "/lib/systemd/system/cups.service",
       "criticality": "MEDIUM",
       "check_script": "Ubuntu20",
-      "match_pattern": "RULE77=(.*)"
+      "match_pattern": "RULE77=(.*)",
+      "remediation_risk": "service_restart"
     },
     {
       "num": "78",
@@ -858,7 +1150,8 @@
       "scope": "/lib/systemd/system/rpcbind.service",
       "criticality": "MEDIUM",
       "check_script": "Ubuntu20",
-      "match_pattern": "RULE78=(.*)"
+      "match_pattern": "RULE78=(.*)",
+      "remediation_risk": "service_restart"
     },
     {
       "num": "79",
@@ -869,7 +1162,8 @@
       "scope": "/lib/systemd/system/rsync.service",
       "criticality": "MEDIUM",
       "check_script": "Ubuntu20",
-      "match_pattern": "RULE79=(.*)"
+      "match_pattern": "RULE79=(.*)",
+      "remediation_risk": "service_restart"
     },
     {
       "num": "80",
@@ -880,7 +1174,8 @@
       "scope": "/lib/systemd/system/smbd.service",
       "criticality": "MEDIUM",
       "check_script": "Ubuntu20",
-      "match_pattern": "RULE80=(.*)"
+      "match_pattern": "RULE80=(.*)",
+      "remediation_risk": "service_restart"
     },
     {
       "num": "81",
@@ -891,7 +1186,8 @@
       "scope": "/lib/systemd/system/snmpd.service",
       "criticality": "MEDIUM",
       "check_script": "Ubuntu20",
-      "match_pattern": "RULE81=(.*)"
+      "match_pattern": "RULE81=(.*)",
+      "remediation_risk": "service_restart"
     },
     {
       "num": "82",
@@ -902,7 +1198,8 @@
       "scope": "/lib/systemd/system/tftpd-hpa.service",
       "criticality": "MEDIUM",
       "check_script": "Ubuntu20",
-      "match_pattern": "RULE82=(.*)"
+      "match_pattern": "RULE82=(.*)",
+      "remediation_risk": "service_restart"
     },
     {
       "num": "83",
@@ -913,7 +1210,8 @@
       "scope": "/lib/systemd/system/squid.service",
       "criticality": "MEDIUM",
       "check_script": "Ubuntu20",
-      "match_pattern": "RULE83=(.*)"
+      "match_pattern": "RULE83=(.*)",
+      "remediation_risk": "service_restart"
     },
     {
       "num": "84",
@@ -924,7 +1222,8 @@
       "check_script": "Ubuntu20",
       "match_pattern": "RULE84=(.*)",
       "explanation": "Web servers such as Apache and Nginx serve HTTP/HTTPS content. Hosts that are not designated web servers should not run these services.",
-      "impact": "Unnecessary web servers expand the network attack surface and may expose internal content or web application vulnerabilities."
+      "impact": "Unnecessary web servers expand the network attack surface and may expose internal content or web application vulnerabilities.",
+      "remediation_risk": "service_restart"
     },
     {
       "num": "85",
@@ -935,7 +1234,8 @@
       "scope": "/lib/systemd/system/xinetd.service",
       "criticality": "HIGH",
       "check_script": "Ubuntu20",
-      "match_pattern": "RULE85=(.*)"
+      "match_pattern": "RULE85=(.*)",
+      "remediation_risk": "service_restart"
     },
     {
       "num": "86",
@@ -946,7 +1246,8 @@
       "check_script": "Ubuntu20",
       "match_pattern": "RULE86=(.*)",
       "explanation": "An X Window System server provides graphical display services. Production servers typically do not require a local graphical environment.",
-      "impact": "Removing unused X Window System components reduces a complex local attack surface and avoids unnecessary graphical-session exposure on servers."
+      "impact": "Removing unused X Window System components reduces a complex local attack surface and avoids unnecessary graphical-session exposure on servers.",
+      "remediation_risk": "service_restart"
     },
     {
       "num": "87",
@@ -957,7 +1258,11 @@
       "check_script": "Ubuntu20",
       "match_pattern": "RULE87=(.*)",
       "explanation": "A mail transfer agent (MTA) such as Postfix relays and delivers email. Binding the MTA to localhost restricts it to local delivery rather than accepting network mail.",
-      "impact": "An MTA listening on external interfaces can be abused as an open relay and exposes mail-protocol attack surface on hosts that should only send local mail."
+      "impact": "An MTA listening on external interfaces can be abused as an open relay and exposes mail-protocol attack surface on hosts that should only send local mail.",
+      "remediation_risk": "safe",
+      "backup_paths": [
+        "/etc/postfix/main.cf"
+      ]
     },
     {
       "num": "88",
@@ -968,7 +1273,8 @@
       "check_script": "Ubuntu20",
       "match_pattern": "RULE88=(.*)",
       "explanation": "Every listening socket is an entry point. The host must expose only the services the baseline approves, on the interfaces and ports they are meant to use.",
-      "impact": "When the check fails the host deviates from the Ubuntu hardening baseline and the corresponding weakness remains exploitable until it is corrected."
+      "impact": "When the check fails the host deviates from the Ubuntu hardening baseline and the corresponding weakness remains exploitable until it is corrected.",
+      "remediation_risk": "service_restart"
     },
     {
       "num": "89",
@@ -979,7 +1285,11 @@
       "scope": "/var/lib/dpkg/info/nis.list",
       "criticality": "HIGH",
       "check_script": "Ubuntu20",
-      "match_pattern": "RULE89=(.*)"
+      "match_pattern": "RULE89=(.*)",
+      "remediation_risk": "service_restart",
+      "backup_paths": [
+        "/var/lib/dpkg/info/nis.list"
+      ]
     },
     {
       "num": "90",
@@ -990,7 +1300,11 @@
       "scope": "/var/lib/dpkg/info/rsh-client.list",
       "criticality": "HIGH",
       "check_script": "Ubuntu20",
-      "match_pattern": "RULE90=(.*)"
+      "match_pattern": "RULE90=(.*)",
+      "remediation_risk": "service_restart",
+      "backup_paths": [
+        "/var/lib/dpkg/info/rsh-client.list"
+      ]
     },
     {
       "num": "91",
@@ -1001,7 +1315,11 @@
       "scope": "/var/lib/dpkg/info/talk.list",
       "criticality": "MEDIUM",
       "check_script": "Ubuntu20",
-      "match_pattern": "RULE91=(.*)"
+      "match_pattern": "RULE91=(.*)",
+      "remediation_risk": "safe",
+      "backup_paths": [
+        "/var/lib/dpkg/info/talk.list"
+      ]
     },
     {
       "num": "92",
@@ -1012,7 +1330,11 @@
       "scope": "/var/lib/dpkg/info/telnet.list",
       "criticality": "HIGH",
       "check_script": "Ubuntu20",
-      "match_pattern": "RULE92=(.*)"
+      "match_pattern": "RULE92=(.*)",
+      "remediation_risk": "safe",
+      "backup_paths": [
+        "/var/lib/dpkg/info/telnet.list"
+      ]
     },
     {
       "num": "93",
@@ -1023,7 +1345,11 @@
       "scope": "/var/lib/dpkg/info/ldap-utils.list",
       "criticality": "MEDIUM",
       "check_script": "Ubuntu20",
-      "match_pattern": "RULE93=(.*)"
+      "match_pattern": "RULE93=(.*)",
+      "remediation_risk": "service_restart",
+      "backup_paths": [
+        "/var/lib/dpkg/info/ldap-utils.list"
+      ]
     },
     {
       "num": "94",
@@ -1034,7 +1360,11 @@
       "scope": "/var/lib/dpkg/info/ftp.list",
       "criticality": "MEDIUM",
       "check_script": "Ubuntu20",
-      "match_pattern": "RULE94=(.*)"
+      "match_pattern": "RULE94=(.*)",
+      "remediation_risk": "safe",
+      "backup_paths": [
+        "/var/lib/dpkg/info/ftp.list"
+      ]
     },
     {
       "num": "95",
@@ -1045,7 +1375,8 @@
       "scope": "/lib/systemd/system/systemd-timesyncd.service",
       "criticality": "MEDIUM",
       "check_script": "Ubuntu20",
-      "match_pattern": "RULE95=(.*)"
+      "match_pattern": "RULE95=(.*)",
+      "remediation_risk": "service_restart"
     },
     {
       "num": "96",
@@ -1056,7 +1387,11 @@
       "check_script": "Ubuntu20",
       "match_pattern": "RULE96=(.*)",
       "explanation": "systemd-timesyncd synchronizes system time using configured NTP sources. Authorized organizational time servers should be specified when timesyncd is used.",
-      "impact": "Synchronization with unauthorized NTP sources can allow manipulation of system time, affecting authentication, logging, and certificate validity."
+      "impact": "Synchronization with unauthorized NTP sources can allow manipulation of system time, affecting authentication, logging, and certificate validity.",
+      "remediation_risk": "service_restart",
+      "backup_paths": [
+        "/etc/systemd/timesyncd.conf"
+      ]
     },
     {
       "num": "97",
@@ -1067,7 +1402,8 @@
       "check_script": "Ubuntu20",
       "match_pattern": "RULE97=(.*)",
       "explanation": "When systemd-timesyncd is the selected time-synchronization client, it should be enabled at boot and actively running.",
-      "impact": "When the check fails the host deviates from the Ubuntu hardening baseline and the corresponding weakness remains exploitable until it is corrected."
+      "impact": "When the check fails the host deviates from the Ubuntu hardening baseline and the corresponding weakness remains exploitable until it is corrected.",
+      "remediation_risk": "service_restart"
     },
     {
       "num": "98",
@@ -1078,7 +1414,11 @@
       "check_script": "Ubuntu20",
       "match_pattern": "RULE98=(.*)",
       "explanation": "Chrony synchronizes system time using NTP sources. The server and pool directives identify authorized time servers or pools.",
-      "impact": "Proper chrony configuration with authorized sources helps maintain accurate time for security protocols and consistent enterprise-wide log timestamps."
+      "impact": "Proper chrony configuration with authorized sources helps maintain accurate time for security protocols and consistent enterprise-wide log timestamps.",
+      "remediation_risk": "service_restart",
+      "backup_paths": [
+        "/etc/chrony/chrony.conf"
+      ]
     },
     {
       "num": "99",
@@ -1089,7 +1429,11 @@
       "scope": "/etc/chrony/chrony.conf",
       "criticality": "MEDIUM",
       "check_script": "Ubuntu20",
-      "match_pattern": "RULE99=(.*)"
+      "match_pattern": "RULE99=(.*)",
+      "remediation_risk": "service_restart",
+      "backup_paths": [
+        "/etc/chrony/chrony.conf"
+      ]
     },
     {
       "num": "100",
@@ -1100,7 +1444,8 @@
       "check_script": "Ubuntu20",
       "match_pattern": "RULE100=(.*)",
       "explanation": "When chrony is the selected time-synchronization client, chronyd should be enabled at boot and actively running.",
-      "impact": "A non-running chrony client allows clock drift that can disrupt authentication, certificate validation, and forensic log correlation."
+      "impact": "A non-running chrony client allows clock drift that can disrupt authentication, certificate validation, and forensic log correlation.",
+      "remediation_risk": "service_restart"
     },
     {
       "num": "101",
@@ -1111,7 +1456,8 @@
       "check_script": "Ubuntu20",
       "match_pattern": "RULE101=(.*)",
       "explanation": "The cron daemon executes scheduled jobs for system maintenance and administrative tasks according to crontab schedules.",
-      "impact": "An inactive cron daemon may prevent timely execution of security-related maintenance such as log rotation and integrity checks."
+      "impact": "An inactive cron daemon may prevent timely execution of security-related maintenance such as log rotation and integrity checks.",
+      "remediation_risk": "service_restart"
     },
     {
       "num": "102",
@@ -1122,7 +1468,11 @@
       "check_script": "Ubuntu20",
       "match_pattern": "RULE102=(.*)",
       "explanation": "/etc/crontab controls which jobs run and who may schedule them. It is writable only by root and readable only by its intended audience.",
-      "impact": "A user who can modify these files can add an account or change a password hash, which usually means full control of the host."
+      "impact": "A user who can modify these files can add an account or change a password hash, which usually means full control of the host.",
+      "remediation_risk": "safe",
+      "backup_paths": [
+        "/etc/crontab"
+      ]
     },
     {
       "num": "103",
@@ -1133,7 +1483,11 @@
       "check_script": "Ubuntu20",
       "match_pattern": "RULE103=(.*)",
       "explanation": "/etc/cron.hourly controls which jobs run and who may schedule them. It is writable only by root and readable only by its intended audience.",
-      "impact": "A user who can modify these files can add an account or change a password hash, which usually means full control of the host."
+      "impact": "A user who can modify these files can add an account or change a password hash, which usually means full control of the host.",
+      "remediation_risk": "safe",
+      "backup_paths": [
+        "/etc/cron.hourly"
+      ]
     },
     {
       "num": "104",
@@ -1144,7 +1498,11 @@
       "check_script": "Ubuntu20",
       "match_pattern": "RULE104=(.*)",
       "explanation": "/etc/cron.daily controls which jobs run and who may schedule them. It is writable only by root and readable only by its intended audience.",
-      "impact": "A user who can modify these files can add an account or change a password hash, which usually means full control of the host."
+      "impact": "A user who can modify these files can add an account or change a password hash, which usually means full control of the host.",
+      "remediation_risk": "safe",
+      "backup_paths": [
+        "/etc/cron.daily"
+      ]
     },
     {
       "num": "105",
@@ -1155,7 +1513,11 @@
       "check_script": "Ubuntu20",
       "match_pattern": "RULE105=(.*)",
       "explanation": "/etc/cron.weekly controls which jobs run and who may schedule them. It is writable only by root and readable only by its intended audience.",
-      "impact": "A user who can modify these files can add an account or change a password hash, which usually means full control of the host."
+      "impact": "A user who can modify these files can add an account or change a password hash, which usually means full control of the host.",
+      "remediation_risk": "safe",
+      "backup_paths": [
+        "/etc/cron.weekly"
+      ]
     },
     {
       "num": "106",
@@ -1166,7 +1528,11 @@
       "check_script": "Ubuntu20",
       "match_pattern": "RULE106=(.*)",
       "explanation": "/etc/cron.monthly controls which jobs run and who may schedule them. It is writable only by root and readable only by its intended audience.",
-      "impact": "A user who can modify these files can add an account or change a password hash, which usually means full control of the host."
+      "impact": "A user who can modify these files can add an account or change a password hash, which usually means full control of the host.",
+      "remediation_risk": "safe",
+      "backup_paths": [
+        "/etc/cron.monthly"
+      ]
     },
     {
       "num": "107",
@@ -1177,7 +1543,11 @@
       "scope": "Settings in /etc/cron.yearly/",
       "criticality": "MEDIUM",
       "check_script": "Ubuntu20",
-      "match_pattern": "RULE107=(.*)"
+      "match_pattern": "RULE107=(.*)",
+      "remediation_risk": "safe",
+      "backup_paths": [
+        "/etc/cron.yearly"
+      ]
     },
     {
       "num": "108",
@@ -1188,7 +1558,11 @@
       "check_script": "Ubuntu20",
       "match_pattern": "RULE108=(.*)",
       "explanation": "/etc/cron.d controls which jobs run and who may schedule them. It is writable only by root and readable only by its intended audience.",
-      "impact": "A user who can modify these files can add an account or change a password hash, which usually means full control of the host."
+      "impact": "A user who can modify these files can add an account or change a password hash, which usually means full control of the host.",
+      "remediation_risk": "safe",
+      "backup_paths": [
+        "/etc/cron.d"
+      ]
     },
     {
       "num": "109",
@@ -1199,7 +1573,12 @@
       "scope": "Settings in /etc/cron.allow, /etc/cron.deny",
       "criticality": "MEDIUM",
       "check_script": "Ubuntu20",
-      "match_pattern": "RULE109=(.*)"
+      "match_pattern": "RULE109=(.*)",
+      "remediation_risk": "safe",
+      "backup_paths": [
+        "/etc/cron.allow",
+        "/etc/cron.deny"
+      ]
     },
     {
       "num": "110",
@@ -1210,7 +1589,12 @@
       "check_script": "Ubuntu20",
       "match_pattern": "RULE110=(.*)",
       "explanation": "at holds authentication material. Restricting its ownership, group and mode keeps unprivileged users from reading or replacing it.",
-      "impact": "A user who can modify these files can add an account or change a password hash, which usually means full control of the host."
+      "impact": "A user who can modify these files can add an account or change a password hash, which usually means full control of the host.",
+      "remediation_risk": "safe",
+      "backup_paths": [
+        "/etc/at.allow",
+        "/etc/at.deny"
+      ]
     },
     {
       "num": "111",
@@ -1221,7 +1605,8 @@
       "check_script": "Ubuntu20",
       "match_pattern": "RULE111=(.*)",
       "explanation": "If IPv6 is not required it is disabled; if it is required, its parameters are hardened the same way as the IPv4 ones. Knowing which case applies is a prerequisite for the rest of the network checks.",
-      "impact": "When the check fails the host deviates from the Ubuntu hardening baseline and the corresponding weakness remains exploitable until it is corrected."
+      "impact": "When the check fails the host deviates from the Ubuntu hardening baseline and the corresponding weakness remains exploitable until it is corrected.",
+      "remediation_risk": "safe"
     },
     {
       "num": "112",
@@ -1232,7 +1617,11 @@
       "scope": "Settings in /etc/modprobe.d/*.conf",
       "criticality": "MEDIUM",
       "check_script": "Ubuntu20",
-      "match_pattern": "RULE112=(.*)"
+      "match_pattern": "RULE112=(.*)",
+      "remediation_risk": "safe",
+      "backup_paths": [
+        "/etc/modprobe.d"
+      ]
     },
     {
       "num": "113",
@@ -1243,7 +1632,8 @@
       "scope": "/lib/systemd/system/bluetooth.service",
       "criticality": "MEDIUM",
       "check_script": "Ubuntu20",
-      "match_pattern": "RULE113=(.*)"
+      "match_pattern": "RULE113=(.*)",
+      "remediation_risk": "service_restart"
     },
     {
       "num": "114",
@@ -1254,7 +1644,11 @@
       "criticality": "MEDIUM",
       "check_script": "Ubuntu20",
       "match_pattern": "RULE114=(.*)",
-      "explanation": "DCCP (Datagram Congestion Control Protocol) is a transport-layer protocol rarely required in typical server environments."
+      "explanation": "DCCP (Datagram Congestion Control Protocol) is a transport-layer protocol rarely required in typical server environments.",
+      "remediation_risk": "reboot_required",
+      "backup_paths": [
+        "/etc/modprobe.d/dccp.conf"
+      ]
     },
     {
       "num": "115",
@@ -1265,7 +1659,11 @@
       "criticality": "MEDIUM",
       "check_script": "Ubuntu20",
       "match_pattern": "RULE115=(.*)",
-      "explanation": "SCTP (Stream Control Transmission Protocol) is a transport-layer protocol that supports message-oriented communication with multiple streams in a single association."
+      "explanation": "SCTP (Stream Control Transmission Protocol) is a transport-layer protocol that supports message-oriented communication with multiple streams in a single association.",
+      "remediation_risk": "reboot_required",
+      "backup_paths": [
+        "/etc/modprobe.d"
+      ]
     },
     {
       "num": "116",
@@ -1276,7 +1674,11 @@
       "check_script": "Ubuntu20",
       "match_pattern": "RULE116=(.*)",
       "explanation": "RDS (Reliable Datagram Sockets) is a protocol used in some high-performance clustered environments.",
-      "impact": "Unnecessary protocol support increases the local attack surface. Disabling RDS when it is not required reduces that exposure."
+      "impact": "Unnecessary protocol support increases the local attack surface. Disabling RDS when it is not required reduces that exposure.",
+      "remediation_risk": "reboot_required",
+      "backup_paths": [
+        "/etc/modprobe.d/rds.conf"
+      ]
     },
     {
       "num": "117",
@@ -1287,7 +1689,11 @@
       "check_script": "Ubuntu20",
       "match_pattern": "RULE117=(.*)",
       "explanation": "TIPC (Transparent Inter-Process Communication) is a protocol used by some clustered applications for inter-node messaging.",
-      "impact": "Unnecessary protocol support increases the local attack surface. Disabling TIPC when cluster software does not require it reduces that exposure."
+      "impact": "Unnecessary protocol support increases the local attack surface. Disabling TIPC when cluster software does not require it reduces that exposure.",
+      "remediation_risk": "reboot_required",
+      "backup_paths": [
+        "/etc/modprobe.d"
+      ]
     },
     {
       "num": "118",
@@ -1298,7 +1704,11 @@
       "scope": "/etc/sysctl.d/60-netipv4_sysctl.conf",
       "criticality": "HIGH",
       "check_script": "Ubuntu20",
-      "match_pattern": "RULE118=(.*)"
+      "match_pattern": "RULE118=(.*)",
+      "remediation_risk": "reboot_required",
+      "backup_paths": [
+        "/etc/sysctl.d/60-netipv4_sysctl.conf"
+      ]
     },
     {
       "num": "119",
@@ -1309,7 +1719,11 @@
       "scope": "/etc/sysctl.d/60-netipv4_sysctl.conf",
       "criticality": "HIGH",
       "check_script": "Ubuntu20",
-      "match_pattern": "RULE119=(.*)"
+      "match_pattern": "RULE119=(.*)",
+      "remediation_risk": "reboot_required",
+      "backup_paths": [
+        "/etc/sysctl.d/60-netipv4_sysctl.conf"
+      ]
     },
     {
       "num": "120",
@@ -1320,7 +1734,11 @@
       "scope": "/etc/sysctl.d/60-netipv4_sysctl.conf",
       "criticality": "HIGH",
       "check_script": "Ubuntu20",
-      "match_pattern": "RULE120=(.*)"
+      "match_pattern": "RULE120=(.*)",
+      "remediation_risk": "reboot_required",
+      "backup_paths": [
+        "/etc/sysctl.d/60-netipv4_sysctl.conf"
+      ]
     },
     {
       "num": "121",
@@ -1331,7 +1749,11 @@
       "scope": "/etc/sysctl.d/60-netipv4_sysctl.conf",
       "criticality": "MEDIUM",
       "check_script": "Ubuntu20",
-      "match_pattern": "RULE121=(.*)"
+      "match_pattern": "RULE121=(.*)",
+      "remediation_risk": "reboot_required",
+      "backup_paths": [
+        "/etc/sysctl.d/60-netipv4_sysctl.conf"
+      ]
     },
     {
       "num": "122",
@@ -1342,7 +1764,11 @@
       "scope": "/etc/sysctl.d/60-netipv4_sysctl.conf",
       "criticality": "MEDIUM",
       "check_script": "Ubuntu20",
-      "match_pattern": "RULE122=(.*)"
+      "match_pattern": "RULE122=(.*)",
+      "remediation_risk": "reboot_required",
+      "backup_paths": [
+        "/etc/sysctl.d/60-netipv4_sysctl.conf"
+      ]
     },
     {
       "num": "123",
@@ -1353,7 +1779,11 @@
       "scope": "/etc/sysctl.d/60-netipv4_sysctl.conf",
       "criticality": "MEDIUM",
       "check_script": "Ubuntu20",
-      "match_pattern": "RULE123=(.*)"
+      "match_pattern": "RULE123=(.*)",
+      "remediation_risk": "reboot_required",
+      "backup_paths": [
+        "/etc/sysctl.d/60-netipv4_sysctl.conf"
+      ]
     },
     {
       "num": "124",
@@ -1364,7 +1794,11 @@
       "scope": "/etc/sysctl.d/60-netipv4_sysctl.conf",
       "criticality": "HIGH",
       "check_script": "Ubuntu20",
-      "match_pattern": "RULE124=(.*)"
+      "match_pattern": "RULE124=(.*)",
+      "remediation_risk": "reboot_required",
+      "backup_paths": [
+        "/etc/sysctl.d/60-netipv4_sysctl.conf"
+      ]
     },
     {
       "num": "125",
@@ -1375,7 +1809,11 @@
       "scope": "/etc/sysctl.d/60-netipv4_sysctl.conf",
       "criticality": "HIGH",
       "check_script": "Ubuntu20",
-      "match_pattern": "RULE125=(.*)"
+      "match_pattern": "RULE125=(.*)",
+      "remediation_risk": "reboot_required",
+      "backup_paths": [
+        "/etc/sysctl.d/60-netipv4_sysctl.conf"
+      ]
     },
     {
       "num": "126",
@@ -1386,7 +1824,11 @@
       "scope": "/etc/sysctl.d/60-netipv4_sysctl.conf",
       "criticality": "HIGH",
       "check_script": "Ubuntu20",
-      "match_pattern": "RULE126=(.*)"
+      "match_pattern": "RULE126=(.*)",
+      "remediation_risk": "reboot_required",
+      "backup_paths": [
+        "/etc/sysctl.d/60-netipv4_sysctl.conf"
+      ]
     },
     {
       "num": "127",
@@ -1397,7 +1839,11 @@
       "check_script": "Ubuntu20",
       "match_pattern": "RULE127=(.*)",
       "explanation": "TCP SYN cookies allow a server to validate new TCP connections under SYN flood conditions without retaining full connection state for every SYN.",
-      "impact": "Without SYN cookies, SYN flood attacks can exhaust incomplete-connection tables and deny new legitimate connections."
+      "impact": "Without SYN cookies, SYN flood attacks can exhaust incomplete-connection tables and deny new legitimate connections.",
+      "remediation_risk": "reboot_required",
+      "backup_paths": [
+        "/etc/sysctl.d/60-netipv4_sysctl.conf"
+      ]
     },
     {
       "num": "128",
@@ -1408,7 +1854,11 @@
       "check_script": "Ubuntu20",
       "match_pattern": "RULE128=(.*)",
       "explanation": "IPv6 Router Advertisements (RA) advertise default routers and prefixes used for address autoconfiguration on a link.",
-      "impact": "Accepting unsolicited RAs can allow attackers to inject rogue IPv6 routers and redirect traffic, including on hosts primarily using IPv4."
+      "impact": "Accepting unsolicited RAs can allow attackers to inject rogue IPv6 routers and redirect traffic, including on hosts primarily using IPv4.",
+      "remediation_risk": "reboot_required",
+      "backup_paths": [
+        "/etc/sysctl.d/60-netipv6_sysctl.conf"
+      ]
     },
     {
       "num": "129",
@@ -1419,7 +1869,8 @@
       "check_script": "Ubuntu20",
       "match_pattern": "RULE129=(.*)",
       "explanation": "Host firewall policy may be managed by UFW, nftables, or iptables tooling. Using multiple managers concurrently can produce conflicting rulesets.",
-      "impact": "Conflicting firewall managers create unpredictable filtering behavior and can leave unintended gaps or block legitimate traffic."
+      "impact": "Conflicting firewall managers create unpredictable filtering behavior and can leave unintended gaps or block legitimate traffic.",
+      "remediation_risk": "service_restart"
     },
     {
       "num": "130",
@@ -1430,7 +1881,11 @@
       "check_script": "Ubuntu20",
       "match_pattern": "RULE130=(.*)",
       "explanation": "UFW (Uncomplicated Firewall) is Ubuntu's frontend for managing host firewall rules. Installation is required when UFW is the chosen firewall utility.",
-      "impact": "Without a host firewall utility, inbound network services lack a consistent local filtering policy and may be reachable more broadly than intended."
+      "impact": "Without a host firewall utility, inbound network services lack a consistent local filtering policy and may be reachable more broadly than intended.",
+      "remediation_risk": "safe",
+      "backup_paths": [
+        "/var/lib/dpkg/info/ufw.list"
+      ]
     },
     {
       "num": "131",
@@ -1441,7 +1896,11 @@
       "match_pattern": "RULE131=(.*)",
       "explanation": "A single host firewall implementation is expected, with a default deny policy, loopback traffic allowed and a rule set that is loaded at boot. Mixing ufw, nftables and iptables produces rules whose evaluation order is hard to reason about.",
       "impact": "When the check fails the host deviates from the Ubuntu hardening baseline and the corresponding weakness remains exploitable until it is corrected.",
-      "scope": "/etc/nftables.conf"
+      "scope": "/etc/nftables.conf",
+      "remediation_risk": "safe",
+      "backup_paths": [
+        "/etc/nftables.conf"
+      ]
     },
     {
       "num": "132",
@@ -1452,7 +1911,11 @@
       "check_script": "Ubuntu20",
       "match_pattern": "RULE132=(.*)",
       "explanation": "iptables-persistent and UFW both manage persistence of iptables-based rules. Installing both can cause conflicting restore behavior at boot.",
-      "impact": "When the check fails the host deviates from the Ubuntu hardening baseline and the corresponding weakness remains exploitable until it is corrected."
+      "impact": "When the check fails the host deviates from the Ubuntu hardening baseline and the corresponding weakness remains exploitable until it is corrected.",
+      "remediation_risk": "safe",
+      "backup_paths": [
+        "/var/lib/dpkg/info/iptables-persistent.list"
+      ]
     },
     {
       "num": "133",
@@ -1463,7 +1926,8 @@
       "check_script": "Ubuntu20",
       "match_pattern": "RULE133=(.*)",
       "explanation": "The UFW service applies configured firewall rules and should be enabled so filtering remains active across reboots.",
-      "impact": "A disabled UFW service means configured rules are not enforced, leaving network ports reachable according to default kernel networking behavior."
+      "impact": "A disabled UFW service means configured rules are not enforced, leaving network ports reachable according to default kernel networking behavior.",
+      "remediation_risk": "reboot_required"
     },
     {
       "num": "134",
@@ -1474,7 +1938,11 @@
       "check_script": "Ubuntu20",
       "match_pattern": "RULE134=(.*)",
       "explanation": "UFW should allow traffic on the loopback interface required for local inter-process communication, while blocking spoofed loopback addresses arriving on other interfaces.",
-      "impact": "Incorrect loopback handling can break local services or allow spoofed 127.0.0.0/8 addresses to bypass intended access controls."
+      "impact": "Incorrect loopback handling can break local services or allow spoofed 127.0.0.0/8 addresses to bypass intended access controls.",
+      "remediation_risk": "safe",
+      "backup_paths": [
+        "/etc/ufw/before.rules"
+      ]
     },
     {
       "num": "135",
@@ -1485,7 +1953,8 @@
       "check_script": "Ubuntu20",
       "match_pattern": "RULE135=(.*)",
       "explanation": "Configure firewall rules for new outbound connections. Note: • Changing firewall settings while connected over the network may lock you out of the system. • Unlike iptables, when a new outbound rule is added, ufw automatically handles related established connections, so no rules for the latter type are required.",
-      "impact": "If rules for new outbound connections are missing, all packets will be dropped by the default policy, preventing network use."
+      "impact": "If rules for new outbound connections are missing, all packets will be dropped by the default policy, preventing network use.",
+      "remediation_risk": "safe"
     },
     {
       "num": "136",
@@ -1496,7 +1965,11 @@
       "check_script": "Ubuntu20",
       "match_pattern": "RULE136=(.*)",
       "explanation": "Services and ports can be allowed or explicitly denied. Note: • Changing firewall settings while connected over the network may lock you out of the system. • The remediation command opens the port to traffic from all sources. Review the ufw documentation and apply any restrictions in accordance with site policy.",
-      "impact": "To reduce the system's attack surface, all services and ports should be blocked unless they are required. • Any ports open on non-loopback addresses need firewall rules to control traffic. • If a firewall rule is not configured for open ports, the default firewall policy will drop all packets to those ports. • For required ports, a firewall rule should be created that allows approved connections according to local site policy. • For unapproved ports, an explicit deny rule should be created."
+      "impact": "To reduce the system's attack surface, all services and ports should be blocked unless they are required. • Any ports open on non-loopback addresses need firewall rules to control traffic. • If a firewall rule is not configured for open ports, the default firewall policy will drop all packets to those ports. • For required ports, a firewall rule should be created that allows approved connections according to local site policy. • For unapproved ports, an explicit deny rule should be created.",
+      "remediation_risk": "service_restart",
+      "backup_paths": [
+        "/usr/bin/env"
+      ]
     },
     {
       "num": "137",
@@ -1507,7 +1980,11 @@
       "check_script": "Ubuntu20",
       "match_pattern": "RULE137=(.*)",
       "explanation": "A default-deny connection policy ensures that any unconfigured network use is rejected. Note: Any port or protocol without an explicit allow before the default deny will be blocked.",
-      "impact": "With a default-accept policy, the firewall accepts any packet for which a deny rule is not configured. It is easier to whitelist acceptable use than to blacklist unacceptable use."
+      "impact": "With a default-accept policy, the firewall accepts any packet for which a deny rule is not configured. It is easier to whitelist acceptable use than to blacklist unacceptable use.",
+      "remediation_risk": "safe",
+      "backup_paths": [
+        "/etc/ufw/ufw.conf"
+      ]
     },
     {
       "num": "138",
@@ -1518,7 +1995,11 @@
       "check_script": "Ubuntu20",
       "match_pattern": "RULE138=(.*)",
       "explanation": "nftables is a Linux packet-filtering framework that defines tables, chains, and rules for host firewall policy.",
-      "impact": "When nftables is the chosen firewall backend, the packages must be present so filtering rules can be defined and enforced."
+      "impact": "When nftables is the chosen firewall backend, the packages must be present so filtering rules can be defined and enforced.",
+      "remediation_risk": "safe",
+      "backup_paths": [
+        "/var/lib/dpkg/info/nftables.list"
+      ]
     },
     {
       "num": "139",
@@ -1529,7 +2010,8 @@
       "check_script": "Ubuntu20",
       "match_pattern": "RULE139=(.*)",
       "explanation": "When nftables is the primary firewall, UFW should be removed or disabled so two managers do not compete for packet-filter configuration.",
-      "impact": "Running UFW alongside nftables can create conflicting rules and unpredictable filtering outcomes."
+      "impact": "Running UFW alongside nftables can create conflicting rules and unpredictable filtering outcomes.",
+      "remediation_risk": "service_restart"
     },
     {
       "num": "140",
@@ -1540,7 +2022,8 @@
       "check_script": "Ubuntu20",
       "match_pattern": "RULE140=(.*)",
       "explanation": "A single host firewall implementation is expected, with a default deny policy, loopback traffic allowed and a rule set that is loaded at boot. Mixing ufw, nftables and iptables produces rules whose evaluation order is hard to reason about.",
-      "impact": "When the check fails the host deviates from the Ubuntu hardening baseline and the corresponding weakness remains exploitable until it is corrected."
+      "impact": "When the check fails the host deviates from the Ubuntu hardening baseline and the corresponding weakness remains exploitable until it is corrected.",
+      "remediation_risk": "safe"
     },
     {
       "num": "141",
@@ -1551,7 +2034,11 @@
       "check_script": "Ubuntu20",
       "match_pattern": "RULE141=(.*)",
       "explanation": "In nftables, a table is the container for chains and rules. At least one table is required before meaningful filtering policy can be applied.",
-      "impact": "Without a configured table, nftables cannot enforce host packet filtering for inbound or forwarded traffic."
+      "impact": "Without a configured table, nftables cannot enforce host packet filtering for inbound or forwarded traffic.",
+      "remediation_risk": "safe",
+      "backup_paths": [
+        "/etc/nftables.conf"
+      ]
     },
     {
       "num": "142",
@@ -1562,7 +2049,11 @@
       "check_script": "Ubuntu20",
       "match_pattern": "RULE142=(.*)",
       "explanation": "Chains are containers for rules. There are two kinds: base chains and regular chains. A base chain is the entry point for packets from the network stack; a regular chain can be used as a jump target and is used for better organization of rules.",
-      "impact": "If a base chain with a hook for input, forward, and drop does not exist, packets that would pass through these chains will not be affected by nftables."
+      "impact": "If a base chain with a hook for input, forward, and drop does not exist, packets that would pass through these chains will not be affected by nftables.",
+      "remediation_risk": "safe",
+      "backup_paths": [
+        "/etc/nftables.conf"
+      ]
     },
     {
       "num": "143",
@@ -1573,7 +2064,11 @@
       "check_script": "Ubuntu20",
       "match_pattern": "RULE143=(.*)",
       "explanation": "Configure the loopback interface to accept traffic. Configure all other interfaces to deny traffic to the loopback network.",
-      "impact": "Loopback traffic is generated between processes on the computer and is typically critical to system operation. The loopback interface is the only place where loopback network traffic should be seen. All other interfaces should ignore traffic for this network as a spoofing protection measure."
+      "impact": "Loopback traffic is generated between processes on the computer and is typically critical to system operation. The loopback interface is the only place where loopback network traffic should be seen. All other interfaces should ignore traffic for this network as a spoofing protection measure.",
+      "remediation_risk": "safe",
+      "backup_paths": [
+        "/etc/nftables.conf"
+      ]
     },
     {
       "num": "144",
@@ -1584,7 +2079,8 @@
       "check_script": "Ubuntu20",
       "match_pattern": "RULE144=(.*)",
       "explanation": "A single host firewall implementation is expected, with a default deny policy, loopback traffic allowed and a rule set that is loaded at boot. Mixing ufw, nftables and iptables produces rules whose evaluation order is hard to reason about.",
-      "impact": "When the check fails the host deviates from the Ubuntu hardening baseline and the corresponding weakness remains exploitable until it is corrected."
+      "impact": "When the check fails the host deviates from the Ubuntu hardening baseline and the corresponding weakness remains exploitable until it is corrected.",
+      "remediation_risk": "safe"
     },
     {
       "num": "145",
@@ -1595,7 +2091,11 @@
       "check_script": "Ubuntu20",
       "match_pattern": "RULE145=(.*)",
       "explanation": "A single host firewall implementation is expected, with a default deny policy, loopback traffic allowed and a rule set that is loaded at boot. Mixing ufw, nftables and iptables produces rules whose evaluation order is hard to reason about.",
-      "impact": "When the check fails the host deviates from the Ubuntu hardening baseline and the corresponding weakness remains exploitable until it is corrected."
+      "impact": "When the check fails the host deviates from the Ubuntu hardening baseline and the corresponding weakness remains exploitable until it is corrected.",
+      "remediation_risk": "safe",
+      "backup_paths": [
+        "/etc/nftables.conf"
+      ]
     },
     {
       "num": "146",
@@ -1606,7 +2106,8 @@
       "check_script": "Ubuntu20",
       "match_pattern": "RULE146=(.*)",
       "explanation": "The nftables service loads and maintains firewall rules and should be enabled so policy persists across reboots.",
-      "impact": "If nftables is not enabled as a service, rules may not be restored after reboot, leaving the host temporarily unfiltered."
+      "impact": "If nftables is not enabled as a service, rules may not be restored after reboot, leaving the host temporarily unfiltered.",
+      "remediation_risk": "reboot_required"
     },
     {
       "num": "147",
@@ -1617,7 +2118,11 @@
       "check_script": "Ubuntu20",
       "match_pattern": "RULE147=(.*)",
       "explanation": "A single host firewall implementation is expected, with a default deny policy, loopback traffic allowed and a rule set that is loaded at boot. Mixing ufw, nftables and iptables produces rules whose evaluation order is hard to reason about.",
-      "impact": "When the check fails the host deviates from the Ubuntu hardening baseline and the corresponding weakness remains exploitable until it is corrected."
+      "impact": "When the check fails the host deviates from the Ubuntu hardening baseline and the corresponding weakness remains exploitable until it is corrected.",
+      "remediation_risk": "safe",
+      "backup_paths": [
+        "/etc/nftables.conf"
+      ]
     },
     {
       "num": "148",
@@ -1628,7 +2133,11 @@
       "check_script": "Ubuntu20",
       "match_pattern": "RULE148=(.*)",
       "explanation": "The iptables packages provide tools and components needed when iptables is used as the host firewall stack.",
-      "impact": "Without iptables tooling, an iptables-based host firewall cannot be managed or verified effectively."
+      "impact": "Without iptables tooling, an iptables-based host firewall cannot be managed or verified effectively.",
+      "remediation_risk": "safe",
+      "backup_paths": [
+        "/var/lib/dpkg/info/iptables.list"
+      ]
     },
     {
       "num": "149",
@@ -1639,7 +2148,8 @@
       "check_script": "Ubuntu20",
       "match_pattern": "RULE149=(.*)",
       "explanation": "A single host firewall implementation is expected, with a default deny policy, loopback traffic allowed and a rule set that is loaded at boot. Mixing ufw, nftables and iptables produces rules whose evaluation order is hard to reason about.",
-      "impact": "When the check fails the host deviates from the Ubuntu hardening baseline and the corresponding weakness remains exploitable until it is corrected."
+      "impact": "When the check fails the host deviates from the Ubuntu hardening baseline and the corresponding weakness remains exploitable until it is corrected.",
+      "remediation_risk": "service_restart"
     },
     {
       "num": "150",
@@ -1650,7 +2160,8 @@
       "check_script": "Ubuntu20",
       "match_pattern": "RULE150=(.*)",
       "explanation": "A single host firewall implementation is expected, with a default deny policy, loopback traffic allowed and a rule set that is loaded at boot. Mixing ufw, nftables and iptables produces rules whose evaluation order is hard to reason about.",
-      "impact": "When the check fails the host deviates from the Ubuntu hardening baseline and the corresponding weakness remains exploitable until it is corrected."
+      "impact": "When the check fails the host deviates from the Ubuntu hardening baseline and the corresponding weakness remains exploitable until it is corrected.",
+      "remediation_risk": "service_restart"
     },
     {
       "num": "151",
@@ -1661,7 +2172,11 @@
       "check_script": "Ubuntu20",
       "match_pattern": "RULE151=(.*)",
       "explanation": "A single host firewall implementation is expected, with a default deny policy, loopback traffic allowed and a rule set that is loaded at boot. Mixing ufw, nftables and iptables produces rules whose evaluation order is hard to reason about.",
-      "impact": "When the check fails the host deviates from the Ubuntu hardening baseline and the corresponding weakness remains exploitable until it is corrected."
+      "impact": "When the check fails the host deviates from the Ubuntu hardening baseline and the corresponding weakness remains exploitable until it is corrected.",
+      "remediation_risk": "safe",
+      "backup_paths": [
+        "/etc/iptables/rules.v4"
+      ]
     },
     {
       "num": "152",
@@ -1672,7 +2187,11 @@
       "check_script": "Ubuntu20",
       "match_pattern": "RULE152=(.*)",
       "explanation": "Configure the loopback interface to accept traffic. Configure all other interfaces to deny traffic to the loopback network (127.0.0.0/8). Note: • Changing firewall settings while connected over the network may result in being locked out of the system. • Remediation will affect only the active system firewall; be sure to configure the default policy in firewall management so that it also applies at boot.",
-      "impact": "Loopback traffic is generated between processes on the computer and is typically critical to system operation. The loopback interface is the only place where loopback network traffic (127.0.0.0/8) should be visible. All other interfaces should ignore traffic on this network as a spoofing protection measure."
+      "impact": "Loopback traffic is generated between processes on the computer and is typically critical to system operation. The loopback interface is the only place where loopback network traffic (127.0.0.0/8) should be visible. All other interfaces should ignore traffic on this network as a spoofing protection measure.",
+      "remediation_risk": "safe",
+      "backup_paths": [
+        "/etc/iptables/rules.v4"
+      ]
     },
     {
       "num": "153",
@@ -1683,7 +2202,8 @@
       "check_script": "Ubuntu20",
       "match_pattern": "RULE153=(.*)",
       "explanation": "A single host firewall implementation is expected, with a default deny policy, loopback traffic allowed and a rule set that is loaded at boot. Mixing ufw, nftables and iptables produces rules whose evaluation order is hard to reason about.",
-      "impact": "When the check fails the host deviates from the Ubuntu hardening baseline and the corresponding weakness remains exploitable until it is corrected."
+      "impact": "When the check fails the host deviates from the Ubuntu hardening baseline and the corresponding weakness remains exploitable until it is corrected.",
+      "remediation_risk": "safe"
     },
     {
       "num": "154",
@@ -1694,7 +2214,11 @@
       "check_script": "Ubuntu20",
       "match_pattern": "RULE154=(.*)",
       "explanation": "A single host firewall implementation is expected, with a default deny policy, loopback traffic allowed and a rule set that is loaded at boot. Mixing ufw, nftables and iptables produces rules whose evaluation order is hard to reason about.",
-      "impact": "When the check fails the host deviates from the Ubuntu hardening baseline and the corresponding weakness remains exploitable until it is corrected."
+      "impact": "When the check fails the host deviates from the Ubuntu hardening baseline and the corresponding weakness remains exploitable until it is corrected.",
+      "remediation_risk": "safe",
+      "backup_paths": [
+        "/etc/iptables/rules.v4"
+      ]
     },
     {
       "num": "155",
@@ -1705,7 +2229,11 @@
       "check_script": "Ubuntu20",
       "match_pattern": "RULE155=(.*)",
       "explanation": "A single host firewall implementation is expected, with a default deny policy, loopback traffic allowed and a rule set that is loaded at boot. Mixing ufw, nftables and iptables produces rules whose evaluation order is hard to reason about.",
-      "impact": "When the check fails the host deviates from the Ubuntu hardening baseline and the corresponding weakness remains exploitable until it is corrected."
+      "impact": "When the check fails the host deviates from the Ubuntu hardening baseline and the corresponding weakness remains exploitable until it is corrected.",
+      "remediation_risk": "safe",
+      "backup_paths": [
+        "/etc/iptables/rules.v4"
+      ]
     },
     {
       "num": "156",
@@ -1716,7 +2244,11 @@
       "check_script": "Ubuntu20",
       "match_pattern": "RULE156=(.*)",
       "explanation": "Configure the loopback interface to accept traffic. Configure all other interfaces to deny traffic to the loopback network (127.0.0.0/8). Note: • Changing firewall settings while connected over the network may result in being locked out of the system. • Remediation will affect only the active system firewall; be sure to configure the default policy in firewall management so that it also applies at boot.",
-      "impact": "Loopback traffic is generated between processes on the computer and is typically critical to system operation. The loopback interface is the only place where loopback network traffic (127.0.0.0/8) should be visible. All other interfaces should ignore traffic on this network as a spoofing protection measure."
+      "impact": "Loopback traffic is generated between processes on the computer and is typically critical to system operation. The loopback interface is the only place where loopback network traffic (127.0.0.0/8) should be visible. All other interfaces should ignore traffic on this network as a spoofing protection measure.",
+      "remediation_risk": "safe",
+      "backup_paths": [
+        "/etc/iptables/rules.v4"
+      ]
     },
     {
       "num": "157",
@@ -1727,7 +2259,8 @@
       "check_script": "Ubuntu20",
       "match_pattern": "RULE157=(.*)",
       "explanation": "A single host firewall implementation is expected, with a default deny policy, loopback traffic allowed and a rule set that is loaded at boot. Mixing ufw, nftables and iptables produces rules whose evaluation order is hard to reason about.",
-      "impact": "When the check fails the host deviates from the Ubuntu hardening baseline and the corresponding weakness remains exploitable until it is corrected."
+      "impact": "When the check fails the host deviates from the Ubuntu hardening baseline and the corresponding weakness remains exploitable until it is corrected.",
+      "remediation_risk": "safe"
     },
     {
       "num": "158",
@@ -1738,7 +2271,11 @@
       "check_script": "Ubuntu20",
       "match_pattern": "RULE158=(.*)",
       "explanation": "A single host firewall implementation is expected, with a default deny policy, loopback traffic allowed and a rule set that is loaded at boot. Mixing ufw, nftables and iptables produces rules whose evaluation order is hard to reason about.",
-      "impact": "When the check fails the host deviates from the Ubuntu hardening baseline and the corresponding weakness remains exploitable until it is corrected."
+      "impact": "When the check fails the host deviates from the Ubuntu hardening baseline and the corresponding weakness remains exploitable until it is corrected.",
+      "remediation_risk": "safe",
+      "backup_paths": [
+        "/etc/iptables/rules.v4"
+      ]
     },
     {
       "num": "159",
@@ -1749,7 +2286,12 @@
       "scope": "Settings in /etc/ssh/sshd_config, /etc/ssh/sshd_config.d/*.conf",
       "criticality": "MEDIUM",
       "check_script": "Ubuntu20",
-      "match_pattern": "RULE159=(.*)"
+      "match_pattern": "RULE159=(.*)",
+      "remediation_risk": "service_restart",
+      "backup_paths": [
+        "/etc/ssh/sshd_config",
+        "/etc/ssh/sshd_config.d"
+      ]
     },
     {
       "num": "160",
@@ -1760,7 +2302,12 @@
       "scope": "Settings in /etc/ssh/*_key files",
       "criticality": "MEDIUM",
       "check_script": "Ubuntu20",
-      "match_pattern": "RULE160=(.*)"
+      "match_pattern": "RULE160=(.*)",
+      "remediation_risk": "safe",
+      "backup_paths": [
+        "/etc/ssh",
+        "/etc/crontab"
+      ]
     },
     {
       "num": "161",
@@ -1771,7 +2318,12 @@
       "scope": "Settings in /etc/ssh/*_key.pub files",
       "criticality": "MEDIUM",
       "check_script": "Ubuntu20",
-      "match_pattern": "RULE161=(.*)"
+      "match_pattern": "RULE161=(.*)",
+      "remediation_risk": "safe",
+      "backup_paths": [
+        "/etc/ssh",
+        "/etc/cron.hourly"
+      ]
     },
     {
       "num": "162",
@@ -1782,7 +2334,12 @@
       "scope": "/etc/ssh/sshd_config",
       "criticality": "MEDIUM",
       "check_script": "Ubuntu20",
-      "match_pattern": "RULE162=(.*)"
+      "match_pattern": "RULE162=(.*)",
+      "remediation_risk": "service_restart",
+      "backup_paths": [
+        "/etc/ssh/sshd_config",
+        "/etc/cron.daily"
+      ]
     },
     {
       "num": "163",
@@ -1793,7 +2350,12 @@
       "scope": "/etc/ssh/sshd_config",
       "criticality": "MEDIUM",
       "check_script": "Ubuntu20",
-      "match_pattern": "RULE163=(.*)"
+      "match_pattern": "RULE163=(.*)",
+      "remediation_risk": "service_restart",
+      "backup_paths": [
+        "/etc/ssh/sshd_config",
+        "/etc/cron.weekly"
+      ]
     },
     {
       "num": "164",
@@ -1804,7 +2366,12 @@
       "scope": "/etc/ssh/sshd_config",
       "criticality": "MEDIUM",
       "check_script": "Ubuntu20",
-      "match_pattern": "RULE164=(.*)"
+      "match_pattern": "RULE164=(.*)",
+      "remediation_risk": "service_restart",
+      "backup_paths": [
+        "/etc/ssh/sshd_config",
+        "/etc/cron.monthly"
+      ]
     },
     {
       "num": "165",
@@ -1815,7 +2382,12 @@
       "scope": "/etc/ssh/sshd_config",
       "criticality": "MEDIUM",
       "check_script": "Ubuntu20",
-      "match_pattern": "RULE165=(.*)"
+      "match_pattern": "RULE165=(.*)",
+      "remediation_risk": "service_restart",
+      "backup_paths": [
+        "/etc/ssh/sshd_config",
+        "/etc/cron.d"
+      ]
     },
     {
       "num": "166",
@@ -1826,7 +2398,11 @@
       "scope": "/etc/ssh/sshd_config",
       "criticality": "MEDIUM",
       "check_script": "Ubuntu20",
-      "match_pattern": "RULE166=(.*)"
+      "match_pattern": "RULE166=(.*)",
+      "remediation_risk": "service_restart",
+      "backup_paths": [
+        "/etc/ssh/sshd_config"
+      ]
     },
     {
       "num": "167",
@@ -1837,7 +2413,11 @@
       "scope": "/etc/ssh/sshd_config",
       "criticality": "MEDIUM",
       "check_script": "Ubuntu20",
-      "match_pattern": "RULE167=(.*)"
+      "match_pattern": "RULE167=(.*)",
+      "remediation_risk": "service_restart",
+      "backup_paths": [
+        "/etc/ssh/sshd_config"
+      ]
     },
     {
       "num": "168",
@@ -1848,7 +2428,11 @@
       "check_script": "Ubuntu20",
       "match_pattern": "RULE168=(.*)",
       "explanation": "HostbasedAuthentication trusts remote hosts based on host identity rather than verifying individual users with keys or passwords.",
-      "impact": "When the check fails the host deviates from the Ubuntu hardening baseline and the corresponding weakness remains exploitable until it is corrected."
+      "impact": "When the check fails the host deviates from the Ubuntu hardening baseline and the corresponding weakness remains exploitable until it is corrected.",
+      "remediation_risk": "service_restart",
+      "backup_paths": [
+        "/etc/ssh/sshd_config"
+      ]
     },
     {
       "num": "169",
@@ -1859,7 +2443,11 @@
       "check_script": "Ubuntu20",
       "match_pattern": "RULE169=(.*)",
       "explanation": "IgnoreRhosts causes sshd to ignore .rhosts and .shosts files as authentication sources. Those legacy trust files are insecure by modern standards.",
-      "impact": "When the check fails the host deviates from the Ubuntu hardening baseline and the corresponding weakness remains exploitable until it is corrected."
+      "impact": "When the check fails the host deviates from the Ubuntu hardening baseline and the corresponding weakness remains exploitable until it is corrected.",
+      "remediation_risk": "service_restart",
+      "backup_paths": [
+        "/etc/ssh/sshd_config"
+      ]
     },
     {
       "num": "170",
@@ -1870,7 +2458,11 @@
       "check_script": "Ubuntu20",
       "match_pattern": "RULE170=(.*)",
       "explanation": "The KexAlgorithms offered by sshd are restricted to the modern set so that weak or deprecated cryptography cannot be negotiated with the server.",
-      "impact": "When the check fails the host deviates from the Ubuntu hardening baseline and the corresponding weakness remains exploitable until it is corrected."
+      "impact": "When the check fails the host deviates from the Ubuntu hardening baseline and the corresponding weakness remains exploitable until it is corrected.",
+      "remediation_risk": "service_restart",
+      "backup_paths": [
+        "/etc/ssh/sshd_config"
+      ]
     },
     {
       "num": "171",
@@ -1881,7 +2473,11 @@
       "check_script": "Ubuntu20",
       "match_pattern": "RULE171=(.*)",
       "explanation": "LoginGraceTime limits how long an unauthenticated SSH connection may remain open while authentication is attempted.",
-      "impact": "When the check fails the host deviates from the Ubuntu hardening baseline and the corresponding weakness remains exploitable until it is corrected."
+      "impact": "When the check fails the host deviates from the Ubuntu hardening baseline and the corresponding weakness remains exploitable until it is corrected.",
+      "remediation_risk": "service_restart",
+      "backup_paths": [
+        "/etc/ssh/sshd_config"
+      ]
     },
     {
       "num": "172",
@@ -1892,7 +2488,11 @@
       "check_script": "Ubuntu20",
       "match_pattern": "RULE172=(.*)",
       "explanation": "The sshd LogLevel setting controls the detail of authentication and session events written to logs (commonly VERBOSE or INFO).",
-      "impact": "When the check fails the host deviates from the Ubuntu hardening baseline and the corresponding weakness remains exploitable until it is corrected."
+      "impact": "When the check fails the host deviates from the Ubuntu hardening baseline and the corresponding weakness remains exploitable until it is corrected.",
+      "remediation_risk": "service_restart",
+      "backup_paths": [
+        "/etc/ssh/sshd_config"
+      ]
     },
     {
       "num": "173",
@@ -1903,7 +2503,11 @@
       "check_script": "Ubuntu20",
       "match_pattern": "RULE173=(.*)",
       "explanation": "The MACs offered by sshd are restricted to the modern set so that weak or deprecated cryptography cannot be negotiated with the server.",
-      "impact": "When the check fails the host deviates from the Ubuntu hardening baseline and the corresponding weakness remains exploitable until it is corrected."
+      "impact": "When the check fails the host deviates from the Ubuntu hardening baseline and the corresponding weakness remains exploitable until it is corrected.",
+      "remediation_risk": "service_restart",
+      "backup_paths": [
+        "/etc/ssh/sshd_config"
+      ]
     },
     {
       "num": "174",
@@ -1914,7 +2518,11 @@
       "check_script": "Ubuntu20",
       "match_pattern": "RULE174=(.*)",
       "explanation": "MaxAuthTries limits the number of authentication attempts permitted per SSH connection.",
-      "impact": "When the check fails the host deviates from the Ubuntu hardening baseline and the corresponding weakness remains exploitable until it is corrected."
+      "impact": "When the check fails the host deviates from the Ubuntu hardening baseline and the corresponding weakness remains exploitable until it is corrected.",
+      "remediation_risk": "service_restart",
+      "backup_paths": [
+        "/etc/ssh/sshd_config"
+      ]
     },
     {
       "num": "175",
@@ -1925,7 +2533,11 @@
       "check_script": "Ubuntu20",
       "match_pattern": "RULE175=(.*)",
       "explanation": "MaxSessions limits the number of multiplexed sessions that may be opened over a single SSH connection.",
-      "impact": "When the check fails the host deviates from the Ubuntu hardening baseline and the corresponding weakness remains exploitable until it is corrected."
+      "impact": "When the check fails the host deviates from the Ubuntu hardening baseline and the corresponding weakness remains exploitable until it is corrected.",
+      "remediation_risk": "service_restart",
+      "backup_paths": [
+        "/etc/ssh/sshd_config"
+      ]
     },
     {
       "num": "176",
@@ -1936,7 +2548,11 @@
       "check_script": "Ubuntu20",
       "match_pattern": "RULE176=(.*)",
       "explanation": "MaxStartups limits concurrent unauthenticated SSH connections, protecting the daemon from connection floods before authentication completes.",
-      "impact": "Without MaxStartups limits, attackers can exhaust SSH connection capacity and deny remote administrative access."
+      "impact": "Without MaxStartups limits, attackers can exhaust SSH connection capacity and deny remote administrative access.",
+      "remediation_risk": "service_restart",
+      "backup_paths": [
+        "/etc/ssh/sshd_config"
+      ]
     },
     {
       "num": "177",
@@ -1947,7 +2563,11 @@
       "check_script": "Ubuntu20",
       "match_pattern": "RULE177=(.*)",
       "explanation": "PermitEmptyPasswords controls whether accounts with empty password strings may authenticate over SSH.",
-      "impact": "When the check fails the host deviates from the Ubuntu hardening baseline and the corresponding weakness remains exploitable until it is corrected."
+      "impact": "When the check fails the host deviates from the Ubuntu hardening baseline and the corresponding weakness remains exploitable until it is corrected.",
+      "remediation_risk": "service_restart",
+      "backup_paths": [
+        "/etc/ssh/sshd_config"
+      ]
     },
     {
       "num": "178",
@@ -1958,7 +2578,11 @@
       "check_script": "Ubuntu20",
       "match_pattern": "RULE178=(.*)",
       "explanation": "PermitRootLogin controls whether the root account may authenticate directly over SSH. Administrative access is preferably obtained via individual accounts and privilege elevation.",
-      "impact": "When the check fails the host deviates from the Ubuntu hardening baseline and the corresponding weakness remains exploitable until it is corrected."
+      "impact": "When the check fails the host deviates from the Ubuntu hardening baseline and the corresponding weakness remains exploitable until it is corrected.",
+      "remediation_risk": "service_restart",
+      "backup_paths": [
+        "/etc/ssh/sshd_config"
+      ]
     },
     {
       "num": "179",
@@ -1969,7 +2593,11 @@
       "check_script": "Ubuntu20",
       "match_pattern": "RULE179=(.*)",
       "explanation": "PermitUserEnvironment allows users to set environment variables through files such as ~/.ssh/environment that sshd will apply at login.",
-      "impact": "When the check fails the host deviates from the Ubuntu hardening baseline and the corresponding weakness remains exploitable until it is corrected."
+      "impact": "When the check fails the host deviates from the Ubuntu hardening baseline and the corresponding weakness remains exploitable until it is corrected.",
+      "remediation_risk": "service_restart",
+      "backup_paths": [
+        "/etc/ssh/sshd_config"
+      ]
     },
     {
       "num": "180",
@@ -1980,7 +2608,11 @@
       "check_script": "Ubuntu20",
       "match_pattern": "RULE180=(.*)",
       "explanation": "UsePAM causes sshd to authenticate and establish sessions through the PAM stack, integrating password policy, account locks, and related controls.",
-      "impact": "Disabling UsePAM bypasses PAM-based password policy, lockout, and multifactor controls for SSH authentication."
+      "impact": "Disabling UsePAM bypasses PAM-based password policy, lockout, and multifactor controls for SSH authentication.",
+      "remediation_risk": "service_restart",
+      "backup_paths": [
+        "/etc/ssh/sshd_config"
+      ]
     },
     {
       "num": "181",
@@ -1991,7 +2623,11 @@
       "check_script": "Ubuntu20",
       "match_pattern": "RULE181=(.*)",
       "explanation": "sudo is the standard mechanism for controlled privilege elevation, allowing authorized users to run specific commands as another user while recording activity.",
-      "impact": "Without sudo, administrators often share direct root logins, reducing accountability and fine-grained privilege separation."
+      "impact": "Without sudo, administrators often share direct root logins, reducing accountability and fine-grained privilege separation.",
+      "remediation_risk": "safe",
+      "backup_paths": [
+        "/var/lib/dpkg/info/sudo.list"
+      ]
     },
     {
       "num": "182",
@@ -2002,7 +2638,11 @@
       "check_script": "Ubuntu20",
       "match_pattern": "RULE182=(.*)",
       "explanation": "The sudo use_pty option forces commands run through sudo to execute in a pseudo-terminal.",
-      "impact": "Requiring a pty reduces certain classes of abuse involving backgrounded or redirected privileged processes after a sudo invocation."
+      "impact": "Requiring a pty reduces certain classes of abuse involving backgrounded or redirected privileged processes after a sudo invocation.",
+      "remediation_risk": "safe",
+      "backup_paths": [
+        "/etc/sudoers"
+      ]
     },
     {
       "num": "183",
@@ -2013,7 +2653,11 @@
       "check_script": "Ubuntu20",
       "match_pattern": "RULE183=(.*)",
       "explanation": "sudo can use its own log file",
-      "impact": "The sudo log file simplifies auditing of sudo commands."
+      "impact": "The sudo log file simplifies auditing of sudo commands.",
+      "remediation_risk": "safe",
+      "backup_paths": [
+        "/etc/sudoers"
+      ]
     },
     {
       "num": "184",
@@ -2024,7 +2668,11 @@
       "scope": "/etc/sudoers",
       "criticality": "HIGH",
       "check_script": "Ubuntu20",
-      "match_pattern": "RULE184=(.*)"
+      "match_pattern": "RULE184=(.*)",
+      "remediation_risk": "safe",
+      "backup_paths": [
+        "/etc/sudoers"
+      ]
     },
     {
       "num": "185",
@@ -2035,7 +2683,11 @@
       "scope": "/etc/sudoers",
       "criticality": "HIGH",
       "check_script": "Ubuntu20",
-      "match_pattern": "RULE185=(.*)"
+      "match_pattern": "RULE185=(.*)",
+      "remediation_risk": "safe",
+      "backup_paths": [
+        "/etc/sudoers"
+      ]
     },
     {
       "num": "186",
@@ -2046,7 +2698,11 @@
       "criticality": "MEDIUM",
       "check_script": "Ubuntu20",
       "match_pattern": "RULE186=(.*)",
-      "scope": "/etc/sudoers"
+      "scope": "/etc/sudoers",
+      "remediation_risk": "safe",
+      "backup_paths": [
+        "/etc/sudoers"
+      ]
     },
     {
       "num": "187",
@@ -2057,7 +2713,11 @@
       "check_script": "Ubuntu20",
       "match_pattern": "RULE187=(.*)",
       "explanation": "The su command allows a user to run a command or shell as another user. The program has been superseded by sudo, which provides more granular control over privileged access. Typically, the su command can be executed by any user. By uncommenting the pam_wheel.so statement in the /etc/pam.d/su file, the su command will allow only users in specified groups to execute su. This group should be empty to reinforce the use of sudo for privileged access.",
-      "impact": "Restricting use of su and using sudo instead allows system administrators to better control user privilege elevation for executing privileged commands. The sudo utility also provides a better logging and auditing mechanism because it can log every command executed via sudo, whereas su can only record that the user executed the su program."
+      "impact": "Restricting use of su and using sudo instead allows system administrators to better control user privilege elevation for executing privileged commands. The sudo utility also provides a better logging and auditing mechanism because it can log every command executed via sudo, whereas su can only record that the user executed the su program.",
+      "remediation_risk": "safe",
+      "backup_paths": [
+        "/etc/pam.d/su"
+      ]
     },
     {
       "num": "188",
@@ -2068,7 +2728,11 @@
       "scope": "/var/lib/dpkg/info/libpam-runtime.list",
       "criticality": "HIGH",
       "check_script": "Ubuntu20",
-      "match_pattern": "RULE188=(.*)"
+      "match_pattern": "RULE188=(.*)",
+      "remediation_risk": "safe",
+      "backup_paths": [
+        "/var/lib/dpkg/info/libpam-runtime.list"
+      ]
     },
     {
       "num": "189",
@@ -2079,7 +2743,8 @@
       "criticality": "HIGH",
       "check_script": "Ubuntu20",
       "match_pattern": "RULE189=(.*)",
-      "scope": "/etc"
+      "scope": "/etc",
+      "remediation_risk": "safe"
     },
     {
       "num": "190",
@@ -2090,7 +2755,11 @@
       "criticality": "HIGH",
       "check_script": "Ubuntu20",
       "match_pattern": "RULE190=(.*)",
-      "scope": "/etc/security/pwquality.conf"
+      "scope": "/etc/security/pwquality.conf",
+      "remediation_risk": "safe",
+      "backup_paths": [
+        "/etc/security/pwquality.conf"
+      ]
     },
     {
       "num": "191",
@@ -2101,7 +2770,11 @@
       "scope": "/etc/pam.d/common-auth",
       "criticality": "HIGH",
       "check_script": "Ubuntu20",
-      "match_pattern": "RULE191=(.*)"
+      "match_pattern": "RULE191=(.*)",
+      "remediation_risk": "safe",
+      "backup_paths": [
+        "/etc/pam.d/common-auth"
+      ]
     },
     {
       "num": "192",
@@ -2112,7 +2785,11 @@
       "scope": "/etc/pam.d/common-auth",
       "criticality": "HIGH",
       "check_script": "Ubuntu20",
-      "match_pattern": "RULE192=(.*)"
+      "match_pattern": "RULE192=(.*)",
+      "remediation_risk": "safe",
+      "backup_paths": [
+        "/etc/pam.d/common-auth"
+      ]
     },
     {
       "num": "193",
@@ -2123,7 +2800,11 @@
       "scope": "/etc/pam.d/common-password",
       "criticality": "HIGH",
       "check_script": "Ubuntu20",
-      "match_pattern": "RULE193=(.*)"
+      "match_pattern": "RULE193=(.*)",
+      "remediation_risk": "safe",
+      "backup_paths": [
+        "/etc/pam.d/common-password"
+      ]
     },
     {
       "num": "194",
@@ -2134,7 +2815,8 @@
       "criticality": "MEDIUM",
       "check_script": "Ubuntu20",
       "match_pattern": "RULE194=(.*)",
-      "scope": "/etc"
+      "scope": "/etc",
+      "remediation_risk": "safe"
     },
     {
       "num": "195",
@@ -2145,7 +2827,11 @@
       "scope": "/etc/security/faillock.conf",
       "criticality": "HIGH",
       "check_script": "Ubuntu20",
-      "match_pattern": "RULE195=(.*)"
+      "match_pattern": "RULE195=(.*)",
+      "remediation_risk": "safe",
+      "backup_paths": [
+        "/etc/security/faillock.conf"
+      ]
     },
     {
       "num": "196",
@@ -2156,7 +2842,11 @@
       "scope": "/etc/security/faillock.conf",
       "criticality": "HIGH",
       "check_script": "Ubuntu20",
-      "match_pattern": "RULE196=(.*)"
+      "match_pattern": "RULE196=(.*)",
+      "remediation_risk": "safe",
+      "backup_paths": [
+        "/etc/security/faillock.conf"
+      ]
     },
     {
       "num": "197",
@@ -2167,7 +2857,11 @@
       "scope": "/etc/security/faillock.conf",
       "criticality": "HIGH",
       "check_script": "Ubuntu20",
-      "match_pattern": "RULE197=(.*)"
+      "match_pattern": "RULE197=(.*)",
+      "remediation_risk": "safe",
+      "backup_paths": [
+        "/etc/security/faillock.conf"
+      ]
     },
     {
       "num": "198",
@@ -2178,7 +2872,11 @@
       "scope": "/etc/security/pwquality.conf",
       "criticality": "HIGH",
       "check_script": "Ubuntu20",
-      "match_pattern": "RULE198=(.*)"
+      "match_pattern": "RULE198=(.*)",
+      "remediation_risk": "safe",
+      "backup_paths": [
+        "/etc/security/pwquality.conf"
+      ]
     },
     {
       "num": "199",
@@ -2189,7 +2887,11 @@
       "scope": "/etc/security/pwquality.conf",
       "criticality": "HIGH",
       "check_script": "Ubuntu20",
-      "match_pattern": "RULE199=(.*)"
+      "match_pattern": "RULE199=(.*)",
+      "remediation_risk": "safe",
+      "backup_paths": [
+        "/etc/security/pwquality.conf"
+      ]
     },
     {
       "num": "200",
@@ -2200,7 +2902,11 @@
       "scope": "File: /etc/security/pwhistory.conf, parameter: remember=5",
       "criticality": "HIGH",
       "check_script": "Ubuntu20",
-      "match_pattern": "RULE200=(.*)"
+      "match_pattern": "RULE200=(.*)",
+      "remediation_risk": "safe",
+      "backup_paths": [
+        "/etc/security/pwhistory.conf"
+      ]
     },
     {
       "num": "201",
@@ -2211,7 +2917,11 @@
       "scope": "/etc/security/pwquality.conf",
       "criticality": "HIGH",
       "check_script": "Ubuntu20",
-      "match_pattern": "RULE201=(.*)"
+      "match_pattern": "RULE201=(.*)",
+      "remediation_risk": "safe",
+      "backup_paths": [
+        "/etc/security/pwquality.conf"
+      ]
     },
     {
       "num": "202",
@@ -2222,7 +2932,11 @@
       "scope": "/etc/security/pwquality.conf",
       "criticality": "HIGH",
       "check_script": "Ubuntu20",
-      "match_pattern": "RULE202=(.*)"
+      "match_pattern": "RULE202=(.*)",
+      "remediation_risk": "safe",
+      "backup_paths": [
+        "/etc/security/pwquality.conf"
+      ]
     },
     {
       "num": "203",
@@ -2233,7 +2947,11 @@
       "scope": "/etc/security/pwquality.conf",
       "criticality": "MEDIUM",
       "check_script": "Ubuntu20",
-      "match_pattern": "RULE203=(.*)"
+      "match_pattern": "RULE203=(.*)",
+      "remediation_risk": "safe",
+      "backup_paths": [
+        "/etc/security/pwquality.conf"
+      ]
     },
     {
       "num": "204",
@@ -2244,7 +2962,11 @@
       "scope": "/etc/security/pwquality.conf",
       "criticality": "HIGH",
       "check_script": "Ubuntu20",
-      "match_pattern": "RULE204=(.*)"
+      "match_pattern": "RULE204=(.*)",
+      "remediation_risk": "safe",
+      "backup_paths": [
+        "/etc/security/pwquality.conf"
+      ]
     },
     {
       "num": "205",
@@ -2255,7 +2977,11 @@
       "scope": "/etc/security/pwquality.conf",
       "criticality": "HIGH",
       "check_script": "Ubuntu20",
-      "match_pattern": "RULE205=(.*)"
+      "match_pattern": "RULE205=(.*)",
+      "remediation_risk": "safe",
+      "backup_paths": [
+        "/etc/security/pwquality.conf"
+      ]
     },
     {
       "num": "206",
@@ -2266,7 +2992,11 @@
       "scope": "/etc/security/pwhistory.conf",
       "criticality": "HIGH",
       "check_script": "Ubuntu20",
-      "match_pattern": "RULE206=(.*)"
+      "match_pattern": "RULE206=(.*)",
+      "remediation_risk": "safe",
+      "backup_paths": [
+        "/etc/security/pwhistory.conf"
+      ]
     },
     {
       "num": "207",
@@ -2277,7 +3007,11 @@
       "scope": "/etc/security/pwhistory.conf",
       "criticality": "HIGH",
       "check_script": "Ubuntu20",
-      "match_pattern": "RULE207=(.*)"
+      "match_pattern": "RULE207=(.*)",
+      "remediation_risk": "safe",
+      "backup_paths": [
+        "/etc/security/pwhistory.conf"
+      ]
     },
     {
       "num": "208",
@@ -2288,7 +3022,8 @@
       "criticality": "MEDIUM",
       "check_script": "Ubuntu20",
       "match_pattern": "RULE208=(.*)",
-      "scope": "/etc"
+      "scope": "/etc",
+      "remediation_risk": "safe"
     },
     {
       "num": "209",
@@ -2299,7 +3034,11 @@
       "scope": "/etc/pam.d/common-auth",
       "criticality": "HIGH",
       "check_script": "Ubuntu20",
-      "match_pattern": "RULE209=(.*)"
+      "match_pattern": "RULE209=(.*)",
+      "remediation_risk": "safe",
+      "backup_paths": [
+        "/etc/pam.d/common-auth"
+      ]
     },
     {
       "num": "210",
@@ -2310,7 +3049,11 @@
       "scope": "/etc/pam.d/common-password",
       "criticality": "MEDIUM",
       "check_script": "Ubuntu20",
-      "match_pattern": "RULE210=(.*)"
+      "match_pattern": "RULE210=(.*)",
+      "remediation_risk": "safe",
+      "backup_paths": [
+        "/etc/pam.d/common-password"
+      ]
     },
     {
       "num": "211",
@@ -2321,7 +3064,11 @@
       "scope": "/etc/pam.d/common-password",
       "criticality": "HIGH",
       "check_script": "Ubuntu20",
-      "match_pattern": "RULE211=(.*)"
+      "match_pattern": "RULE211=(.*)",
+      "remediation_risk": "safe",
+      "backup_paths": [
+        "/etc/pam.d/common-password"
+      ]
     },
     {
       "num": "212",
@@ -2332,7 +3079,11 @@
       "scope": "/etc/pam.d/common-password",
       "criticality": "MEDIUM",
       "check_script": "Ubuntu20",
-      "match_pattern": "RULE212=(.*)"
+      "match_pattern": "RULE212=(.*)",
+      "remediation_risk": "safe",
+      "backup_paths": [
+        "/etc/pam.d/common-password"
+      ]
     },
     {
       "num": "213",
@@ -2343,7 +3094,11 @@
       "check_script": "Ubuntu20",
       "match_pattern": "RULE213=(.*)",
       "explanation": "PASS_MAX_DAYS in /etc/login.defs sets the maximum lifetime of a password before it must be changed.",
-      "impact": "Unbounded password lifetime allows compromised credentials to remain valid indefinitely without forced rotation."
+      "impact": "Unbounded password lifetime allows compromised credentials to remain valid indefinitely without forced rotation.",
+      "remediation_risk": "safe",
+      "backup_paths": [
+        "/etc/login.defs"
+      ]
     },
     {
       "num": "214",
@@ -2354,7 +3109,12 @@
       "check_script": "Ubuntu20",
       "match_pattern": "RULE214=(.*)",
       "explanation": "Password ageing and quality settings are enforced through the PAM stack and /etc/login.defs. Weak or unmanaged passwords are the most common way into a host.",
-      "impact": "When the check fails the host deviates from the Ubuntu hardening baseline and the corresponding weakness remains exploitable until it is corrected."
+      "impact": "When the check fails the host deviates from the Ubuntu hardening baseline and the corresponding weakness remains exploitable until it is corrected.",
+      "remediation_risk": "safe",
+      "backup_paths": [
+        "/etc/login.defs",
+        "/etc/shadow"
+      ]
     },
     {
       "num": "215",
@@ -2365,7 +3125,11 @@
       "check_script": "Ubuntu20",
       "match_pattern": "RULE215=(.*)",
       "explanation": "PASS_WARN_AGE in /etc/login.defs defines how many days before expiration users are warned to change their passwords.",
-      "impact": "Adequate warning reduces abrupt lockouts and unsafe ad-hoc recovery practices when passwords expire unexpectedly."
+      "impact": "Adequate warning reduces abrupt lockouts and unsafe ad-hoc recovery practices when passwords expire unexpectedly.",
+      "remediation_risk": "safe",
+      "backup_paths": [
+        "/etc/login.defs"
+      ]
     },
     {
       "num": "216",
@@ -2376,7 +3140,11 @@
       "check_script": "Ubuntu20",
       "match_pattern": "RULE216=(.*)",
       "explanation": "ENCRYPT_METHOD in /etc/login.defs selects the default hashing algorithm used when new local passwords are created.",
-      "impact": "Strong hashing algorithms increase the cost of offline cracking if password hashes are obtained from the system."
+      "impact": "Strong hashing algorithms increase the cost of offline cracking if password hashes are obtained from the system.",
+      "remediation_risk": "safe",
+      "backup_paths": [
+        "/etc/login.defs"
+      ]
     },
     {
       "num": "217",
@@ -2387,7 +3155,11 @@
       "check_script": "Ubuntu20",
       "match_pattern": "RULE217=(.*)",
       "explanation": "INACTIVE in /etc/login.defs defines how many days after password expiration an account is locked if the password is not changed.",
-      "impact": "Locking inactive expired accounts reduces the risk that abandoned credentials remain usable after expiration."
+      "impact": "Locking inactive expired accounts reduces the risk that abandoned credentials remain usable after expiration.",
+      "remediation_risk": "safe",
+      "backup_paths": [
+        "/etc/login.defs"
+      ]
     },
     {
       "num": "218",
@@ -2398,7 +3170,11 @@
       "check_script": "Ubuntu20",
       "match_pattern": "RULE218=(.*)",
       "explanation": "Accounts whose password change date is in the future bypass expiry. The shadow aging fields must reflect a real last change for every interactive account.",
-      "impact": "When the check fails the host deviates from the Ubuntu hardening baseline and the corresponding weakness remains exploitable until it is corrected."
+      "impact": "When the check fails the host deviates from the Ubuntu hardening baseline and the corresponding weakness remains exploitable until it is corrected.",
+      "remediation_risk": "safe",
+      "backup_paths": [
+        "/etc/shadow"
+      ]
     },
     {
       "num": "219",
@@ -2409,7 +3185,11 @@
       "check_script": "Ubuntu20",
       "match_pattern": "RULE219=(.*)",
       "explanation": "UID 0 confers unrestricted superuser privileges. Only the root account should have UID 0.",
-      "impact": "Additional UID 0 accounts provide equivalent root access that can bypass monitoring focused on the root username."
+      "impact": "Additional UID 0 accounts provide equivalent root access that can bypass monitoring focused on the root username.",
+      "remediation_risk": "safe",
+      "backup_paths": [
+        "/etc/passwd"
+      ]
     },
     {
       "num": "220",
@@ -2420,7 +3200,11 @@
       "scope": "/etc/passwd",
       "criticality": "HIGH",
       "check_script": "Ubuntu20",
-      "match_pattern": "RULE220=(.*)"
+      "match_pattern": "RULE220=(.*)",
+      "remediation_risk": "safe",
+      "backup_paths": [
+        "/etc/passwd"
+      ]
     },
     {
       "num": "221",
@@ -2431,7 +3215,11 @@
       "scope": "/etc/group",
       "criticality": "HIGH",
       "check_script": "Ubuntu20",
-      "match_pattern": "RULE221=(.*)"
+      "match_pattern": "RULE221=(.*)",
+      "remediation_risk": "safe",
+      "backup_paths": [
+        "/etc/group"
+      ]
     },
     {
       "num": "222",
@@ -2442,7 +3230,11 @@
       "scope": "/etc/shadow",
       "criticality": "HIGH",
       "check_script": "Ubuntu20",
-      "match_pattern": "RULE222=(.*)"
+      "match_pattern": "RULE222=(.*)",
+      "remediation_risk": "safe",
+      "backup_paths": [
+        "/etc/shadow"
+      ]
     },
     {
       "num": "223",
@@ -2453,7 +3245,8 @@
       "check_script": "Ubuntu20",
       "match_pattern": "RULE223=(.*)",
       "explanation": "The PATH of root must not contain writable directories or \".\" so that a command run by root cannot be replaced by an unprivileged user.",
-      "impact": "When the check fails the host deviates from the Ubuntu hardening baseline and the corresponding weakness remains exploitable until it is corrected."
+      "impact": "When the check fails the host deviates from the Ubuntu hardening baseline and the corresponding weakness remains exploitable until it is corrected.",
+      "remediation_risk": "safe"
     },
     {
       "num": "224",
@@ -2464,7 +3257,8 @@
       "scope": "/root/.bash_profile",
       "criticality": "MEDIUM",
       "check_script": "Ubuntu20",
-      "match_pattern": "RULE224=(.*)"
+      "match_pattern": "RULE224=(.*)",
+      "remediation_risk": "safe"
     },
     {
       "num": "225",
@@ -2475,7 +3269,11 @@
       "scope": "/etc/passwd",
       "criticality": "HIGH",
       "check_script": "Ubuntu20",
-      "match_pattern": "RULE225=(.*)"
+      "match_pattern": "RULE225=(.*)",
+      "remediation_risk": "service_restart",
+      "backup_paths": [
+        "/etc/passwd"
+      ]
     },
     {
       "num": "226",
@@ -2486,7 +3284,11 @@
       "scope": "/etc/shadow",
       "criticality": "HIGH",
       "check_script": "Ubuntu20",
-      "match_pattern": "RULE226=(.*)"
+      "match_pattern": "RULE226=(.*)",
+      "remediation_risk": "safe",
+      "backup_paths": [
+        "/etc/shadow"
+      ]
     },
     {
       "num": "227",
@@ -2497,7 +3299,11 @@
       "scope": "/etc/shells",
       "criticality": "MEDIUM",
       "check_script": "Ubuntu20",
-      "match_pattern": "RULE227=(.*)"
+      "match_pattern": "RULE227=(.*)",
+      "remediation_risk": "safe",
+      "backup_paths": [
+        "/etc/shells"
+      ]
     },
     {
       "num": "228",
@@ -2508,7 +3314,11 @@
       "check_script": "Ubuntu20",
       "match_pattern": "RULE228=(.*)",
       "explanation": "The TMOUT setting defines an idle timeout after which interactive shells automatically exit.",
-      "impact": "Idle shell timeouts reduce the window during which an unattended terminal session can be abused without re-authentication."
+      "impact": "Idle shell timeouts reduce the window during which an unattended terminal session can be abused without re-authentication.",
+      "remediation_risk": "safe",
+      "backup_paths": [
+        "/etc/profile.d/99-tmout.sh"
+      ]
     },
     {
       "num": "229",
@@ -2519,7 +3329,11 @@
       "check_script": "Ubuntu20",
       "match_pattern": "RULE229=(.*)",
       "explanation": "A default umask in global shell profiles sets creation permissions for files and directories created by interactive users.",
-      "impact": "A permissive default umask (such as 022) creates world-readable files by default, increasing the chance of accidental data exposure."
+      "impact": "A permissive default umask (such as 022) creates world-readable files by default, increasing the chance of accidental data exposure.",
+      "remediation_risk": "safe",
+      "backup_paths": [
+        "/etc/profile.d/99-umask.sh"
+      ]
     },
     {
       "num": "230",
@@ -2530,7 +3344,12 @@
       "check_script": "Ubuntu20",
       "match_pattern": "RULE230=(.*)",
       "explanation": "AIDE (Advanced Intrusion Detection Environment) builds a database of file attributes and hashes to detect unauthorized filesystem changes.",
-      "impact": "When the check fails the host deviates from the Ubuntu hardening baseline and the corresponding weakness remains exploitable until it is corrected."
+      "impact": "When the check fails the host deviates from the Ubuntu hardening baseline and the corresponding weakness remains exploitable until it is corrected.",
+      "remediation_risk": "safe",
+      "backup_paths": [
+        "/var/lib/aide/aide.db.new",
+        "/var/lib/aide/aide.db"
+      ]
     },
     {
       "num": "231",
@@ -2541,7 +3360,14 @@
       "scope": "Parameters: /etc/systemd/system/aidecheck.service, /etc/systemd/system/aidecheck.timer, /etc/systemd/system/aidecheck.*",
       "criticality": "HIGH",
       "check_script": "Ubuntu20",
-      "match_pattern": "RULE231=(.*)"
+      "match_pattern": "RULE231=(.*)",
+      "remediation_risk": "service_restart",
+      "backup_paths": [
+        "/etc/systemd/system/aidecheck.service",
+        "/etc/systemd/system/aidecheck.timer",
+        "/etc/systemd/system/aidecheck.",
+        "/etc/passwd"
+      ]
     },
     {
       "num": "232",
@@ -2552,7 +3378,13 @@
       "scope": "Parameters: /etc/aide.conf.d/*.conf, /etc/aide/aide.conf.d/*, /etc/aide/aide.conf.d/",
       "criticality": "MEDIUM",
       "check_script": "Ubuntu20",
-      "match_pattern": "RULE232=(.*)"
+      "match_pattern": "RULE232=(.*)",
+      "remediation_risk": "safe",
+      "backup_paths": [
+        "/etc/aide.conf.d",
+        "/etc/aide/aide.conf.d",
+        "/etc/passwd-"
+      ]
     },
     {
       "num": "233",
@@ -2563,7 +3395,11 @@
       "criticality": "MEDIUM",
       "check_script": "Ubuntu20",
       "match_pattern": "RULE233=(.*)",
-      "scope": "/etc/systemd/journald.conf"
+      "scope": "/etc/systemd/journald.conf",
+      "remediation_risk": "service_restart",
+      "backup_paths": [
+        "/etc/systemd/journald.conf"
+      ]
     },
     {
       "num": "234",
@@ -2574,7 +3410,8 @@
       "criticality": "HIGH",
       "check_script": "Ubuntu20",
       "match_pattern": "RULE234=(.*)",
-      "scope": "/etc"
+      "scope": "/etc",
+      "remediation_risk": "service_restart"
     },
     {
       "num": "235",
@@ -2585,7 +3422,8 @@
       "criticality": "MEDIUM",
       "check_script": "Ubuntu20",
       "match_pattern": "RULE235=(.*)",
-      "scope": "/etc"
+      "scope": "/etc",
+      "remediation_risk": "service_restart"
     },
     {
       "num": "236",
@@ -2596,7 +3434,8 @@
       "scope": "See section 5.1.2.1.1 in CentOS Linux 7 v4.0.0 (Audit/Remediation).",
       "criticality": "MEDIUM",
       "check_script": "Ubuntu20",
-      "match_pattern": "RULE236=(.*)"
+      "match_pattern": "RULE236=(.*)",
+      "remediation_risk": "service_restart"
     },
     {
       "num": "237",
@@ -2607,7 +3446,12 @@
       "scope": "Settings in /etc/systemd/journal-upload.conf, /etc/systemd/journal-upload.conf.d/*.conf",
       "criticality": "MEDIUM",
       "check_script": "Ubuntu20",
-      "match_pattern": "RULE237=(.*)"
+      "match_pattern": "RULE237=(.*)",
+      "remediation_risk": "service_restart",
+      "backup_paths": [
+        "/etc/systemd/journal-upload.conf",
+        "/etc/systemd/journal-upload.conf.d"
+      ]
     },
     {
       "num": "238",
@@ -2618,7 +3462,8 @@
       "scope": "/lib/systemd/system/systemd-journal-upload.service",
       "criticality": "MEDIUM",
       "check_script": "Ubuntu20",
-      "match_pattern": "RULE238=(.*)"
+      "match_pattern": "RULE238=(.*)",
+      "remediation_risk": "service_restart"
     },
     {
       "num": "239",
@@ -2629,7 +3474,8 @@
       "scope": "/lib/systemd/system/systemd-journal-remote.socket",
       "criticality": "MEDIUM",
       "check_script": "Ubuntu20",
-      "match_pattern": "RULE239=(.*)"
+      "match_pattern": "RULE239=(.*)",
+      "remediation_risk": "service_restart"
     },
     {
       "num": "240",
@@ -2640,7 +3486,8 @@
       "scope": "Settings in /journald.conf, /journald.conf.d/*",
       "criticality": "MEDIUM",
       "check_script": "Ubuntu20",
-      "match_pattern": "RULE240=(.*)"
+      "match_pattern": "RULE240=(.*)",
+      "remediation_risk": "safe"
     },
     {
       "num": "241",
@@ -2651,7 +3498,11 @@
       "match_pattern": "RULE241=(.*)",
       "explanation": "journald can compress stored journal data to reduce disk usage while retaining more history within available space.",
       "impact": "Compression helps sustain longer retention for retrospective investigation when disk capacity is limited.",
-      "scope": "/etc/systemd/journald.conf"
+      "scope": "/etc/systemd/journald.conf",
+      "remediation_risk": "service_restart",
+      "backup_paths": [
+        "/etc/systemd/journald.conf"
+      ]
     },
     {
       "num": "242",
@@ -2662,7 +3513,11 @@
       "match_pattern": "RULE242=(.*)",
       "explanation": "System logs must be collected, rotated and kept in files no unprivileged user can modify. Without them, an intrusion cannot be reconstructed after the fact.",
       "impact": "When the check fails the host deviates from the Ubuntu hardening baseline and the corresponding weakness remains exploitable until it is corrected.",
-      "scope": "/etc/systemd/journald.conf"
+      "scope": "/etc/systemd/journald.conf",
+      "remediation_risk": "service_restart",
+      "backup_paths": [
+        "/etc/systemd/journald.conf"
+      ]
     },
     {
       "num": "243",
@@ -2673,7 +3528,11 @@
       "criticality": "HIGH",
       "check_script": "Ubuntu20",
       "match_pattern": "RULE243=(.*)",
-      "scope": "/etc/rsyslog.conf"
+      "scope": "/etc/rsyslog.conf",
+      "remediation_risk": "service_restart",
+      "backup_paths": [
+        "/etc/rsyslog.conf"
+      ]
     },
     {
       "num": "244",
@@ -2684,7 +3543,11 @@
       "criticality": "MEDIUM",
       "check_script": "Ubuntu20",
       "match_pattern": "RULE244=(.*)",
-      "scope": "/etc/rsyslog.conf"
+      "scope": "/etc/rsyslog.conf",
+      "remediation_risk": "service_restart",
+      "backup_paths": [
+        "/etc/rsyslog.conf"
+      ]
     },
     {
       "num": "245",
@@ -2695,7 +3558,11 @@
       "criticality": "MEDIUM",
       "check_script": "Ubuntu20",
       "match_pattern": "RULE245=(.*)",
-      "scope": "/etc/systemd/journald.conf"
+      "scope": "/etc/systemd/journald.conf",
+      "remediation_risk": "service_restart",
+      "backup_paths": [
+        "/etc/systemd/journald.conf"
+      ]
     },
     {
       "num": "246",
@@ -2706,7 +3573,11 @@
       "criticality": "MEDIUM",
       "check_script": "Ubuntu20",
       "match_pattern": "RULE246=(.*)",
-      "scope": "/etc/rsyslog.conf"
+      "scope": "/etc/rsyslog.conf",
+      "remediation_risk": "service_restart",
+      "backup_paths": [
+        "/etc/rsyslog.conf"
+      ]
     },
     {
       "num": "247",
@@ -2717,7 +3588,11 @@
       "match_pattern": "RULE247=(.*)",
       "explanation": "System logs must be collected, rotated and kept in files no unprivileged user can modify. Without them, an intrusion cannot be reconstructed after the fact.",
       "impact": "When the check fails the host deviates from the Ubuntu hardening baseline and the corresponding weakness remains exploitable until it is corrected.",
-      "scope": "/etc/rsyslog.conf"
+      "scope": "/etc/rsyslog.conf",
+      "remediation_risk": "service_restart",
+      "backup_paths": [
+        "/etc/rsyslog.conf"
+      ]
     },
     {
       "num": "248",
@@ -2728,7 +3603,11 @@
       "match_pattern": "RULE248=(.*)",
       "explanation": "System logs must be collected, rotated and kept in files no unprivileged user can modify. Without them, an intrusion cannot be reconstructed after the fact.",
       "impact": "When the check fails the host deviates from the Ubuntu hardening baseline and the corresponding weakness remains exploitable until it is corrected.",
-      "scope": "/etc/rsyslog.conf"
+      "scope": "/etc/rsyslog.conf",
+      "remediation_risk": "service_restart",
+      "backup_paths": [
+        "/etc/rsyslog.conf"
+      ]
     },
     {
       "num": "249",
@@ -2739,7 +3618,11 @@
       "criticality": "MEDIUM",
       "check_script": "Ubuntu20",
       "match_pattern": "RULE249=(.*)",
-      "scope": "/etc/rsyslog.conf"
+      "scope": "/etc/rsyslog.conf",
+      "remediation_risk": "service_restart",
+      "backup_paths": [
+        "/etc/rsyslog.conf"
+      ]
     },
     {
       "num": "250",
@@ -2750,7 +3633,11 @@
       "check_script": "Ubuntu20",
       "match_pattern": "RULE250=(.*)",
       "explanation": "System logs must be collected, rotated and kept in files no unprivileged user can modify. Without them, an intrusion cannot be reconstructed after the fact.",
-      "impact": "When the check fails the host deviates from the Ubuntu hardening baseline and the corresponding weakness remains exploitable until it is corrected."
+      "impact": "When the check fails the host deviates from the Ubuntu hardening baseline and the corresponding weakness remains exploitable until it is corrected.",
+      "remediation_risk": "safe",
+      "backup_paths": [
+        "/etc/logrotate.conf"
+      ]
     },
     {
       "num": "251",
@@ -2761,7 +3648,11 @@
       "check_script": "Ubuntu20",
       "match_pattern": "RULE251=(.*)",
       "explanation": "Log files are owned by root with restrictive modes so that an intruder cannot erase or rewrite the evidence of their own activity.",
-      "impact": "When the check fails the host deviates from the Ubuntu hardening baseline and the corresponding weakness remains exploitable until it is corrected."
+      "impact": "When the check fails the host deviates from the Ubuntu hardening baseline and the corresponding weakness remains exploitable until it is corrected.",
+      "remediation_risk": "service_restart",
+      "backup_paths": [
+        "/var/lib/dpkg/info/rsyslog.list"
+      ]
     },
     {
       "num": "252",
@@ -2772,7 +3663,11 @@
       "match_pattern": "RULE252=(.*)",
       "explanation": "auditd is the userspace component of the Linux Audit subsystem, which records security-relevant events based on kernel audit rules.",
       "impact": "Without audit packages, kernel-level security event collection required for many compliance and investigation use cases is unavailable.",
-      "scope": "/etc/audit/auditd.conf"
+      "scope": "/etc/audit/auditd.conf",
+      "remediation_risk": "service_restart",
+      "backup_paths": [
+        "/etc/audit/auditd.conf"
+      ]
     },
     {
       "num": "253",
@@ -2783,7 +3678,11 @@
       "match_pattern": "RULE253=(.*)",
       "explanation": "The auditd service must be enabled and running so audit rules remain loaded and events are written continuously.",
       "impact": "A stopped auditd daemon leaves the system without active audit logging of privileged and security-relevant activity.",
-      "scope": "/etc/audit/auditd.conf"
+      "scope": "/etc/audit/auditd.conf",
+      "remediation_risk": "service_restart",
+      "backup_paths": [
+        "/etc/audit/auditd.conf"
+      ]
     },
     {
       "num": "254",
@@ -2794,7 +3693,11 @@
       "match_pattern": "RULE254=(.*)",
       "explanation": "The kernel audit=1 parameter enables auditing early in boot so events that occur before auditd starts can still be captured.",
       "impact": "Without early audit enablement, initialization activity may go unrecorded, reducing visibility into pre-auditd compromise techniques.",
-      "scope": "/etc/audit/auditd.conf"
+      "scope": "/etc/audit/auditd.conf",
+      "remediation_risk": "service_restart",
+      "backup_paths": [
+        "/etc/audit/auditd.conf"
+      ]
     },
     {
       "num": "255",
@@ -2805,7 +3708,12 @@
       "check_script": "Ubuntu20",
       "match_pattern": "RULE255=(.*)",
       "explanation": "Audit records are only useful if the backlog is large enough and the log storage is sized so that records are not lost between rotations.",
-      "impact": "Missing audit records make tampering hard to prove and often go unnoticed until an incident review."
+      "impact": "Missing audit records make tampering hard to prove and often go unnoticed until an incident review.",
+      "remediation_risk": "reboot_required",
+      "backup_paths": [
+        "/etc/default/grub",
+        "/boot/loader/entries"
+      ]
     },
     {
       "num": "256",
@@ -2816,7 +3724,11 @@
       "check_script": "Ubuntu20",
       "match_pattern": "RULE256=(.*)",
       "explanation": "max_log_file sets the maximum size of individual audit log files before rotation or other configured actions occur.",
-      "impact": "Appropriate log size settings help balance retention needs against the risk of filling the audit filesystem."
+      "impact": "Appropriate log size settings help balance retention needs against the risk of filling the audit filesystem.",
+      "remediation_risk": "service_restart",
+      "backup_paths": [
+        "/etc/audit/auditd.conf"
+      ]
     },
     {
       "num": "257",
@@ -2827,7 +3739,11 @@
       "check_script": "Ubuntu20",
       "match_pattern": "RULE257=(.*)",
       "explanation": "max_log_file_action settings such as keep_logs retain old audit logs rather than deleting them automatically when size limits are reached.",
-      "impact": "Automatic deletion of audit logs can destroy evidence needed for investigations and compliance retention."
+      "impact": "Automatic deletion of audit logs can destroy evidence needed for investigations and compliance retention.",
+      "remediation_risk": "service_restart",
+      "backup_paths": [
+        "/etc/audit/auditd.conf"
+      ]
     },
     {
       "num": "258",
@@ -2838,7 +3754,11 @@
       "check_script": "Ubuntu20",
       "match_pattern": "RULE258=(.*)",
       "explanation": "When the audit log is full the system must stop rather than drop records. Losing audit data silently defeats the purpose of auditing.",
-      "impact": "Missing audit records make tampering hard to prove and often go unnoticed until an incident review."
+      "impact": "Missing audit records make tampering hard to prove and often go unnoticed until an incident review.",
+      "remediation_risk": "service_restart",
+      "backup_paths": [
+        "/etc/audit/auditd.conf"
+      ]
     },
     {
       "num": "259",
@@ -2849,7 +3769,11 @@
       "scope": "The /etc/audit/auditd.conf file (space_left, space_left_action parameters).",
       "criticality": "MEDIUM",
       "check_script": "Ubuntu20",
-      "match_pattern": "RULE259=(.*)"
+      "match_pattern": "RULE259=(.*)",
+      "remediation_risk": "service_restart",
+      "backup_paths": [
+        "/etc/audit/auditd.conf"
+      ]
     },
     {
       "num": "260",
@@ -2860,7 +3784,11 @@
       "check_script": "Ubuntu20",
       "match_pattern": "RULE260=(.*)",
       "explanation": "An audit rule records changes to system administration scope (sudoers). Without it, these events leave no trace once the process has exited.",
-      "impact": "Missing audit records make tampering hard to prove and often go unnoticed until an incident review."
+      "impact": "Missing audit records make tampering hard to prove and often go unnoticed until an incident review.",
+      "remediation_risk": "safe",
+      "backup_paths": [
+        "/etc/audit/rules.d"
+      ]
     },
     {
       "num": "261",
@@ -2871,7 +3799,11 @@
       "scope": "Settings in /etc/audit/rules.d/*.rules",
       "criticality": "MEDIUM",
       "check_script": "Ubuntu20",
-      "match_pattern": "RULE261=(.*)"
+      "match_pattern": "RULE261=(.*)",
+      "remediation_risk": "safe",
+      "backup_paths": [
+        "/etc/audit/rules.d"
+      ]
     },
     {
       "num": "262",
@@ -2882,7 +3814,11 @@
       "scope": "Settings in /etc/audit/rules.d/*.rules",
       "criticality": "MEDIUM",
       "check_script": "Ubuntu20",
-      "match_pattern": "RULE262=(.*)"
+      "match_pattern": "RULE262=(.*)",
+      "remediation_risk": "safe",
+      "backup_paths": [
+        "/etc/audit/rules.d"
+      ]
     },
     {
       "num": "263",
@@ -2893,7 +3829,11 @@
       "check_script": "Ubuntu20",
       "match_pattern": "RULE263=(.*)",
       "explanation": "An audit rule records events that modify date and time information. Without it, these events leave no trace once the process has exited.",
-      "impact": "When the check fails the host deviates from the Ubuntu hardening baseline and the corresponding weakness remains exploitable until it is corrected."
+      "impact": "When the check fails the host deviates from the Ubuntu hardening baseline and the corresponding weakness remains exploitable until it is corrected.",
+      "remediation_risk": "safe",
+      "backup_paths": [
+        "/etc/audit/rules.d"
+      ]
     },
     {
       "num": "264",
@@ -2904,7 +3844,11 @@
       "check_script": "Ubuntu20",
       "match_pattern": "RULE264=(.*)",
       "explanation": "An audit rule records events that modify the network environment. Without it, these events leave no trace once the process has exited.",
-      "impact": "When the check fails the host deviates from the Ubuntu hardening baseline and the corresponding weakness remains exploitable until it is corrected."
+      "impact": "When the check fails the host deviates from the Ubuntu hardening baseline and the corresponding weakness remains exploitable until it is corrected.",
+      "remediation_risk": "safe",
+      "backup_paths": [
+        "/etc/audit/rules.d"
+      ]
     },
     {
       "num": "265",
@@ -2915,7 +3859,11 @@
       "check_script": "Ubuntu20",
       "match_pattern": "RULE265=(.*)",
       "explanation": "An audit rule records use of privileged commands. Without it, these events leave no trace once the process has exited.",
-      "impact": "Unaudited use of privileged commands reduces visibility into privilege-escalation activity on the host."
+      "impact": "Unaudited use of privileged commands reduces visibility into privilege-escalation activity on the host.",
+      "remediation_risk": "safe",
+      "backup_paths": [
+        "/etc/audit/rules.d"
+      ]
     },
     {
       "num": "266",
@@ -2926,7 +3874,11 @@
       "check_script": "Ubuntu20",
       "match_pattern": "RULE266=(.*)",
       "explanation": "Audit rules can record failed open and similar attempts that return permission errors such as EACCES or EPERM.",
-      "impact": "Patterns of failed file access often indicate reconnaissance or attempts to reach protected data and should be visible to investigators."
+      "impact": "Patterns of failed file access often indicate reconnaissance or attempts to reach protected data and should be visible to investigators.",
+      "remediation_risk": "safe",
+      "backup_paths": [
+        "/etc/audit/rules.d"
+      ]
     },
     {
       "num": "267",
@@ -2937,7 +3889,11 @@
       "check_script": "Ubuntu20",
       "match_pattern": "RULE267=(.*)",
       "explanation": "An audit rule records events that modify user/group information. Without it, these events leave no trace once the process has exited.",
-      "impact": "When the check fails the host deviates from the Ubuntu hardening baseline and the corresponding weakness remains exploitable until it is corrected."
+      "impact": "When the check fails the host deviates from the Ubuntu hardening baseline and the corresponding weakness remains exploitable until it is corrected.",
+      "remediation_risk": "safe",
+      "backup_paths": [
+        "/etc/audit/rules.d"
+      ]
     },
     {
       "num": "268",
@@ -2948,7 +3904,11 @@
       "check_script": "Ubuntu20",
       "match_pattern": "RULE268=(.*)",
       "explanation": "An audit rule records discretionary access control permission modification events. Without it, these events leave no trace once the process has exited.",
-      "impact": "When the check fails the host deviates from the Ubuntu hardening baseline and the corresponding weakness remains exploitable until it is corrected."
+      "impact": "When the check fails the host deviates from the Ubuntu hardening baseline and the corresponding weakness remains exploitable until it is corrected.",
+      "remediation_risk": "safe",
+      "backup_paths": [
+        "/etc/audit/rules.d"
+      ]
     },
     {
       "num": "269",
@@ -2959,7 +3919,11 @@
       "check_script": "Ubuntu20",
       "match_pattern": "RULE269=(.*)",
       "explanation": "Audit rules should record successful mount operations that attach local or remote filesystems to the directory tree.",
-      "impact": "Unaudited mounts can conceal attachment of removable media or network shares used for data theft or malware introduction."
+      "impact": "Unaudited mounts can conceal attachment of removable media or network shares used for data theft or malware introduction.",
+      "remediation_risk": "safe",
+      "backup_paths": [
+        "/etc/audit/rules.d"
+      ]
     },
     {
       "num": "270",
@@ -2970,7 +3934,11 @@
       "check_script": "Ubuntu20",
       "match_pattern": "RULE270=(.*)",
       "explanation": "Audit monitoring of session databases such as utmp, wtmp, and btmp records login session creation and related state.",
-      "impact": "Session records are key investigation artifacts; auditing them helps detect tampering intended to hide interactive access."
+      "impact": "Session records are key investigation artifacts; auditing them helps detect tampering intended to hide interactive access.",
+      "remediation_risk": "safe",
+      "backup_paths": [
+        "/etc/audit/rules.d"
+      ]
     },
     {
       "num": "271",
@@ -2981,7 +3949,11 @@
       "check_script": "Ubuntu20",
       "match_pattern": "RULE271=(.*)",
       "explanation": "Audit rules related to faillog, lastlog, and similar login accounting help capture successful and failed authentication activity.",
-      "impact": "Without login-event auditing, unauthorized access and password-guessing patterns are harder to detect and reconstruct."
+      "impact": "Without login-event auditing, unauthorized access and password-guessing patterns are harder to detect and reconstruct.",
+      "remediation_risk": "safe",
+      "backup_paths": [
+        "/etc/audit/rules.d"
+      ]
     },
     {
       "num": "272",
@@ -2992,7 +3964,11 @@
       "check_script": "Ubuntu20",
       "match_pattern": "RULE272=(.*)",
       "explanation": "An audit rule records file deletion events by users. Without it, these events leave no trace once the process has exited.",
-      "impact": "Mass deletion or renaming may indicate anti-forensics, ransomware, or intentional data destruction and should leave an audit trail."
+      "impact": "Mass deletion or renaming may indicate anti-forensics, ransomware, or intentional data destruction and should leave an audit trail.",
+      "remediation_risk": "safe",
+      "backup_paths": [
+        "/etc/audit/rules.d"
+      ]
     },
     {
       "num": "273",
@@ -3003,7 +3979,11 @@
       "check_script": "Ubuntu20",
       "match_pattern": "RULE273=(.*)",
       "explanation": "An audit rule records events that modify mandatory access controls. Without it, these events leave no trace once the process has exited.",
-      "impact": "When the check fails the host deviates from the Ubuntu hardening baseline and the corresponding weakness remains exploitable until it is corrected."
+      "impact": "When the check fails the host deviates from the Ubuntu hardening baseline and the corresponding weakness remains exploitable until it is corrected.",
+      "remediation_risk": "safe",
+      "backup_paths": [
+        "/etc/audit/rules.d"
+      ]
     },
     {
       "num": "274",
@@ -3014,7 +3994,11 @@
       "scope": "Settings in /etc/audit/rules.d/*.rules",
       "criticality": "MEDIUM",
       "check_script": "Ubuntu20",
-      "match_pattern": "RULE274=(.*)"
+      "match_pattern": "RULE274=(.*)",
+      "remediation_risk": "reboot_required",
+      "backup_paths": [
+        "/etc/audit/rules.d"
+      ]
     },
     {
       "num": "275",
@@ -3025,7 +4009,11 @@
       "scope": "Settings in /etc/audit/rules.d/*.rules",
       "criticality": "MEDIUM",
       "check_script": "Ubuntu20",
-      "match_pattern": "RULE275=(.*)"
+      "match_pattern": "RULE275=(.*)",
+      "remediation_risk": "safe",
+      "backup_paths": [
+        "/etc/audit/rules.d"
+      ]
     },
     {
       "num": "276",
@@ -3036,7 +4024,11 @@
       "scope": "Settings in /etc/audit/rules.d/*.rules",
       "criticality": "MEDIUM",
       "check_script": "Ubuntu20",
-      "match_pattern": "RULE276=(.*)"
+      "match_pattern": "RULE276=(.*)",
+      "remediation_risk": "safe",
+      "backup_paths": [
+        "/etc/audit/rules.d"
+      ]
     },
     {
       "num": "277",
@@ -3047,7 +4039,11 @@
       "scope": "Settings in /etc/audit/rules.d/*.rules",
       "criticality": "MEDIUM",
       "check_script": "Ubuntu20",
-      "match_pattern": "RULE277=(.*)"
+      "match_pattern": "RULE277=(.*)",
+      "remediation_risk": "safe",
+      "backup_paths": [
+        "/etc/audit/rules.d"
+      ]
     },
     {
       "num": "278",
@@ -3058,7 +4054,11 @@
       "check_script": "Ubuntu20",
       "match_pattern": "RULE278=(.*)",
       "explanation": "An audit rule records kernel module loading unloading and modification. Without it, these events leave no trace once the process has exited.",
-      "impact": "Missing audit records make tampering hard to prove and often go unnoticed until an incident review."
+      "impact": "Missing audit records make tampering hard to prove and often go unnoticed until an incident review.",
+      "remediation_risk": "reboot_required",
+      "backup_paths": [
+        "/etc/modprobe.d"
+      ]
     },
     {
       "num": "279",
@@ -3069,7 +4069,11 @@
       "check_script": "Ubuntu20",
       "match_pattern": "RULE279=(.*)",
       "explanation": "Setting the audit enabled flag to immutable (-e 2) prevents audit rule changes until the next reboot.",
-      "impact": "Immutability limits the ability of an attacker with elevated privileges to disable or weaken auditing before further malicious actions."
+      "impact": "Immutability limits the ability of an attacker with elevated privileges to disable or weaken auditing before further malicious actions.",
+      "remediation_risk": "reboot_required",
+      "backup_paths": [
+        "/etc/audit/rules.d"
+      ]
     },
     {
       "num": "280",
@@ -3080,7 +4084,11 @@
       "scope": "Settings in /etc/audit/rules.d",
       "criticality": "MEDIUM",
       "check_script": "Ubuntu20",
-      "match_pattern": "RULE280=(.*)"
+      "match_pattern": "RULE280=(.*)",
+      "remediation_risk": "service_restart",
+      "backup_paths": [
+        "/etc/audit/rules.d"
+      ]
     },
     {
       "num": "281",
@@ -3091,7 +4099,11 @@
       "scope": "Settings in /var/log/audit/* files",
       "criticality": "HIGH",
       "check_script": "Ubuntu20",
-      "match_pattern": "RULE281=(.*)"
+      "match_pattern": "RULE281=(.*)",
+      "remediation_risk": "safe",
+      "backup_paths": [
+        "/var/log/audit"
+      ]
     },
     {
       "num": "282",
@@ -3102,7 +4114,11 @@
       "scope": "Settings in /var/log/audit/* files",
       "criticality": "MEDIUM",
       "check_script": "Ubuntu20",
-      "match_pattern": "RULE282=(.*)"
+      "match_pattern": "RULE282=(.*)",
+      "remediation_risk": "safe",
+      "backup_paths": [
+        "/var/log/audit"
+      ]
     },
     {
       "num": "283",
@@ -3113,7 +4129,12 @@
       "scope": "Settings in /var/log/audit/* files, /etc/audit/auditd.conf",
       "criticality": "HIGH",
       "check_script": "Ubuntu20",
-      "match_pattern": "RULE283=(.*)"
+      "match_pattern": "RULE283=(.*)",
+      "remediation_risk": "service_restart",
+      "backup_paths": [
+        "/var/log/audit",
+        "/etc/audit/auditd.conf"
+      ]
     },
     {
       "num": "284",
@@ -3124,7 +4145,11 @@
       "scope": "Settings in /var/log/audit/ directory",
       "criticality": "MEDIUM",
       "check_script": "Ubuntu20",
-      "match_pattern": "RULE284=(.*)"
+      "match_pattern": "RULE284=(.*)",
+      "remediation_risk": "safe",
+      "backup_paths": [
+        "/var/log/audit"
+      ]
     },
     {
       "num": "285",
@@ -3135,7 +4160,12 @@
       "scope": "Settings in /etc/audit/.conf, /etc/audit/rules.d/.rules",
       "criticality": "HIGH",
       "check_script": "Ubuntu20",
-      "match_pattern": "RULE285=(.*)"
+      "match_pattern": "RULE285=(.*)",
+      "remediation_risk": "service_restart",
+      "backup_paths": [
+        "/etc/audit/.conf",
+        "/etc/audit/rules.d/.rules"
+      ]
     },
     {
       "num": "286",
@@ -3146,7 +4176,12 @@
       "scope": "Settings in /etc/audit/.conf, /etc/audit/rules.d/.rules",
       "criticality": "MEDIUM",
       "check_script": "Ubuntu20",
-      "match_pattern": "RULE286=(.*)"
+      "match_pattern": "RULE286=(.*)",
+      "remediation_risk": "safe",
+      "backup_paths": [
+        "/etc/audit/.conf",
+        "/etc/audit/rules.d/.rules"
+      ]
     },
     {
       "num": "287",
@@ -3157,7 +4192,12 @@
       "scope": "Settings in /etc/audit/.conf, /etc/audit/rules.d/.rules",
       "criticality": "MEDIUM",
       "check_script": "Ubuntu20",
-      "match_pattern": "RULE287=(.*)"
+      "match_pattern": "RULE287=(.*)",
+      "remediation_risk": "safe",
+      "backup_paths": [
+        "/etc/audit/.conf",
+        "/etc/audit/rules.d/.rules"
+      ]
     },
     {
       "num": "288",
@@ -3168,7 +4208,8 @@
       "scope": "/sbin/auditctl",
       "criticality": "MEDIUM",
       "check_script": "Ubuntu20",
-      "match_pattern": "RULE288=(.*)"
+      "match_pattern": "RULE288=(.*)",
+      "remediation_risk": "safe"
     },
     {
       "num": "289",
@@ -3179,7 +4220,8 @@
       "scope": "Settings in /sbin/auditctl, /sbin/aureport, /sbin/ausearch, /sbin/autrace, /sbin/auditd, /sbin/augenrules",
       "criticality": "HIGH",
       "check_script": "Ubuntu20",
-      "match_pattern": "RULE289=(.*)"
+      "match_pattern": "RULE289=(.*)",
+      "remediation_risk": "service_restart"
     },
     {
       "num": "290",
@@ -3190,7 +4232,8 @@
       "scope": "Settings in /sbin/auditctl, /sbin/aureport, /sbin/ausearch, /sbin/autrace, /sbin/auditd, /sbin/augenrules",
       "criticality": "MEDIUM",
       "check_script": "Ubuntu20",
-      "match_pattern": "RULE290=(.*)"
+      "match_pattern": "RULE290=(.*)",
+      "remediation_risk": "service_restart"
     },
     {
       "num": "291",
@@ -3201,7 +4244,11 @@
       "check_script": "Ubuntu20",
       "match_pattern": "RULE291=(.*)",
       "explanation": "/etc/passwd holds authentication material. Restricting its ownership, group and mode keeps unprivileged users from reading or replacing it.",
-      "impact": "A user who can modify these files can add an account or change a password hash, which usually means full control of the host."
+      "impact": "A user who can modify these files can add an account or change a password hash, which usually means full control of the host.",
+      "remediation_risk": "safe",
+      "backup_paths": [
+        "/etc/passwd"
+      ]
     },
     {
       "num": "292",
@@ -3212,7 +4259,12 @@
       "check_script": "Ubuntu20",
       "match_pattern": "RULE292=(.*)",
       "explanation": "/etc/passwd- holds authentication material. Restricting its ownership, group and mode keeps unprivileged users from reading or replacing it.",
-      "impact": "A user who can modify these files can add an account or change a password hash, which usually means full control of the host."
+      "impact": "A user who can modify these files can add an account or change a password hash, which usually means full control of the host.",
+      "remediation_risk": "safe",
+      "backup_paths": [
+        "/etc/passwd",
+        "/etc/passwd-"
+      ]
     },
     {
       "num": "293",
@@ -3223,7 +4275,11 @@
       "check_script": "Ubuntu20",
       "match_pattern": "RULE293=(.*)",
       "explanation": "/etc/group holds authentication material. Restricting its ownership, group and mode keeps unprivileged users from reading or replacing it.",
-      "impact": "A user who can modify these files can add an account or change a password hash, which usually means full control of the host."
+      "impact": "A user who can modify these files can add an account or change a password hash, which usually means full control of the host.",
+      "remediation_risk": "safe",
+      "backup_paths": [
+        "/etc/group"
+      ]
     },
     {
       "num": "294",
@@ -3234,7 +4290,12 @@
       "check_script": "Ubuntu20",
       "match_pattern": "RULE294=(.*)",
       "explanation": "/etc/group- holds authentication material. Restricting its ownership, group and mode keeps unprivileged users from reading or replacing it.",
-      "impact": "A user who can modify these files can add an account or change a password hash, which usually means full control of the host."
+      "impact": "A user who can modify these files can add an account or change a password hash, which usually means full control of the host.",
+      "remediation_risk": "safe",
+      "backup_paths": [
+        "/etc/group",
+        "/etc/group-"
+      ]
     },
     {
       "num": "295",
@@ -3245,7 +4306,11 @@
       "check_script": "Ubuntu20",
       "match_pattern": "RULE295=(.*)",
       "explanation": "/etc/shadow holds authentication material. Restricting its ownership, group and mode keeps unprivileged users from reading or replacing it.",
-      "impact": "A user who can modify these files can add an account or change a password hash, which usually means full control of the host."
+      "impact": "A user who can modify these files can add an account or change a password hash, which usually means full control of the host.",
+      "remediation_risk": "safe",
+      "backup_paths": [
+        "/etc/shadow"
+      ]
     },
     {
       "num": "296",
@@ -3256,7 +4321,12 @@
       "check_script": "Ubuntu20",
       "match_pattern": "RULE296=(.*)",
       "explanation": "/etc/shadow- holds authentication material. Restricting its ownership, group and mode keeps unprivileged users from reading or replacing it.",
-      "impact": "A user who can modify these files can add an account or change a password hash, which usually means full control of the host."
+      "impact": "A user who can modify these files can add an account or change a password hash, which usually means full control of the host.",
+      "remediation_risk": "safe",
+      "backup_paths": [
+        "/etc/shadow",
+        "/etc/shadow-"
+      ]
     },
     {
       "num": "297",
@@ -3267,7 +4337,11 @@
       "check_script": "Ubuntu20",
       "match_pattern": "RULE297=(.*)",
       "explanation": "/etc/gshadow holds authentication material. Restricting its ownership, group and mode keeps unprivileged users from reading or replacing it.",
-      "impact": "A user who can modify these files can add an account or change a password hash, which usually means full control of the host."
+      "impact": "A user who can modify these files can add an account or change a password hash, which usually means full control of the host.",
+      "remediation_risk": "safe",
+      "backup_paths": [
+        "/etc/gshadow"
+      ]
     },
     {
       "num": "298",
@@ -3278,7 +4352,12 @@
       "check_script": "Ubuntu20",
       "match_pattern": "RULE298=(.*)",
       "explanation": "/etc/gshadow- holds authentication material. Restricting its ownership, group and mode keeps unprivileged users from reading or replacing it.",
-      "impact": "A user who can modify these files can add an account or change a password hash, which usually means full control of the host."
+      "impact": "A user who can modify these files can add an account or change a password hash, which usually means full control of the host.",
+      "remediation_risk": "safe",
+      "backup_paths": [
+        "/etc/gshadow",
+        "/etc/gshadow-"
+      ]
     },
     {
       "num": "299",
@@ -3289,7 +4368,11 @@
       "scope": "Settings in /etc/shells",
       "criticality": "HIGH",
       "check_script": "Ubuntu20",
-      "match_pattern": "RULE299=(.*)"
+      "match_pattern": "RULE299=(.*)",
+      "remediation_risk": "safe",
+      "backup_paths": [
+        "/etc/shells"
+      ]
     },
     {
       "num": "300",
@@ -3300,7 +4383,12 @@
       "scope": "Settings in /etc/security/opasswd, /etc/security/opasswd.old",
       "criticality": "HIGH",
       "check_script": "Ubuntu20",
-      "match_pattern": "RULE300=(.*)"
+      "match_pattern": "RULE300=(.*)",
+      "remediation_risk": "safe",
+      "backup_paths": [
+        "/etc/security/opasswd",
+        "/etc/security/opasswd.old"
+      ]
     },
     {
       "num": "301",
@@ -3311,7 +4399,8 @@
       "check_script": "Ubuntu20",
       "match_pattern": "RULE301=(.*)",
       "explanation": "Files writable by every user, or owned by a UID/GID that no longer exists, are a standard way to plant content that root will later execute or read.",
-      "impact": "When the check fails the host deviates from the Ubuntu hardening baseline and the corresponding weakness remains exploitable until it is corrected."
+      "impact": "When the check fails the host deviates from the Ubuntu hardening baseline and the corresponding weakness remains exploitable until it is corrected.",
+      "remediation_risk": "safe"
     },
     {
       "num": "302",
@@ -3322,7 +4411,8 @@
       "check_script": "Ubuntu20",
       "match_pattern": "RULE302=(.*)",
       "explanation": "Files writable by every user, or owned by a UID/GID that no longer exists, are a standard way to plant content that root will later execute or read.",
-      "impact": "When the check fails the host deviates from the Ubuntu hardening baseline and the corresponding weakness remains exploitable until it is corrected."
+      "impact": "When the check fails the host deviates from the Ubuntu hardening baseline and the corresponding weakness remains exploitable until it is corrected.",
+      "remediation_risk": "safe"
     },
     {
       "num": "303",
@@ -3333,7 +4423,11 @@
       "check_script": "Ubuntu20",
       "match_pattern": "RULE303=(.*)",
       "explanation": "The file owner can set permissions to run the file with the owner's or group's permissions even if the user running the program is not the owner or a member of the group. The most common reason for using an SUID or SGID program is to allow users to perform functions (for example, changing a password) that require root privileges.",
-      "impact": "There are valid reasons for SUID and SGID programs, but it is important to identify and review such programs to ensure they are legitimate. Review the files returned by the action in the audit section and check whether system binaries have a checksum that differs from the package checksum. This indicates that the binary may have been replaced."
+      "impact": "There are valid reasons for SUID and SGID programs, but it is important to identify and review such programs to ensure they are legitimate. Review the files returned by the action in the audit section and check whether system binaries have a checksum that differs from the package checksum. This indicates that the binary may have been replaced.",
+      "remediation_risk": "safe",
+      "backup_paths": [
+        "/usr/bin/env"
+      ]
     },
     {
       "num": "304",
@@ -3344,7 +4438,11 @@
       "check_script": "Ubuntu20",
       "match_pattern": "RULE304=(.*)",
       "explanation": "Local accounts should store an 'x' in the /etc/passwd password field and keep actual hashes in /etc/shadow.",
-      "impact": "Password hashes in world-readable /etc/passwd are immediately available for offline cracking; shadowing confines hashes to a restricted file."
+      "impact": "Password hashes in world-readable /etc/passwd are immediately available for offline cracking; shadowing confines hashes to a restricted file.",
+      "remediation_risk": "safe",
+      "backup_paths": [
+        "/etc/passwd"
+      ]
     },
     {
       "num": "305",
@@ -3355,7 +4453,11 @@
       "check_script": "Ubuntu20",
       "match_pattern": "RULE305=(.*)",
       "explanation": "An empty password field in /etc/shadow lets the account log in without a password.",
-      "impact": "When the check fails the host deviates from the Ubuntu hardening baseline and the corresponding weakness remains exploitable until it is corrected."
+      "impact": "When the check fails the host deviates from the Ubuntu hardening baseline and the corresponding weakness remains exploitable until it is corrected.",
+      "remediation_risk": "safe",
+      "backup_paths": [
+        "/etc/shadow"
+      ]
     },
     {
       "num": "306",
@@ -3366,7 +4468,12 @@
       "check_script": "Ubuntu20",
       "match_pattern": "RULE306=(.*)",
       "explanation": "A primary group referenced by a passwd entry but missing from /etc/group leaves the user with an undefined group, which breaks file access assumptions.",
-      "impact": "When the check fails the host deviates from the Ubuntu hardening baseline and the corresponding weakness remains exploitable until it is corrected."
+      "impact": "When the check fails the host deviates from the Ubuntu hardening baseline and the corresponding weakness remains exploitable until it is corrected.",
+      "remediation_risk": "safe",
+      "backup_paths": [
+        "/etc/passwd",
+        "/etc/group"
+      ]
     },
     {
       "num": "307",
@@ -3377,7 +4484,12 @@
       "check_script": "Ubuntu20",
       "match_pattern": "RULE307=(.*)",
       "explanation": "The shadow group allows system programs that require access to read /etc/shadow. Users should not be assigned to the shadow group.",
-      "impact": "All users assigned to the shadow group will be granted read access to /etc/shadow. If attackers can obtain read access to /etc/shadow, they can easily run a password-cracking program against the hashed passwords to crack them. Other security information stored in /etc/shadow (for example, expiration dates) may also be useful for compromising additional user accounts."
+      "impact": "All users assigned to the shadow group will be granted read access to /etc/shadow. If attackers can obtain read access to /etc/shadow, they can easily run a password-cracking program against the hashed passwords to crack them. Other security information stored in /etc/shadow (for example, expiration dates) may also be useful for compromising additional user accounts.",
+      "remediation_risk": "safe",
+      "backup_paths": [
+        "/etc/passwd",
+        "/etc/group"
+      ]
     },
     {
       "num": "308",
@@ -3388,7 +4500,11 @@
       "check_script": "Ubuntu20",
       "match_pattern": "RULE308=(.*)",
       "explanation": "Duplicate UIDs let two accounts share the same identity, so files and privileges intended for one are silently shared with the other.",
-      "impact": "Duplicate UIDs cause multiple accounts to share the same identity for access control, undermining accountability and isolation."
+      "impact": "Duplicate UIDs cause multiple accounts to share the same identity for access control, undermining accountability and isolation.",
+      "remediation_risk": "safe",
+      "backup_paths": [
+        "/etc/passwd"
+      ]
     },
     {
       "num": "309",
@@ -3399,7 +4515,11 @@
       "check_script": "Ubuntu20",
       "match_pattern": "RULE309=(.*)",
       "explanation": "Duplicate GIDs let two accounts share the same identity, so files and privileges intended for one are silently shared with the other.",
-      "impact": "Duplicate GIDs create ambiguous group rights and can be abused to inherit privileges associated with another group name."
+      "impact": "Duplicate GIDs create ambiguous group rights and can be abused to inherit privileges associated with another group name.",
+      "remediation_risk": "safe",
+      "backup_paths": [
+        "/etc/group"
+      ]
     },
     {
       "num": "310",
@@ -3410,7 +4530,11 @@
       "check_script": "Ubuntu20",
       "match_pattern": "RULE310=(.*)",
       "explanation": "User names in /etc/passwd should be unique so authentication and auditing consistently refer to one account identity.",
-      "impact": "Duplicate user names with different UIDs create ambiguity between tools and authentication paths that can bypass intended access policy."
+      "impact": "Duplicate user names with different UIDs create ambiguity between tools and authentication paths that can bypass intended access policy.",
+      "remediation_risk": "safe",
+      "backup_paths": [
+        "/etc/passwd"
+      ]
     },
     {
       "num": "311",
@@ -3421,7 +4545,11 @@
       "check_script": "Ubuntu20",
       "match_pattern": "RULE311=(.*)",
       "explanation": "Group names in /etc/group should be unique so membership and permission checks resolve to a single group identity.",
-      "impact": "Duplicate group names with different GIDs create ambiguity that can be exploited to obtain unintended group privileges."
+      "impact": "Duplicate group names with different GIDs create ambiguity that can be exploited to obtain unintended group privileges.",
+      "remediation_risk": "safe",
+      "backup_paths": [
+        "/etc/group"
+      ]
     },
     {
       "num": "312",
@@ -3432,7 +4560,8 @@
       "check_script": "Ubuntu20",
       "match_pattern": "RULE312=(.*)",
       "explanation": "Home directories of interactive users exist, are owned by the user and are not readable by other users, so one account cannot inspect another.",
-      "impact": "When the check fails the host deviates from the Ubuntu hardening baseline and the corresponding weakness remains exploitable until it is corrected."
+      "impact": "When the check fails the host deviates from the Ubuntu hardening baseline and the corresponding weakness remains exploitable until it is corrected.",
+      "remediation_risk": "safe"
     },
     {
       "num": "313",
@@ -3443,7 +4572,8 @@
       "scope": "/home/",
       "criticality": "MEDIUM",
       "check_script": "Ubuntu20",
-      "match_pattern": "RULE313=(.*)"
+      "match_pattern": "RULE313=(.*)",
+      "remediation_risk": "safe"
     }
   ]
 }

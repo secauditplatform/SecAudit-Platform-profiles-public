@@ -11,7 +11,11 @@
       "scope": "nginx build (nginx -V), load_module, dav_methods/dav_access",
       "criticality": "HIGH",
       "check_script": "nginx",
-      "match_pattern": "RULE1=(.*)"
+      "match_pattern": "RULE1=(.*)",
+      "remediation_risk": "service_restart",
+      "backup_paths": [
+        "/etc/nginx"
+      ]
     },
     {
       "num": "2",
@@ -22,7 +26,11 @@
       "scope": "nginx build (http_gzip_module), gzip on/gzip_static on, load_module",
       "criticality": "MEDIUM",
       "check_script": "nginx",
-      "match_pattern": "RULE2=(.*)"
+      "match_pattern": "RULE2=(.*)",
+      "remediation_risk": "service_restart",
+      "backup_paths": [
+        "/etc/nginx"
+      ]
     },
     {
       "num": "3",
@@ -33,7 +41,11 @@
       "scope": "autoindex directive in the main nginx.conf (including autoindex on)",
       "criticality": "MEDIUM",
       "check_script": "nginx",
-      "match_pattern": "RULE3=(.*)"
+      "match_pattern": "RULE3=(.*)",
+      "remediation_risk": "service_restart",
+      "backup_paths": [
+        "/etc/nginx"
+      ]
     },
     {
       "num": "4",
@@ -44,7 +56,11 @@
       "scope": "autoindex directive in included conf.d/sites-enabled/snippets",
       "criticality": "MEDIUM",
       "check_script": "nginx",
-      "match_pattern": "RULE4=(.*)"
+      "match_pattern": "RULE4=(.*)",
+      "remediation_risk": "service_restart",
+      "backup_paths": [
+        "/etc/nginx"
+      ]
     },
     {
       "num": "5",
@@ -55,7 +71,12 @@
       "scope": "sudo -l -U, /etc/sudoers, /etc/sudoers.d",
       "criticality": "MEDIUM",
       "check_script": "nginx",
-      "match_pattern": "RULE5=(.*)"
+      "match_pattern": "RULE5=(.*)",
+      "remediation_risk": "service_restart",
+      "backup_paths": [
+        "/etc/sudoers",
+        "/etc/sudoers.d"
+      ]
     },
     {
       "num": "6",
@@ -66,7 +87,11 @@
       "scope": "passwd/UID, groups (root/wheel/sudo/adm/disk)",
       "criticality": "MEDIUM",
       "check_script": "nginx",
-      "match_pattern": "RULE6=(.*)"
+      "match_pattern": "RULE6=(.*)",
+      "remediation_risk": "service_restart",
+      "backup_paths": [
+        "/etc/nginx"
+      ]
     },
     {
       "num": "7",
@@ -77,7 +102,11 @@
       "scope": "passwd -S, /etc/shadow lock prefix, nologin",
       "criticality": "HIGH",
       "check_script": "nginx",
-      "match_pattern": "RULE7=(.*)"
+      "match_pattern": "RULE7=(.*)",
+      "remediation_risk": "safe",
+      "backup_paths": [
+        "/etc/shadow"
+      ]
     },
     {
       "num": "8",
@@ -88,7 +117,12 @@
       "scope": "Shell of the nginx account (/etc/passwd, /etc/shells)",
       "criticality": "HIGH",
       "check_script": "nginx",
-      "match_pattern": "RULE8=(.*)"
+      "match_pattern": "RULE8=(.*)",
+      "remediation_risk": "safe",
+      "backup_paths": [
+        "/etc/passwd",
+        "/etc/shells"
+      ]
     },
     {
       "num": "9",
@@ -99,7 +133,11 @@
       "scope": "Recursive owner/group of the /etc/nginx tree (root:root)",
       "criticality": "MEDIUM",
       "check_script": "nginx",
-      "match_pattern": "RULE9=(.*)"
+      "match_pattern": "RULE9=(.*)",
+      "remediation_risk": "safe",
+      "backup_paths": [
+        "/etc/nginx"
+      ]
     },
     {
       "num": "10",
@@ -110,7 +148,11 @@
       "scope": "nginx configuration directory permissions (other rwx = 0)",
       "criticality": "MEDIUM",
       "check_script": "nginx",
-      "match_pattern": "RULE10=(.*)"
+      "match_pattern": "RULE10=(.*)",
+      "remediation_risk": "safe",
+      "backup_paths": [
+        "/etc/nginx"
+      ]
     },
     {
       "num": "11",
@@ -121,7 +163,11 @@
       "scope": "nginx configuration file permissions (other rwx = 0)",
       "criticality": "MEDIUM",
       "check_script": "nginx",
-      "match_pattern": "RULE11=(.*)"
+      "match_pattern": "RULE11=(.*)",
+      "remediation_risk": "safe",
+      "backup_paths": [
+        "/etc/nginx"
+      ]
     },
     {
       "num": "12",
@@ -132,7 +178,11 @@
       "scope": "PID file and parent directory permissions (pid directive / --pid-path)",
       "criticality": "MEDIUM",
       "check_script": "nginx",
-      "match_pattern": "RULE12=(.*)"
+      "match_pattern": "RULE12=(.*)",
+      "remediation_risk": "safe",
+      "backup_paths": [
+        "/etc/nginx"
+      ]
     },
     {
       "num": "13",
@@ -143,7 +193,11 @@
       "scope": "Owner of the nginx PID file (/var/run/nginx.pid or --pid-path)",
       "criticality": "MEDIUM",
       "check_script": "nginx",
-      "match_pattern": "RULE13=(.*)"
+      "match_pattern": "RULE13=(.*)",
+      "remediation_risk": "safe",
+      "backup_paths": [
+        "/var/run/nginx.pid"
+      ]
     },
     {
       "num": "14",
@@ -154,7 +208,11 @@
       "scope": "listen directives and actual ss/netstat sockets (80/443)",
       "criticality": "HIGH",
       "check_script": "nginx",
-      "match_pattern": "RULE14=(.*)"
+      "match_pattern": "RULE14=(.*)",
+      "remediation_risk": "service_restart",
+      "backup_paths": [
+        "/etc/nginx"
+      ]
     },
     {
       "num": "15",
@@ -165,7 +223,11 @@
       "scope": "Runtime Host-header probing (several invalid hosts, HTTP/HTTPS)",
       "criticality": "HIGH",
       "check_script": "nginx",
-      "match_pattern": "RULE15=(.*)"
+      "match_pattern": "RULE15=(.*)",
+      "remediation_risk": "service_restart",
+      "backup_paths": [
+        "/etc/nginx"
+      ]
     },
     {
       "num": "16",
@@ -176,7 +238,11 @@
       "scope": "Catch-all: default_server + return 444/403/421 or server_name _",
       "criticality": "HIGH",
       "check_script": "nginx",
-      "match_pattern": "RULE16=(.*)"
+      "match_pattern": "RULE16=(.*)",
+      "remediation_risk": "service_restart",
+      "backup_paths": [
+        "/etc/nginx"
+      ]
     },
     {
       "num": "17",
@@ -187,7 +253,11 @@
       "scope": "All keepalive_timeout values with time units (s/m/ms)",
       "criticality": "MEDIUM",
       "check_script": "nginx",
-      "match_pattern": "RULE17=(.*)"
+      "match_pattern": "RULE17=(.*)",
+      "remediation_risk": "service_restart",
+      "backup_paths": [
+        "/etc/nginx"
+      ]
     },
     {
       "num": "18",
@@ -198,7 +268,11 @@
       "scope": "All keepalive_timeout values with time units (s/m/ms)",
       "criticality": "MEDIUM",
       "check_script": "nginx",
-      "match_pattern": "RULE18=(.*)"
+      "match_pattern": "RULE18=(.*)",
+      "remediation_risk": "service_restart",
+      "backup_paths": [
+        "/etc/nginx"
+      ]
     },
     {
       "num": "19",
@@ -209,7 +283,11 @@
       "scope": "All send_timeout values with time units (s/m/ms)",
       "criticality": "MEDIUM",
       "check_script": "nginx",
-      "match_pattern": "RULE19=(.*)"
+      "match_pattern": "RULE19=(.*)",
+      "remediation_risk": "service_restart",
+      "backup_paths": [
+        "/etc/nginx"
+      ]
     },
     {
       "num": "20",
@@ -220,7 +298,11 @@
       "scope": "All send_timeout values with time units (s/m/ms)",
       "criticality": "MEDIUM",
       "check_script": "nginx",
-      "match_pattern": "RULE20=(.*)"
+      "match_pattern": "RULE20=(.*)",
+      "remediation_risk": "service_restart",
+      "backup_paths": [
+        "/etc/nginx"
+      ]
     },
     {
       "num": "21",
@@ -231,7 +313,11 @@
       "scope": "server_tokens off and no version in the Server header",
       "criticality": "MEDIUM",
       "check_script": "nginx",
-      "match_pattern": "RULE21=(.*)"
+      "match_pattern": "RULE21=(.*)",
+      "remediation_risk": "service_restart",
+      "backup_paths": [
+        "/etc/nginx"
+      ]
     },
     {
       "num": "22",
@@ -242,7 +328,11 @@
       "scope": "Default page /usr/share/nginx/html/index.html",
       "criticality": "HIGH",
       "check_script": "nginx",
-      "match_pattern": "RULE22=(.*)"
+      "match_pattern": "RULE22=(.*)",
+      "remediation_risk": "service_restart",
+      "backup_paths": [
+        "/usr/share/nginx/html/index.html"
+      ]
     },
     {
       "num": "23",
@@ -253,7 +343,11 @@
       "scope": "Error page /usr/share/nginx/html/50x.html",
       "criticality": "MEDIUM",
       "check_script": "nginx",
-      "match_pattern": "RULE23=(.*)"
+      "match_pattern": "RULE23=(.*)",
+      "remediation_risk": "service_restart",
+      "backup_paths": [
+        "/usr/share/nginx/html/50x.html"
+      ]
     },
     {
       "num": "24",
@@ -264,7 +358,11 @@
       "scope": "location block ~ /\\. with deny all or return 403/404/444",
       "criticality": "MEDIUM",
       "check_script": "nginx",
-      "match_pattern": "RULE24=(.*)"
+      "match_pattern": "RULE24=(.*)",
+      "remediation_risk": "service_restart",
+      "backup_paths": [
+        "/etc/nginx"
+      ]
     },
     {
       "num": "25",
@@ -275,7 +373,11 @@
       "scope": "proxy_hide_header/more_clear_headers X-Powered-By",
       "criticality": "LOW",
       "check_script": "nginx",
-      "match_pattern": "RULE25=(.*)"
+      "match_pattern": "RULE25=(.*)",
+      "remediation_risk": "service_restart",
+      "backup_paths": [
+        "/etc/nginx"
+      ]
     },
     {
       "num": "26",
@@ -286,7 +388,11 @@
       "scope": "proxy_hide_header/more_clear_headers Server",
       "criticality": "LOW",
       "check_script": "nginx",
-      "match_pattern": "RULE26=(.*)"
+      "match_pattern": "RULE26=(.*)",
+      "remediation_risk": "service_restart",
+      "backup_paths": [
+        "/etc/nginx"
+      ]
     },
     {
       "num": "27",
@@ -297,7 +403,11 @@
       "scope": "log_format main: $remote_addr, time, $request, $status, bytes, $http_user_agent",
       "criticality": "MEDIUM",
       "check_script": "nginx",
-      "match_pattern": "RULE27=(.*)"
+      "match_pattern": "RULE27=(.*)",
+      "remediation_risk": "service_restart",
+      "backup_paths": [
+        "/etc/nginx"
+      ]
     },
     {
       "num": "28",
@@ -308,7 +418,11 @@
       "scope": "access_log directive in nginx configuration",
       "criticality": "HIGH",
       "check_script": "nginx",
-      "match_pattern": "RULE28=(.*)"
+      "match_pattern": "RULE28=(.*)",
+      "remediation_risk": "service_restart",
+      "backup_paths": [
+        "/etc/nginx"
+      ]
     },
     {
       "num": "29",
@@ -319,7 +433,11 @@
       "scope": "error_log with info or debug level",
       "criticality": "HIGH",
       "check_script": "nginx",
-      "match_pattern": "RULE29=(.*)"
+      "match_pattern": "RULE29=(.*)",
+      "remediation_risk": "service_restart",
+      "backup_paths": [
+        "/etc/nginx"
+      ]
     },
     {
       "num": "30",
@@ -330,7 +448,11 @@
       "scope": "Log rotation /etc/logrotate.d/nginx (weekly/daily)",
       "criticality": "MEDIUM",
       "check_script": "nginx",
-      "match_pattern": "RULE30=(.*)"
+      "match_pattern": "RULE30=(.*)",
+      "remediation_risk": "service_restart",
+      "backup_paths": [
+        "/etc/logrotate.d/nginx"
+      ]
     },
     {
       "num": "31",
@@ -341,7 +463,11 @@
       "scope": "logrotate rotate N, compress/missingok/postrotate",
       "criticality": "MEDIUM",
       "check_script": "nginx",
-      "match_pattern": "RULE31=(.*)"
+      "match_pattern": "RULE31=(.*)",
+      "remediation_risk": "service_restart",
+      "backup_paths": [
+        "/etc/nginx"
+      ]
     },
     {
       "num": "32",
@@ -352,7 +478,11 @@
       "scope": "error_log syslog directive in the nginx configuration",
       "criticality": "HIGH",
       "check_script": "nginx",
-      "match_pattern": "RULE32=(.*)"
+      "match_pattern": "RULE32=(.*)",
+      "remediation_risk": "service_restart",
+      "backup_paths": [
+        "/etc/nginx"
+      ]
     },
     {
       "num": "33",
@@ -363,7 +493,11 @@
       "scope": "access_log syslog directive in the nginx configuration",
       "criticality": "HIGH",
       "check_script": "nginx",
-      "match_pattern": "RULE33=(.*)"
+      "match_pattern": "RULE33=(.*)",
+      "remediation_risk": "service_restart",
+      "backup_paths": [
+        "/etc/nginx"
+      ]
     },
     {
       "num": "34",
@@ -374,7 +508,11 @@
       "scope": "proxy_pass directive in nginx configuration",
       "criticality": "MEDIUM",
       "check_script": "nginx",
-      "match_pattern": "RULE34=(.*)"
+      "match_pattern": "RULE34=(.*)",
+      "remediation_risk": "service_restart",
+      "backup_paths": [
+        "/etc/nginx"
+      ]
     },
     {
       "num": "35",
@@ -385,7 +523,11 @@
       "scope": "proxy_set_header X-Real-IP directive",
       "criticality": "MEDIUM",
       "check_script": "nginx",
-      "match_pattern": "RULE35=(.*)"
+      "match_pattern": "RULE35=(.*)",
+      "remediation_risk": "service_restart",
+      "backup_paths": [
+        "/etc/nginx"
+      ]
     },
     {
       "num": "36",
@@ -396,7 +538,11 @@
       "scope": "proxy_set_header X-Forwarded-For directive",
       "criticality": "MEDIUM",
       "check_script": "nginx",
-      "match_pattern": "RULE36=(.*)"
+      "match_pattern": "RULE36=(.*)",
+      "remediation_risk": "service_restart",
+      "backup_paths": [
+        "/etc/nginx"
+      ]
     },
     {
       "num": "37",
@@ -407,7 +553,11 @@
       "scope": "ssl_certificate: openssl subject, validity period, file readability",
       "criticality": "MEDIUM",
       "check_script": "nginx",
-      "match_pattern": "RULE37=(.*)"
+      "match_pattern": "RULE37=(.*)",
+      "remediation_risk": "service_restart",
+      "backup_paths": [
+        "/etc/nginx"
+      ]
     },
     {
       "num": "38",
@@ -418,7 +568,11 @@
       "scope": "All ssl_certificate_key: mode 400/440/600, owner root/service",
       "criticality": "HIGH",
       "check_script": "nginx",
-      "match_pattern": "RULE38=(.*)"
+      "match_pattern": "RULE38=(.*)",
+      "remediation_risk": "safe",
+      "backup_paths": [
+        "/etc/nginx"
+      ]
     },
     {
       "num": "39",
@@ -429,7 +583,11 @@
       "scope": "ssl_protocols: TLSv1.2 and/or TLSv1.3",
       "criticality": "MEDIUM",
       "check_script": "nginx",
-      "match_pattern": "RULE39=(.*)"
+      "match_pattern": "RULE39=(.*)",
+      "remediation_risk": "service_restart",
+      "backup_paths": [
+        "/etc/nginx"
+      ]
     },
     {
       "num": "40",
@@ -440,7 +598,11 @@
       "scope": "ssl_protocols without SSLv2/3, TLSv1, TLSv1.0, TLSv1.1",
       "criticality": "MEDIUM",
       "check_script": "nginx",
-      "match_pattern": "RULE40=(.*)"
+      "match_pattern": "RULE40=(.*)",
+      "remediation_risk": "service_restart",
+      "backup_paths": [
+        "/etc/nginx"
+      ]
     },
     {
       "num": "41",
@@ -451,7 +613,11 @@
       "scope": "ssl_ciphers without weak tokens + ssl_prefer_server_ciphers on",
       "criticality": "HIGH",
       "check_script": "nginx",
-      "match_pattern": "RULE41=(.*)"
+      "match_pattern": "RULE41=(.*)",
+      "remediation_risk": "service_restart",
+      "backup_paths": [
+        "/etc/nginx"
+      ]
     },
     {
       "num": "42",
@@ -462,7 +628,11 @@
       "scope": "proxy_ssl_ciphers for HTTPS upstream without weak tokens",
       "criticality": "HIGH",
       "check_script": "nginx",
-      "match_pattern": "RULE42=(.*)"
+      "match_pattern": "RULE42=(.*)",
+      "remediation_risk": "service_restart",
+      "backup_paths": [
+        "/etc/nginx"
+      ]
     },
     {
       "num": "43",
@@ -473,7 +643,11 @@
       "scope": "ssl_dhparam file and parameter length >= 2048 bits",
       "criticality": "HIGH",
       "check_script": "nginx",
-      "match_pattern": "RULE43=(.*)"
+      "match_pattern": "RULE43=(.*)",
+      "remediation_risk": "service_restart",
+      "backup_paths": [
+        "/etc/nginx"
+      ]
     },
     {
       "num": "44",
@@ -484,7 +658,11 @@
       "scope": "ssl_stapling on, resolver, ssl_trusted_certificate",
       "criticality": "MEDIUM",
       "check_script": "nginx",
-      "match_pattern": "RULE44=(.*)"
+      "match_pattern": "RULE44=(.*)",
+      "remediation_risk": "service_restart",
+      "backup_paths": [
+        "/etc/nginx"
+      ]
     },
     {
       "num": "45",
@@ -495,7 +673,11 @@
       "scope": "ssl_stapling_verify directive",
       "criticality": "MEDIUM",
       "check_script": "nginx",
-      "match_pattern": "RULE45=(.*)"
+      "match_pattern": "RULE45=(.*)",
+      "remediation_risk": "service_restart",
+      "backup_paths": [
+        "/etc/nginx"
+      ]
     },
     {
       "num": "46",
@@ -506,7 +688,11 @@
       "scope": "HSTS max-age>=15768000, always flag, includeSubDomains",
       "criticality": "HIGH",
       "check_script": "nginx",
-      "match_pattern": "RULE46=(.*)"
+      "match_pattern": "RULE46=(.*)",
+      "remediation_risk": "service_restart",
+      "backup_paths": [
+        "/etc/nginx"
+      ]
     },
     {
       "num": "47",
@@ -517,7 +703,11 @@
       "scope": "proxy_ssl_certificate and proxy_ssl_certificate_key for HTTPS upstream",
       "criticality": "HIGH",
       "check_script": "nginx",
-      "match_pattern": "RULE47=(.*)"
+      "match_pattern": "RULE47=(.*)",
+      "remediation_risk": "service_restart",
+      "backup_paths": [
+        "/etc/nginx"
+      ]
     },
     {
       "num": "48",
@@ -528,7 +718,11 @@
       "scope": "proxy_ssl_trusted_certificate directive",
       "criticality": "MEDIUM",
       "check_script": "nginx",
-      "match_pattern": "RULE48=(.*)"
+      "match_pattern": "RULE48=(.*)",
+      "remediation_risk": "service_restart",
+      "backup_paths": [
+        "/etc/nginx"
+      ]
     },
     {
       "num": "49",
@@ -539,7 +733,11 @@
       "scope": "proxy_ssl_verify directive",
       "criticality": "HIGH",
       "check_script": "nginx",
-      "match_pattern": "RULE49=(.*)"
+      "match_pattern": "RULE49=(.*)",
+      "remediation_risk": "service_restart",
+      "backup_paths": [
+        "/etc/nginx"
+      ]
     },
     {
       "num": "50",
@@ -550,7 +748,11 @@
       "scope": "ssl_session_tickets directive",
       "criticality": "MEDIUM",
       "check_script": "nginx",
-      "match_pattern": "RULE50=(.*)"
+      "match_pattern": "RULE50=(.*)",
+      "remediation_risk": "service_restart",
+      "backup_paths": [
+        "/etc/nginx"
+      ]
     },
     {
       "num": "51",
@@ -561,7 +763,11 @@
       "scope": "http2 parameter in listen / http2 directive",
       "criticality": "MEDIUM",
       "check_script": "nginx",
-      "match_pattern": "RULE51=(.*)"
+      "match_pattern": "RULE51=(.*)",
+      "remediation_risk": "service_restart",
+      "backup_paths": [
+        "/etc/nginx"
+      ]
     },
     {
       "num": "52",
@@ -572,7 +778,11 @@
       "scope": "ssl_ciphers and proxy_ssl_ciphers directives (PFS)",
       "criticality": "MEDIUM",
       "check_script": "nginx",
-      "match_pattern": "RULE52=(.*)"
+      "match_pattern": "RULE52=(.*)",
+      "remediation_risk": "service_restart",
+      "backup_paths": [
+        "/etc/nginx"
+      ]
     },
     {
       "num": "53",
@@ -583,7 +793,11 @@
       "scope": "allow; deny all directives as default deny",
       "criticality": "MEDIUM",
       "check_script": "nginx",
-      "match_pattern": "RULE53=(.*)"
+      "match_pattern": "RULE53=(.*)",
+      "remediation_risk": "service_restart",
+      "backup_paths": [
+        "/etc/nginx"
+      ]
     },
     {
       "num": "54",
@@ -594,7 +808,11 @@
       "scope": "deny directives, presence of deny all",
       "criticality": "MEDIUM",
       "check_script": "nginx",
-      "match_pattern": "RULE54=(.*)"
+      "match_pattern": "RULE54=(.*)",
+      "remediation_risk": "service_restart",
+      "backup_paths": [
+        "/etc/nginx"
+      ]
     },
     {
       "num": "55",
@@ -605,7 +823,11 @@
       "scope": "HTTP method restrictions (limit_except, request_method)",
       "criticality": "MEDIUM",
       "check_script": "nginx",
-      "match_pattern": "RULE55=(.*)"
+      "match_pattern": "RULE55=(.*)",
+      "remediation_risk": "service_restart",
+      "backup_paths": [
+        "/etc/nginx"
+      ]
     },
     {
       "num": "56",
@@ -616,7 +838,11 @@
       "scope": "Directives client_header_timeout and client_body_timeout",
       "criticality": "MEDIUM",
       "check_script": "nginx",
-      "match_pattern": "RULE56=(.*)"
+      "match_pattern": "RULE56=(.*)",
+      "remediation_risk": "service_restart",
+      "backup_paths": [
+        "/etc/nginx"
+      ]
     },
     {
       "num": "57",
@@ -627,7 +853,11 @@
       "scope": "client_max_body_size is explicitly set and is not 0",
       "criticality": "MEDIUM",
       "check_script": "nginx",
-      "match_pattern": "RULE57=(.*)"
+      "match_pattern": "RULE57=(.*)",
+      "remediation_risk": "service_restart",
+      "backup_paths": [
+        "/etc/nginx"
+      ]
     },
     {
       "num": "58",
@@ -638,7 +868,11 @@
       "scope": "large_client_header_buffers (number and buffer size)",
       "criticality": "MEDIUM",
       "check_script": "nginx",
-      "match_pattern": "RULE58=(.*)"
+      "match_pattern": "RULE58=(.*)",
+      "remediation_risk": "service_restart",
+      "backup_paths": [
+        "/etc/nginx"
+      ]
     },
     {
       "num": "59",
@@ -649,7 +883,11 @@
       "scope": "limit_conn_zone with key $binary_remote_addr/$remote_addr",
       "criticality": "MEDIUM",
       "check_script": "nginx",
-      "match_pattern": "RULE59=(.*)"
+      "match_pattern": "RULE59=(.*)",
+      "remediation_risk": "service_restart",
+      "backup_paths": [
+        "/etc/nginx"
+      ]
     },
     {
       "num": "60",
@@ -660,7 +898,11 @@
       "scope": "limit_conn directive",
       "criticality": "MEDIUM",
       "check_script": "nginx",
-      "match_pattern": "RULE60=(.*)"
+      "match_pattern": "RULE60=(.*)",
+      "remediation_risk": "service_restart",
+      "backup_paths": [
+        "/etc/nginx"
+      ]
     },
     {
       "num": "61",
@@ -671,7 +913,11 @@
       "scope": "limit_req_zone with rate= and a client address key",
       "criticality": "MEDIUM",
       "check_script": "nginx",
-      "match_pattern": "RULE61=(.*)"
+      "match_pattern": "RULE61=(.*)",
+      "remediation_risk": "service_restart",
+      "backup_paths": [
+        "/etc/nginx"
+      ]
     },
     {
       "num": "62",
@@ -682,7 +928,11 @@
       "scope": "limit_req directive",
       "criticality": "MEDIUM",
       "check_script": "nginx",
-      "match_pattern": "RULE62=(.*)"
+      "match_pattern": "RULE62=(.*)",
+      "remediation_risk": "service_restart",
+      "backup_paths": [
+        "/etc/nginx"
+      ]
     },
     {
       "num": "63",
@@ -693,7 +943,11 @@
       "scope": "add_header X-Frame-Options DENY|SAMEORIGIN always",
       "criticality": "MEDIUM",
       "check_script": "nginx",
-      "match_pattern": "RULE63=(.*)"
+      "match_pattern": "RULE63=(.*)",
+      "remediation_risk": "service_restart",
+      "backup_paths": [
+        "/etc/nginx"
+      ]
     },
     {
       "num": "64",
@@ -704,7 +958,11 @@
       "scope": "add_header X-Content-Type-Options nosniff always",
       "criticality": "HIGH",
       "check_script": "nginx",
-      "match_pattern": "RULE64=(.*)"
+      "match_pattern": "RULE64=(.*)",
+      "remediation_risk": "service_restart",
+      "backup_paths": [
+        "/etc/nginx"
+      ]
     },
     {
       "num": "65",
@@ -715,7 +973,11 @@
       "scope": "add_header Content-Security-Policy default-src always",
       "criticality": "HIGH",
       "check_script": "nginx",
-      "match_pattern": "RULE65=(.*)"
+      "match_pattern": "RULE65=(.*)",
+      "remediation_risk": "service_restart",
+      "backup_paths": [
+        "/etc/nginx"
+      ]
     },
     {
       "num": "66",
@@ -726,7 +988,11 @@
       "scope": "add_header Referrer-Policy (no-referrer/strict-origin) always",
       "criticality": "MEDIUM",
       "check_script": "nginx",
-      "match_pattern": "RULE66=(.*)"
+      "match_pattern": "RULE66=(.*)",
+      "remediation_risk": "service_restart",
+      "backup_paths": [
+        "/etc/nginx"
+      ]
     }
   ]
 }

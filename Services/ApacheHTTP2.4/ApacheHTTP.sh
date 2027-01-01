@@ -250,10 +250,38 @@ secaudit_module_list() {
     secaudit_modules | awk '/module/ {print $1}' | sort -u | tr '\n' ' '
 }
 
+secaudit_expand_apache_token() {
+    local raw="$1" name value
+    raw="${raw#\$\{}"
+    raw="${raw%\}}"
+    raw="${raw#\$}"
+    case "$raw" in
+        APACHE_RUN_USER|APACHE_RUN_GROUP)
+            name="$raw"
+            if [ -f /etc/apache2/envvars ]; then
+                value=$(bash -c "set -a; . /etc/apache2/envvars; printf '%s' \"\${${name}:-}\"")
+            fi
+            if [ -z "$value" ]; then
+                if [ "$name" = APACHE_RUN_USER ]; then
+                    value="$APACHE_USER"
+                else
+                    value="$APACHE_GROUP"
+                fi
+            fi
+            printf '%s' "$value"
+            ;;
+        *)
+            printf '%s' "$1"
+            ;;
+    esac
+}
+
 secaudit_worker_user() {
     local u g
     u=$(secaudit_active_grep '^[[:space:]]*User[[:space:]]+' | awk '{print $2}' | tail -1)
     g=$(secaudit_active_grep '^[[:space:]]*Group[[:space:]]+' | awk '{print $2}' | tail -1)
+    u=$(secaudit_expand_apache_token "$u")
+    g=$(secaudit_expand_apache_token "$g")
     [ -n "$u" ] || u="$APACHE_USER"
     [ -n "$g" ] || g="$APACHE_GROUP"
     printf 'User %s,Group %s' "$u" "$g"
@@ -262,6 +290,7 @@ secaudit_worker_user() {
 secaudit_worker_group() {
     local g
     g=$(secaudit_active_grep '^[[:space:]]*Group[[:space:]]+' | awk '{print $2}' | tail -1)
+    g=$(secaudit_expand_apache_token "$g")
     [ -n "$g" ] || g="$APACHE_GROUP"
     echo "$g"
 }

@@ -3910,6 +3910,16 @@ done < /etc/passwd 2>/dev/null
 
 }
 
+
+secaudit_run_family_align() {
+    if findmnt -kn "/tmp" >/dev/null 2>&1; then sec_audit_report_pass 197 "/tmp is a separate mount"; else sec_audit_report_fail 197 "/tmp is not a separate mount"; fi
+    opts=$(findmnt -kn -o OPTIONS "/tmp" 2>/dev/null || true); if echo ",$opts," | grep -q ",noexec,"; then sec_audit_report_pass 198 "noexec is set on /tmp"; else sec_audit_report_fail 198 "noexec is not set on /tmp"; fi
+    if findmnt -kn "/dev/shm" >/dev/null 2>&1; then sec_audit_report_pass 199 "/dev/shm is a separate mount"; else sec_audit_report_fail 199 "/dev/shm is not a separate mount"; fi
+    if grep -Eqs "^[[:space:]]*ClientAliveInterval[[:space:]]+[1-9]" /etc/ssh/sshd_config; then sec_audit_report_pass 200 "SSH idle timeout is configured"; else sec_audit_report_fail 200 "SSH idle timeout is not configured"; fi
+    if [ "$(sysctl -n kernel.yama.ptrace_scope 2>/dev/null || echo 0)" -ge 1 ]; then sec_audit_report_pass 201 "ptrace scope is restricted"; else sec_audit_report_fail 201 "ptrace scope is not restricted"; fi
+    if modprobe -n -v cramfs 2>/dev/null | grep -Eq "install /bin/(true|false)"; then sec_audit_report_pass 202 "cramfs is disabled"; else sec_audit_report_fail 202 "cramfs is available"; fi
+}
+
 sec_audit_main() {
     sec_audit_run_kernel_modules
     sec_audit_run_filesystem_partitions
@@ -3947,6 +3957,7 @@ sec_audit_main() {
     sec_audit_run_filesystem_partitions_2
     sec_audit_run_sshd_3
     sec_audit_run_sudo_su
+    secaudit_run_family_align
     exit 0
 }
 

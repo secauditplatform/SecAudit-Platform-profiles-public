@@ -11,7 +11,11 @@
       "scope": "Configuration in /etc/modprobe.d/squashfs.conf",
       "criticality": "LOW",
       "check_script": "Oracle8",
-      "match_pattern": "RULE1=(.*)"
+      "match_pattern": "RULE1=(.*)",
+      "remediation_risk": "reboot_required",
+      "backup_paths": [
+        "/etc/modprobe.d/squashfs.conf"
+      ]
     },
     {
       "num": "2",
@@ -22,7 +26,11 @@
       "scope": "Configuration in /etc/modprobe.d/udf.conf",
       "criticality": "LOW",
       "check_script": "Oracle8",
-      "match_pattern": "RULE2=(.*)"
+      "match_pattern": "RULE2=(.*)",
+      "remediation_risk": "reboot_required",
+      "backup_paths": [
+        "/etc/modprobe.d/udf.conf"
+      ]
     },
     {
       "num": "3",
@@ -33,7 +41,12 @@
       "scope": "Configuration in /etc/fstab or /etc/systemd/system/tmp.mount",
       "criticality": "MEDIUM",
       "check_script": "Oracle8",
-      "match_pattern": "RULE3=(.*)"
+      "match_pattern": "RULE3=(.*)",
+      "remediation_risk": "reboot_required",
+      "backup_paths": [
+        "/etc/fstab",
+        "/etc/systemd/system/tmp.mount"
+      ]
     },
     {
       "num": "4",
@@ -44,7 +57,12 @@
       "scope": "Configuration in /etc/fstab or /etc/systemd/system/local-fs.target.wants/tmp.mount",
       "criticality": "MEDIUM",
       "check_script": "Oracle8",
-      "match_pattern": "RULE4=(.*)"
+      "match_pattern": "RULE4=(.*)",
+      "remediation_risk": "reboot_required",
+      "backup_paths": [
+        "/etc/fstab",
+        "/etc/systemd/system/local-fs.target.wants/tmp.mount"
+      ]
     },
     {
       "num": "5",
@@ -55,7 +73,12 @@
       "scope": "Configuration in /etc/fstab or /etc/systemd/system/local-fs.target.wants/tmp.mount",
       "criticality": "MEDIUM",
       "check_script": "Oracle8",
-      "match_pattern": "RULE5=(.*)"
+      "match_pattern": "RULE5=(.*)",
+      "remediation_risk": "reboot_required",
+      "backup_paths": [
+        "/etc/fstab",
+        "/etc/systemd/system/local-fs.target.wants/tmp.mount"
+      ]
     },
     {
       "num": "6",
@@ -66,7 +89,12 @@
       "scope": "Configuration in /etc/fstab or /etc/systemd/system/local-fs.target.wants/tmp.mount",
       "criticality": "MEDIUM",
       "check_script": "Oracle8",
-      "match_pattern": "RULE6=(.*)"
+      "match_pattern": "RULE6=(.*)",
+      "remediation_risk": "reboot_required",
+      "backup_paths": [
+        "/etc/fstab",
+        "/etc/systemd/system/local-fs.target.wants/tmp.mount"
+      ]
     },
     {
       "num": "7",
@@ -77,7 +105,11 @@
       "scope": "Configuration in /etc/fstab",
       "criticality": "LOW",
       "check_script": "Oracle8",
-      "match_pattern": "RULE7=(.*)"
+      "match_pattern": "RULE7=(.*)",
+      "remediation_risk": "reboot_required",
+      "backup_paths": [
+        "/etc/fstab"
+      ]
     },
     {
       "num": "8",
@@ -88,7 +120,11 @@
       "scope": "nodev /var parameter in /etc/fstab",
       "criticality": "LOW",
       "check_script": "Oracle8",
-      "match_pattern": "RULE8=(.*)"
+      "match_pattern": "RULE8=(.*)",
+      "remediation_risk": "reboot_required",
+      "backup_paths": [
+        "/etc/fstab"
+      ]
     },
     {
       "num": "9",
@@ -99,7 +135,11 @@
       "scope": "Settings in /etc/fstab",
       "criticality": "LOW",
       "check_script": "Oracle8",
-      "match_pattern": "RULE9=(.*)"
+      "match_pattern": "RULE9=(.*)",
+      "remediation_risk": "reboot_required",
+      "backup_paths": [
+        "/etc/fstab"
+      ]
     },
     {
       "num": "10",
@@ -110,7 +150,11 @@
       "scope": "Configuration in /etc/fstab",
       "criticality": "MEDIUM",
       "check_script": "Oracle8",
-      "match_pattern": "RULE10=(.*)"
+      "match_pattern": "RULE10=(.*)",
+      "remediation_risk": "reboot_required",
+      "backup_paths": [
+        "/etc/fstab"
+      ]
     },
     {
       "num": "11",
@@ -121,7 +165,12 @@
       "scope": "Configuration in /etc/fstab",
       "criticality": "MEDIUM",
       "check_script": "Oracle8",
-      "match_pattern": "RULE11=(.*)"
+      "match_pattern": "RULE11=(.*)",
+      "remediation_risk": "reboot_required",
+      "backup_paths": [
+        "/etc/fstab",
+        "/var/tmp"
+      ]
     },
     {
       "num": "12",
@@ -132,7 +181,12 @@
       "scope": "Configuration in /etc/fstab",
       "criticality": "MEDIUM",
       "check_script": "Oracle8",
-      "match_pattern": "RULE12=(.*)"
+      "match_pattern": "RULE12=(.*)",
+      "remediation_risk": "reboot_required",
+      "backup_paths": [
+        "/etc/fstab",
+        "/var/tmp"
+      ]
     },
     {
       "num": "13",
@@ -143,7 +197,12 @@
       "scope": "Configuration in /etc/fstab",
       "criticality": "MEDIUM",
       "check_script": "Oracle8",
-      "match_pattern": "RULE13=(.*)"
+      "match_pattern": "RULE13=(.*)",
+      "remediation_risk": "reboot_required",
+      "backup_paths": [
+        "/etc/fstab",
+        "/var/tmp"
+      ]
     },
     {
       "num": "14",
@@ -154,7 +213,12 @@
       "scope": "Configuration in /etc/fstab",
       "criticality": "MEDIUM",
       "check_script": "Oracle8",
-      "match_pattern": "RULE14=(.*)"
+      "match_pattern": "RULE14=(.*)",
+      "remediation_risk": "reboot_required",
+      "backup_paths": [
+        "/etc/fstab",
+        "/var/log"
+      ]
     },
     {
       "num": "15",
@@ -165,7 +229,12 @@
       "scope": "nodev /var/log parameter in /etc/fstab",
       "criticality": "MEDIUM",
       "check_script": "Oracle8",
-      "match_pattern": "RULE15=(.*)"
+      "match_pattern": "RULE15=(.*)",
+      "remediation_risk": "reboot_required",
+      "backup_paths": [
+        "/var/log",
+        "/etc/fstab"
+      ]
     },
     {
       "num": "16",
@@ -176,7 +245,12 @@
       "scope": "noexec /var/log parameter in /etc/fstab",
       "criticality": "MEDIUM",
       "check_script": "Oracle8",
-      "match_pattern": "RULE16=(.*)"
+      "match_pattern": "RULE16=(.*)",
+      "remediation_risk": "reboot_required",
+      "backup_paths": [
+        "/var/log",
+        "/etc/fstab"
+      ]
     },
     {
       "num": "17",
@@ -187,7 +261,12 @@
       "scope": "nosuid /var/log parameter in /etc/fstab",
       "criticality": "MEDIUM",
       "check_script": "Oracle8",
-      "match_pattern": "RULE17=(.*)"
+      "match_pattern": "RULE17=(.*)",
+      "remediation_risk": "reboot_required",
+      "backup_paths": [
+        "/var/log",
+        "/etc/fstab"
+      ]
     },
     {
       "num": "18",
@@ -198,7 +277,12 @@
       "scope": "Configuration in /etc/fstab",
       "criticality": "MEDIUM",
       "check_script": "Oracle8",
-      "match_pattern": "RULE18=(.*)"
+      "match_pattern": "RULE18=(.*)",
+      "remediation_risk": "reboot_required",
+      "backup_paths": [
+        "/etc/fstab",
+        "/var/log/audit"
+      ]
     },
     {
       "num": "19",
@@ -209,7 +293,12 @@
       "scope": "noexec /var/log/audit parameter in /etc/fstab",
       "criticality": "MEDIUM",
       "check_script": "Oracle8",
-      "match_pattern": "RULE19=(.*)"
+      "match_pattern": "RULE19=(.*)",
+      "remediation_risk": "reboot_required",
+      "backup_paths": [
+        "/var/log/audit",
+        "/etc/fstab"
+      ]
     },
     {
       "num": "20",
@@ -220,7 +309,12 @@
       "scope": "nodev /var/log/audit parameter in /etc/fstab",
       "criticality": "MEDIUM",
       "check_script": "Oracle8",
-      "match_pattern": "RULE20=(.*)"
+      "match_pattern": "RULE20=(.*)",
+      "remediation_risk": "reboot_required",
+      "backup_paths": [
+        "/var/log/audit",
+        "/etc/fstab"
+      ]
     },
     {
       "num": "21",
@@ -231,7 +325,12 @@
       "scope": "nosuid /var/log/audit parameter in /etc/fstab",
       "criticality": "MEDIUM",
       "check_script": "Oracle8",
-      "match_pattern": "RULE21=(.*)"
+      "match_pattern": "RULE21=(.*)",
+      "remediation_risk": "reboot_required",
+      "backup_paths": [
+        "/var/log/audit",
+        "/etc/fstab"
+      ]
     },
     {
       "num": "22",
@@ -242,7 +341,11 @@
       "scope": "Settings in /etc/fstab",
       "criticality": "LOW",
       "check_script": "Oracle8",
-      "match_pattern": "RULE22=(.*)"
+      "match_pattern": "RULE22=(.*)",
+      "remediation_risk": "reboot_required",
+      "backup_paths": [
+        "/etc/fstab"
+      ]
     },
     {
       "num": "23",
@@ -253,7 +356,11 @@
       "scope": "Settings in /etc/fstab",
       "criticality": "LOW",
       "check_script": "Oracle8",
-      "match_pattern": "RULE23=(.*)"
+      "match_pattern": "RULE23=(.*)",
+      "remediation_risk": "safe",
+      "backup_paths": [
+        "/etc/fstab"
+      ]
     },
     {
       "num": "24",
@@ -264,7 +371,11 @@
       "scope": "Settings in /etc/fstab",
       "criticality": "LOW",
       "check_script": "Oracle8",
-      "match_pattern": "RULE24=(.*)"
+      "match_pattern": "RULE24=(.*)",
+      "remediation_risk": "safe",
+      "backup_paths": [
+        "/etc/fstab"
+      ]
     },
     {
       "num": "25",
@@ -275,7 +386,11 @@
       "scope": "Configuration in /etc/fstab",
       "criticality": "MEDIUM",
       "check_script": "Oracle8",
-      "match_pattern": "RULE25=(.*)"
+      "match_pattern": "RULE25=(.*)",
+      "remediation_risk": "reboot_required",
+      "backup_paths": [
+        "/etc/fstab"
+      ]
     },
     {
       "num": "26",
@@ -286,7 +401,11 @@
       "scope": "Configuration in /etc/fstab",
       "criticality": "MEDIUM",
       "check_script": "Oracle8",
-      "match_pattern": "RULE26=(.*)"
+      "match_pattern": "RULE26=(.*)",
+      "remediation_risk": "reboot_required",
+      "backup_paths": [
+        "/etc/fstab"
+      ]
     },
     {
       "num": "27",
@@ -297,7 +416,11 @@
       "scope": "Configuration in /etc/fstab",
       "criticality": "MEDIUM",
       "check_script": "Oracle8",
-      "match_pattern": "RULE27=(.*)"
+      "match_pattern": "RULE27=(.*)",
+      "remediation_risk": "reboot_required",
+      "backup_paths": [
+        "/etc/fstab"
+      ]
     },
     {
       "num": "28",
@@ -308,7 +431,8 @@
       "scope": "OS RPM package parameters",
       "criticality": "MEDIUM",
       "check_script": "Oracle8",
-      "match_pattern": "RULE28=(.*)"
+      "match_pattern": "RULE28=(.*)",
+      "remediation_risk": "safe"
     },
     {
       "num": "29",
@@ -319,7 +443,8 @@
       "scope": "GPG keys",
       "criticality": "HIGH",
       "check_script": "Oracle8",
-      "match_pattern": "RULE29=(.*)"
+      "match_pattern": "RULE29=(.*)",
+      "remediation_risk": "safe"
     },
     {
       "num": "30",
@@ -330,7 +455,12 @@
       "scope": "Parameters /etc/yum.conf /etc/yum.repos.d/*.repo",
       "criticality": "HIGH",
       "check_script": "Oracle8",
-      "match_pattern": "RULE30=(.*)"
+      "match_pattern": "RULE30=(.*)",
+      "remediation_risk": "safe",
+      "backup_paths": [
+        "/etc/yum.conf",
+        "/etc/yum.repos.d"
+      ]
     },
     {
       "num": "31",
@@ -341,7 +471,8 @@
       "scope": "Parameter for active and current repositories",
       "criticality": "HIGH",
       "check_script": "Oracle8",
-      "match_pattern": "RULE31=(.*)"
+      "match_pattern": "RULE31=(.*)",
+      "remediation_risk": "safe"
     },
     {
       "num": "32",
@@ -352,7 +483,8 @@
       "scope": "OS RPM package parameters",
       "criticality": "MEDIUM",
       "check_script": "Oracle8",
-      "match_pattern": "RULE32=(.*)"
+      "match_pattern": "RULE32=(.*)",
+      "remediation_risk": "safe"
     },
     {
       "num": "33",
@@ -363,7 +495,8 @@
       "scope": "aidecheck.service parameter",
       "criticality": "MEDIUM",
       "check_script": "Oracle8",
-      "match_pattern": "RULE33=(.*)"
+      "match_pattern": "RULE33=(.*)",
+      "remediation_risk": "service_restart"
     },
     {
       "num": "34",
@@ -374,7 +507,11 @@
       "scope": "password parameter in /boot/grub2/user.cfg",
       "criticality": "MEDIUM",
       "check_script": "Oracle8",
-      "match_pattern": "RULE34=(.*)"
+      "match_pattern": "RULE34=(.*)",
+      "remediation_risk": "reboot_required",
+      "backup_paths": [
+        "/boot/grub2/user.cfg"
+      ]
     },
     {
       "num": "35",
@@ -385,7 +522,12 @@
       "scope": "The Access parameter in /boot/grub2/grub.cfg and permissions on /boot/grub2/grubenv",
       "criticality": "MEDIUM",
       "check_script": "Oracle8",
-      "match_pattern": "RULE35=(.*)"
+      "match_pattern": "RULE35=(.*)",
+      "remediation_risk": "reboot_required",
+      "backup_paths": [
+        "/boot/grub2/grub.cfg",
+        "/boot/grub2/grubenv"
+      ]
     },
     {
       "num": "36",
@@ -396,7 +538,11 @@
       "scope": "Setting in /etc/systemd/coredump.conf",
       "criticality": "MEDIUM",
       "check_script": "Oracle8",
-      "match_pattern": "RULE36=(.*)"
+      "match_pattern": "RULE36=(.*)",
+      "remediation_risk": "service_restart",
+      "backup_paths": [
+        "/etc/systemd/coredump.conf"
+      ]
     },
     {
       "num": "37",
@@ -407,7 +553,12 @@
       "scope": "Parameters hard core and fs\\.suid_dumpable in /etc/security/limits.conf or /etc/security/limits.d/*",
       "criticality": "MEDIUM",
       "check_script": "Oracle8",
-      "match_pattern": "RULE37=(.*)"
+      "match_pattern": "RULE37=(.*)",
+      "remediation_risk": "safe",
+      "backup_paths": [
+        "/etc/security/limits.conf",
+        "/etc/security/limits.d"
+      ]
     },
     {
       "num": "38",
@@ -418,7 +569,12 @@
       "scope": "The kernel.randomize_va_space parameter in /etc/sysctl.conf and /etc/sysctl.d/*",
       "criticality": "MEDIUM",
       "check_script": "Oracle8",
-      "match_pattern": "RULE38=(.*)"
+      "match_pattern": "RULE38=(.*)",
+      "remediation_risk": "reboot_required",
+      "backup_paths": [
+        "/etc/sysctl.conf",
+        "/etc/sysctl.d"
+      ]
     },
     {
       "num": "39",
@@ -429,7 +585,8 @@
       "scope": "OS RPM package parameters",
       "criticality": "HIGH",
       "check_script": "Oracle8",
-      "match_pattern": "RULE39=(.*)"
+      "match_pattern": "RULE39=(.*)",
+      "remediation_risk": "reboot_required"
     },
     {
       "num": "40",
@@ -440,7 +597,12 @@
       "scope": "The SELINUX parameter in /etc/selinux/config; the selinux and enforcing parameters in /etc/default/grub",
       "criticality": "HIGH",
       "check_script": "Oracle8",
-      "match_pattern": "RULE40=(.*)"
+      "match_pattern": "RULE40=(.*)",
+      "remediation_risk": "reboot_required",
+      "backup_paths": [
+        "/etc/selinux/config",
+        "/etc/default/grub"
+      ]
     },
     {
       "num": "41",
@@ -451,7 +613,11 @@
       "scope": "SELINUXTYPE parameter in /etc/selinux/config",
       "criticality": "MEDIUM",
       "check_script": "Oracle8",
-      "match_pattern": "RULE41=(.*)"
+      "match_pattern": "RULE41=(.*)",
+      "remediation_risk": "reboot_required",
+      "backup_paths": [
+        "/etc/selinux/config"
+      ]
     },
     {
       "num": "42",
@@ -462,7 +628,11 @@
       "scope": "Setting in /etc/selinux/config",
       "criticality": "MEDIUM",
       "check_script": "Oracle8",
-      "match_pattern": "RULE42=(.*)"
+      "match_pattern": "RULE42=(.*)",
+      "remediation_risk": "reboot_required",
+      "backup_paths": [
+        "/etc/selinux/config"
+      ]
     },
     {
       "num": "43",
@@ -473,7 +643,11 @@
       "scope": "SELINUX parameter in /etc/selinux/config",
       "criticality": "MEDIUM",
       "check_script": "Oracle8",
-      "match_pattern": "RULE43=(.*)"
+      "match_pattern": "RULE43=(.*)",
+      "remediation_risk": "reboot_required",
+      "backup_paths": [
+        "/etc/selinux/config"
+      ]
     },
     {
       "num": "44",
@@ -484,7 +658,8 @@
       "scope": "Parameter for unconfigured services",
       "criticality": "MEDIUM",
       "check_script": "Oracle8",
-      "match_pattern": "RULE44=(.*)"
+      "match_pattern": "RULE44=(.*)",
+      "remediation_risk": "service_restart"
     },
     {
       "num": "45",
@@ -495,7 +670,8 @@
       "scope": "OS RPM package parameters",
       "criticality": "MEDIUM",
       "check_script": "Oracle8",
-      "match_pattern": "RULE45=(.*)"
+      "match_pattern": "RULE45=(.*)",
+      "remediation_risk": "reboot_required"
     },
     {
       "num": "46",
@@ -506,7 +682,8 @@
       "scope": "OS RPM package parameters",
       "criticality": "MEDIUM",
       "check_script": "Oracle8",
-      "match_pattern": "RULE46=(.*)"
+      "match_pattern": "RULE46=(.*)",
+      "remediation_risk": "reboot_required"
     },
     {
       "num": "47",
@@ -517,7 +694,11 @@
       "scope": "\\v, \\r, \\m, \\s parameters in /etc/motd",
       "criticality": "LOW",
       "check_script": "Oracle8",
-      "match_pattern": "RULE47=(.*)"
+      "match_pattern": "RULE47=(.*)",
+      "remediation_risk": "safe",
+      "backup_paths": [
+        "/etc/motd"
+      ]
     },
     {
       "num": "48",
@@ -528,7 +709,11 @@
       "scope": "\\v, \\r, \\m, \\s parameters in /etc/issue",
       "criticality": "LOW",
       "check_script": "Oracle8",
-      "match_pattern": "RULE48=(.*)"
+      "match_pattern": "RULE48=(.*)",
+      "remediation_risk": "safe",
+      "backup_paths": [
+        "/etc/issue"
+      ]
     },
     {
       "num": "49",
@@ -539,7 +724,11 @@
       "scope": "Parameters \\v, \\r, \\m, \\s in /etc/issue.net",
       "criticality": "LOW",
       "check_script": "Oracle8",
-      "match_pattern": "RULE49=(.*)"
+      "match_pattern": "RULE49=(.*)",
+      "remediation_risk": "service_restart",
+      "backup_paths": [
+        "/etc/issue.net"
+      ]
     },
     {
       "num": "50",
@@ -550,7 +739,11 @@
       "scope": "/etc/motd permissions",
       "criticality": "LOW",
       "check_script": "Oracle8",
-      "match_pattern": "RULE50=(.*)"
+      "match_pattern": "RULE50=(.*)",
+      "remediation_risk": "safe",
+      "backup_paths": [
+        "/etc/motd"
+      ]
     },
     {
       "num": "51",
@@ -561,7 +754,11 @@
       "scope": "/etc/issue permissions",
       "criticality": "LOW",
       "check_script": "Oracle8",
-      "match_pattern": "RULE51=(.*)"
+      "match_pattern": "RULE51=(.*)",
+      "remediation_risk": "safe",
+      "backup_paths": [
+        "/etc/issue"
+      ]
     },
     {
       "num": "52",
@@ -572,7 +769,11 @@
       "scope": "/etc/issue.net permissions",
       "criticality": "LOW",
       "check_script": "Oracle8",
-      "match_pattern": "RULE52=(.*)"
+      "match_pattern": "RULE52=(.*)",
+      "remediation_risk": "service_restart",
+      "backup_paths": [
+        "/etc/issue.net"
+      ]
     },
     {
       "num": "53",
@@ -583,7 +784,8 @@
       "scope": "GNOME Display Manager parameter",
       "criticality": "MEDIUM",
       "check_script": "Oracle8",
-      "match_pattern": "RULE53=(.*)"
+      "match_pattern": "RULE53=(.*)",
+      "remediation_risk": "safe"
     },
     {
       "num": "54",
@@ -594,7 +796,12 @@
       "scope": "Setting in /etc/dconf/profile/gdm /etc/dconf/db/gdm.d/",
       "criticality": "MEDIUM",
       "check_script": "Oracle8",
-      "match_pattern": "RULE54=(.*)"
+      "match_pattern": "RULE54=(.*)",
+      "remediation_risk": "safe",
+      "backup_paths": [
+        "/etc/dconf/profile/gdm",
+        "/etc/dconf/db/gdm.d"
+      ]
     },
     {
       "num": "55",
@@ -605,7 +812,11 @@
       "scope": "Setting in /etc/dconf/db*",
       "criticality": "MEDIUM",
       "check_script": "Oracle8",
-      "match_pattern": "RULE55=(.*)"
+      "match_pattern": "RULE55=(.*)",
+      "remediation_risk": "safe",
+      "backup_paths": [
+        "/etc/dconf/db"
+      ]
     },
     {
       "num": "56",
@@ -616,7 +827,8 @@
       "scope": "Information about new updates",
       "criticality": "MEDIUM",
       "check_script": "Oracle8",
-      "match_pattern": "RULE56=(.*)"
+      "match_pattern": "RULE56=(.*)",
+      "remediation_risk": "safe"
     },
     {
       "num": "57",
@@ -627,7 +839,11 @@
       "scope": "Setting in /etc/crypto-policies/config",
       "criticality": "MEDIUM",
       "check_script": "Oracle8",
-      "match_pattern": "RULE57=(.*)"
+      "match_pattern": "RULE57=(.*)",
+      "remediation_risk": "safe",
+      "backup_paths": [
+        "/etc/crypto-policies/config"
+      ]
     },
     {
       "num": "58",
@@ -638,7 +854,8 @@
       "scope": "OS RPM package parameters",
       "criticality": "MEDIUM",
       "check_script": "Oracle8",
-      "match_pattern": "RULE58=(.*)"
+      "match_pattern": "RULE58=(.*)",
+      "remediation_risk": "safe"
     },
     {
       "num": "59",
@@ -649,7 +866,8 @@
       "scope": "OS RPM package parameters",
       "criticality": "MEDIUM",
       "check_script": "Oracle8",
-      "match_pattern": "RULE59=(.*)"
+      "match_pattern": "RULE59=(.*)",
+      "remediation_risk": "service_restart"
     },
     {
       "num": "60",
@@ -660,7 +878,8 @@
       "scope": "OS RPM package parameters",
       "criticality": "MEDIUM",
       "check_script": "Oracle8",
-      "match_pattern": "RULE60=(.*)"
+      "match_pattern": "RULE60=(.*)",
+      "remediation_risk": "service_restart"
     },
     {
       "num": "61",
@@ -671,7 +890,8 @@
       "scope": "OS RPM package parameters",
       "criticality": "MEDIUM",
       "check_script": "Oracle8",
-      "match_pattern": "RULE61=(.*)"
+      "match_pattern": "RULE61=(.*)",
+      "remediation_risk": "service_restart"
     },
     {
       "num": "62",
@@ -682,7 +902,8 @@
       "scope": "OS RPM package parameters",
       "criticality": "MEDIUM",
       "check_script": "Oracle8",
-      "match_pattern": "RULE62=(.*)"
+      "match_pattern": "RULE62=(.*)",
+      "remediation_risk": "service_restart"
     },
     {
       "num": "63",
@@ -693,7 +914,8 @@
       "scope": "OS RPM package parameters",
       "criticality": "MEDIUM",
       "check_script": "Oracle8",
-      "match_pattern": "RULE63=(.*)"
+      "match_pattern": "RULE63=(.*)",
+      "remediation_risk": "service_restart"
     },
     {
       "num": "64",
@@ -704,7 +926,8 @@
       "scope": "Installed OS package parameter",
       "criticality": "MEDIUM",
       "check_script": "Oracle8",
-      "match_pattern": "RULE64=(.*)"
+      "match_pattern": "RULE64=(.*)",
+      "remediation_risk": "service_restart"
     },
     {
       "num": "65",
@@ -715,7 +938,8 @@
       "scope": "FTP server package (ftp, vsftpd)",
       "criticality": "MEDIUM",
       "check_script": "Oracle8",
-      "match_pattern": "RULE65=(.*)"
+      "match_pattern": "RULE65=(.*)",
+      "remediation_risk": "safe"
     },
     {
       "num": "66",
@@ -726,7 +950,8 @@
       "scope": "OS RPM package parameters",
       "criticality": "MEDIUM",
       "check_script": "Oracle8",
-      "match_pattern": "RULE66=(.*)"
+      "match_pattern": "RULE66=(.*)",
+      "remediation_risk": "safe"
     },
     {
       "num": "67",
@@ -737,7 +962,8 @@
       "scope": "Installed OS package parameter",
       "criticality": "MEDIUM",
       "check_script": "Oracle8",
-      "match_pattern": "RULE67=(.*)"
+      "match_pattern": "RULE67=(.*)",
+      "remediation_risk": "safe"
     },
     {
       "num": "68",
@@ -748,7 +974,8 @@
       "scope": "OS RPM package parameters",
       "criticality": "MEDIUM",
       "check_script": "Oracle8",
-      "match_pattern": "RULE68=(.*)"
+      "match_pattern": "RULE68=(.*)",
+      "remediation_risk": "safe"
     },
     {
       "num": "69",
@@ -759,7 +986,8 @@
       "scope": "OS RPM package parameters",
       "criticality": "MEDIUM",
       "check_script": "Oracle8",
-      "match_pattern": "RULE69=(.*)"
+      "match_pattern": "RULE69=(.*)",
+      "remediation_risk": "safe"
     },
     {
       "num": "70",
@@ -770,7 +998,8 @@
       "scope": "OS RPM package parameters",
       "criticality": "MEDIUM",
       "check_script": "Oracle8",
-      "match_pattern": "RULE70=(.*)"
+      "match_pattern": "RULE70=(.*)",
+      "remediation_risk": "service_restart"
     },
     {
       "num": "71",
@@ -781,7 +1010,8 @@
       "scope": "OS RPM package parameters",
       "criticality": "MEDIUM",
       "check_script": "Oracle8",
-      "match_pattern": "RULE71=(.*)"
+      "match_pattern": "RULE71=(.*)",
+      "remediation_risk": "safe"
     },
     {
       "num": "72",
@@ -792,7 +1022,8 @@
       "scope": "OS RPM package parameters",
       "criticality": "MEDIUM",
       "check_script": "Oracle8",
-      "match_pattern": "RULE72=(.*)"
+      "match_pattern": "RULE72=(.*)",
+      "remediation_risk": "safe"
     },
     {
       "num": "73",
@@ -803,7 +1034,8 @@
       "scope": "OS RPM package parameters",
       "criticality": "MEDIUM",
       "check_script": "Oracle8",
-      "match_pattern": "RULE73=(.*)"
+      "match_pattern": "RULE73=(.*)",
+      "remediation_risk": "service_restart"
     },
     {
       "num": "74",
@@ -814,7 +1046,8 @@
       "scope": "OS RPM package parameters",
       "criticality": "HIGH",
       "check_script": "Oracle8",
-      "match_pattern": "RULE74=(.*)"
+      "match_pattern": "RULE74=(.*)",
+      "remediation_risk": "service_restart"
     },
     {
       "num": "75",
@@ -825,7 +1058,11 @@
       "scope": "RECEIVING MAIL parameter in /etc/postfix/main.cf",
       "criticality": "MEDIUM",
       "check_script": "Oracle8",
-      "match_pattern": "RULE75=(.*)"
+      "match_pattern": "RULE75=(.*)",
+      "remediation_risk": "safe",
+      "backup_paths": [
+        "/etc/postfix/main.cf"
+      ]
     },
     {
       "num": "76",
@@ -836,7 +1073,8 @@
       "scope": "OS RPM package parameters",
       "criticality": "MEDIUM",
       "check_script": "Oracle8",
-      "match_pattern": "RULE76=(.*)"
+      "match_pattern": "RULE76=(.*)",
+      "remediation_risk": "safe"
     },
     {
       "num": "77",
@@ -847,7 +1085,8 @@
       "scope": "Installed OS package parameter",
       "criticality": "MEDIUM",
       "check_script": "Oracle8",
-      "match_pattern": "RULE77=(.*)"
+      "match_pattern": "RULE77=(.*)",
+      "remediation_risk": "service_restart"
     },
     {
       "num": "78",
@@ -858,7 +1097,8 @@
       "scope": "OS RPM package parameters",
       "criticality": "MEDIUM",
       "check_script": "Oracle8",
-      "match_pattern": "RULE78=(.*)"
+      "match_pattern": "RULE78=(.*)",
+      "remediation_risk": "service_restart"
     },
     {
       "num": "79",
@@ -869,7 +1109,8 @@
       "scope": "OS RPM package parameters",
       "criticality": "LOW",
       "check_script": "Oracle8",
-      "match_pattern": "RULE79=(.*)"
+      "match_pattern": "RULE79=(.*)",
+      "remediation_risk": "safe"
     },
     {
       "num": "80",
@@ -880,7 +1121,8 @@
       "scope": "OS RPM package parameters",
       "criticality": "LOW",
       "check_script": "Oracle8",
-      "match_pattern": "RULE80=(.*)"
+      "match_pattern": "RULE80=(.*)",
+      "remediation_risk": "service_restart"
     },
     {
       "num": "81",
@@ -891,7 +1133,8 @@
       "scope": "Installed OS package parameter",
       "criticality": "MEDIUM",
       "check_script": "Oracle8",
-      "match_pattern": "RULE81=(.*)"
+      "match_pattern": "RULE81=(.*)",
+      "remediation_risk": "safe"
     },
     {
       "num": "82",
@@ -902,7 +1145,8 @@
       "scope": "nmcli radio all parameters",
       "criticality": "MEDIUM",
       "check_script": "Oracle8",
-      "match_pattern": "RULE82=(.*)"
+      "match_pattern": "RULE82=(.*)",
+      "remediation_risk": "safe"
     },
     {
       "num": "83",
@@ -913,7 +1157,13 @@
       "scope": "The net\\.ipv4\\.ip_forward parameter in /etc/sysctl.conf and /etc/sysctl.d/*.conf and /usr/lib/sysctl.d/*.conf or /run/sysctl.d/*.conf",
       "criticality": "MEDIUM",
       "check_script": "Oracle8",
-      "match_pattern": "RULE83=(.*)"
+      "match_pattern": "RULE83=(.*)",
+      "remediation_risk": "reboot_required",
+      "backup_paths": [
+        "/etc/sysctl.conf",
+        "/etc/sysctl.d",
+        "/usr/lib/sysctl.d"
+      ]
     },
     {
       "num": "84",
@@ -924,7 +1174,12 @@
       "scope": "The net\\.ipv4\\.conf\\.all\\.send_redirects and net\\.ipv4\\.conf\\.default\\.send_redirects parameters in /etc/sysctl.conf or /etc/sysctl.d/*",
       "criticality": "MEDIUM",
       "check_script": "Oracle8",
-      "match_pattern": "RULE84=(.*)"
+      "match_pattern": "RULE84=(.*)",
+      "remediation_risk": "reboot_required",
+      "backup_paths": [
+        "/etc/sysctl.conf",
+        "/etc/sysctl.d"
+      ]
     },
     {
       "num": "85",
@@ -935,7 +1190,12 @@
       "scope": "The parameters net.ipv4.conf.all.accept_source_route and net.ipv4.conf.default.accept_source_route or net.ipv6.conf.all.accept_source_route and net.ipv6.conf.default.accept_source_route in /etc/sysctl.conf or /etc/sysctl.d/*",
       "criticality": "MEDIUM",
       "check_script": "Oracle8",
-      "match_pattern": "RULE85=(.*)"
+      "match_pattern": "RULE85=(.*)",
+      "remediation_risk": "reboot_required",
+      "backup_paths": [
+        "/etc/sysctl.conf",
+        "/etc/sysctl.d"
+      ]
     },
     {
       "num": "86",
@@ -946,7 +1206,12 @@
       "scope": "The net.ipv4.conf.all.accept_redirects and net.ipv4.conf.default.accept_redirects parameters, or net.ipv6.conf.all.accept_redirects and net.ipv6.conf.default.accept_redirects, in /etc/sysctl.conf or /etc/sysctl.d/*",
       "criticality": "MEDIUM",
       "check_script": "Oracle8",
-      "match_pattern": "RULE86=(.*)"
+      "match_pattern": "RULE86=(.*)",
+      "remediation_risk": "reboot_required",
+      "backup_paths": [
+        "/etc/sysctl.conf",
+        "/etc/sysctl.d"
+      ]
     },
     {
       "num": "87",
@@ -957,7 +1222,12 @@
       "scope": "The net.ipv4.conf.all.secure_redirects and net.ipv4.conf.default.secure_redirects parameters in /etc/sysctl.conf or /etc/sysctl.d/*",
       "criticality": "MEDIUM",
       "check_script": "Oracle8",
-      "match_pattern": "RULE87=(.*)"
+      "match_pattern": "RULE87=(.*)",
+      "remediation_risk": "reboot_required",
+      "backup_paths": [
+        "/etc/sysctl.conf",
+        "/etc/sysctl.d"
+      ]
     },
     {
       "num": "88",
@@ -968,7 +1238,12 @@
       "scope": "Parameters net.ipv4.conf.all.log_martians and net.ipv4.conf.default.log_martians in /etc/sysctl.conf or /etc/sysctl.d/*",
       "criticality": "MEDIUM",
       "check_script": "Oracle8",
-      "match_pattern": "RULE88=(.*)"
+      "match_pattern": "RULE88=(.*)",
+      "remediation_risk": "reboot_required",
+      "backup_paths": [
+        "/etc/sysctl.conf",
+        "/etc/sysctl.d"
+      ]
     },
     {
       "num": "89",
@@ -979,7 +1254,13 @@
       "scope": "The net\\.ipv4\\.icmp_echo_ignore_broadcasts parameter in /etc/sysctl.conf or /etc/sysctl.d/*.conf or /usr/lib/sysctl.d/*.conf or /run/sysctl.d/*.conf",
       "criticality": "MEDIUM",
       "check_script": "Oracle8",
-      "match_pattern": "RULE89=(.*)"
+      "match_pattern": "RULE89=(.*)",
+      "remediation_risk": "reboot_required",
+      "backup_paths": [
+        "/etc/sysctl.conf",
+        "/etc/sysctl.d",
+        "/usr/lib/sysctl.d"
+      ]
     },
     {
       "num": "90",
@@ -990,7 +1271,13 @@
       "scope": "The net\\.ipv4\\.icmp_ignore_bogus_error_responses parameter in /etc/sysctl.conf or /etc/sysctl.d/*.conf or /usr/lib/sysctl.d/*.conf or /run/sysctl.d/*.conf",
       "criticality": "MEDIUM",
       "check_script": "Oracle8",
-      "match_pattern": "RULE90=(.*)"
+      "match_pattern": "RULE90=(.*)",
+      "remediation_risk": "reboot_required",
+      "backup_paths": [
+        "/etc/sysctl.conf",
+        "/etc/sysctl.d",
+        "/usr/lib/sysctl.d"
+      ]
     },
     {
       "num": "91",
@@ -1001,7 +1288,13 @@
       "scope": "The net\\.ipv4\\.conf\\.all\\.rp_filter parameter in /etc/sysctl.conf or /etc/sysctl.d/*.conf or /usr/lib/sysctl.d/*.conf or /run/sysctl.d/*.conf",
       "criticality": "MEDIUM",
       "check_script": "Oracle8",
-      "match_pattern": "RULE91=(.*)"
+      "match_pattern": "RULE91=(.*)",
+      "remediation_risk": "reboot_required",
+      "backup_paths": [
+        "/etc/sysctl.conf",
+        "/etc/sysctl.d",
+        "/usr/lib/sysctl.d"
+      ]
     },
     {
       "num": "92",
@@ -1012,7 +1305,13 @@
       "scope": "Parameter net\\.ipv4\\.tcp_syncookies in /etc/sysctl.conf or /etc/sysctl.d/*.conf or /usr/lib/sysctl.d/*.conf or /run/sysctl.d/*.conf",
       "criticality": "MEDIUM",
       "check_script": "Oracle8",
-      "match_pattern": "RULE92=(.*)"
+      "match_pattern": "RULE92=(.*)",
+      "remediation_risk": "reboot_required",
+      "backup_paths": [
+        "/etc/sysctl.conf",
+        "/etc/sysctl.d",
+        "/usr/lib/sysctl.d"
+      ]
     },
     {
       "num": "93",
@@ -1023,7 +1322,12 @@
       "scope": "Parameters net.ipv6.conf.all.accept_ra and net.ipv6.conf.default.accept_ra in /etc/sysctl.conf or /etc/sysctl.d/*",
       "criticality": "MEDIUM",
       "check_script": "Oracle8",
-      "match_pattern": "RULE93=(.*)"
+      "match_pattern": "RULE93=(.*)",
+      "remediation_risk": "reboot_required",
+      "backup_paths": [
+        "/etc/sysctl.conf",
+        "/etc/sysctl.d"
+      ]
     },
     {
       "num": "94",
@@ -1034,7 +1338,8 @@
       "scope": "auditd parameters",
       "criticality": "HIGH",
       "check_script": "Oracle8",
-      "match_pattern": "RULE94=(.*)"
+      "match_pattern": "RULE94=(.*)",
+      "remediation_risk": "service_restart"
     },
     {
       "num": "95",
@@ -1045,7 +1350,8 @@
       "scope": "OS RPM package parameters",
       "criticality": "HIGH",
       "check_script": "Oracle8",
-      "match_pattern": "RULE95=(.*)"
+      "match_pattern": "RULE95=(.*)",
+      "remediation_risk": "service_restart"
     },
     {
       "num": "96",
@@ -1056,7 +1362,11 @@
       "scope": "Parameters in /etc/default/grub, GRUB_CMDLINE_LINUX=\"audit=1\"",
       "criticality": "LOW",
       "check_script": "Oracle8",
-      "match_pattern": "RULE96=(.*)"
+      "match_pattern": "RULE96=(.*)",
+      "remediation_risk": "reboot_required",
+      "backup_paths": [
+        "/etc/default/grub"
+      ]
     },
     {
       "num": "97",
@@ -1067,7 +1377,11 @@
       "scope": "Parameters /etc/default/grub, GRUB_CMDLINE_LINUX=\"audit_backlog_limit=8192\"",
       "criticality": "LOW",
       "check_script": "Oracle8",
-      "match_pattern": "RULE97=(.*)"
+      "match_pattern": "RULE97=(.*)",
+      "remediation_risk": "reboot_required",
+      "backup_paths": [
+        "/etc/default/grub"
+      ]
     },
     {
       "num": "98",
@@ -1078,7 +1392,11 @@
       "scope": "max_log_file parameter in /etc/audit/auditd.conf",
       "criticality": "LOW",
       "check_script": "Oracle8",
-      "match_pattern": "RULE98=(.*)"
+      "match_pattern": "RULE98=(.*)",
+      "remediation_risk": "service_restart",
+      "backup_paths": [
+        "/etc/audit/auditd.conf"
+      ]
     },
     {
       "num": "99",
@@ -1089,7 +1407,11 @@
       "scope": "action_mail_acct and admin_space_left_action parameters in /etc/audit/auditd.conf",
       "criticality": "MEDIUM",
       "check_script": "Oracle8",
-      "match_pattern": "RULE99=(.*)"
+      "match_pattern": "RULE99=(.*)",
+      "remediation_risk": "service_restart",
+      "backup_paths": [
+        "/etc/audit/auditd.conf"
+      ]
     },
     {
       "num": "100",
@@ -1100,7 +1422,11 @@
       "scope": "Parameters space_left_action, action_mail_acct, and admin_space_left_action in /etc/audit/auditd.conf",
       "criticality": "LOW",
       "check_script": "Oracle8",
-      "match_pattern": "RULE100=(.*)"
+      "match_pattern": "RULE100=(.*)",
+      "remediation_risk": "service_restart",
+      "backup_paths": [
+        "/etc/audit/auditd.conf"
+      ]
     },
     {
       "num": "101",
@@ -1111,7 +1437,11 @@
       "scope": "/etc/audit/rules.d/*.rules parameters for sudoers",
       "criticality": "MEDIUM",
       "check_script": "Oracle8",
-      "match_pattern": "RULE101=(.*)"
+      "match_pattern": "RULE101=(.*)",
+      "remediation_risk": "service_restart",
+      "backup_paths": [
+        "/etc/audit/rules.d"
+      ]
     },
     {
       "num": "102",
@@ -1122,7 +1452,11 @@
       "scope": "Setting in /etc/audit/rules.d/*.rules",
       "criticality": "MEDIUM",
       "check_script": "Oracle8",
-      "match_pattern": "RULE102=(.*)"
+      "match_pattern": "RULE102=(.*)",
+      "remediation_risk": "safe",
+      "backup_paths": [
+        "/etc/audit/rules.d"
+      ]
     },
     {
       "num": "103",
@@ -1133,7 +1467,11 @@
       "scope": "Setting in /etc/audit/rules.d/*.rules",
       "criticality": "MEDIUM",
       "check_script": "Oracle8",
-      "match_pattern": "RULE103=(.*)"
+      "match_pattern": "RULE103=(.*)",
+      "remediation_risk": "safe",
+      "backup_paths": [
+        "/etc/audit/rules.d"
+      ]
     },
     {
       "num": "104",
@@ -1144,7 +1482,11 @@
       "scope": "/etc/audit/rules.d/*.rules parameters for date/time",
       "criticality": "MEDIUM",
       "check_script": "Oracle8",
-      "match_pattern": "RULE104=(.*)"
+      "match_pattern": "RULE104=(.*)",
+      "remediation_risk": "service_restart",
+      "backup_paths": [
+        "/etc/audit/rules.d"
+      ]
     },
     {
       "num": "105",
@@ -1155,7 +1497,11 @@
       "scope": "Setting in /etc/audit/rules.d/*.rules",
       "criticality": "MEDIUM",
       "check_script": "Oracle8",
-      "match_pattern": "RULE105=(.*)"
+      "match_pattern": "RULE105=(.*)",
+      "remediation_risk": "safe",
+      "backup_paths": [
+        "/etc/audit/rules.d"
+      ]
     },
     {
       "num": "106",
@@ -1166,7 +1512,11 @@
       "scope": "Settings in /etc/audit/rules.d/*.rules",
       "criticality": "MEDIUM",
       "check_script": "Oracle8",
-      "match_pattern": "RULE106=(.*)"
+      "match_pattern": "RULE106=(.*)",
+      "remediation_risk": "service_restart",
+      "backup_paths": [
+        "/etc/audit/rules.d"
+      ]
     },
     {
       "num": "107",
@@ -1177,7 +1527,11 @@
       "scope": "Parameters in /etc/audit/rules.d/*.rules for /etc/{group,passwd,shadow,gshadow,oppaswd}",
       "criticality": "MEDIUM",
       "check_script": "Oracle8",
-      "match_pattern": "RULE107=(.*)"
+      "match_pattern": "RULE107=(.*)",
+      "remediation_risk": "safe",
+      "backup_paths": [
+        "/etc/audit/rules.d"
+      ]
     },
     {
       "num": "108",
@@ -1188,7 +1542,11 @@
       "scope": "/etc/audit/rules.d/*.rules parameters",
       "criticality": "MEDIUM",
       "check_script": "Oracle8",
-      "match_pattern": "RULE108=(.*)"
+      "match_pattern": "RULE108=(.*)",
+      "remediation_risk": "service_restart",
+      "backup_paths": [
+        "/etc/audit/rules.d"
+      ]
     },
     {
       "num": "109",
@@ -1199,7 +1557,12 @@
       "scope": "/etc/audit/rules.d/*.rules settings for /var/run/{utmp,wtmp,btmp}",
       "criticality": "MEDIUM",
       "check_script": "Oracle8",
-      "match_pattern": "RULE109=(.*)"
+      "match_pattern": "RULE109=(.*)",
+      "remediation_risk": "safe",
+      "backup_paths": [
+        "/etc/audit/rules.d",
+        "/var/run"
+      ]
     },
     {
       "num": "110",
@@ -1210,7 +1573,12 @@
       "scope": "Parameters in /etc/audit/rules.d/*.rules for /var/run/{lastlog,faillock}",
       "criticality": "HIGH",
       "check_script": "Oracle8",
-      "match_pattern": "RULE110=(.*)"
+      "match_pattern": "RULE110=(.*)",
+      "remediation_risk": "safe",
+      "backup_paths": [
+        "/etc/audit/rules.d",
+        "/var/run"
+      ]
     },
     {
       "num": "111",
@@ -1221,7 +1589,11 @@
       "scope": "Parameters in /etc/audit/rules.d/*.rules for unlink,unlinkat,rename,renameat",
       "criticality": "MEDIUM",
       "check_script": "Oracle8",
-      "match_pattern": "RULE111=(.*)"
+      "match_pattern": "RULE111=(.*)",
+      "remediation_risk": "safe",
+      "backup_paths": [
+        "/etc/audit/rules.d"
+      ]
     },
     {
       "num": "112",
@@ -1232,7 +1604,11 @@
       "scope": "Setting in /etc/audit/rules.d/*.rules",
       "criticality": "MEDIUM",
       "check_script": "Oracle8",
-      "match_pattern": "RULE112=(.*)"
+      "match_pattern": "RULE112=(.*)",
+      "remediation_risk": "safe",
+      "backup_paths": [
+        "/etc/audit/rules.d"
+      ]
     },
     {
       "num": "113",
@@ -1243,7 +1619,11 @@
       "scope": "Setting in /etc/audit/rules.d/*.rules",
       "criticality": "MEDIUM",
       "check_script": "Oracle8",
-      "match_pattern": "RULE113=(.*)"
+      "match_pattern": "RULE113=(.*)",
+      "remediation_risk": "safe",
+      "backup_paths": [
+        "/etc/audit/rules.d"
+      ]
     },
     {
       "num": "114",
@@ -1254,7 +1634,11 @@
       "scope": "Setting in /etc/audit/rules.d/*.rules",
       "criticality": "MEDIUM",
       "check_script": "Oracle8",
-      "match_pattern": "RULE114=(.*)"
+      "match_pattern": "RULE114=(.*)",
+      "remediation_risk": "safe",
+      "backup_paths": [
+        "/etc/audit/rules.d"
+      ]
     },
     {
       "num": "115",
@@ -1265,7 +1649,11 @@
       "scope": "Setting in /etc/audit/rules.d/*.rules",
       "criticality": "MEDIUM",
       "check_script": "Oracle8",
-      "match_pattern": "RULE115=(.*)"
+      "match_pattern": "RULE115=(.*)",
+      "remediation_risk": "safe",
+      "backup_paths": [
+        "/etc/audit/rules.d"
+      ]
     },
     {
       "num": "116",
@@ -1276,7 +1664,11 @@
       "scope": "/etc/audit/rules.d/*.rules parameters",
       "criticality": "MEDIUM",
       "check_script": "Oracle8",
-      "match_pattern": "RULE116=(.*)"
+      "match_pattern": "RULE116=(.*)",
+      "remediation_risk": "reboot_required",
+      "backup_paths": [
+        "/etc/audit/rules.d"
+      ]
     },
     {
       "num": "117",
@@ -1287,7 +1679,11 @@
       "scope": "Setting in /etc/audit/rules.d/*.rules",
       "criticality": "MEDIUM",
       "check_script": "Oracle8",
-      "match_pattern": "RULE117=(.*)"
+      "match_pattern": "RULE117=(.*)",
+      "remediation_risk": "reboot_required",
+      "backup_paths": [
+        "/etc/audit/rules.d"
+      ]
     },
     {
       "num": "118",
@@ -1298,7 +1694,11 @@
       "scope": "Setting in /etc/audit/rules.d/*.rules",
       "criticality": "MEDIUM",
       "check_script": "Oracle8",
-      "match_pattern": "RULE118=(.*)"
+      "match_pattern": "RULE118=(.*)",
+      "remediation_risk": "safe",
+      "backup_paths": [
+        "/etc/audit/rules.d"
+      ]
     },
     {
       "num": "119",
@@ -1309,7 +1709,8 @@
       "scope": "rsyslog package parameters",
       "criticality": "MEDIUM",
       "check_script": "Oracle8",
-      "match_pattern": "RULE119=(.*)"
+      "match_pattern": "RULE119=(.*)",
+      "remediation_risk": "service_restart"
     },
     {
       "num": "120",
@@ -1320,7 +1721,8 @@
       "scope": "OS RPM package parameters",
       "criticality": "MEDIUM",
       "check_script": "Oracle8",
-      "match_pattern": "RULE120=(.*)"
+      "match_pattern": "RULE120=(.*)",
+      "remediation_risk": "service_restart"
     },
     {
       "num": "121",
@@ -1331,7 +1733,12 @@
       "scope": "FileCreateMode parameter in /etc/rsyslog.conf and /etc/rsyslog.d/*.conf",
       "criticality": "MEDIUM",
       "check_script": "Oracle8",
-      "match_pattern": "RULE121=(.*)"
+      "match_pattern": "RULE121=(.*)",
+      "remediation_risk": "service_restart",
+      "backup_paths": [
+        "/etc/rsyslog.conf",
+        "/etc/rsyslog.d"
+      ]
     },
     {
       "num": "122",
@@ -1342,7 +1749,12 @@
       "scope": "The *.* @@ parameter in /etc/rsyslog.conf and /etc/rsyslog.d/*.conf",
       "criticality": "MEDIUM",
       "check_script": "Oracle8",
-      "match_pattern": "RULE122=(.*)"
+      "match_pattern": "RULE122=(.*)",
+      "remediation_risk": "service_restart",
+      "backup_paths": [
+        "/etc/rsyslog.conf",
+        "/etc/rsyslog.d"
+      ]
     },
     {
       "num": "123",
@@ -1353,7 +1765,11 @@
       "scope": "Settings in /etc/rsyslog.conf",
       "criticality": "MEDIUM",
       "check_script": "Oracle8",
-      "match_pattern": "RULE123=(.*)"
+      "match_pattern": "RULE123=(.*)",
+      "remediation_risk": "service_restart",
+      "backup_paths": [
+        "/etc/rsyslog.conf"
+      ]
     },
     {
       "num": "124",
@@ -1364,7 +1780,8 @@
       "scope": "OS RPM package parameters",
       "criticality": "MEDIUM",
       "check_script": "Oracle8",
-      "match_pattern": "RULE124=(.*)"
+      "match_pattern": "RULE124=(.*)",
+      "remediation_risk": "service_restart"
     },
     {
       "num": "125",
@@ -1375,7 +1792,11 @@
       "scope": "/etc/crontab permissions",
       "criticality": "MEDIUM",
       "check_script": "Oracle8",
-      "match_pattern": "RULE125=(.*)"
+      "match_pattern": "RULE125=(.*)",
+      "remediation_risk": "safe",
+      "backup_paths": [
+        "/etc/crontab"
+      ]
     },
     {
       "num": "126",
@@ -1386,7 +1807,11 @@
       "scope": "/etc/cron.hourly permissions",
       "criticality": "MEDIUM",
       "check_script": "Oracle8",
-      "match_pattern": "RULE126=(.*)"
+      "match_pattern": "RULE126=(.*)",
+      "remediation_risk": "safe",
+      "backup_paths": [
+        "/etc/cron.hourly"
+      ]
     },
     {
       "num": "127",
@@ -1397,7 +1822,11 @@
       "scope": "/etc/cron.daily permissions",
       "criticality": "MEDIUM",
       "check_script": "Oracle8",
-      "match_pattern": "RULE127=(.*)"
+      "match_pattern": "RULE127=(.*)",
+      "remediation_risk": "safe",
+      "backup_paths": [
+        "/etc/cron.daily"
+      ]
     },
     {
       "num": "128",
@@ -1408,7 +1837,11 @@
       "scope": "/etc/cron.weekly permissions",
       "criticality": "MEDIUM",
       "check_script": "Oracle8",
-      "match_pattern": "RULE128=(.*)"
+      "match_pattern": "RULE128=(.*)",
+      "remediation_risk": "safe",
+      "backup_paths": [
+        "/etc/cron.weekly"
+      ]
     },
     {
       "num": "129",
@@ -1419,7 +1852,11 @@
       "scope": "/etc/cron.monthly permissions",
       "criticality": "MEDIUM",
       "check_script": "Oracle8",
-      "match_pattern": "RULE129=(.*)"
+      "match_pattern": "RULE129=(.*)",
+      "remediation_risk": "safe",
+      "backup_paths": [
+        "/etc/cron.monthly"
+      ]
     },
     {
       "num": "130",
@@ -1430,7 +1867,11 @@
       "scope": "/etc/cron.d permissions",
       "criticality": "MEDIUM",
       "check_script": "Oracle8",
-      "match_pattern": "RULE130=(.*)"
+      "match_pattern": "RULE130=(.*)",
+      "remediation_risk": "safe",
+      "backup_paths": [
+        "/etc/cron.d"
+      ]
     },
     {
       "num": "131",
@@ -1441,7 +1882,11 @@
       "scope": "/etc/cron.deny permissions",
       "criticality": "MEDIUM",
       "check_script": "Oracle8",
-      "match_pattern": "RULE131=(.*)"
+      "match_pattern": "RULE131=(.*)",
+      "remediation_risk": "service_restart",
+      "backup_paths": [
+        "/etc/cron.deny"
+      ]
     },
     {
       "num": "132",
@@ -1452,7 +1897,11 @@
       "scope": "/etc/ssh/sshd_config permissions",
       "criticality": "MEDIUM",
       "check_script": "Oracle8",
-      "match_pattern": "RULE132=(.*)"
+      "match_pattern": "RULE132=(.*)",
+      "remediation_risk": "service_restart",
+      "backup_paths": [
+        "/etc/ssh/sshd_config"
+      ]
     },
     {
       "num": "133",
@@ -1463,7 +1912,11 @@
       "scope": "Setting in /etc/ssh/sshd_config",
       "criticality": "MEDIUM",
       "check_script": "Oracle8",
-      "match_pattern": "RULE133=(.*)"
+      "match_pattern": "RULE133=(.*)",
+      "remediation_risk": "service_restart",
+      "backup_paths": [
+        "/etc/ssh/sshd_config"
+      ]
     },
     {
       "num": "134",
@@ -1474,7 +1927,11 @@
       "scope": "/etc/ssh parameters",
       "criticality": "MEDIUM",
       "check_script": "Oracle8",
-      "match_pattern": "RULE134=(.*)"
+      "match_pattern": "RULE134=(.*)",
+      "remediation_risk": "safe",
+      "backup_paths": [
+        "/etc/ssh"
+      ]
     },
     {
       "num": "135",
@@ -1485,7 +1942,11 @@
       "scope": "/etc/ssh parameters",
       "criticality": "MEDIUM",
       "check_script": "Oracle8",
-      "match_pattern": "RULE135=(.*)"
+      "match_pattern": "RULE135=(.*)",
+      "remediation_risk": "safe",
+      "backup_paths": [
+        "/etc/ssh"
+      ]
     },
     {
       "num": "136",
@@ -1496,7 +1957,12 @@
       "scope": "Settings in /etc/ssh/sshd_config and /etc/hosts",
       "criticality": "MEDIUM",
       "check_script": "Oracle8",
-      "match_pattern": "RULE136=(.*)"
+      "match_pattern": "RULE136=(.*)",
+      "remediation_risk": "service_restart",
+      "backup_paths": [
+        "/etc/ssh/sshd_config",
+        "/etc/hosts"
+      ]
     },
     {
       "num": "137",
@@ -1507,7 +1973,11 @@
       "scope": "loglevel parameter in /etc/ssh/sshd_config",
       "criticality": "MEDIUM",
       "check_script": "Oracle8",
-      "match_pattern": "RULE137=(.*)"
+      "match_pattern": "RULE137=(.*)",
+      "remediation_risk": "service_restart",
+      "backup_paths": [
+        "/etc/ssh/sshd_config"
+      ]
     },
     {
       "num": "138",
@@ -1518,7 +1988,12 @@
       "scope": "Settings in /etc/ssh/sshd_config and /etc/hosts",
       "criticality": "MEDIUM",
       "check_script": "Oracle8",
-      "match_pattern": "RULE138=(.*)"
+      "match_pattern": "RULE138=(.*)",
+      "remediation_risk": "service_restart",
+      "backup_paths": [
+        "/etc/ssh/sshd_config",
+        "/etc/hosts"
+      ]
     },
     {
       "num": "139",
@@ -1529,7 +2004,11 @@
       "scope": "permitrootlogin parameter in /etc/ssh/sshd_config",
       "criticality": "HIGH",
       "check_script": "Oracle8",
-      "match_pattern": "RULE139=(.*)"
+      "match_pattern": "RULE139=(.*)",
+      "remediation_risk": "service_restart",
+      "backup_paths": [
+        "/etc/ssh/sshd_config"
+      ]
     },
     {
       "num": "140",
@@ -1540,7 +2019,11 @@
       "scope": "The hostbasedauthentication parameter in /etc/ssh/sshd_config",
       "criticality": "MEDIUM",
       "check_script": "Oracle8",
-      "match_pattern": "RULE140=(.*)"
+      "match_pattern": "RULE140=(.*)",
+      "remediation_risk": "service_restart",
+      "backup_paths": [
+        "/etc/ssh/sshd_config"
+      ]
     },
     {
       "num": "141",
@@ -1551,7 +2034,11 @@
       "scope": "permitemptypasswords parameter in /etc/ssh/sshd_config",
       "criticality": "MEDIUM",
       "check_script": "Oracle8",
-      "match_pattern": "RULE141=(.*)"
+      "match_pattern": "RULE141=(.*)",
+      "remediation_risk": "service_restart",
+      "backup_paths": [
+        "/etc/ssh/sshd_config"
+      ]
     },
     {
       "num": "142",
@@ -1562,7 +2049,11 @@
       "scope": "The permituserenvironment parameter in /etc/ssh/sshd_config",
       "criticality": "MEDIUM",
       "check_script": "Oracle8",
-      "match_pattern": "RULE142=(.*)"
+      "match_pattern": "RULE142=(.*)",
+      "remediation_risk": "service_restart",
+      "backup_paths": [
+        "/etc/ssh/sshd_config"
+      ]
     },
     {
       "num": "143",
@@ -1573,7 +2064,11 @@
       "scope": "ignorerhosts parameter in /etc/ssh/sshd_config",
       "criticality": "HIGH",
       "check_script": "Oracle8",
-      "match_pattern": "RULE143=(.*)"
+      "match_pattern": "RULE143=(.*)",
+      "remediation_risk": "service_restart",
+      "backup_paths": [
+        "/etc/ssh/sshd_config"
+      ]
     },
     {
       "num": "144",
@@ -1584,7 +2079,11 @@
       "scope": "x11forwarding parameter in /etc/ssh/sshd_config",
       "criticality": "MEDIUM",
       "check_script": "Oracle8",
-      "match_pattern": "RULE144=(.*)"
+      "match_pattern": "RULE144=(.*)",
+      "remediation_risk": "service_restart",
+      "backup_paths": [
+        "/etc/ssh/sshd_config"
+      ]
     },
     {
       "num": "145",
@@ -1595,7 +2094,11 @@
       "scope": "banner parameter in /etc/ssh/sshd_config",
       "criticality": "LOW",
       "check_script": "Oracle8",
-      "match_pattern": "RULE145=(.*)"
+      "match_pattern": "RULE145=(.*)",
+      "remediation_risk": "service_restart",
+      "backup_paths": [
+        "/etc/ssh/sshd_config"
+      ]
     },
     {
       "num": "146",
@@ -1606,7 +2109,11 @@
       "scope": "maxauthtries parameter in /etc/ssh/sshd_config",
       "criticality": "MEDIUM",
       "check_script": "Oracle8",
-      "match_pattern": "RULE146=(.*)"
+      "match_pattern": "RULE146=(.*)",
+      "remediation_risk": "service_restart",
+      "backup_paths": [
+        "/etc/ssh/sshd_config"
+      ]
     },
     {
       "num": "147",
@@ -1617,7 +2124,11 @@
       "scope": "logingracetime parameter in /etc/ssh/sshd_config",
       "criticality": "MEDIUM",
       "check_script": "Oracle8",
-      "match_pattern": "RULE147=(.*)"
+      "match_pattern": "RULE147=(.*)",
+      "remediation_risk": "service_restart",
+      "backup_paths": [
+        "/etc/ssh/sshd_config"
+      ]
     },
     {
       "num": "148",
@@ -1628,7 +2139,11 @@
       "scope": "clientaliveinterval parameter in /etc/ssh/sshd_config",
       "criticality": "MEDIUM",
       "check_script": "Oracle8",
-      "match_pattern": "RULE148=(.*)"
+      "match_pattern": "RULE148=(.*)",
+      "remediation_risk": "service_restart",
+      "backup_paths": [
+        "/etc/ssh/sshd_config"
+      ]
     },
     {
       "num": "149",
@@ -1639,7 +2154,8 @@
       "scope": "One of the sudo or sudo-ldap packages when running dpkg-query -W",
       "criticality": "MEDIUM",
       "check_script": "Oracle8",
-      "match_pattern": "RULE149=(.*)"
+      "match_pattern": "RULE149=(.*)",
+      "remediation_risk": "safe"
     },
     {
       "num": "150",
@@ -1650,7 +2166,12 @@
       "scope": "Parameter in /etc/sudoers or in files in /etc/sudoers.d/",
       "criticality": "MEDIUM",
       "check_script": "Oracle8",
-      "match_pattern": "RULE150=(.*)"
+      "match_pattern": "RULE150=(.*)",
+      "remediation_risk": "safe",
+      "backup_paths": [
+        "/etc/sudoers",
+        "/etc/sudoers.d"
+      ]
     },
     {
       "num": "151",
@@ -1661,7 +2182,12 @@
       "scope": "Parameter in /etc/sudoers or in files in /etc/sudoers.d/",
       "criticality": "MEDIUM",
       "check_script": "Oracle8",
-      "match_pattern": "RULE151=(.*)"
+      "match_pattern": "RULE151=(.*)",
+      "remediation_risk": "safe",
+      "backup_paths": [
+        "/etc/sudoers",
+        "/etc/sudoers.d"
+      ]
     },
     {
       "num": "152",
@@ -1672,7 +2198,11 @@
       "scope": "Setting in /etc/sudoers*",
       "criticality": "MEDIUM",
       "check_script": "Oracle8",
-      "match_pattern": "RULE152=(.*)"
+      "match_pattern": "RULE152=(.*)",
+      "remediation_risk": "safe",
+      "backup_paths": [
+        "/etc/sudoers"
+      ]
     },
     {
       "num": "153",
@@ -1683,7 +2213,11 @@
       "scope": "Setting in /etc/sudoers*",
       "criticality": "MEDIUM",
       "check_script": "Oracle8",
-      "match_pattern": "RULE153=(.*)"
+      "match_pattern": "RULE153=(.*)",
+      "remediation_risk": "safe",
+      "backup_paths": [
+        "/etc/sudoers"
+      ]
     },
     {
       "num": "154",
@@ -1694,7 +2228,11 @@
       "scope": "Setting in /etc/sudoers*",
       "criticality": "MEDIUM",
       "check_script": "Oracle8",
-      "match_pattern": "RULE154=(.*)"
+      "match_pattern": "RULE154=(.*)",
+      "remediation_risk": "safe",
+      "backup_paths": [
+        "/etc/sudoers"
+      ]
     },
     {
       "num": "155",
@@ -1705,7 +2243,11 @@
       "scope": "Setting in /etc/pam.d/su",
       "criticality": "MEDIUM",
       "check_script": "Oracle8",
-      "match_pattern": "RULE155=(.*)"
+      "match_pattern": "RULE155=(.*)",
+      "remediation_risk": "safe",
+      "backup_paths": [
+        "/etc/pam.d/su"
+      ]
     },
     {
       "num": "156",
@@ -1716,7 +2258,12 @@
       "scope": "Setting in /etc/pam.d/password-auth /etc/pam.d/system-auth",
       "criticality": "MEDIUM",
       "check_script": "Oracle8",
-      "match_pattern": "RULE156=(.*)"
+      "match_pattern": "RULE156=(.*)",
+      "remediation_risk": "safe",
+      "backup_paths": [
+        "/etc/pam.d/password-auth",
+        "/etc/pam.d/system-auth"
+      ]
     },
     {
       "num": "157",
@@ -1727,7 +2274,11 @@
       "scope": "minlen parameter in /etc/security/pwquality.conf",
       "criticality": "MEDIUM",
       "check_script": "Oracle8",
-      "match_pattern": "RULE157=(.*)"
+      "match_pattern": "RULE157=(.*)",
+      "remediation_risk": "safe",
+      "backup_paths": [
+        "/etc/security/pwquality.conf"
+      ]
     },
     {
       "num": "158",
@@ -1738,7 +2289,12 @@
       "scope": "deny and unlock_time parameters in /etc/pam.d/password-auth and /etc/pam.d/system-auth",
       "criticality": "MEDIUM",
       "check_script": "Oracle8",
-      "match_pattern": "RULE158=(.*)"
+      "match_pattern": "RULE158=(.*)",
+      "remediation_risk": "safe",
+      "backup_paths": [
+        "/etc/pam.d/password-auth",
+        "/etc/pam.d/system-auth"
+      ]
     },
     {
       "num": "159",
@@ -1749,7 +2305,11 @@
       "scope": "remember parameter in /etc/pam.d/system-auth",
       "criticality": "MEDIUM",
       "check_script": "Oracle8",
-      "match_pattern": "RULE159=(.*)"
+      "match_pattern": "RULE159=(.*)",
+      "remediation_risk": "safe",
+      "backup_paths": [
+        "/etc/pam.d/system-auth"
+      ]
     },
     {
       "num": "160",
@@ -1760,7 +2320,12 @@
       "scope": "sha512 parameter in /etc/pam.d/password-auth and /etc/pam.d/system-auth",
       "criticality": "MEDIUM",
       "check_script": "Oracle8",
-      "match_pattern": "RULE160=(.*)"
+      "match_pattern": "RULE160=(.*)",
+      "remediation_risk": "safe",
+      "backup_paths": [
+        "/etc/pam.d/password-auth",
+        "/etc/pam.d/system-auth"
+      ]
     },
     {
       "num": "161",
@@ -1771,7 +2336,11 @@
       "scope": "PASS_MAX_DAYS parameter in /etc/login.defs",
       "criticality": "MEDIUM",
       "check_script": "Oracle8",
-      "match_pattern": "RULE161=(.*)"
+      "match_pattern": "RULE161=(.*)",
+      "remediation_risk": "safe",
+      "backup_paths": [
+        "/etc/login.defs"
+      ]
     },
     {
       "num": "162",
@@ -1782,7 +2351,11 @@
       "scope": "PASS_MIN_DAYS parameter in /etc/login.defs",
       "criticality": "MEDIUM",
       "check_script": "Oracle8",
-      "match_pattern": "RULE162=(.*)"
+      "match_pattern": "RULE162=(.*)",
+      "remediation_risk": "safe",
+      "backup_paths": [
+        "/etc/login.defs"
+      ]
     },
     {
       "num": "163",
@@ -1793,7 +2366,11 @@
       "scope": "INACTIVE parameter for users in /etc/shadow",
       "criticality": "MEDIUM",
       "check_script": "Oracle8",
-      "match_pattern": "RULE163=(.*)"
+      "match_pattern": "RULE163=(.*)",
+      "remediation_risk": "safe",
+      "backup_paths": [
+        "/etc/shadow"
+      ]
     },
     {
       "num": "164",
@@ -1804,7 +2381,11 @@
       "scope": "Password change date in /etc/passwd",
       "criticality": "MEDIUM",
       "check_script": "Oracle8",
-      "match_pattern": "RULE164=(.*)"
+      "match_pattern": "RULE164=(.*)",
+      "remediation_risk": "safe",
+      "backup_paths": [
+        "/etc/passwd"
+      ]
     },
     {
       "num": "165",
@@ -1815,7 +2396,12 @@
       "scope": "Settings in /etc/passwd and /etc/login.defs",
       "criticality": "MEDIUM",
       "check_script": "Oracle8",
-      "match_pattern": "RULE165=(.*)"
+      "match_pattern": "RULE165=(.*)",
+      "remediation_risk": "safe",
+      "backup_paths": [
+        "/etc/passwd",
+        "/etc/login.defs"
+      ]
     },
     {
       "num": "166",
@@ -1826,7 +2412,13 @@
       "scope": "TMOUT parameter in /etc/bashrc and /etc/profile and /etc/profile.d/*.sh",
       "criticality": "MEDIUM",
       "check_script": "Oracle8",
-      "match_pattern": "RULE166=(.*)"
+      "match_pattern": "RULE166=(.*)",
+      "remediation_risk": "safe",
+      "backup_paths": [
+        "/etc/bashrc",
+        "/etc/profile",
+        "/etc/profile.d"
+      ]
     },
     {
       "num": "167",
@@ -1837,7 +2429,11 @@
       "scope": "root parameter in /etc/passwd",
       "criticality": "MEDIUM",
       "check_script": "Oracle8",
-      "match_pattern": "RULE167=(.*)"
+      "match_pattern": "RULE167=(.*)",
+      "remediation_risk": "safe",
+      "backup_paths": [
+        "/etc/passwd"
+      ]
     },
     {
       "num": "168",
@@ -1848,7 +2444,11 @@
       "scope": "umask parameter in /etc/bashrc",
       "criticality": "MEDIUM",
       "check_script": "Oracle8",
-      "match_pattern": "RULE168=(.*)"
+      "match_pattern": "RULE168=(.*)",
+      "remediation_risk": "safe",
+      "backup_paths": [
+        "/etc/bashrc"
+      ]
     },
     {
       "num": "169",
@@ -1859,7 +2459,8 @@
       "scope": "Setting in df --local",
       "criticality": "MEDIUM",
       "check_script": "Oracle8",
-      "match_pattern": "RULE169=(.*)"
+      "match_pattern": "RULE169=(.*)",
+      "remediation_risk": "safe"
     },
     {
       "num": "170",
@@ -1870,7 +2471,11 @@
       "scope": "/etc/passwd permissions",
       "criticality": "MEDIUM",
       "check_script": "Oracle8",
-      "match_pattern": "RULE170=(.*)"
+      "match_pattern": "RULE170=(.*)",
+      "remediation_risk": "safe",
+      "backup_paths": [
+        "/etc/passwd"
+      ]
     },
     {
       "num": "171",
@@ -1881,7 +2486,11 @@
       "scope": "/etc/shadow permissions",
       "criticality": "MEDIUM",
       "check_script": "Oracle8",
-      "match_pattern": "RULE171=(.*)"
+      "match_pattern": "RULE171=(.*)",
+      "remediation_risk": "safe",
+      "backup_paths": [
+        "/etc/shadow"
+      ]
     },
     {
       "num": "172",
@@ -1892,7 +2501,11 @@
       "scope": "/etc/group permissions",
       "criticality": "MEDIUM",
       "check_script": "Oracle8",
-      "match_pattern": "RULE172=(.*)"
+      "match_pattern": "RULE172=(.*)",
+      "remediation_risk": "safe",
+      "backup_paths": [
+        "/etc/group"
+      ]
     },
     {
       "num": "173",
@@ -1903,7 +2516,11 @@
       "scope": "/etc/gshadow permissions",
       "criticality": "LOW",
       "check_script": "Oracle8",
-      "match_pattern": "RULE173=(.*)"
+      "match_pattern": "RULE173=(.*)",
+      "remediation_risk": "safe",
+      "backup_paths": [
+        "/etc/gshadow"
+      ]
     },
     {
       "num": "174",
@@ -1914,7 +2531,11 @@
       "scope": "/etc/passwd- permissions",
       "criticality": "MEDIUM",
       "check_script": "Oracle8",
-      "match_pattern": "RULE174=(.*)"
+      "match_pattern": "RULE174=(.*)",
+      "remediation_risk": "safe",
+      "backup_paths": [
+        "/etc/passwd-"
+      ]
     },
     {
       "num": "175",
@@ -1925,7 +2546,12 @@
       "scope": "/etc/shadow- permissions",
       "criticality": "MEDIUM",
       "check_script": "Oracle8",
-      "match_pattern": "RULE175=(.*)"
+      "match_pattern": "RULE175=(.*)",
+      "remediation_risk": "safe",
+      "backup_paths": [
+        "/etc/shadow-",
+        "/etc/passwd-"
+      ]
     },
     {
       "num": "176",
@@ -1936,7 +2562,12 @@
       "scope": "/etc/group- permissions",
       "criticality": "MEDIUM",
       "check_script": "Oracle8",
-      "match_pattern": "RULE176=(.*)"
+      "match_pattern": "RULE176=(.*)",
+      "remediation_risk": "safe",
+      "backup_paths": [
+        "/etc/group-",
+        "/etc/shadow-"
+      ]
     },
     {
       "num": "177",
@@ -1947,7 +2578,11 @@
       "scope": "/etc/gshadow- permissions",
       "criticality": "LOW",
       "check_script": "Oracle8",
-      "match_pattern": "RULE177=(.*)"
+      "match_pattern": "RULE177=(.*)",
+      "remediation_risk": "safe",
+      "backup_paths": [
+        "/etc/gshadow-"
+      ]
     },
     {
       "num": "178",
@@ -1958,7 +2593,8 @@
       "scope": "World-writable permissions on all files",
       "criticality": "MEDIUM",
       "check_script": "Oracle8",
-      "match_pattern": "RULE178=(.*)"
+      "match_pattern": "RULE178=(.*)",
+      "remediation_risk": "safe"
     },
     {
       "num": "179",
@@ -1969,7 +2605,8 @@
       "scope": "Owner of all files",
       "criticality": "MEDIUM",
       "check_script": "Oracle8",
-      "match_pattern": "RULE179=(.*)"
+      "match_pattern": "RULE179=(.*)",
+      "remediation_risk": "safe"
     },
     {
       "num": "180",
@@ -1980,7 +2617,8 @@
       "scope": "Group ownership of all files",
       "criticality": "MEDIUM",
       "check_script": "Oracle8",
-      "match_pattern": "RULE180=(.*)"
+      "match_pattern": "RULE180=(.*)",
+      "remediation_risk": "safe"
     },
     {
       "num": "181",
@@ -1991,7 +2629,8 @@
       "scope": "SUID executable files",
       "criticality": "LOW",
       "check_script": "Oracle8",
-      "match_pattern": "RULE181=(.*)"
+      "match_pattern": "RULE181=(.*)",
+      "remediation_risk": "safe"
     },
     {
       "num": "182",
@@ -2002,7 +2641,8 @@
       "scope": "SGID executable files",
       "criticality": "LOW",
       "check_script": "Oracle8",
-      "match_pattern": "RULE182=(.*)"
+      "match_pattern": "RULE182=(.*)",
+      "remediation_risk": "safe"
     },
     {
       "num": "183",
@@ -2013,7 +2653,11 @@
       "scope": "Missing user password in /etc/shadow",
       "criticality": "HIGH",
       "check_script": "Oracle8",
-      "match_pattern": "RULE183=(.*)"
+      "match_pattern": "RULE183=(.*)",
+      "remediation_risk": "safe",
+      "backup_paths": [
+        "/etc/shadow"
+      ]
     },
     {
       "num": "184",
@@ -2024,7 +2668,11 @@
       "scope": "Setting in /etc/passwd",
       "criticality": "HIGH",
       "check_script": "Oracle8",
-      "match_pattern": "RULE184=(.*)"
+      "match_pattern": "RULE184=(.*)",
+      "remediation_risk": "safe",
+      "backup_paths": [
+        "/etc/passwd"
+      ]
     },
     {
       "num": "185",
@@ -2035,7 +2683,11 @@
       "scope": "/etc/passwd parameters",
       "criticality": "MEDIUM",
       "check_script": "Oracle8",
-      "match_pattern": "RULE185=(.*)"
+      "match_pattern": "RULE185=(.*)",
+      "remediation_risk": "safe",
+      "backup_paths": [
+        "/etc/passwd"
+      ]
     },
     {
       "num": "186",
@@ -2046,7 +2698,11 @@
       "scope": "/etc/passwd parameters",
       "criticality": "MEDIUM",
       "check_script": "Oracle8",
-      "match_pattern": "RULE186=(.*)"
+      "match_pattern": "RULE186=(.*)",
+      "remediation_risk": "safe",
+      "backup_paths": [
+        "/etc/passwd"
+      ]
     },
     {
       "num": "187",
@@ -2057,7 +2713,11 @@
       "scope": "/etc/group parameters",
       "criticality": "MEDIUM",
       "check_script": "Oracle8",
-      "match_pattern": "RULE187=(.*)"
+      "match_pattern": "RULE187=(.*)",
+      "remediation_risk": "safe",
+      "backup_paths": [
+        "/etc/group"
+      ]
     },
     {
       "num": "188",
@@ -2068,7 +2728,8 @@
       "scope": "Settings in env for root",
       "criticality": "MEDIUM",
       "check_script": "Oracle8",
-      "match_pattern": "RULE188=(.*)"
+      "match_pattern": "RULE188=(.*)",
+      "remediation_risk": "safe"
     },
     {
       "num": "189",
@@ -2079,7 +2740,11 @@
       "scope": "UID 0 parameter in /etc/passwd",
       "criticality": "HIGH",
       "check_script": "Oracle8",
-      "match_pattern": "RULE189=(.*)"
+      "match_pattern": "RULE189=(.*)",
+      "remediation_risk": "safe",
+      "backup_paths": [
+        "/etc/passwd"
+      ]
     },
     {
       "num": "190",
@@ -2090,7 +2755,11 @@
       "scope": "Settings in /etc/shells",
       "criticality": "MEDIUM",
       "check_script": "Oracle8",
-      "match_pattern": "RULE190=(.*)"
+      "match_pattern": "RULE190=(.*)",
+      "remediation_risk": "safe",
+      "backup_paths": [
+        "/etc/shells"
+      ]
     },
     {
       "num": "191",
@@ -2101,7 +2770,8 @@
       "scope": "Packages iptables, iptables-services; iptables service",
       "criticality": "MEDIUM",
       "check_script": "Oracle8",
-      "match_pattern": "RULE191=(.*)"
+      "match_pattern": "RULE191=(.*)",
+      "remediation_risk": "service_restart"
     },
     {
       "num": "192",
@@ -2112,7 +2782,12 @@
       "scope": "syslog-ng/rsyslog packages; configuration in /etc/syslog-ng/ or /etc/rsyslog.conf",
       "criticality": "MEDIUM",
       "check_script": "Oracle8",
-      "match_pattern": "RULE192=(.*)"
+      "match_pattern": "RULE192=(.*)",
+      "remediation_risk": "service_restart",
+      "backup_paths": [
+        "/etc/syslog-ng",
+        "/etc/rsyslog.conf"
+      ]
     },
     {
       "num": "193",
@@ -2123,7 +2798,8 @@
       "scope": "ossec package; root cron job for ossec; aide package/job",
       "criticality": "MEDIUM",
       "check_script": "Oracle8",
-      "match_pattern": "RULE193=(.*)"
+      "match_pattern": "RULE193=(.*)",
+      "remediation_risk": "safe"
     },
     {
       "num": "194",
@@ -2134,7 +2810,11 @@
       "scope": "Password hashes in /etc/shadow",
       "criticality": "HIGH",
       "check_script": "Oracle8",
-      "match_pattern": "RULE194=(.*)"
+      "match_pattern": "RULE194=(.*)",
+      "remediation_risk": "safe",
+      "backup_paths": [
+        "/etc/shadow"
+      ]
     },
     {
       "num": "195",
@@ -2145,7 +2825,8 @@
       "scope": "chrony/ntp/ntpdate packages; chronyd/ntpd services",
       "criticality": "LOW",
       "check_script": "Oracle8",
-      "match_pattern": "RULE195=(.*)"
+      "match_pattern": "RULE195=(.*)",
+      "remediation_risk": "service_restart"
     },
     {
       "num": "196",
@@ -2156,7 +2837,83 @@
       "scope": "Log files in /var/log",
       "criticality": "MEDIUM",
       "check_script": "Oracle8",
-      "match_pattern": "RULE196=(.*)"
+      "match_pattern": "RULE196=(.*)",
+      "remediation_risk": "safe",
+      "backup_paths": [
+        "/var/log"
+      ]
+    },
+    {
+      "num": "197",
+      "requirement_id": "RULE197",
+      "title": "/tmp is a separate partition",
+      "explanation": "/tmp is a separate partition",
+      "impact": "This control reduces the host attack surface.",
+      "scope": "/tmp is a separate partition",
+      "criticality": "MEDIUM",
+      "check_script": "Oracle8",
+      "match_pattern": "RULE197=(.*)",
+      "remediation_risk": "reboot_required"
+    },
+    {
+      "num": "198",
+      "requirement_id": "RULE198",
+      "title": "The noexec mount option is set on /tmp",
+      "explanation": "The noexec mount option is set on /tmp",
+      "impact": "This control reduces the host attack surface.",
+      "scope": "The noexec mount option is set on /tmp",
+      "criticality": "MEDIUM",
+      "check_script": "Oracle8",
+      "match_pattern": "RULE198=(.*)",
+      "remediation_risk": "safe"
+    },
+    {
+      "num": "199",
+      "requirement_id": "RULE199",
+      "title": "/dev/shm is a separate partition",
+      "explanation": "/dev/shm is a separate partition",
+      "impact": "This control reduces the host attack surface.",
+      "scope": "/dev/shm is a separate partition",
+      "criticality": "MEDIUM",
+      "check_script": "Oracle8",
+      "match_pattern": "RULE199=(.*)",
+      "remediation_risk": "reboot_required"
+    },
+    {
+      "num": "200",
+      "requirement_id": "RULE200",
+      "title": "SSH idle timeout is configured",
+      "explanation": "SSH idle timeout is configured",
+      "impact": "This control reduces the host attack surface.",
+      "scope": "SSH idle timeout is configured",
+      "criticality": "MEDIUM",
+      "check_script": "Oracle8",
+      "match_pattern": "RULE200=(.*)",
+      "remediation_risk": "safe"
+    },
+    {
+      "num": "201",
+      "requirement_id": "RULE201",
+      "title": "Kernel ptrace scope is restricted",
+      "explanation": "Kernel ptrace scope is restricted",
+      "impact": "This control reduces the host attack surface.",
+      "scope": "Kernel ptrace scope is restricted",
+      "criticality": "MEDIUM",
+      "check_script": "Oracle8",
+      "match_pattern": "RULE201=(.*)",
+      "remediation_risk": "safe"
+    },
+    {
+      "num": "202",
+      "requirement_id": "RULE202",
+      "title": "The cramfs kernel module is not available",
+      "explanation": "The cramfs kernel module is not available",
+      "impact": "This control reduces the host attack surface.",
+      "scope": "The cramfs kernel module is not available",
+      "criticality": "MEDIUM",
+      "check_script": "Oracle8",
+      "match_pattern": "RULE202=(.*)",
+      "remediation_risk": "reboot_required"
     }
   ]
 }

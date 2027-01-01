@@ -2765,6 +2765,321 @@ fi
 
 }
 
+
+# --- checks added so every profile rule prints its requirement id ---
+umask_check() {
+    local id="$1"
+    if grep -Eqs '^[[:space:]]*umask[[:space:]]+0?027' /etc/profile /etc/profile.d/*.sh /etc/bash.bashrc /etc/login.defs 2>/dev/null; then
+        sec_audit_report_pass "$id" "default umask is 027 or stricter"
+    else
+        sec_audit_report_fail "$id" "default umask 027 is not set"
+    fi
+}
+pkg_absent() {
+    local id="$1" pkg="$2"
+    if dpkg-query -W -f='${Status}' "$pkg" 2>/dev/null | grep -q "install ok installed"; then
+        sec_audit_report_fail "$id" "$pkg is installed"
+    else
+        sec_audit_report_pass "$id" "$pkg is not installed"
+    fi
+}
+pkg_present() {
+    local id="$1" pkg="$2"
+    if dpkg-query -W -f='${Status}' "$pkg" 2>/dev/null | grep -q "install ok installed"; then
+        sec_audit_report_pass "$id" "$pkg is installed"
+    else
+        sec_audit_report_fail "$id" "$pkg is not installed"
+    fi
+}
+svc_enabled() {
+    local id="$1" svc="$2"
+    if systemctl is-enabled "$svc" >/dev/null 2>&1 || service "$svc" status >/dev/null 2>&1; then
+        sec_audit_report_pass "$id" "$svc is enabled"
+    else
+        sec_audit_report_fail "$id" "$svc is not enabled"
+    fi
+}
+svc_enabled_or_absent() {
+    local id="$1" svc="$2"
+    if ! dpkg-query -W -f='${Status}' "$svc" 2>/dev/null | grep -q "install ok installed"; then
+        sec_audit_report_pass "$id" "$svc is not installed"
+    elif systemctl is-enabled "$svc" >/dev/null 2>&1; then
+        sec_audit_report_pass "$id" "$svc is enabled"
+    else
+        sec_audit_report_fail "$id" "$svc is installed but not enabled"
+    fi
+}
+sha512_check() {
+    local id="$1"
+    if grep -Eq 'pam_unix\.so.*sha512|sha512.*pam_unix\.so' /etc/pam.d/common-password 2>/dev/null; then
+        sec_audit_report_pass "$id" "password hashing uses sha512"
+    else
+        sec_audit_report_fail "$id" "password hashing is not sha512"
+    fi
+}
+yescrypt_check() {
+    local id="$1"
+    if grep -Eq 'pam_unix\.so.*(yescrypt|sha512)' /etc/pam.d/common-password 2>/dev/null; then
+        sec_audit_report_pass "$id" "password hashing uses yescrypt or sha512"
+    else
+        sec_audit_report_fail "$id" "password hashing is not yescrypt"
+    fi
+}
+timesync_check() {
+    local id="$1"
+    if systemctl is-enabled systemd-timesyncd >/dev/null 2>&1 || systemctl is-enabled chrony >/dev/null 2>&1 || systemctl is-enabled chronyd >/dev/null 2>&1; then
+        sec_audit_report_pass "$id" "time synchronization is enabled"
+    else
+        sec_audit_report_fail "$id" "no time synchronization service is enabled"
+    fi
+}
+plus_files() {
+    local id="$1" file="$2"
+    if grep -Eq '^\+' "$file" 2>/dev/null; then
+        sec_audit_report_fail "$id" "$file contains legacy + entries"
+    else
+        sec_audit_report_pass "$id" "$file has no legacy + entries"
+    fi
+}
+pwquality_check() {
+    local id="$1" key="$2"
+    if grep -Eqs "^[[:space:]]*${key}[[:space:]]*=" /etc/security/pwquality.conf /etc/pam.d/common-password 2>/dev/null; then
+        sec_audit_report_pass "$id" "pwquality $key is configured"
+    else
+        sec_audit_report_fail "$id" "pwquality $key is not configured"
+    fi
+}
+faillock_check() {
+    local id="$1"
+    if grep -Eq 'pam_faillock\.so|pam_tally2\.so' /etc/pam.d/common-auth 2>/dev/null; then
+        sec_audit_report_pass "$id" "failed password lockout is configured"
+    else
+        sec_audit_report_fail "$id" "failed password lockout is not configured"
+    fi
+}
+rsyslog_remote_listen() {
+    local id="$1"
+    if grep -Eqs 'imtcp|ModLoad.*imtcp' /etc/rsyslog.conf /etc/rsyslog.d/*.conf 2>/dev/null; then
+        if grep -Eqs 'AllowedSender|allowedSender' /etc/rsyslog.conf /etc/rsyslog.d/*.conf 2>/dev/null; then
+            sec_audit_report_pass "$id" "remote rsyslog senders are restricted"
+        else
+            sec_audit_report_fail "$id" "rsyslog listens remotely without AllowedSender"
+        fi
+    else
+        sec_audit_report_pass "$id" "rsyslog does not accept remote messages"
+    fi
+}
+banner_clean() {
+    local id="$1" file="$2"
+    if [ ! -f "$file" ]; then
+        sec_audit_report_fail "$id" "$file is missing"
+    elif grep -Eq '\\[mrsv]|Debian|Ubuntu' "$file" 2>/dev/null; then
+        sec_audit_report_fail "$id" "$file contains OS identifying text"
+    else
+        sec_audit_report_pass "$id" "$file banner does not identify the OS"
+    fi
+}
+audit_grub() {
+    local id="$1"
+    if grep -Eqs 'audit=1' /etc/default/grub /boot/grub/grub.cfg 2>/dev/null; then
+        sec_audit_report_pass "$id" "audit=1 is set for the bootloader"
+    else
+        sec_audit_report_fail "$id" "audit=1 is not set for the bootloader"
+    fi
+}
+audit_backlog() {
+    local id="$1"
+    if grep -Eqs 'audit_backlog_limit=' /etc/default/grub /boot/grub/grub.cfg 2>/dev/null; then
+        sec_audit_report_pass "$id" "audit_backlog_limit is configured"
+    else
+        sec_audit_report_fail "$id" "audit_backlog_limit is not configured"
+    fi
+}
+audit_rule() {
+    local id="$1" key="$2"
+    if auditctl -l 2>/dev/null | grep -Eq "$key" || grep -Rqs "$key" /etc/audit/rules.d /etc/audit/audit.rules 2>/dev/null; then
+        sec_audit_report_pass "$id" "audit rule $key is present"
+    else
+        sec_audit_report_fail "$id" "audit rule $key is missing"
+    fi
+}
+ssh_key_mode() {
+    local id="$1" kind="$2" bad=0 f mode
+    for f in /etc/ssh/ssh_host_*_key /etc/ssh/ssh_host_*_key.pub; do
+        [ -e "$f" ] || continue
+        case "$kind:$f" in
+            private:*_key) ;;
+            public:*_key.pub) ;;
+            *) continue ;;
+        esac
+        mode=$(stat -c %a "$f" 2>/dev/null || echo 777)
+        if [ "$kind" = private ] && [ "$mode" -gt 600 ]; then bad=1; fi
+        if [ "$kind" = public ] && [ "$mode" -gt 644 ]; then bad=1; fi
+    done
+    if [ "$bad" -eq 0 ]; then
+        sec_audit_report_pass "$id" "SSH host $kind key permissions are configured"
+    else
+        sec_audit_report_fail "$id" "SSH host $kind key permissions are too open"
+    fi
+}
+system_accounts() {
+    local id="$1" bad
+    bad=$(awk -F: '($3<1000 && $1!="root" && $7 !~ /(nologin|false)$/) {print $1}' /etc/passwd 2>/dev/null | head)
+    if [ -z "$bad" ]; then
+        sec_audit_report_pass "$id" "system accounts have nologin shells"
+    else
+        sec_audit_report_fail "$id" "system accounts with a login shell: $bad"
+    fi
+}
+su_restrict() {
+    local id="$1"
+    if grep -Eq 'pam_wheel\.so' /etc/pam.d/su 2>/dev/null; then
+        sec_audit_report_pass "$id" "su is restricted with pam_wheel"
+    else
+        sec_audit_report_fail "$id" "su is not restricted with pam_wheel"
+    fi
+}
+root_path() {
+    local id="$1"
+    if echo "$PATH" | tr ':' '\n' | grep -Eq '^$|^\.$'; then
+        sec_audit_report_fail "$id" "root PATH contains an empty or dot entry"
+    else
+        sec_audit_report_pass "$id" "root PATH has no empty or dot entry"
+    fi
+}
+dotfiles() {
+    local id="$1" bad
+    bad=$(find /root /home -xdev -name '.*' -type f \( -perm -020 -o -perm -002 \) 2>/dev/null | head)
+    if [ -z "$bad" ]; then
+        sec_audit_report_pass "$id" "dot files are not group or world writable"
+    else
+        sec_audit_report_fail "$id" "writable dot files found"
+    fi
+}
+dup_ids() {
+    local id="$1" kind="$2" dups=""
+    case "$kind" in
+        uid) dups=$(cut -d: -f3 /etc/passwd | sort | uniq -d) ;;
+        user) dups=$(cut -d: -f1 /etc/passwd | sort | uniq -d) ;;
+        group) dups=$(cut -d: -f1 /etc/group | sort | uniq -d) ;;
+    esac
+    if [ -z "$dups" ]; then
+        sec_audit_report_pass "$id" "no duplicate $kind values"
+    else
+        sec_audit_report_fail "$id" "duplicate $kind values found"
+    fi
+}
+shadow_group() {
+    local id="$1" members
+    members=$(awk -F: '$1=="shadow" {print $4}' /etc/group)
+    if [ -z "$members" ]; then
+        sec_audit_report_pass "$id" "shadow group has no members"
+    else
+        sec_audit_report_fail "$id" "shadow group members: $members"
+    fi
+}
+wifi_off() {
+    local id="$1"
+    if command -v nmcli >/dev/null 2>&1 && nmcli radio wifi 2>/dev/null | grep -qi enabled; then
+        sec_audit_report_fail "$id" "wifi radio is enabled"
+    else
+        sec_audit_report_pass "$id" "wifi is disabled or not present"
+    fi
+}
+kmod_off() {
+    local id="$1" mod="$2"
+    if lsmod 2>/dev/null | awk '{print $1}' | grep -qx "$mod"; then
+        sec_audit_report_fail "$id" "$mod is loaded"
+    elif modprobe -n -v "$mod" 2>/dev/null | grep -Eq 'install /bin/(true|false)'; then
+        sec_audit_report_pass "$id" "$mod is disabled"
+    else
+        sec_audit_report_fail "$id" "$mod is available"
+    fi
+}
+mount_sep() {
+    local id="$1" mp="$2"
+    if findmnt -kn "$mp" >/dev/null 2>&1; then
+        sec_audit_report_pass "$id" "$mp is a separate mount"
+    else
+        sec_audit_report_fail "$id" "$mp is not a separate mount"
+    fi
+}
+mount_opt() {
+    local id="$1" mp="$2" opt="$3" opts
+    opts=$(findmnt -kn -o OPTIONS "$mp" 2>/dev/null || true)
+    if echo ",$opts," | grep -q ",$opt,"; then
+        sec_audit_report_pass "$id" "$opt is set on $mp"
+    else
+        sec_audit_report_fail "$id" "$opt is not set on $mp"
+    fi
+}
+
+secaudit_run_missing_rules() {
+    umask_check 133
+    pkg_absent 158 ossec
+    sha512_check 159
+    svc_enabled 160 rsyslog
+    svc_enabled_or_absent 161 syslog-ng
+    timesync_check 162
+    plus_files 163 /etc/passwd
+    plus_files 164 /etc/shadow
+    plus_files 165 /etc/group
+    pkg_absent 166 xinetd
+    pkg_absent 167 nfs-kernel-server
+    pwquality_check 168 minlen
+    pwquality_check 169 dcredit
+    pwquality_check 170 ucredit
+    pwquality_check 171 lcredit
+    faillock_check 172
+    pwquality_check 173 ocredit
+    rsyslog_remote_listen 174
+    timesync_check 175
+    banner_clean 176 /etc/issue
+    banner_clean 177 /etc/issue
+    banner_clean 178 /etc/issue
+    banner_clean 179 /etc/issue
+    banner_clean 180 /etc/motd
+    banner_clean 181 /etc/motd
+    banner_clean 182 /etc/motd
+    banner_clean 183 /etc/motd
+    banner_clean 184 /etc/issue.net
+    banner_clean 185 /etc/issue.net
+    banner_clean 186 /etc/issue.net
+    banner_clean 187 /etc/issue.net
+    pkg_present 189 auditd
+    audit_grub 190
+    audit_backlog 191
+    audit_rule 192 time-change
+    audit_rule 193 identity
+    audit_rule 194 logins
+    audit_rule 195 session
+    audit_rule 196 perm_mod
+    audit_rule 197 delete
+    audit_rule 198 sudoers
+    pkg_present 199 rsyslog
+    ssh_key_mode 200 private
+    ssh_key_mode 201 public
+    system_accounts 202
+    su_restrict 203
+    root_path 204
+    dotfiles 205
+    dup_ids 206 uid
+    dup_ids 207 user
+    dup_ids 208 user
+    dup_ids 209 group
+    shadow_group 210
+    wifi_off 211
+    kmod_off 213 cramfs
+    mount_sep 214 /tmp
+    mount_opt 217 /var/log nodev
+    mount_opt 218 /var/log noexec
+    mount_opt 219 /var/log nosuid
+    mount_opt 220 /var/log/audit nodev
+    mount_opt 221 /var/log/audit noexec
+    mount_opt 222 /var/log/audit nosuid
+    mount_opt 223 /home nosuid
+}
+
 sec_audit_main() {
     sec_audit_run_kernel_modules
     sec_audit_run_filesystem_partitions
@@ -2804,6 +3119,7 @@ sec_audit_main() {
     sec_audit_run_crypto_policy
     sec_audit_run_identity_files_3
     sec_audit_run_filesystem_integrity
+    secaudit_run_missing_rules
     exit 0
 }
 

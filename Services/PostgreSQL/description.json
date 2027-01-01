@@ -1,7 +1,7 @@
 {
   "profile_name": "PostgreSQL",
   "is_active": true,
-  "version": "1.0",
+  "version": "1.1",
   "overview": "Security configuration baseline for PostgreSQL database servers, aligned with hardening best practices.",
   "purpose": "Gather PostgreSQL configuration evidence (host version is detected automatically) and evaluate database instances against the defined security baseline to identify misconfigurations and compliance gaps.",
   "software": {

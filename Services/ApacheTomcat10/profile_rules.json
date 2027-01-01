@@ -11,7 +11,13 @@
       "scope": "$CATALINA_HOME/webapps (examples, docs, ROOT, manager, host-manager)",
       "criticality": "MEDIUM",
       "check_script": "ApacheTomcat",
-      "match_pattern": "RULE1=(.*)"
+      "match_pattern": "RULE1=(.*)",
+      "remediation_risk": "service_restart",
+      "backup_paths": [
+        "/opt/tomcat/conf",
+        "/usr/share/tomcat/conf",
+        "/usr/local/tomcat/conf"
+      ]
     },
     {
       "num": "2",
@@ -22,7 +28,11 @@
       "scope": "$CATALINA_HOME/lib/catalina.jar (ServerInfo.properties: server.info)",
       "criticality": "MEDIUM",
       "check_script": "ApacheTomcat",
-      "match_pattern": "RULE2=(.*)"
+      "match_pattern": "RULE2=(.*)",
+      "remediation_risk": "service_restart",
+      "backup_paths": [
+        "/lib/catalina.jar"
+      ]
     },
     {
       "num": "3",
@@ -33,7 +43,11 @@
       "scope": "$CATALINA_HOME/lib/catalina.jar (ServerInfo.properties: server.number)",
       "criticality": "MEDIUM",
       "check_script": "ApacheTomcat",
-      "match_pattern": "RULE3=(.*)"
+      "match_pattern": "RULE3=(.*)",
+      "remediation_risk": "service_restart",
+      "backup_paths": [
+        "/lib/catalina.jar"
+      ]
     },
     {
       "num": "4",
@@ -44,7 +58,11 @@
       "scope": "$CATALINA_HOME/lib/catalina.jar (ServerInfo.properties: server.built)",
       "criticality": "MEDIUM",
       "check_script": "ApacheTomcat",
-      "match_pattern": "RULE4=(.*)"
+      "match_pattern": "RULE4=(.*)",
+      "remediation_risk": "service_restart",
+      "backup_paths": [
+        "/lib/catalina.jar"
+      ]
     },
     {
       "num": "5",
@@ -55,7 +73,13 @@
       "scope": "Tomcat CATALINA_HOME, CATALINA_BASE, and server.xml",
       "criticality": "MEDIUM",
       "check_script": "ApacheTomcat",
-      "match_pattern": "RULE5=(.*)"
+      "match_pattern": "RULE5=(.*)",
+      "remediation_risk": "service_restart",
+      "backup_paths": [
+        "/opt/tomcat/conf",
+        "/usr/share/tomcat/conf",
+        "/usr/local/tomcat/conf"
+      ]
     },
     {
       "num": "6",
@@ -66,7 +90,13 @@
       "scope": "Tomcat CATALINA_HOME, CATALINA_BASE, and server.xml",
       "criticality": "HIGH",
       "check_script": "ApacheTomcat",
-      "match_pattern": "RULE6=(.*)"
+      "match_pattern": "RULE6=(.*)",
+      "remediation_risk": "service_restart",
+      "backup_paths": [
+        "/opt/tomcat/conf",
+        "/usr/share/tomcat/conf",
+        "/usr/local/tomcat/conf"
+      ]
     },
     {
       "num": "7",
@@ -77,7 +107,13 @@
       "scope": "Tomcat CATALINA_HOME, CATALINA_BASE, and server.xml",
       "criticality": "MEDIUM",
       "check_script": "ApacheTomcat",
-      "match_pattern": "RULE7=(.*)"
+      "match_pattern": "RULE7=(.*)",
+      "remediation_risk": "service_restart",
+      "backup_paths": [
+        "/opt/tomcat/conf",
+        "/usr/share/tomcat/conf",
+        "/usr/local/tomcat/conf"
+      ]
     },
     {
       "num": "8",
@@ -88,7 +124,13 @@
       "scope": "Tomcat CATALINA_HOME, CATALINA_BASE, and server.xml",
       "criticality": "MEDIUM",
       "check_script": "ApacheTomcat",
-      "match_pattern": "RULE8=(.*)"
+      "match_pattern": "RULE8=(.*)",
+      "remediation_risk": "service_restart",
+      "backup_paths": [
+        "/opt/tomcat/conf",
+        "/usr/share/tomcat/conf",
+        "/usr/local/tomcat/conf"
+      ]
     },
     {
       "num": "9",
@@ -99,7 +141,13 @@
       "scope": "Tomcat CATALINA_HOME, CATALINA_BASE, and server.xml",
       "criticality": "HIGH",
       "check_script": "ApacheTomcat",
-      "match_pattern": "RULE9=(.*)"
+      "match_pattern": "RULE9=(.*)",
+      "remediation_risk": "service_restart",
+      "backup_paths": [
+        "/opt/tomcat/conf",
+        "/usr/share/tomcat/conf",
+        "/usr/local/tomcat/conf"
+      ]
     },
     {
       "num": "10",
@@ -110,7 +158,13 @@
       "scope": "Tomcat CATALINA_HOME, CATALINA_BASE, and server.xml",
       "criticality": "HIGH",
       "check_script": "ApacheTomcat",
-      "match_pattern": "RULE10=(.*)"
+      "match_pattern": "RULE10=(.*)",
+      "remediation_risk": "service_restart",
+      "backup_paths": [
+        "/opt/tomcat/conf",
+        "/usr/share/tomcat/conf",
+        "/usr/local/tomcat/conf"
+      ]
     },
     {
       "num": "11",
@@ -121,7 +175,13 @@
       "scope": "Tomcat CATALINA_HOME, CATALINA_BASE, and server.xml",
       "criticality": "HIGH",
       "check_script": "ApacheTomcat",
-      "match_pattern": "RULE11=(.*)"
+      "match_pattern": "RULE11=(.*)",
+      "remediation_risk": "service_restart",
+      "backup_paths": [
+        "/opt/tomcat/conf",
+        "/usr/share/tomcat/conf",
+        "/usr/local/tomcat/conf"
+      ]
     },
     {
       "num": "12",
@@ -132,7 +192,13 @@
       "scope": "Tomcat CATALINA_HOME, CATALINA_BASE, and server.xml",
       "criticality": "HIGH",
       "check_script": "ApacheTomcat",
-      "match_pattern": "RULE12=(.*)"
+      "match_pattern": "RULE12=(.*)",
+      "remediation_risk": "service_restart",
+      "backup_paths": [
+        "/opt/tomcat/conf",
+        "/usr/share/tomcat/conf",
+        "/usr/local/tomcat/conf"
+      ]
     },
     {
       "num": "13",
@@ -143,7 +209,13 @@
       "scope": "Tomcat CATALINA_HOME, CATALINA_BASE, and server.xml",
       "criticality": "MEDIUM",
       "check_script": "ApacheTomcat",
-      "match_pattern": "RULE13=(.*)"
+      "match_pattern": "RULE13=(.*)",
+      "remediation_risk": "service_restart",
+      "backup_paths": [
+        "/opt/tomcat/conf",
+        "/usr/share/tomcat/conf",
+        "/usr/local/tomcat/conf"
+      ]
     },
     {
       "num": "14",
@@ -154,7 +226,13 @@
       "scope": "Tomcat CATALINA_HOME, CATALINA_BASE, and server.xml",
       "criticality": "HIGH",
       "check_script": "ApacheTomcat",
-      "match_pattern": "RULE14=(.*)"
+      "match_pattern": "RULE14=(.*)",
+      "remediation_risk": "service_restart",
+      "backup_paths": [
+        "/opt/tomcat/conf",
+        "/usr/share/tomcat/conf",
+        "/usr/local/tomcat/conf"
+      ]
     },
     {
       "num": "15",
@@ -165,7 +243,13 @@
       "scope": "Tomcat CATALINA_HOME, CATALINA_BASE, and server.xml",
       "criticality": "HIGH",
       "check_script": "ApacheTomcat",
-      "match_pattern": "RULE15=(.*)"
+      "match_pattern": "RULE15=(.*)",
+      "remediation_risk": "service_restart",
+      "backup_paths": [
+        "/opt/tomcat/conf",
+        "/usr/share/tomcat/conf",
+        "/usr/local/tomcat/conf"
+      ]
     },
     {
       "num": "16",
@@ -176,7 +260,13 @@
       "scope": "Tomcat CATALINA_HOME, CATALINA_BASE, and server.xml",
       "criticality": "HIGH",
       "check_script": "ApacheTomcat",
-      "match_pattern": "RULE16=(.*)"
+      "match_pattern": "RULE16=(.*)",
+      "remediation_risk": "service_restart",
+      "backup_paths": [
+        "/opt/tomcat/conf",
+        "/usr/share/tomcat/conf",
+        "/usr/local/tomcat/conf"
+      ]
     },
     {
       "num": "17",
@@ -187,7 +277,13 @@
       "scope": "Tomcat CATALINA_HOME, CATALINA_BASE, and server.xml",
       "criticality": "HIGH",
       "check_script": "ApacheTomcat",
-      "match_pattern": "RULE17=(.*)"
+      "match_pattern": "RULE17=(.*)",
+      "remediation_risk": "service_restart",
+      "backup_paths": [
+        "/opt/tomcat/conf",
+        "/usr/share/tomcat/conf",
+        "/usr/local/tomcat/conf"
+      ]
     },
     {
       "num": "18",
@@ -198,7 +294,13 @@
       "scope": "Tomcat CATALINA_HOME, CATALINA_BASE, and server.xml",
       "criticality": "MEDIUM",
       "check_script": "ApacheTomcat",
-      "match_pattern": "RULE18=(.*)"
+      "match_pattern": "RULE18=(.*)",
+      "remediation_risk": "service_restart",
+      "backup_paths": [
+        "/opt/tomcat/conf",
+        "/usr/share/tomcat/conf",
+        "/usr/local/tomcat/conf"
+      ]
     },
     {
       "num": "19",
@@ -209,7 +311,13 @@
       "scope": "Tomcat CATALINA_HOME, CATALINA_BASE, and server.xml",
       "criticality": "HIGH",
       "check_script": "ApacheTomcat",
-      "match_pattern": "RULE19=(.*)"
+      "match_pattern": "RULE19=(.*)",
+      "remediation_risk": "service_restart",
+      "backup_paths": [
+        "/opt/tomcat/conf",
+        "/usr/share/tomcat/conf",
+        "/usr/local/tomcat/conf"
+      ]
     },
     {
       "num": "20",
@@ -220,7 +328,13 @@
       "scope": "Tomcat CATALINA_HOME, CATALINA_BASE, and server.xml",
       "criticality": "HIGH",
       "check_script": "ApacheTomcat",
-      "match_pattern": "RULE20=(.*)"
+      "match_pattern": "RULE20=(.*)",
+      "remediation_risk": "service_restart",
+      "backup_paths": [
+        "/opt/tomcat/conf",
+        "/usr/share/tomcat/conf",
+        "/usr/local/tomcat/conf"
+      ]
     },
     {
       "num": "21",
@@ -231,7 +345,13 @@
       "scope": "Tomcat CATALINA_HOME, CATALINA_BASE, and server.xml",
       "criticality": "HIGH",
       "check_script": "ApacheTomcat",
-      "match_pattern": "RULE21=(.*)"
+      "match_pattern": "RULE21=(.*)",
+      "remediation_risk": "service_restart",
+      "backup_paths": [
+        "/opt/tomcat/conf",
+        "/usr/share/tomcat/conf",
+        "/usr/local/tomcat/conf"
+      ]
     },
     {
       "num": "22",
@@ -242,7 +362,13 @@
       "scope": "Tomcat CATALINA_HOME, CATALINA_BASE, and server.xml",
       "criticality": "HIGH",
       "check_script": "ApacheTomcat",
-      "match_pattern": "RULE22=(.*)"
+      "match_pattern": "RULE22=(.*)",
+      "remediation_risk": "service_restart",
+      "backup_paths": [
+        "/opt/tomcat/conf",
+        "/usr/share/tomcat/conf",
+        "/usr/local/tomcat/conf"
+      ]
     },
     {
       "num": "23",
@@ -253,7 +379,13 @@
       "scope": "Tomcat CATALINA_HOME, CATALINA_BASE, and server.xml",
       "criticality": "HIGH",
       "check_script": "ApacheTomcat",
-      "match_pattern": "RULE23=(.*)"
+      "match_pattern": "RULE23=(.*)",
+      "remediation_risk": "service_restart",
+      "backup_paths": [
+        "/opt/tomcat/conf",
+        "/usr/share/tomcat/conf",
+        "/usr/local/tomcat/conf"
+      ]
     },
     {
       "num": "24",
@@ -264,7 +396,13 @@
       "scope": "$CATALINA_HOME/conf/server.xml (Realm className MemoryRealm)",
       "criticality": "MEDIUM",
       "check_script": "ApacheTomcat",
-      "match_pattern": "RULE24=(.*)"
+      "match_pattern": "RULE24=(.*)",
+      "remediation_risk": "service_restart",
+      "backup_paths": [
+        "/opt/tomcat/conf",
+        "/usr/share/tomcat/conf",
+        "/usr/local/tomcat/conf"
+      ]
     },
     {
       "num": "25",
@@ -275,7 +413,13 @@
       "scope": "$CATALINA_HOME/conf/server.xml (Realm className JDBCRealm)",
       "criticality": "MEDIUM",
       "check_script": "ApacheTomcat",
-      "match_pattern": "RULE25=(.*)"
+      "match_pattern": "RULE25=(.*)",
+      "remediation_risk": "service_restart",
+      "backup_paths": [
+        "/opt/tomcat/conf",
+        "/usr/share/tomcat/conf",
+        "/usr/local/tomcat/conf"
+      ]
     },
     {
       "num": "26",
@@ -286,7 +430,13 @@
       "scope": "$CATALINA_HOME/conf/server.xml (Realm className UserDatabaseRealm)",
       "criticality": "MEDIUM",
       "check_script": "ApacheTomcat",
-      "match_pattern": "RULE26=(.*)"
+      "match_pattern": "RULE26=(.*)",
+      "remediation_risk": "service_restart",
+      "backup_paths": [
+        "/opt/tomcat/conf",
+        "/usr/share/tomcat/conf",
+        "/usr/local/tomcat/conf"
+      ]
     },
     {
       "num": "27",
@@ -297,7 +447,13 @@
       "scope": "$CATALINA_HOME/conf/server.xml (Realm className JAASRealm)",
       "criticality": "MEDIUM",
       "check_script": "ApacheTomcat",
-      "match_pattern": "RULE27=(.*)"
+      "match_pattern": "RULE27=(.*)",
+      "remediation_risk": "service_restart",
+      "backup_paths": [
+        "/opt/tomcat/conf",
+        "/usr/share/tomcat/conf",
+        "/usr/local/tomcat/conf"
+      ]
     },
     {
       "num": "28",
@@ -308,7 +464,13 @@
       "scope": "$CATALINA_HOME/conf/server.xml (LockOutRealm)",
       "criticality": "MEDIUM",
       "check_script": "ApacheTomcat",
-      "match_pattern": "RULE28=(.*)"
+      "match_pattern": "RULE28=(.*)",
+      "remediation_risk": "service_restart",
+      "backup_paths": [
+        "/opt/tomcat/conf",
+        "/usr/share/tomcat/conf",
+        "/usr/local/tomcat/conf"
+      ]
     },
     {
       "num": "29",
@@ -319,7 +481,13 @@
       "scope": "$CATALINA_BASE/webapps/<app>/WEB-INF/classes/logging.properties",
       "criticality": "MEDIUM",
       "check_script": "ApacheTomcat",
-      "match_pattern": "RULE29=(.*)"
+      "match_pattern": "RULE29=(.*)",
+      "remediation_risk": "service_restart",
+      "backup_paths": [
+        "/opt/tomcat/conf",
+        "/usr/share/tomcat/conf",
+        "/usr/local/tomcat/conf"
+      ]
     },
     {
       "num": "30",
@@ -330,7 +498,13 @@
       "scope": "Tomcat CATALINA_HOME, CATALINA_BASE, and server.xml",
       "criticality": "MEDIUM",
       "check_script": "ApacheTomcat",
-      "match_pattern": "RULE30=(.*)"
+      "match_pattern": "RULE30=(.*)",
+      "remediation_risk": "service_restart",
+      "backup_paths": [
+        "/opt/tomcat/conf",
+        "/usr/share/tomcat/conf",
+        "/usr/local/tomcat/conf"
+      ]
     },
     {
       "num": "31",
@@ -341,7 +515,13 @@
       "scope": "$CATALINA_BASE/webapps/<app>/META-INF/context.xml (AccessLogValve)",
       "criticality": "MEDIUM",
       "check_script": "ApacheTomcat",
-      "match_pattern": "RULE31=(.*)"
+      "match_pattern": "RULE31=(.*)",
+      "remediation_risk": "service_restart",
+      "backup_paths": [
+        "/opt/tomcat/conf",
+        "/usr/share/tomcat/conf",
+        "/usr/local/tomcat/conf"
+      ]
     },
     {
       "num": "32",
@@ -352,7 +532,13 @@
       "scope": "Tomcat CATALINA_HOME, CATALINA_BASE, and server.xml",
       "criticality": "LOW",
       "check_script": "ApacheTomcat",
-      "match_pattern": "RULE32=(.*)"
+      "match_pattern": "RULE32=(.*)",
+      "remediation_risk": "service_restart",
+      "backup_paths": [
+        "/opt/tomcat/conf",
+        "/usr/share/tomcat/conf",
+        "/usr/local/tomcat/conf"
+      ]
     },
     {
       "num": "33",
@@ -363,7 +549,13 @@
       "scope": "$CATALINA_HOME/conf/catalina.properties (package.access)",
       "criticality": "MEDIUM",
       "check_script": "ApacheTomcat",
-      "match_pattern": "RULE33=(.*)"
+      "match_pattern": "RULE33=(.*)",
+      "remediation_risk": "service_restart",
+      "backup_paths": [
+        "/opt/tomcat/conf",
+        "/usr/share/tomcat/conf",
+        "/usr/local/tomcat/conf"
+      ]
     },
     {
       "num": "34",
@@ -374,7 +566,13 @@
       "scope": "$CATALINA_HOME/conf/server.xml (autoDeploy)",
       "criticality": "MEDIUM",
       "check_script": "ApacheTomcat",
-      "match_pattern": "RULE34=(.*)"
+      "match_pattern": "RULE34=(.*)",
+      "remediation_risk": "service_restart",
+      "backup_paths": [
+        "/opt/tomcat/conf",
+        "/usr/share/tomcat/conf",
+        "/usr/local/tomcat/conf"
+      ]
     },
     {
       "num": "35",
@@ -385,7 +583,13 @@
       "scope": "$CATALINA_HOME/conf/server.xml (deployOnStartup)",
       "criticality": "MEDIUM",
       "check_script": "ApacheTomcat",
-      "match_pattern": "RULE35=(.*)"
+      "match_pattern": "RULE35=(.*)",
+      "remediation_risk": "service_restart",
+      "backup_paths": [
+        "/opt/tomcat/conf",
+        "/usr/share/tomcat/conf",
+        "/usr/local/tomcat/conf"
+      ]
     },
     {
       "num": "36",
@@ -396,7 +600,13 @@
       "scope": "Tomcat CATALINA_HOME, CATALINA_BASE, and server.xml",
       "criticality": "HIGH",
       "check_script": "ApacheTomcat",
-      "match_pattern": "RULE36=(.*)"
+      "match_pattern": "RULE36=(.*)",
+      "remediation_risk": "service_restart",
+      "backup_paths": [
+        "/opt/tomcat/conf",
+        "/usr/share/tomcat/conf",
+        "/usr/local/tomcat/conf"
+      ]
     },
     {
       "num": "37",
@@ -407,7 +617,13 @@
       "scope": "$CATALINA_HOME/webapps/manager/WEB-INF/web.xml (transport-guarantee)",
       "criticality": "HIGH",
       "check_script": "ApacheTomcat",
-      "match_pattern": "RULE37=(.*)"
+      "match_pattern": "RULE37=(.*)",
+      "remediation_risk": "service_restart",
+      "backup_paths": [
+        "/opt/tomcat/conf",
+        "/usr/share/tomcat/conf",
+        "/usr/local/tomcat/conf"
+      ]
     },
     {
       "num": "38",
@@ -418,7 +634,13 @@
       "scope": "manager.xml, webapps/manager, webapps/host-manager",
       "criticality": "MEDIUM",
       "check_script": "ApacheTomcat",
-      "match_pattern": "RULE38=(.*)"
+      "match_pattern": "RULE38=(.*)",
+      "remediation_risk": "service_restart",
+      "backup_paths": [
+        "/opt/tomcat/conf",
+        "/usr/share/tomcat/conf",
+        "/usr/local/tomcat/conf"
+      ]
     },
     {
       "num": "39",
@@ -429,7 +651,13 @@
       "scope": "JVM: -Dorg.apache.catalina.STRICT_SERVLET_COMPLIANCE=true",
       "criticality": "MEDIUM",
       "check_script": "ApacheTomcat",
-      "match_pattern": "RULE39=(.*)"
+      "match_pattern": "RULE39=(.*)",
+      "remediation_risk": "service_restart",
+      "backup_paths": [
+        "/opt/tomcat/conf",
+        "/usr/share/tomcat/conf",
+        "/usr/local/tomcat/conf"
+      ]
     },
     {
       "num": "40",
@@ -440,7 +668,13 @@
       "scope": "JVM: -Dorg.apache.catalina.connector.RECYCLE_FACADES=true",
       "criticality": "MEDIUM",
       "check_script": "ApacheTomcat",
-      "match_pattern": "RULE40=(.*)"
+      "match_pattern": "RULE40=(.*)",
+      "remediation_risk": "service_restart",
+      "backup_paths": [
+        "/opt/tomcat/conf",
+        "/usr/share/tomcat/conf",
+        "/usr/local/tomcat/conf"
+      ]
     },
     {
       "num": "41",
@@ -451,7 +685,13 @@
       "scope": "JVM: ALLOW_BACKSLASH=false, ALLOW_ENCODED_SLASH=false",
       "criticality": "MEDIUM",
       "check_script": "ApacheTomcat",
-      "match_pattern": "RULE41=(.*)"
+      "match_pattern": "RULE41=(.*)",
+      "remediation_risk": "service_restart",
+      "backup_paths": [
+        "/opt/tomcat/conf",
+        "/usr/share/tomcat/conf",
+        "/usr/local/tomcat/conf"
+      ]
     },
     {
       "num": "42",
@@ -462,7 +702,13 @@
       "scope": "$CATALINA_HOME/conf/server.xml (connectionTimeout)",
       "criticality": "LOW",
       "check_script": "ApacheTomcat",
-      "match_pattern": "RULE42=(.*)"
+      "match_pattern": "RULE42=(.*)",
+      "remediation_risk": "service_restart",
+      "backup_paths": [
+        "/opt/tomcat/conf",
+        "/usr/share/tomcat/conf",
+        "/usr/local/tomcat/conf"
+      ]
     },
     {
       "num": "43",
@@ -473,7 +719,13 @@
       "scope": "$CATALINA_HOME/conf/web.xml (transport-guarantee CONFIDENTIAL)",
       "criticality": "MEDIUM",
       "check_script": "ApacheTomcat",
-      "match_pattern": "RULE43=(.*)"
+      "match_pattern": "RULE43=(.*)",
+      "remediation_risk": "service_restart",
+      "backup_paths": [
+        "/opt/tomcat/conf",
+        "/usr/share/tomcat/conf",
+        "/usr/local/tomcat/conf"
+      ]
     },
     {
       "num": "44",
@@ -484,7 +736,13 @@
       "scope": "Tomcat CATALINA_HOME, CATALINA_BASE, and server.xml",
       "criticality": "MEDIUM",
       "check_script": "ApacheTomcat",
-      "match_pattern": "RULE44=(.*)"
+      "match_pattern": "RULE44=(.*)",
+      "remediation_risk": "service_restart",
+      "backup_paths": [
+        "/opt/tomcat/conf",
+        "/usr/share/tomcat/conf",
+        "/usr/local/tomcat/conf"
+      ]
     },
     {
       "num": "45",
@@ -495,7 +753,13 @@
       "scope": "Tomcat CATALINA_HOME, CATALINA_BASE, and server.xml",
       "criticality": "MEDIUM",
       "check_script": "ApacheTomcat",
-      "match_pattern": "RULE45=(.*)"
+      "match_pattern": "RULE45=(.*)",
+      "remediation_risk": "service_restart",
+      "backup_paths": [
+        "/opt/tomcat/conf",
+        "/usr/share/tomcat/conf",
+        "/usr/local/tomcat/conf"
+      ]
     },
     {
       "num": "46",
@@ -506,7 +770,13 @@
       "scope": "Tomcat CATALINA_HOME, CATALINA_BASE, and server.xml",
       "criticality": "MEDIUM",
       "check_script": "ApacheTomcat",
-      "match_pattern": "RULE46=(.*)"
+      "match_pattern": "RULE46=(.*)",
+      "remediation_risk": "service_restart",
+      "backup_paths": [
+        "/opt/tomcat/conf",
+        "/usr/share/tomcat/conf",
+        "/usr/local/tomcat/conf"
+      ]
     },
     {
       "num": "47",
@@ -517,7 +787,13 @@
       "scope": "$CATALINA_HOME/conf/server.xml (enableLookups)",
       "criticality": "MEDIUM",
       "check_script": "ApacheTomcat",
-      "match_pattern": "RULE47=(.*)"
+      "match_pattern": "RULE47=(.*)",
+      "remediation_risk": "service_restart",
+      "backup_paths": [
+        "/opt/tomcat/conf",
+        "/usr/share/tomcat/conf",
+        "/usr/local/tomcat/conf"
+      ]
     },
     {
       "num": "48",
@@ -528,7 +804,13 @@
       "scope": "$CATALINA_HOME/conf/server.xml (JreMemoryLeakPreventionListener)",
       "criticality": "MEDIUM",
       "check_script": "ApacheTomcat",
-      "match_pattern": "RULE48=(.*)"
+      "match_pattern": "RULE48=(.*)",
+      "remediation_risk": "service_restart",
+      "backup_paths": [
+        "/opt/tomcat/conf",
+        "/usr/share/tomcat/conf",
+        "/usr/local/tomcat/conf"
+      ]
     },
     {
       "num": "49",
@@ -539,7 +821,13 @@
       "scope": "$CATALINA_HOME/conf/server.xml (SecurityListener)",
       "criticality": "MEDIUM",
       "check_script": "ApacheTomcat",
-      "match_pattern": "RULE49=(.*)"
+      "match_pattern": "RULE49=(.*)",
+      "remediation_risk": "service_restart",
+      "backup_paths": [
+        "/opt/tomcat/conf",
+        "/usr/share/tomcat/conf",
+        "/usr/local/tomcat/conf"
+      ]
     },
     {
       "num": "50",
@@ -550,7 +838,13 @@
       "scope": "$CATALINA_HOME/conf/server.xml (minimumUmask=\"0007\")",
       "criticality": "MEDIUM",
       "check_script": "ApacheTomcat",
-      "match_pattern": "RULE50=(.*)"
+      "match_pattern": "RULE50=(.*)",
+      "remediation_risk": "safe",
+      "backup_paths": [
+        "/opt/tomcat/conf",
+        "/usr/share/tomcat/conf",
+        "/usr/local/tomcat/conf"
+      ]
     },
     {
       "num": "51",
@@ -561,7 +855,13 @@
       "scope": "WEB-INF/web.xml (metadata-complete=\"true\")",
       "criticality": "MEDIUM",
       "check_script": "ApacheTomcat",
-      "match_pattern": "RULE51=(.*)"
+      "match_pattern": "RULE51=(.*)",
+      "remediation_risk": "service_restart",
+      "backup_paths": [
+        "/opt/tomcat/conf",
+        "/usr/share/tomcat/conf",
+        "/usr/local/tomcat/conf"
+      ]
     },
     {
       "num": "52",
@@ -572,7 +872,13 @@
       "scope": "META-INF/context.xml (logEffectiveWebXml=\"true\")",
       "criticality": "MEDIUM",
       "check_script": "ApacheTomcat",
-      "match_pattern": "RULE52=(.*)"
+      "match_pattern": "RULE52=(.*)",
+      "remediation_risk": "service_restart",
+      "backup_paths": [
+        "/opt/tomcat/conf",
+        "/usr/share/tomcat/conf",
+        "/usr/local/tomcat/conf"
+      ]
     },
     {
       "num": "53",
@@ -583,7 +889,13 @@
       "scope": "$CATALINA_HOME/conf/tomcat-users.xml",
       "criticality": "MEDIUM",
       "check_script": "ApacheTomcat",
-      "match_pattern": "RULE53=(.*)"
+      "match_pattern": "RULE53=(.*)",
+      "remediation_risk": "service_restart",
+      "backup_paths": [
+        "/opt/tomcat/conf",
+        "/usr/share/tomcat/conf",
+        "/usr/local/tomcat/conf"
+      ]
     },
     {
       "num": "54",
@@ -594,7 +906,13 @@
       "scope": "$CATALINA_HOME/webapps/manager/WEB-INF/web.xml (DIGEST)",
       "criticality": "MEDIUM",
       "check_script": "ApacheTomcat",
-      "match_pattern": "RULE54=(.*)"
+      "match_pattern": "RULE54=(.*)",
+      "remediation_risk": "service_restart",
+      "backup_paths": [
+        "/opt/tomcat/conf",
+        "/usr/share/tomcat/conf",
+        "/usr/local/tomcat/conf"
+      ]
     }
   ]
 }

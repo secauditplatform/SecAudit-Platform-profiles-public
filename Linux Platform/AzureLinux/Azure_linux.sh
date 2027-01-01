@@ -3236,6 +3236,22 @@ done < /etc/passwd 2>/dev/null
 
 }
 
+
+secaudit_run_family_align() {
+    if findmnt -kn "/tmp" >/dev/null 2>&1; then sec_audit_report_pass 136 "/tmp is a separate mount"; else sec_audit_report_fail 136 "/tmp is not a separate mount"; fi
+    opts=$(findmnt -kn -o OPTIONS "/tmp" 2>/dev/null || true); if echo ",$opts," | grep -q ",nodev,"; then sec_audit_report_pass 137 "nodev is set on /tmp"; else sec_audit_report_fail 137 "nodev is not set on /tmp"; fi
+    opts=$(findmnt -kn -o OPTIONS "/tmp" 2>/dev/null || true); if echo ",$opts," | grep -q ",nosuid,"; then sec_audit_report_pass 138 "nosuid is set on /tmp"; else sec_audit_report_fail 138 "nosuid is not set on /tmp"; fi
+    opts=$(findmnt -kn -o OPTIONS "/tmp" 2>/dev/null || true); if echo ",$opts," | grep -q ",noexec,"; then sec_audit_report_pass 139 "noexec is set on /tmp"; else sec_audit_report_fail 139 "noexec is not set on /tmp"; fi
+    if findmnt -kn "/dev/shm" >/dev/null 2>&1; then sec_audit_report_pass 140 "/dev/shm is a separate mount"; else sec_audit_report_fail 140 "/dev/shm is not a separate mount"; fi
+    if findmnt -kn "/home" >/dev/null 2>&1; then sec_audit_report_pass 141 "/home is a separate mount"; else sec_audit_report_fail 141 "/home is not a separate mount"; fi
+    if grep -Eqs "^[[:space:]]*ClientAliveInterval[[:space:]]+[1-9]" /etc/ssh/sshd_config; then sec_audit_report_pass 142 "SSH idle timeout is configured"; else sec_audit_report_fail 142 "SSH idle timeout is not configured"; fi
+    if grep -Eqs "^[[:space:]]*Banner[[:space:]]+/etc/issue.net" /etc/ssh/sshd_config; then sec_audit_report_pass 143 "SSH warning banner is configured"; else sec_audit_report_fail 143 "SSH warning banner is not configured"; fi
+    if [ "$(sysctl -n kernel.yama.ptrace_scope 2>/dev/null || echo 0)" -ge 1 ]; then sec_audit_report_pass 144 "ptrace scope is restricted"; else sec_audit_report_fail 144 "ptrace scope is not restricted"; fi
+    if grep -Eqs "hard[[:space:]]+core[[:space:]]+0" /etc/security/limits.conf /etc/security/limits.d/* 2>/dev/null; then sec_audit_report_pass 145 "core dumps are restricted"; else sec_audit_report_fail 145 "core dumps are not restricted"; fi
+    if [ "$(sysctl -n kernel.randomize_va_space 2>/dev/null)" = "2" ]; then sec_audit_report_pass 146 "kernel.randomize_va_space=2"; else sec_audit_report_fail 146 "kernel.randomize_va_space is not 2"; fi
+    if [ "$(sysctl -n net.ipv4.ip_forward 2>/dev/null)" = "0" ]; then sec_audit_report_pass 147 "net.ipv4.ip_forward=0"; else sec_audit_report_fail 147 "net.ipv4.ip_forward is not 0"; fi
+}
+
 sec_audit_main() {
     sec_audit_run_kernel_modules
     sec_audit_run_filesystem_partitions
@@ -3260,6 +3276,7 @@ sec_audit_main() {
     sec_audit_run_filesystem_integrity
     sec_audit_run_identity_files_2
     sec_audit_run_filesystem_integrity_2
+    secaudit_run_family_align
     exit 0
 }
 

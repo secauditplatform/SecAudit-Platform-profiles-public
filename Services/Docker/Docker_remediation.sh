@@ -371,7 +371,7 @@ secaudit_remediate_daemon_config() {
 
     if [ "$_DOCKER_REMEDIATE_APPLY_DAEMON" != "1" ]; then
         local n
-        for n in 22 23 24 25 26 27 28 29 30 31 32 33 91; do
+        for n in 22 23 24 25 26 27 28 29 30 31 32 33 61 91 93; do
             secaudit_remediate_skip "$n" "daemon.json remediation disabled (DOCKER_REMEDIATE_APPLY_DAEMON=0)"
         done
         return 0
@@ -383,11 +383,16 @@ secaudit_remediate_daemon_config() {
     secaudit_rules_selected 22 && merge_args+=(icc false)
     secaudit_rules_selected 23 && merge_args+=("log-level" "\"$(secaudit_var LOG_LEVEL info)\"")
     secaudit_rules_selected 24 && merge_args+=(iptables true)
+    secaudit_rules_selected 25 && merge_args+=("insecure-registries" "[]")
     secaudit_rules_selected 29 && [ -n "$_DOCKER_REMEDIATE_LOG_DRIVER" ] && merge_args+=("log-driver" "\"${_DOCKER_REMEDIATE_LOG_DRIVER}\"")
     secaudit_rules_selected 30 && merge_args+=("no-new-privileges" true)
     secaudit_rules_selected 31 && merge_args+=("userland-proxy" false)
     secaudit_rules_selected 33 && merge_args+=(experimental false)
-    if secaudit_rule_enabled 22 || secaudit_rule_enabled 23 || secaudit_rule_enabled 24 || secaudit_rule_enabled 29 || secaudit_rule_enabled 30 || secaudit_rule_enabled 31 || secaudit_rule_enabled 33 || secaudit_rule_enabled 91; then
+    if [ -f /etc/selinux/config ] && secaudit_rules_selected 61; then
+        merge_args+=("selinux-enabled" true)
+    fi
+    secaudit_rules_selected 93 && merge_args+=("exec-opts" '["native.cgroupdriver=systemd"]')
+    if secaudit_rule_enabled 22 || secaudit_rule_enabled 23 || secaudit_rule_enabled 24 || secaudit_rule_enabled 25 || secaudit_rule_enabled 29 || secaudit_rule_enabled 30 || secaudit_rule_enabled 31 || secaudit_rule_enabled 33 || secaudit_rule_enabled 61 || secaudit_rule_enabled 91 || secaudit_rule_enabled 93; then
     [ -z "${SECAUDIT_RULES:-${SECAUDIT_REMEDIATE_RULES:-}}" ] && merge_args+=("live-restore" true)
     secaudit_rules_selected 91 && merge_args+=("default-ulimits" '{"nofile":{"Name":"nofile","Hard":64000,"Soft":64000}}')
 
@@ -395,10 +400,17 @@ secaudit_remediate_daemon_config() {
         secaudit_remediate_done 22 "daemon.json icc=false"
         secaudit_remediate_done 23 "daemon.json log-level=info"
         secaudit_remediate_done 24 "daemon.json iptables=true"
+        secaudit_remediate_done 25 "daemon.json insecure-registries cleared"
         secaudit_remediate_done 30 "daemon.json no-new-privileges=true"
         secaudit_remediate_done 31 "daemon.json userland-proxy=false"
         secaudit_remediate_done 33 "daemon.json experimental=false"
+        if [ -f /etc/selinux/config ]; then
+            secaudit_remediate_done 61 "daemon.json selinux-enabled=true"
+        else
+            secaudit_remediate_done 61 "SELinux is not configured on this host"
+        fi
         secaudit_remediate_done 91 "daemon.json default-ulimits.nofile soft/hard=64000"
+        secaudit_remediate_done 93 "daemon.json exec-opts native.cgroupdriver=systemd"
         if [ -n "$_DOCKER_REMEDIATE_LOG_DRIVER" ]; then
             secaudit_remediate_done 29 "daemon.json log-driver=${_DOCKER_REMEDIATE_LOG_DRIVER}"
         else
@@ -406,13 +418,12 @@ secaudit_remediate_daemon_config() {
         fi
     else
         local n
-        for n in 22 23 24 29 30 31 33 91; do
+        for n in 22 23 24 25 29 30 31 33 61 91 93; do
             secaudit_remediate_skip "$n" "install python3 or jq to merge ${_DOCKER_DAEMON_JSON}"
         done
     fi
     fi
 
-    secaudit_remediate_skip 25 "remove wide-open insecure-registries from daemon.json / registry config"
     secaudit_remediate_skip 26 "set storage-driver to overlay2 only during a planned maintenance window"
     secaudit_remediate_skip 27 "if exposing TCP API, configure tlsverify + tlscacert/tlscert/tlskey (or keep unix socket only)"
     secaudit_remediate_skip 28 "install and configure an authorization plugin (authz)"
@@ -576,7 +587,7 @@ secaudit_remediate_container_runtime() {
     fi
     fi
     secaudit_remediate_skip 60 "enable AppArmor profiles on containers (or host default)"
-    secaudit_remediate_skip 61 "enable SELinux for the daemon (--selinux-enabled) on supporting hosts"
+    : # RULE61 is applied with daemon.json when SELinux is present
     secaudit_remediate_skip 62 "drop unnecessary Linux capabilities from container workloads"
     secaudit_remediate_skip 63 "do not run privileged containers"
     secaudit_remediate_skip 64 "avoid sensitive hostPath mounts into containers"
@@ -627,7 +638,7 @@ secaudit_remediate_swarm_and_host() {
     fi
     fi
 
-    secaudit_remediate_skip 93 "set cgroup driver via systemd/containerd consistently with the orchestrator"
+    : # RULE93 is applied with daemon.json exec-opts
     secaudit_remediate_skip 94 "do not set dm.basesize unless using a reviewed device-mapper policy"
     secaudit_remediate_skip 95 "rebuild images without setuid/setgid binaries where possible"
     secaudit_remediate_skip 96 "use signed/verified base images and package sources"

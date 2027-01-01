@@ -571,9 +571,19 @@ secaudit_locate_kubectl() {
         command -v kubectl
         return 0
     fi
-    for p in /usr/bin/kubectl /usr/local/bin/kubectl /usr/local/sbin/kubectl; do
+    for p in /usr/bin/kubectl /usr/local/bin/kubectl /usr/local/sbin/kubectl \
+        /usr/bin/k3s /usr/local/bin/k3s /var/lib/rancher/rke2/bin/kubectl \
+        /snap/bin/kubectl /snap/bin/microk8s.kubectl; do
         [ -x "$p" ] && { printf '%s' "$p"; return 0; }
     done
+    if secaudit_have_bin k3s; then
+        command -v k3s
+        return 0
+    fi
+    if secaudit_have_bin microk8s; then
+        command -v microk8s
+        return 0
+    fi
     return 1
 }
 
@@ -583,8 +593,12 @@ secaudit_locate_kubeconfig() {
     for p in \
         "$_KUBE_ADMIN_CONF" \
         "$_KUBE_SUPER_ADMIN_CONF" \
+        "$_KUBE_KUBELET_CONF" \
         /root/.kube/config \
         /etc/kubernetes/admin.conf \
+        /etc/rancher/k3s/k3s.yaml \
+        /etc/rancher/rke2/rke2.yaml \
+        /var/snap/microk8s/current/credentials/client.config \
         "${HOME}/.kube/config"; do
         [ -f "$p" ] && { printf '%s' "$p"; return 0; }
     done
@@ -615,7 +629,26 @@ secaudit_no_python() {
 
 secaudit_kubectl() {
     [ -n "$_KUBE_KUBECTL" ] && [ -n "$_KUBE_KUBECONFIG" ] || return 1
-    secaudit_exec_with_timeout "$_KUBE_CMD_CAP" env KUBECONFIG="$_KUBE_KUBECONFIG" "$_KUBE_KUBECTL" "$@"
+    case "$_KUBE_KUBECTL" in
+        */k3s|k3s|*/microk8s|microk8s)
+            secaudit_exec_with_timeout "$_KUBE_CMD_CAP" env KUBECONFIG="$_KUBE_KUBECONFIG" "$_KUBE_KUBECTL" kubectl "$@"
+            ;;
+        *)
+            secaudit_exec_with_timeout "$_KUBE_CMD_CAP" env KUBECONFIG="$_KUBE_KUBECONFIG" "$_KUBE_KUBECTL" "$@"
+            ;;
+    esac
+}
+
+secaudit_local_workload_blob() {
+    local f
+    for f in "$_KUBE_MANIFEST_DIR"/*.yaml "$_KUBE_MANIFEST_DIR"/*.yml \
+        /etc/kubernetes/manifests/*.yaml /etc/kubernetes/manifests/*.yml; do
+        [ -f "$f" ] && cat "$f"
+    done
+}
+
+secaudit_local_workload_ready() {
+    secaudit_local_workload_blob | grep -q .
 }
 
 secaudit_probe_api() {
@@ -2006,8 +2039,22 @@ secaudit_pod_jsonpath_hits() {
 
 secaudit_check_pod_jsonpath() {
     local num="$1" why="$2" jpath="$3" pattern="$4" fail_pfx="$5" ok_msg="$6"
-    local bad
-    secaudit_no_api "$num" "$why" && return 0
+    local bad blob key
+    if ! secaudit_api_ok; then
+        if secaudit_local_workload_ready; then
+            blob=$(secaudit_local_workload_blob)
+            key=$(printf '%s' "$jpath" | sed -n 's/.*\.\(hostPID\|hostIPC\|hostNetwork\|privileged\|allowPrivilegeEscalation\|runAsUser\).*/\1/p')
+            [ -n "$key" ] || key="privileged"
+            bad=$(printf '%s\n' "$blob" | grep -E "^[[:space:]]*${key}:[[:space:]]*(true|0)[[:space:]]*$" | head -10 || true)
+            if [ -n "$bad" ]; then
+                secaudit_report_fail "$num" "${fail_pfx} local manifests $(secaudit_squash_ws "$bad")"
+            else
+                secaudit_report_pass "$num" "${ok_msg} (checked local static manifests; kubectl unavailable)"
+            fi
+            return 0
+        fi
+        secaudit_no_api "$num" "$why" && return 0
+    fi
     bad=$(secaudit_pod_jsonpath_hits "$jpath" "$pattern")
     if [ -n "$bad" ]; then
         secaudit_report_fail "$num" "${fail_pfx} $(secaudit_squash_ws "$bad")"
@@ -2018,8 +2065,24 @@ secaudit_check_pod_jsonpath() {
 
 secaudit_check_pod_grep() {
     local num="$1" why="$2" jpath="$3" pattern="$4" invert="${5:-0}" fail_pfx="$6" ok_msg="$7"
-    local bad
-    secaudit_no_api "$num" "$why" && return 0
+    local bad blob
+    if ! secaudit_api_ok; then
+        if secaudit_local_workload_ready; then
+            blob=$(secaudit_local_workload_blob)
+            if [ "$invert" = 1 ]; then
+                bad=$(printf '%s\n' "$blob" | grep -vE "$pattern" | head -10 || true)
+            else
+                bad=$(printf '%s\n' "$blob" | grep -E "$pattern" | head -10 || true)
+            fi
+            if [ -n "$bad" ]; then
+                secaudit_report_fail "$num" "${fail_pfx} local manifests $(secaudit_squash_ws "$bad")"
+            else
+                secaudit_report_pass "$num" "${ok_msg} (checked local static manifests; kubectl unavailable)"
+            fi
+            return 0
+        fi
+        secaudit_no_api "$num" "$why" && return 0
+    fi
     if [ "$invert" = 1 ]; then
         bad=$(secaudit_kubectl get pods --all-namespaces -o jsonpath="$jpath" 2>/dev/null | grep -vE "$pattern" | head -10 || true)
     else
@@ -2034,6 +2097,15 @@ secaudit_check_pod_grep() {
 
 secaudit_check_assigned_capabilities() {
     local num="$1" drop
+    if ! secaudit_api_ok && secaudit_local_workload_ready; then
+        drop=$(secaudit_local_workload_blob | grep -c 'ALL' || true)
+        if [ "$(secaudit_as_uint "$drop")" -gt 0 ]; then
+            secaudit_report_pass "$num" "local manifests drop ALL capabilities (matches=${drop})"
+        else
+            secaudit_report_fail "$num" "local manifests do not drop ALL capabilities"
+        fi
+        return 0
+    fi
     secaudit_no_api "$num" "capability drop ALL" && return 0
     drop=$(secaudit_kubectl get pods --all-namespaces -o json 2>/dev/null | grep -c 'ALL' || true)
     if [ "$(secaudit_as_uint "$drop")" -gt 0 ]; then
@@ -2045,6 +2117,14 @@ secaudit_check_assigned_capabilities() {
 
 secaudit_check_windows_hostprocess() {
     local num="$1"
+    if ! secaudit_api_ok && secaudit_local_workload_ready; then
+        if secaudit_local_workload_blob | grep -qi hostprocess; then
+            secaudit_report_fail "$num" "Windows HostProcess containers detected in local manifests"
+        else
+            secaudit_report_pass "$num" "no HostProcess containers in local manifests"
+        fi
+        return 0
+    fi
     secaudit_no_api "$num" "Windows HostProcess containers" && return 0
     if secaudit_kubectl get pods --all-namespaces -o json 2>/dev/null | grep -qi hostprocess; then
         secaudit_report_fail "$num" "Windows HostProcess containers detected"
@@ -2106,13 +2186,15 @@ secaudit_check_secrets_as_env() {
 
 secaudit_check_external_secret_store() {
     local num="$1"
+    if secaudit_have_bin vault; then
+        secaudit_report_pass "$num" "vault CLI is present on the node"
+        return 0
+    fi
     secaudit_no_api "$num" "external secret storage" && return 0
     if secaudit_kubectl get crds 2>/dev/null | grep -qiE 'externalsecrets|vaultsecrets|sealedsecrets'; then
         secaudit_report_pass "$num" "external secret CRDs are present"
     elif secaudit_kubectl get ns 2>/dev/null | grep -qiE 'external-secrets|vault'; then
         secaudit_report_pass "$num" "external-secrets/vault namespace is present"
-    elif secaudit_have_bin vault; then
-        secaudit_report_pass "$num" "vault CLI is present on the node"
     else
         secaudit_report_fail "$num" "no external secret store (CRD/namespace/vault CLI) detected"
     fi
@@ -2145,6 +2227,14 @@ secaudit_check_namespace_boundaries() {
 
 secaudit_check_seccomp_profile() {
     local num="$1"
+    if ! secaudit_api_ok && secaudit_local_workload_ready; then
+        if secaudit_local_workload_blob | grep -qE 'seccompProfile|RuntimeDefault|seccomp.security.alpha.kubernetes.io'; then
+            secaudit_report_pass "$num" "seccomp profiles referenced in local static manifests"
+        else
+            secaudit_report_fail "$num" "no seccomp profiles found in local static manifests"
+        fi
+        return 0
+    fi
     secaudit_no_api "$num" "seccomp profiles on pods" && return 0
     if secaudit_kubectl get pods --all-namespaces -o json 2>/dev/null | grep -qE 'seccompProfile|RuntimeDefault|seccomp.security.alpha.kubernetes.io'; then
         secaudit_report_pass "$num" "seccomp profiles referenced in pod specs"
@@ -2155,6 +2245,14 @@ secaudit_check_seccomp_profile() {
 
 secaudit_check_security_context() {
     local num="$1"
+    if ! secaudit_api_ok && secaudit_local_workload_ready; then
+        if secaudit_local_workload_blob | grep -q 'securityContext'; then
+            secaudit_report_pass "$num" "securityContext is used in local static manifests"
+        else
+            secaudit_report_fail "$num" "no securityContext in local static manifests"
+        fi
+        return 0
+    fi
     secaudit_no_api "$num" "pod securityContext" && return 0
     if secaudit_kubectl get pods --all-namespaces -o json 2>/dev/null | grep -q 'securityContext'; then
         secaudit_report_pass "$num" "securityContext is used in pod definitions"

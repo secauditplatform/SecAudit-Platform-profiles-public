@@ -11,7 +11,11 @@
       "scope": "Settings in files /etc/modprobe.d/*.conf",
       "criticality": "MEDIUM",
       "check_script": "RHEL7",
-      "match_pattern": "RULE1=(.*)"
+      "match_pattern": "RULE1=(.*)",
+      "remediation_risk": "reboot_required",
+      "backup_paths": [
+        "/etc/modprobe.d"
+      ]
     },
     {
       "num": "2",
@@ -22,7 +26,11 @@
       "scope": "Configuration in /etc/modprobe.d/squashfs.conf",
       "criticality": "LOW",
       "check_script": "RHEL7",
-      "match_pattern": "RULE2=(.*)"
+      "match_pattern": "RULE2=(.*)",
+      "remediation_risk": "reboot_required",
+      "backup_paths": [
+        "/etc/modprobe.d/squashfs.conf"
+      ]
     },
     {
       "num": "3",
@@ -33,7 +41,11 @@
       "scope": "Configuration in /etc/modprobe.d/udf.conf",
       "criticality": "LOW",
       "check_script": "RHEL7",
-      "match_pattern": "RULE3=(.*)"
+      "match_pattern": "RULE3=(.*)",
+      "remediation_risk": "reboot_required",
+      "backup_paths": [
+        "/etc/modprobe.d/udf.conf"
+      ]
     },
     {
       "num": "4",
@@ -44,7 +56,11 @@
       "scope": "Configuration in /etc/modprobe.d/vfat.conf",
       "criticality": "LOW",
       "check_script": "RHEL7",
-      "match_pattern": "RULE4=(.*)"
+      "match_pattern": "RULE4=(.*)",
+      "remediation_risk": "reboot_required",
+      "backup_paths": [
+        "/etc/modprobe.d/vfat.conf"
+      ]
     },
     {
       "num": "5",
@@ -55,7 +71,12 @@
       "scope": "Configuration in /etc/fstab or /etc/systemd/system/tmp.mount",
       "criticality": "MEDIUM",
       "check_script": "RHEL7",
-      "match_pattern": "RULE119=(.*)"
+      "match_pattern": "RULE119=(.*)",
+      "remediation_risk": "reboot_required",
+      "backup_paths": [
+        "/etc/fstab",
+        "/etc/systemd/system/tmp.mount"
+      ]
     },
     {
       "num": "6",
@@ -66,7 +87,12 @@
       "scope": "Configuration in /etc/fstab or /etc/systemd/system/local-fs.target.wants/tmp.mount",
       "criticality": "MEDIUM",
       "check_script": "RHEL7",
-      "match_pattern": "RULE1191=(.*)"
+      "match_pattern": "RULE1191=(.*)",
+      "remediation_risk": "reboot_required",
+      "backup_paths": [
+        "/etc/fstab",
+        "/etc/systemd/system/local-fs.target.wants/tmp.mount"
+      ]
     },
     {
       "num": "7",
@@ -77,7 +103,12 @@
       "scope": "Configuration in /etc/fstab or /etc/systemd/system/local-fs.target.wants/tmp.mount",
       "criticality": "MEDIUM",
       "check_script": "RHEL7",
-      "match_pattern": "RULE1192=(.*)"
+      "match_pattern": "RULE1192=(.*)",
+      "remediation_risk": "reboot_required",
+      "backup_paths": [
+        "/etc/fstab",
+        "/etc/systemd/system/local-fs.target.wants/tmp.mount"
+      ]
     },
     {
       "num": "8",
@@ -88,7 +119,12 @@
       "scope": "Configuration in /etc/fstab or /etc/systemd/system/local-fs.target.wants/tmp.mount",
       "criticality": "MEDIUM",
       "check_script": "RHEL7",
-      "match_pattern": "RULE1193=(.*)"
+      "match_pattern": "RULE1193=(.*)",
+      "remediation_risk": "reboot_required",
+      "backup_paths": [
+        "/etc/fstab",
+        "/etc/systemd/system/local-fs.target.wants/tmp.mount"
+      ]
     },
     {
       "num": "9",
@@ -99,7 +135,11 @@
       "scope": "Configuration in /etc/fstab",
       "criticality": "LOW",
       "check_script": "RHEL7",
-      "match_pattern": "RULE120=(.*)"
+      "match_pattern": "RULE120=(.*)",
+      "remediation_risk": "reboot_required",
+      "backup_paths": [
+        "/etc/fstab"
+      ]
     },
     {
       "num": "10",
@@ -110,7 +150,11 @@
       "scope": "Configuration in /etc/fstab",
       "criticality": "MEDIUM",
       "check_script": "RHEL7",
-      "match_pattern": "RULE121=(.*)"
+      "match_pattern": "RULE121=(.*)",
+      "remediation_risk": "reboot_required",
+      "backup_paths": [
+        "/etc/fstab"
+      ]
     },
     {
       "num": "11",
@@ -121,7 +165,12 @@
       "scope": "Configuration in /etc/fstab",
       "criticality": "MEDIUM",
       "check_script": "RHEL7",
-      "match_pattern": "RULE1211=(.*)"
+      "match_pattern": "RULE1211=(.*)",
+      "remediation_risk": "reboot_required",
+      "backup_paths": [
+        "/etc/fstab",
+        "/var/tmp"
+      ]
     },
     {
       "num": "12",
@@ -132,7 +181,12 @@
       "scope": "Configuration in /etc/fstab",
       "criticality": "MEDIUM",
       "check_script": "RHEL7",
-      "match_pattern": "RULE1212=(.*)"
+      "match_pattern": "RULE1212=(.*)",
+      "remediation_risk": "reboot_required",
+      "backup_paths": [
+        "/etc/fstab",
+        "/var/tmp"
+      ]
     },
     {
       "num": "13",
@@ -143,7 +197,12 @@
       "scope": "Configuration in /etc/fstab",
       "criticality": "MEDIUM",
       "check_script": "RHEL7",
-      "match_pattern": "RULE1213=(.*)"
+      "match_pattern": "RULE1213=(.*)",
+      "remediation_risk": "reboot_required",
+      "backup_paths": [
+        "/etc/fstab",
+        "/var/tmp"
+      ]
     },
     {
       "num": "14",
@@ -154,7 +213,12 @@
       "scope": "Configuration in /etc/fstab",
       "criticality": "MEDIUM",
       "check_script": "RHEL7",
-      "match_pattern": "RULE122=(.*)"
+      "match_pattern": "RULE122=(.*)",
+      "remediation_risk": "reboot_required",
+      "backup_paths": [
+        "/etc/fstab",
+        "/var/log"
+      ]
     },
     {
       "num": "15",
@@ -165,7 +229,12 @@
       "scope": "Configuration in /etc/fstab",
       "criticality": "MEDIUM",
       "check_script": "RHEL7",
-      "match_pattern": "RULE123=(.*)"
+      "match_pattern": "RULE123=(.*)",
+      "remediation_risk": "reboot_required",
+      "backup_paths": [
+        "/etc/fstab",
+        "/var/log/audit"
+      ]
     },
     {
       "num": "16",
@@ -176,7 +245,11 @@
       "scope": "Configuration in /etc/fstab",
       "criticality": "MEDIUM",
       "check_script": "RHEL7",
-      "match_pattern": "RULE124=(.*)"
+      "match_pattern": "RULE124=(.*)",
+      "remediation_risk": "reboot_required",
+      "backup_paths": [
+        "/etc/fstab"
+      ]
     },
     {
       "num": "17",
@@ -187,7 +260,11 @@
       "scope": "Configuration in /etc/fstab",
       "criticality": "MEDIUM",
       "check_script": "RHEL7",
-      "match_pattern": "RULE1241=(.*)"
+      "match_pattern": "RULE1241=(.*)",
+      "remediation_risk": "reboot_required",
+      "backup_paths": [
+        "/etc/fstab"
+      ]
     },
     {
       "num": "18",
@@ -198,7 +275,11 @@
       "scope": "Configuration in /etc/fstab",
       "criticality": "MEDIUM",
       "check_script": "RHEL7",
-      "match_pattern": "RULE1242=(.*)"
+      "match_pattern": "RULE1242=(.*)",
+      "remediation_risk": "reboot_required",
+      "backup_paths": [
+        "/etc/fstab"
+      ]
     },
     {
       "num": "19",
@@ -209,7 +290,11 @@
       "scope": "Configuration in /etc/fstab",
       "criticality": "MEDIUM",
       "check_script": "RHEL7",
-      "match_pattern": "RULE126=(.*)"
+      "match_pattern": "RULE126=(.*)",
+      "remediation_risk": "reboot_required",
+      "backup_paths": [
+        "/etc/fstab"
+      ]
     },
     {
       "num": "20",
@@ -220,7 +305,11 @@
       "scope": "Configuration in /etc/fstab",
       "criticality": "MEDIUM",
       "check_script": "RHEL7",
-      "match_pattern": "RULE1261=(.*)"
+      "match_pattern": "RULE1261=(.*)",
+      "remediation_risk": "reboot_required",
+      "backup_paths": [
+        "/etc/fstab"
+      ]
     },
     {
       "num": "21",
@@ -231,7 +320,8 @@
       "scope": "Sticky bit value of all world-writable files",
       "criticality": "MEDIUM",
       "check_script": "RHEL7",
-      "match_pattern": "RULE5=(.*)"
+      "match_pattern": "RULE5=(.*)",
+      "remediation_risk": "safe"
     },
     {
       "num": "22",
@@ -242,7 +332,8 @@
       "scope": "ps -A",
       "criticality": "MEDIUM",
       "check_script": "RHEL7",
-      "match_pattern": "RULE6=(.*)"
+      "match_pattern": "RULE6=(.*)",
+      "remediation_risk": "safe"
     },
     {
       "num": "23",
@@ -253,7 +344,8 @@
       "scope": "GPG keys",
       "criticality": "HIGH",
       "check_script": "RHEL7",
-      "match_pattern": "RULE7=(.*)"
+      "match_pattern": "RULE7=(.*)",
+      "remediation_risk": "safe"
     },
     {
       "num": "24",
@@ -264,7 +356,8 @@
       "scope": "ps -A",
       "criticality": "MEDIUM",
       "check_script": "RHEL7",
-      "match_pattern": "RULE8=(.*)"
+      "match_pattern": "RULE8=(.*)",
+      "remediation_risk": "service_restart"
     },
     {
       "num": "25",
@@ -275,7 +368,8 @@
       "scope": "yum list installed",
       "criticality": "MEDIUM",
       "check_script": "RHEL7",
-      "match_pattern": "RULE9=(.*)"
+      "match_pattern": "RULE9=(.*)",
+      "remediation_risk": "safe"
     },
     {
       "num": "26",
@@ -286,7 +380,12 @@
       "scope": "The Access parameter in /boot/grub2/grub.cfg and permissions on /boot/grub2/grubenv",
       "criticality": "MEDIUM",
       "check_script": "RHEL7",
-      "match_pattern": "RULE11=(.*)"
+      "match_pattern": "RULE11=(.*)",
+      "remediation_risk": "reboot_required",
+      "backup_paths": [
+        "/boot/grub2/grub.cfg",
+        "/boot/grub2/grubenv"
+      ]
     },
     {
       "num": "27",
@@ -297,7 +396,11 @@
       "scope": "password parameter in /boot/grub2/user.cfg",
       "criticality": "MEDIUM",
       "check_script": "RHEL7",
-      "match_pattern": "RULE12=(.*)"
+      "match_pattern": "RULE12=(.*)",
+      "remediation_risk": "reboot_required",
+      "backup_paths": [
+        "/boot/grub2/user.cfg"
+      ]
     },
     {
       "num": "28",
@@ -308,7 +411,11 @@
       "scope": "set superusers parameter in /boot/grub2/user.cfg",
       "criticality": "MEDIUM",
       "check_script": "RHEL7",
-      "match_pattern": "RULE12111=(.*)"
+      "match_pattern": "RULE12111=(.*)",
+      "remediation_risk": "reboot_required",
+      "backup_paths": [
+        "/boot/grub2/user.cfg"
+      ]
     },
     {
       "num": "29",
@@ -319,7 +426,12 @@
       "scope": "The /systemd-sulogin-shell parameter in /usr/lib/systemd/system/rescue.service and /usr/lib/systemd/system/emergency.service",
       "criticality": "MEDIUM",
       "check_script": "RHEL7",
-      "match_pattern": "RULE13=(.*)"
+      "match_pattern": "RULE13=(.*)",
+      "remediation_risk": "service_restart",
+      "backup_paths": [
+        "/usr/lib/systemd/system/rescue.service",
+        "/usr/lib/systemd/system/emergency.service"
+      ]
     },
     {
       "num": "30",
@@ -330,7 +442,12 @@
       "scope": "Parameters hard core and fs\\.suid_dumpable in /etc/security/limits.conf or /etc/security/limits.d/*",
       "criticality": "MEDIUM",
       "check_script": "RHEL7",
-      "match_pattern": "RULE14=(.*)"
+      "match_pattern": "RULE14=(.*)",
+      "remediation_risk": "safe",
+      "backup_paths": [
+        "/etc/security/limits.conf",
+        "/etc/security/limits.d"
+      ]
     },
     {
       "num": "31",
@@ -341,7 +458,8 @@
       "scope": "journalctl",
       "criticality": "MEDIUM",
       "check_script": "RHEL7",
-      "match_pattern": "RULE15=(.*)"
+      "match_pattern": "RULE15=(.*)",
+      "remediation_risk": "safe"
     },
     {
       "num": "32",
@@ -352,7 +470,12 @@
       "scope": "The kernel.randomize_va_space parameter in /etc/sysctl.conf and /etc/sysctl.d/*",
       "criticality": "MEDIUM",
       "check_script": "RHEL7",
-      "match_pattern": "RULE16=(.*)"
+      "match_pattern": "RULE16=(.*)",
+      "remediation_risk": "reboot_required",
+      "backup_paths": [
+        "/etc/sysctl.conf",
+        "/etc/sysctl.d"
+      ]
     },
     {
       "num": "33",
@@ -363,7 +486,8 @@
       "scope": "ps -A",
       "criticality": "MEDIUM",
       "check_script": "RHEL7",
-      "match_pattern": "RULE17=(.*)"
+      "match_pattern": "RULE17=(.*)",
+      "remediation_risk": "safe"
     },
     {
       "num": "34",
@@ -374,7 +498,12 @@
       "scope": "The SELINUX parameter in /etc/selinux/config; the selinux and enforcing parameters in /etc/default/grub",
       "criticality": "HIGH",
       "check_script": "RHEL7",
-      "match_pattern": "RULE18=(.*)"
+      "match_pattern": "RULE18=(.*)",
+      "remediation_risk": "reboot_required",
+      "backup_paths": [
+        "/etc/selinux/config",
+        "/etc/default/grub"
+      ]
     },
     {
       "num": "35",
@@ -385,7 +514,11 @@
       "scope": "SELINUX parameter in /etc/selinux/config",
       "criticality": "MEDIUM",
       "check_script": "RHEL7",
-      "match_pattern": "RULE19=(.*)"
+      "match_pattern": "RULE19=(.*)",
+      "remediation_risk": "reboot_required",
+      "backup_paths": [
+        "/etc/selinux/config"
+      ]
     },
     {
       "num": "36",
@@ -396,7 +529,11 @@
       "scope": "SELINUXTYPE parameter in /etc/selinux/config",
       "criticality": "MEDIUM",
       "check_script": "RHEL7",
-      "match_pattern": "RULE20=(.*)"
+      "match_pattern": "RULE20=(.*)",
+      "remediation_risk": "reboot_required",
+      "backup_paths": [
+        "/etc/selinux/config"
+      ]
     },
     {
       "num": "37",
@@ -407,7 +544,8 @@
       "scope": "yum list installed",
       "criticality": "MEDIUM",
       "check_script": "RHEL7",
-      "match_pattern": "RULE21=(.*)"
+      "match_pattern": "RULE21=(.*)",
+      "remediation_risk": "reboot_required"
     },
     {
       "num": "38",
@@ -418,7 +556,8 @@
       "scope": "yum list installed",
       "criticality": "MEDIUM",
       "check_script": "RHEL7",
-      "match_pattern": "RULE22=(.*)"
+      "match_pattern": "RULE22=(.*)",
+      "remediation_risk": "reboot_required"
     },
     {
       "num": "39",
@@ -429,7 +568,8 @@
       "scope": "yum list installed",
       "criticality": "LOW",
       "check_script": "RHEL7",
-      "match_pattern": "RULE23=(.*)"
+      "match_pattern": "RULE23=(.*)",
+      "remediation_risk": "reboot_required"
     },
     {
       "num": "40",
@@ -440,7 +580,11 @@
       "scope": "\\v, \\r, \\m, \\s parameters in /etc/motd",
       "criticality": "LOW",
       "check_script": "RHEL7",
-      "match_pattern": "RULE24=(.*)"
+      "match_pattern": "RULE24=(.*)",
+      "remediation_risk": "safe",
+      "backup_paths": [
+        "/etc/motd"
+      ]
     },
     {
       "num": "41",
@@ -451,7 +595,11 @@
       "scope": "\\v, \\r, \\m, \\s parameters in /etc/issue",
       "criticality": "MEDIUM",
       "check_script": "RHEL7",
-      "match_pattern": "RULE25=(.*)"
+      "match_pattern": "RULE25=(.*)",
+      "remediation_risk": "safe",
+      "backup_paths": [
+        "/etc/issue"
+      ]
     },
     {
       "num": "42",
@@ -462,7 +610,11 @@
       "scope": "Parameters \\v, \\r, \\m, \\s in /etc/issue.net",
       "criticality": "MEDIUM",
       "check_script": "RHEL7",
-      "match_pattern": "RULE26=(.*)"
+      "match_pattern": "RULE26=(.*)",
+      "remediation_risk": "service_restart",
+      "backup_paths": [
+        "/etc/issue.net"
+      ]
     },
     {
       "num": "43",
@@ -473,7 +625,11 @@
       "scope": "/etc/motd permissions",
       "criticality": "LOW",
       "check_script": "RHEL7",
-      "match_pattern": "RULE27=(.*)"
+      "match_pattern": "RULE27=(.*)",
+      "remediation_risk": "safe",
+      "backup_paths": [
+        "/etc/motd"
+      ]
     },
     {
       "num": "44",
@@ -484,7 +640,11 @@
       "scope": "/etc/issue permissions",
       "criticality": "LOW",
       "check_script": "RHEL7",
-      "match_pattern": "RULE271=(.*)"
+      "match_pattern": "RULE271=(.*)",
+      "remediation_risk": "safe",
+      "backup_paths": [
+        "/etc/issue"
+      ]
     },
     {
       "num": "45",
@@ -495,7 +655,11 @@
       "scope": "/etc/issue.net permissions",
       "criticality": "LOW",
       "check_script": "RHEL7",
-      "match_pattern": "RULE272=(.*)"
+      "match_pattern": "RULE272=(.*)",
+      "remediation_risk": "service_restart",
+      "backup_paths": [
+        "/etc/issue.net"
+      ]
     },
     {
       "num": "46",
@@ -506,7 +670,8 @@
       "scope": "Information about new updates",
       "criticality": "HIGH",
       "check_script": "RHEL7",
-      "match_pattern": "RULE127=(.*)"
+      "match_pattern": "RULE127=(.*)",
+      "remediation_risk": "safe"
     },
     {
       "num": "47",
@@ -517,7 +682,8 @@
       "scope": "yum list installed",
       "criticality": "MEDIUM",
       "check_script": "RHEL7",
-      "match_pattern": "RULE28=(.*)"
+      "match_pattern": "RULE28=(.*)",
+      "remediation_risk": "service_restart"
     },
     {
       "num": "48",
@@ -528,7 +694,8 @@
       "scope": "yum list installed",
       "criticality": "MEDIUM",
       "check_script": "RHEL7",
-      "match_pattern": "RULE29=(.*)"
+      "match_pattern": "RULE29=(.*)",
+      "remediation_risk": "safe"
     },
     {
       "num": "49",
@@ -539,7 +706,8 @@
       "scope": "yum list installed",
       "criticality": "MEDIUM",
       "check_script": "RHEL7",
-      "match_pattern": "RULE30=(.*)"
+      "match_pattern": "RULE30=(.*)",
+      "remediation_risk": "service_restart"
     },
     {
       "num": "50",
@@ -550,7 +718,8 @@
       "scope": "yum list installed",
       "criticality": "MEDIUM",
       "check_script": "RHEL7",
-      "match_pattern": "RULE31=(.*)"
+      "match_pattern": "RULE31=(.*)",
+      "remediation_risk": "service_restart"
     },
     {
       "num": "51",
@@ -561,7 +730,8 @@
       "scope": "yum list installed",
       "criticality": "MEDIUM",
       "check_script": "RHEL7",
-      "match_pattern": "RULE32=(.*)"
+      "match_pattern": "RULE51=(.*)",
+      "remediation_risk": "service_restart"
     },
     {
       "num": "52",
@@ -572,7 +742,8 @@
       "scope": "yum list installed",
       "criticality": "MEDIUM",
       "check_script": "RHEL7",
-      "match_pattern": "RULE33=(.*)"
+      "match_pattern": "RULE52=(.*)",
+      "remediation_risk": "service_restart"
     },
     {
       "num": "53",
@@ -583,7 +754,8 @@
       "scope": "yum list installed",
       "criticality": "MEDIUM",
       "check_script": "RHEL7",
-      "match_pattern": "RULE34=(.*)"
+      "match_pattern": "RULE34=(.*)",
+      "remediation_risk": "service_restart"
     },
     {
       "num": "54",
@@ -594,7 +766,8 @@
       "scope": "yum list installed",
       "criticality": "MEDIUM",
       "check_script": "RHEL7",
-      "match_pattern": "RULE35=(.*)"
+      "match_pattern": "RULE35=(.*)",
+      "remediation_risk": "service_restart"
     },
     {
       "num": "55",
@@ -605,7 +778,8 @@
       "scope": "yum list installed",
       "criticality": "MEDIUM",
       "check_script": "RHEL7",
-      "match_pattern": "RULE36=(.*)"
+      "match_pattern": "RULE36=(.*)",
+      "remediation_risk": "safe"
     },
     {
       "num": "56",
@@ -616,7 +790,8 @@
       "scope": "yum list installed",
       "criticality": "HIGH",
       "check_script": "RHEL7",
-      "match_pattern": "RULE37=(.*)"
+      "match_pattern": "RULE37=(.*)",
+      "remediation_risk": "safe"
     },
     {
       "num": "57",
@@ -627,7 +802,8 @@
       "scope": "yum list installed",
       "criticality": "MEDIUM",
       "check_script": "RHEL7",
-      "match_pattern": "RULE38=(.*)"
+      "match_pattern": "RULE38=(.*)",
+      "remediation_risk": "safe"
     },
     {
       "num": "58",
@@ -638,7 +814,8 @@
       "scope": "yum list installed",
       "criticality": "MEDIUM",
       "check_script": "RHEL7",
-      "match_pattern": "RULE39=(.*)"
+      "match_pattern": "RULE39=(.*)",
+      "remediation_risk": "safe"
     },
     {
       "num": "59",
@@ -649,7 +826,8 @@
       "scope": "yum list installed",
       "criticality": "MEDIUM",
       "check_script": "RHEL7",
-      "match_pattern": "RULE40=(.*)"
+      "match_pattern": "RULE40=(.*)",
+      "remediation_risk": "service_restart"
     },
     {
       "num": "60",
@@ -660,7 +838,8 @@
       "scope": "yum list installed",
       "criticality": "MEDIUM",
       "check_script": "RHEL7",
-      "match_pattern": "RULE41=(.*)"
+      "match_pattern": "RULE41=(.*)",
+      "remediation_risk": "safe"
     },
     {
       "num": "61",
@@ -671,7 +850,8 @@
       "scope": "yum list installed",
       "criticality": "MEDIUM",
       "check_script": "RHEL7",
-      "match_pattern": "RULE42=(.*)"
+      "match_pattern": "RULE42=(.*)",
+      "remediation_risk": "safe"
     },
     {
       "num": "62",
@@ -682,7 +862,11 @@
       "scope": "RECEIVING MAIL parameter in /etc/postfix/main.cf",
       "criticality": "MEDIUM",
       "check_script": "RHEL7",
-      "match_pattern": "RULE43=(.*)"
+      "match_pattern": "RULE43=(.*)",
+      "remediation_risk": "safe",
+      "backup_paths": [
+        "/etc/postfix/main.cf"
+      ]
     },
     {
       "num": "63",
@@ -693,7 +877,8 @@
       "scope": "yum list installed",
       "criticality": "MEDIUM",
       "check_script": "RHEL7",
-      "match_pattern": "RULE44=(.*)"
+      "match_pattern": "RULE44=(.*)",
+      "remediation_risk": "service_restart"
     },
     {
       "num": "64",
@@ -704,7 +889,8 @@
       "scope": "yum list installed",
       "criticality": "HIGH",
       "check_script": "RHEL7",
-      "match_pattern": "RULE45=(.*)"
+      "match_pattern": "RULE45=(.*)",
+      "remediation_risk": "service_restart"
     },
     {
       "num": "65",
@@ -715,7 +901,8 @@
       "scope": "yum list installed",
       "criticality": "MEDIUM",
       "check_script": "RHEL7",
-      "match_pattern": "RULE46=(.*)"
+      "match_pattern": "RULE46=(.*)",
+      "remediation_risk": "service_restart"
     },
     {
       "num": "66",
@@ -726,7 +913,8 @@
       "scope": "yum list installed",
       "criticality": "MEDIUM",
       "check_script": "RHEL7",
-      "match_pattern": "RULE47=(.*)"
+      "match_pattern": "RULE47=(.*)",
+      "remediation_risk": "service_restart"
     },
     {
       "num": "67",
@@ -737,7 +925,8 @@
       "scope": "yum list installed",
       "criticality": "MEDIUM",
       "check_script": "RHEL7",
-      "match_pattern": "RULE48=(.*)"
+      "match_pattern": "RULE48=(.*)",
+      "remediation_risk": "service_restart"
     },
     {
       "num": "68",
@@ -748,7 +937,8 @@
       "scope": "yum list installed",
       "criticality": "MEDIUM",
       "check_script": "RHEL7",
-      "match_pattern": "RULE49=(.*)"
+      "match_pattern": "RULE49=(.*)",
+      "remediation_risk": "safe"
     },
     {
       "num": "69",
@@ -759,7 +949,8 @@
       "scope": "yum list installed",
       "criticality": "LOW",
       "check_script": "RHEL7",
-      "match_pattern": "RULE50=(.*)"
+      "match_pattern": "RULE50=(.*)",
+      "remediation_risk": "safe"
     },
     {
       "num": "70",
@@ -770,7 +961,8 @@
       "scope": "yum list installed",
       "criticality": "LOW",
       "check_script": "RHEL7",
-      "match_pattern": "RULE51=(.*)"
+      "match_pattern": "RULE51=(.*)",
+      "remediation_risk": "service_restart"
     },
     {
       "num": "71",
@@ -781,7 +973,13 @@
       "scope": "The net\\.ipv4\\.ip_forward parameter in /etc/sysctl.conf and /etc/sysctl.d/*.conf and /usr/lib/sysctl.d/*.conf or /run/sysctl.d/*.conf",
       "criticality": "MEDIUM",
       "check_script": "RHEL7",
-      "match_pattern": "RULE52.1=(.*)"
+      "match_pattern": "RULE71=(.*)",
+      "remediation_risk": "reboot_required",
+      "backup_paths": [
+        "/etc/sysctl.conf",
+        "/etc/sysctl.d",
+        "/usr/lib/sysctl.d"
+      ]
     },
     {
       "num": "72",
@@ -792,7 +990,13 @@
       "scope": "The net\\.ipv4\\.ip_forward parameter in /etc/sysctl.conf and /etc/sysctl.d/*.conf and /usr/lib/sysctl.d/*.conf or /run/sysctl.d/*.conf",
       "criticality": "MEDIUM",
       "check_script": "RHEL7",
-      "match_pattern": "RULE52.2=(.*)"
+      "match_pattern": "RULE72=(.*)",
+      "remediation_risk": "reboot_required",
+      "backup_paths": [
+        "/etc/sysctl.conf",
+        "/etc/sysctl.d",
+        "/usr/lib/sysctl.d"
+      ]
     },
     {
       "num": "73",
@@ -803,7 +1007,12 @@
       "scope": "The net\\.ipv4\\.conf\\.all\\.send_redirects and net\\.ipv4\\.conf\\.default\\.send_redirects parameters in /etc/sysctl.conf or /etc/sysctl.d/*",
       "criticality": "MEDIUM",
       "check_script": "RHEL7",
-      "match_pattern": "RULE53=(.*)"
+      "match_pattern": "RULE53=(.*)",
+      "remediation_risk": "reboot_required",
+      "backup_paths": [
+        "/etc/sysctl.conf",
+        "/etc/sysctl.d"
+      ]
     },
     {
       "num": "74",
@@ -814,7 +1023,12 @@
       "scope": "The parameters net.ipv4.conf.all.accept_source_route and net.ipv4.conf.default.accept_source_route or net.ipv6.conf.all.accept_source_route and net.ipv6.conf.default.accept_source_route in /etc/sysctl.conf or /etc/sysctl.d/*",
       "criticality": "MEDIUM",
       "check_script": "RHEL7",
-      "match_pattern": "RULE54=(.*)"
+      "match_pattern": "RULE54=(.*)",
+      "remediation_risk": "reboot_required",
+      "backup_paths": [
+        "/etc/sysctl.conf",
+        "/etc/sysctl.d"
+      ]
     },
     {
       "num": "75",
@@ -825,7 +1039,12 @@
       "scope": "The net.ipv4.conf.all.accept_redirects and net.ipv4.conf.default.accept_redirects parameters, or net.ipv6.conf.all.accept_redirects and net.ipv6.conf.default.accept_redirects, in /etc/sysctl.conf or /etc/sysctl.d/*",
       "criticality": "MEDIUM",
       "check_script": "RHEL7",
-      "match_pattern": "RULE55=(.*)"
+      "match_pattern": "RULE55=(.*)",
+      "remediation_risk": "reboot_required",
+      "backup_paths": [
+        "/etc/sysctl.conf",
+        "/etc/sysctl.d"
+      ]
     },
     {
       "num": "76",
@@ -836,7 +1055,12 @@
       "scope": "The net.ipv4.conf.all.secure_redirects and net.ipv4.conf.default.secure_redirects parameters in /etc/sysctl.conf or /etc/sysctl.d/*",
       "criticality": "MEDIUM",
       "check_script": "RHEL7",
-      "match_pattern": "RULE56=(.*)"
+      "match_pattern": "RULE56=(.*)",
+      "remediation_risk": "reboot_required",
+      "backup_paths": [
+        "/etc/sysctl.conf",
+        "/etc/sysctl.d"
+      ]
     },
     {
       "num": "77",
@@ -847,7 +1071,12 @@
       "scope": "Parameters net.ipv4.conf.all.log_martians and net.ipv4.conf.default.log_martians in /etc/sysctl.conf or /etc/sysctl.d/*",
       "criticality": "MEDIUM",
       "check_script": "RHEL7",
-      "match_pattern": "RULE57=(.*)"
+      "match_pattern": "RULE57=(.*)",
+      "remediation_risk": "reboot_required",
+      "backup_paths": [
+        "/etc/sysctl.conf",
+        "/etc/sysctl.d"
+      ]
     },
     {
       "num": "78",
@@ -858,7 +1087,13 @@
       "scope": "The net\\.ipv4\\.icmp_echo_ignore_broadcasts parameter in /etc/sysctl.conf or /etc/sysctl.d/*.conf or /usr/lib/sysctl.d/*.conf or /run/sysctl.d/*.conf",
       "criticality": "MEDIUM",
       "check_script": "RHEL7",
-      "match_pattern": "RULE58=(.*)"
+      "match_pattern": "RULE58=(.*)",
+      "remediation_risk": "reboot_required",
+      "backup_paths": [
+        "/etc/sysctl.conf",
+        "/etc/sysctl.d",
+        "/usr/lib/sysctl.d"
+      ]
     },
     {
       "num": "79",
@@ -869,7 +1104,13 @@
       "scope": "The net\\.ipv4\\.icmp_ignore_bogus_error_responses parameter in /etc/sysctl.conf or /etc/sysctl.d/*.conf or /usr/lib/sysctl.d/*.conf or /run/sysctl.d/*.conf",
       "criticality": "MEDIUM",
       "check_script": "RHEL7",
-      "match_pattern": "RULE59=(.*)"
+      "match_pattern": "RULE59=(.*)",
+      "remediation_risk": "reboot_required",
+      "backup_paths": [
+        "/etc/sysctl.conf",
+        "/etc/sysctl.d",
+        "/usr/lib/sysctl.d"
+      ]
     },
     {
       "num": "80",
@@ -880,7 +1121,13 @@
       "scope": "The net\\.ipv4\\.conf\\.all\\.rp_filter parameter in /etc/sysctl.conf or /etc/sysctl.d/*.conf or /usr/lib/sysctl.d/*.conf or /run/sysctl.d/*.conf",
       "criticality": "MEDIUM",
       "check_script": "RHEL7",
-      "match_pattern": "RULE60=(.*)"
+      "match_pattern": "RULE60=(.*)",
+      "remediation_risk": "reboot_required",
+      "backup_paths": [
+        "/etc/sysctl.conf",
+        "/etc/sysctl.d",
+        "/usr/lib/sysctl.d"
+      ]
     },
     {
       "num": "81",
@@ -891,7 +1138,13 @@
       "scope": "Parameter net\\.ipv4\\.tcp_syncookies in /etc/sysctl.conf or /etc/sysctl.d/*.conf or /usr/lib/sysctl.d/*.conf or /run/sysctl.d/*.conf",
       "criticality": "MEDIUM",
       "check_script": "RHEL7",
-      "match_pattern": "RULE61=(.*)"
+      "match_pattern": "RULE61=(.*)",
+      "remediation_risk": "reboot_required",
+      "backup_paths": [
+        "/etc/sysctl.conf",
+        "/etc/sysctl.d",
+        "/usr/lib/sysctl.d"
+      ]
     },
     {
       "num": "82",
@@ -902,7 +1155,12 @@
       "scope": "Parameters net.ipv6.conf.all.accept_ra and net.ipv6.conf.default.accept_ra in /etc/sysctl.conf or /etc/sysctl.d/*",
       "criticality": "MEDIUM",
       "check_script": "RHEL7",
-      "match_pattern": "RULE62=(.*)"
+      "match_pattern": "RULE62=(.*)",
+      "remediation_risk": "reboot_required",
+      "backup_paths": [
+        "/etc/sysctl.conf",
+        "/etc/sysctl.d"
+      ]
     },
     {
       "num": "83",
@@ -913,7 +1171,11 @@
       "scope": "install dccp parameter in /etc/modprobe.d/dccp.conf",
       "criticality": "LOW",
       "check_script": "RHEL7",
-      "match_pattern": "RULE63=(.*)"
+      "match_pattern": "RULE63=(.*)",
+      "remediation_risk": "safe",
+      "backup_paths": [
+        "/etc/modprobe.d/dccp.conf"
+      ]
     },
     {
       "num": "84",
@@ -924,7 +1186,11 @@
       "scope": "install sctp parameter in /etc/modprobe.d/sctp.conf",
       "criticality": "LOW",
       "check_script": "RHEL7",
-      "match_pattern": "RULE64=(.*)"
+      "match_pattern": "RULE64=(.*)",
+      "remediation_risk": "safe",
+      "backup_paths": [
+        "/etc/modprobe.d/sctp.conf"
+      ]
     },
     {
       "num": "85",
@@ -935,7 +1201,8 @@
       "scope": "yum list installed",
       "criticality": "MEDIUM",
       "check_script": "RHEL7",
-      "match_pattern": "RULE65=(.*)"
+      "match_pattern": "RULE65=(.*)",
+      "remediation_risk": "safe"
     },
     {
       "num": "86",
@@ -946,7 +1213,11 @@
       "scope": "action_mail_acct and admin_space_left_action parameters in /etc/audit/auditd.conf",
       "criticality": "LOW",
       "check_script": "RHEL7",
-      "match_pattern": "RULE66=(.*)"
+      "match_pattern": "RULE66=(.*)",
+      "remediation_risk": "service_restart",
+      "backup_paths": [
+        "/etc/audit/auditd.conf"
+      ]
     },
     {
       "num": "87",
@@ -957,7 +1228,11 @@
       "scope": "max_log_file parameter in /etc/audit/auditd.conf",
       "criticality": "MEDIUM",
       "check_script": "RHEL7",
-      "match_pattern": "RULE661=(.*)"
+      "match_pattern": "RULE661=(.*)",
+      "remediation_risk": "service_restart",
+      "backup_paths": [
+        "/etc/audit/auditd.conf"
+      ]
     },
     {
       "num": "88",
@@ -968,7 +1243,11 @@
       "scope": "Parameters space_left_action, action_mail_acct, and admin_space_left_action in /etc/audit/auditd.conf",
       "criticality": "MEDIUM",
       "check_script": "RHEL7",
-      "match_pattern": "RULE67=(.*)"
+      "match_pattern": "RULE67=(.*)",
+      "remediation_risk": "service_restart",
+      "backup_paths": [
+        "/etc/audit/auditd.conf"
+      ]
     },
     {
       "num": "89",
@@ -979,7 +1258,11 @@
       "scope": "action_mail_acct and admin_space_left_action parameters in /etc/audit/auditd.conf",
       "criticality": "MEDIUM",
       "check_script": "RHEL7",
-      "match_pattern": "RULE671=(.*)"
+      "match_pattern": "RULE671=(.*)",
+      "remediation_risk": "service_restart",
+      "backup_paths": [
+        "/etc/audit/auditd.conf"
+      ]
     },
     {
       "num": "90",
@@ -990,7 +1273,11 @@
       "scope": "action_mail_acct and admin_space_left_action parameters in /etc/audit/auditd.conf",
       "criticality": "MEDIUM",
       "check_script": "RHEL7",
-      "match_pattern": "RULE672=(.*)"
+      "match_pattern": "RULE672=(.*)",
+      "remediation_risk": "service_restart",
+      "backup_paths": [
+        "/etc/audit/auditd.conf"
+      ]
     },
     {
       "num": "91",
@@ -1001,7 +1288,8 @@
       "scope": "ps -A",
       "criticality": "HIGH",
       "check_script": "RHEL7",
-      "match_pattern": "RULE68=(.*)"
+      "match_pattern": "RULE68=(.*)",
+      "remediation_risk": "service_restart"
     },
     {
       "num": "92",
@@ -1012,7 +1300,8 @@
       "scope": "ps -A",
       "criticality": "HIGH",
       "check_script": "RHEL7",
-      "match_pattern": "RULE69=(.*)"
+      "match_pattern": "RULE69=(.*)",
+      "remediation_risk": "service_restart"
     },
     {
       "num": "93",
@@ -1023,7 +1312,12 @@
       "scope": "FileCreateMode parameter in /etc/rsyslog.conf and /etc/rsyslog.d/*.conf",
       "criticality": "MEDIUM",
       "check_script": "RHEL7",
-      "match_pattern": "RULE691=(.*)"
+      "match_pattern": "RULE691=(.*)",
+      "remediation_risk": "service_restart",
+      "backup_paths": [
+        "/etc/rsyslog.conf",
+        "/etc/rsyslog.d"
+      ]
     },
     {
       "num": "94",
@@ -1034,7 +1328,12 @@
       "scope": "The *.* @@ parameter in /etc/rsyslog.conf and /etc/rsyslog.d/*.conf",
       "criticality": "MEDIUM",
       "check_script": "RHEL7",
-      "match_pattern": "RULE692=(.*)"
+      "match_pattern": "RULE692=(.*)",
+      "remediation_risk": "service_restart",
+      "backup_paths": [
+        "/etc/rsyslog.conf",
+        "/etc/rsyslog.d"
+      ]
     },
     {
       "num": "95",
@@ -1045,7 +1344,12 @@
       "scope": "ModLoad imtcp parameter in /etc/rsyslog.conf and /etc/rsyslog.d/*.conf",
       "criticality": "MEDIUM",
       "check_script": "RHEL7",
-      "match_pattern": "RULE693=(.*)"
+      "match_pattern": "RULE693=(.*)",
+      "remediation_risk": "service_restart",
+      "backup_paths": [
+        "/etc/rsyslog.conf",
+        "/etc/rsyslog.d"
+      ]
     },
     {
       "num": "96",
@@ -1056,7 +1360,8 @@
       "scope": "ps -A",
       "criticality": "MEDIUM",
       "check_script": "RHEL7",
-      "match_pattern": "RULE73=(.*)"
+      "match_pattern": "RULE73=(.*)",
+      "remediation_risk": "service_restart"
     },
     {
       "num": "97",
@@ -1067,7 +1372,11 @@
       "scope": "/etc/crontab permissions",
       "criticality": "MEDIUM",
       "check_script": "RHEL7",
-      "match_pattern": "RULE74=(.*)"
+      "match_pattern": "RULE74=(.*)",
+      "remediation_risk": "safe",
+      "backup_paths": [
+        "/etc/crontab"
+      ]
     },
     {
       "num": "98",
@@ -1078,7 +1387,11 @@
       "scope": "/etc/cron.hourly permissions",
       "criticality": "MEDIUM",
       "check_script": "RHEL7",
-      "match_pattern": "RULE75=(.*)"
+      "match_pattern": "RULE75=(.*)",
+      "remediation_risk": "safe",
+      "backup_paths": [
+        "/etc/cron.hourly"
+      ]
     },
     {
       "num": "99",
@@ -1089,7 +1402,11 @@
       "scope": "/etc/cron.daily permissions",
       "criticality": "MEDIUM",
       "check_script": "RHEL7",
-      "match_pattern": "RULE76=(.*)"
+      "match_pattern": "RULE76=(.*)",
+      "remediation_risk": "safe",
+      "backup_paths": [
+        "/etc/cron.daily"
+      ]
     },
     {
       "num": "100",
@@ -1100,7 +1417,11 @@
       "scope": "/etc/cron.weekly permissions",
       "criticality": "MEDIUM",
       "check_script": "RHEL7",
-      "match_pattern": "RULE77=(.*)"
+      "match_pattern": "RULE77=(.*)",
+      "remediation_risk": "safe",
+      "backup_paths": [
+        "/etc/cron.weekly"
+      ]
     },
     {
       "num": "101",
@@ -1111,7 +1432,11 @@
       "scope": "/etc/cron.monthly permissions",
       "criticality": "MEDIUM",
       "check_script": "RHEL7",
-      "match_pattern": "RULE78=(.*)"
+      "match_pattern": "RULE78=(.*)",
+      "remediation_risk": "safe",
+      "backup_paths": [
+        "/etc/cron.monthly"
+      ]
     },
     {
       "num": "102",
@@ -1122,7 +1447,11 @@
       "scope": "/etc/cron.d permissions",
       "criticality": "MEDIUM",
       "check_script": "RHEL7",
-      "match_pattern": "RULE79=(.*)"
+      "match_pattern": "RULE79=(.*)",
+      "remediation_risk": "safe",
+      "backup_paths": [
+        "/etc/cron.d"
+      ]
     },
     {
       "num": "103",
@@ -1133,7 +1462,11 @@
       "scope": "/etc/cron.deny permissions",
       "criticality": "MEDIUM",
       "check_script": "RHEL7",
-      "match_pattern": "RULE802=(.*)"
+      "match_pattern": "RULE802=(.*)",
+      "remediation_risk": "service_restart",
+      "backup_paths": [
+        "/etc/cron.deny"
+      ]
     },
     {
       "num": "104",
@@ -1144,7 +1477,11 @@
       "scope": "/etc/ssh/sshd_config permissions",
       "criticality": "MEDIUM",
       "check_script": "RHEL7",
-      "match_pattern": "RULE812=(.*)"
+      "match_pattern": "RULE812=(.*)",
+      "remediation_risk": "service_restart",
+      "backup_paths": [
+        "/etc/ssh/sshd_config"
+      ]
     },
     {
       "num": "105",
@@ -1155,7 +1492,11 @@
       "scope": "Protocol parameter in /etc/ssh/sshd_config",
       "criticality": "MEDIUM",
       "check_script": "RHEL7",
-      "match_pattern": "RULE83=(.*)"
+      "match_pattern": "RULE83=(.*)",
+      "remediation_risk": "service_restart",
+      "backup_paths": [
+        "/etc/ssh/sshd_config"
+      ]
     },
     {
       "num": "106",
@@ -1166,7 +1507,11 @@
       "scope": "loglevel parameter in /etc/ssh/sshd_config",
       "criticality": "MEDIUM",
       "check_script": "RHEL7",
-      "match_pattern": "RULE84=(.*)"
+      "match_pattern": "RULE84=(.*)",
+      "remediation_risk": "service_restart",
+      "backup_paths": [
+        "/etc/ssh/sshd_config"
+      ]
     },
     {
       "num": "107",
@@ -1177,7 +1522,11 @@
       "scope": "x11forwarding parameter in /etc/ssh/sshd_config",
       "criticality": "MEDIUM",
       "check_script": "RHEL7",
-      "match_pattern": "RULE85=(.*)"
+      "match_pattern": "RULE85=(.*)",
+      "remediation_risk": "service_restart",
+      "backup_paths": [
+        "/etc/ssh/sshd_config"
+      ]
     },
     {
       "num": "108",
@@ -1188,7 +1537,11 @@
       "scope": "maxauthtries parameter in /etc/ssh/sshd_config",
       "criticality": "MEDIUM",
       "check_script": "RHEL7",
-      "match_pattern": "RULE86=(.*)"
+      "match_pattern": "RULE86=(.*)",
+      "remediation_risk": "service_restart",
+      "backup_paths": [
+        "/etc/ssh/sshd_config"
+      ]
     },
     {
       "num": "109",
@@ -1199,7 +1552,11 @@
       "scope": "ignorerhosts parameter in /etc/ssh/sshd_config",
       "criticality": "HIGH",
       "check_script": "RHEL7",
-      "match_pattern": "RULE87=(.*)"
+      "match_pattern": "RULE87=(.*)",
+      "remediation_risk": "service_restart",
+      "backup_paths": [
+        "/etc/ssh/sshd_config"
+      ]
     },
     {
       "num": "110",
@@ -1210,7 +1567,11 @@
       "scope": "The hostbasedauthentication parameter in /etc/ssh/sshd_config",
       "criticality": "MEDIUM",
       "check_script": "RHEL7",
-      "match_pattern": "RULE88=(.*)"
+      "match_pattern": "RULE88=(.*)",
+      "remediation_risk": "service_restart",
+      "backup_paths": [
+        "/etc/ssh/sshd_config"
+      ]
     },
     {
       "num": "111",
@@ -1221,7 +1582,11 @@
       "scope": "permitrootlogin parameter in /etc/ssh/sshd_config",
       "criticality": "HIGH",
       "check_script": "RHEL7",
-      "match_pattern": "RULE89=(.*)"
+      "match_pattern": "RULE89=(.*)",
+      "remediation_risk": "service_restart",
+      "backup_paths": [
+        "/etc/ssh/sshd_config"
+      ]
     },
     {
       "num": "112",
@@ -1232,7 +1597,11 @@
       "scope": "permitemptypasswords parameter in /etc/ssh/sshd_config",
       "criticality": "MEDIUM",
       "check_script": "RHEL7",
-      "match_pattern": "RULE90=(.*)"
+      "match_pattern": "RULE90=(.*)",
+      "remediation_risk": "service_restart",
+      "backup_paths": [
+        "/etc/ssh/sshd_config"
+      ]
     },
     {
       "num": "113",
@@ -1243,7 +1612,11 @@
       "scope": "The permituserenvironment parameter in /etc/ssh/sshd_config",
       "criticality": "MEDIUM",
       "check_script": "RHEL7",
-      "match_pattern": "RULE91=(.*)"
+      "match_pattern": "RULE91=(.*)",
+      "remediation_risk": "service_restart",
+      "backup_paths": [
+        "/etc/ssh/sshd_config"
+      ]
     },
     {
       "num": "114",
@@ -1254,7 +1627,11 @@
       "scope": "MACs parameter in /etc/crypto-policies/back-ends/opensshserver.config",
       "criticality": "MEDIUM",
       "check_script": "RHEL7",
-      "match_pattern": "RULE92=(.*)"
+      "match_pattern": "RULE92=(.*)",
+      "remediation_risk": "safe",
+      "backup_paths": [
+        "/etc/crypto-policies/back-ends/opensshserver.config"
+      ]
     },
     {
       "num": "115",
@@ -1265,7 +1642,11 @@
       "scope": "clientaliveinterval parameter in /etc/ssh/sshd_config",
       "criticality": "MEDIUM",
       "check_script": "RHEL7",
-      "match_pattern": "RULE931=(.*)"
+      "match_pattern": "RULE931=(.*)",
+      "remediation_risk": "service_restart",
+      "backup_paths": [
+        "/etc/ssh/sshd_config"
+      ]
     },
     {
       "num": "116",
@@ -1276,7 +1657,11 @@
       "scope": "clientalivecountmax parameter in /etc/ssh/sshd_config",
       "criticality": "MEDIUM",
       "check_script": "RHEL7",
-      "match_pattern": "RULE932=(.*)"
+      "match_pattern": "RULE932=(.*)",
+      "remediation_risk": "service_restart",
+      "backup_paths": [
+        "/etc/ssh/sshd_config"
+      ]
     },
     {
       "num": "117",
@@ -1287,7 +1672,11 @@
       "scope": "logingracetime parameter in /etc/ssh/sshd_config",
       "criticality": "MEDIUM",
       "check_script": "RHEL7",
-      "match_pattern": "RULE94=(.*)"
+      "match_pattern": "RULE94=(.*)",
+      "remediation_risk": "service_restart",
+      "backup_paths": [
+        "/etc/ssh/sshd_config"
+      ]
     },
     {
       "num": "118",
@@ -1298,7 +1687,11 @@
       "scope": "banner parameter in /etc/ssh/sshd_config",
       "criticality": "LOW",
       "check_script": "RHEL7",
-      "match_pattern": "RULE95=(.*)"
+      "match_pattern": "RULE95=(.*)",
+      "remediation_risk": "service_restart",
+      "backup_paths": [
+        "/etc/ssh/sshd_config"
+      ]
     },
     {
       "num": "119",
@@ -1309,7 +1702,11 @@
       "scope": "minlen parameter in /etc/security/pwquality.conf",
       "criticality": "MEDIUM",
       "check_script": "RHEL7",
-      "match_pattern": "RULE96.1=(.*)"
+      "match_pattern": "RULE119=(.*)",
+      "remediation_risk": "safe",
+      "backup_paths": [
+        "/etc/security/pwquality.conf"
+      ]
     },
     {
       "num": "120",
@@ -1320,7 +1717,11 @@
       "scope": "minclass parameter in /etc/security/pwquality.conf",
       "criticality": "MEDIUM",
       "check_script": "RHEL7",
-      "match_pattern": "RULE96.2=(.*)"
+      "match_pattern": "RULE120=(.*)",
+      "remediation_risk": "safe",
+      "backup_paths": [
+        "/etc/security/pwquality.conf"
+      ]
     },
     {
       "num": "121",
@@ -1331,7 +1732,12 @@
       "scope": "deny and unlock_time parameters in /etc/pam.d/password-auth and /etc/pam.d/system-auth",
       "criticality": "MEDIUM",
       "check_script": "RHEL7",
-      "match_pattern": "RULE9631=(.*)"
+      "match_pattern": "RULE9631=(.*)",
+      "remediation_risk": "safe",
+      "backup_paths": [
+        "/etc/pam.d/password-auth",
+        "/etc/pam.d/system-auth"
+      ]
     },
     {
       "num": "122",
@@ -1342,7 +1748,11 @@
       "scope": "remember parameter in /etc/pam.d/system-auth",
       "criticality": "MEDIUM",
       "check_script": "RHEL7",
-      "match_pattern": "RULE96.4=(.*)"
+      "match_pattern": "RULE122=(.*)",
+      "remediation_risk": "safe",
+      "backup_paths": [
+        "/etc/pam.d/system-auth"
+      ]
     },
     {
       "num": "123",
@@ -1353,7 +1763,12 @@
       "scope": "sha512 parameter in /etc/pam.d/password-auth and /etc/pam.d/system-auth",
       "criticality": "MEDIUM",
       "check_script": "RHEL7",
-      "match_pattern": "RULE971=(.*)"
+      "match_pattern": "RULE971=(.*)",
+      "remediation_risk": "safe",
+      "backup_paths": [
+        "/etc/pam.d/password-auth",
+        "/etc/pam.d/system-auth"
+      ]
     },
     {
       "num": "124",
@@ -1364,7 +1779,11 @@
       "scope": "PASS_MAX_DAYS parameter in /etc/login.defs",
       "criticality": "MEDIUM",
       "check_script": "RHEL7",
-      "match_pattern": "RULE98=(.*)"
+      "match_pattern": "RULE98=(.*)",
+      "remediation_risk": "safe",
+      "backup_paths": [
+        "/etc/login.defs"
+      ]
     },
     {
       "num": "125",
@@ -1375,7 +1794,11 @@
       "scope": "PASS_MIN_DAYS parameter in /etc/login.defs",
       "criticality": "MEDIUM",
       "check_script": "RHEL7",
-      "match_pattern": "RULE99=(.*)"
+      "match_pattern": "RULE99=(.*)",
+      "remediation_risk": "safe",
+      "backup_paths": [
+        "/etc/login.defs"
+      ]
     },
     {
       "num": "126",
@@ -1386,7 +1809,11 @@
       "scope": "PASS_WARN_AGE parameter in /etc/login.defs",
       "criticality": "MEDIUM",
       "check_script": "RHEL7",
-      "match_pattern": "RULE100=(.*)"
+      "match_pattern": "RULE100=(.*)",
+      "remediation_risk": "safe",
+      "backup_paths": [
+        "/etc/login.defs"
+      ]
     },
     {
       "num": "127",
@@ -1397,7 +1824,11 @@
       "scope": "INACTIVE parameter for users in /etc/shadow",
       "criticality": "MEDIUM",
       "check_script": "RHEL7",
-      "match_pattern": "RULE101=(.*)"
+      "match_pattern": "RULE101=(.*)",
+      "remediation_risk": "safe",
+      "backup_paths": [
+        "/etc/shadow"
+      ]
     },
     {
       "num": "128",
@@ -1408,7 +1839,11 @@
       "scope": "INACTIVE parameter for users in /etc/shadow",
       "criticality": "MEDIUM",
       "check_script": "RHEL7",
-      "match_pattern": "RULE10111=(.*)"
+      "match_pattern": "RULE10111=(.*)",
+      "remediation_risk": "safe",
+      "backup_paths": [
+        "/etc/shadow"
+      ]
     },
     {
       "num": "129",
@@ -1419,7 +1854,11 @@
       "scope": "Password change date in /etc/passwd",
       "criticality": "MEDIUM",
       "check_script": "RHEL7",
-      "match_pattern": "RULE1000=(.*)"
+      "match_pattern": "RULE1000=(.*)",
+      "remediation_risk": "safe",
+      "backup_paths": [
+        "/etc/passwd"
+      ]
     },
     {
       "num": "130",
@@ -1430,7 +1869,11 @@
       "scope": "root parameter in /etc/passwd",
       "criticality": "MEDIUM",
       "check_script": "RHEL7",
-      "match_pattern": "RULE103=(.*)"
+      "match_pattern": "RULE103=(.*)",
+      "remediation_risk": "safe",
+      "backup_paths": [
+        "/etc/passwd"
+      ]
     },
     {
       "num": "131",
@@ -1441,7 +1884,11 @@
       "scope": "umask parameter in /etc/bashrc",
       "criticality": "MEDIUM",
       "check_script": "RHEL7",
-      "match_pattern": "RULE1042=(.*)"
+      "match_pattern": "RULE1042=(.*)",
+      "remediation_risk": "safe",
+      "backup_paths": [
+        "/etc/bashrc"
+      ]
     },
     {
       "num": "132",
@@ -1452,7 +1899,13 @@
       "scope": "TMOUT parameter in /etc/bashrc and /etc/profile and /etc/profile.d/*.sh",
       "criticality": "MEDIUM",
       "check_script": "RHEL7",
-      "match_pattern": "RULE1051=(.*)"
+      "match_pattern": "RULE1051=(.*)",
+      "remediation_risk": "safe",
+      "backup_paths": [
+        "/etc/bashrc",
+        "/etc/profile",
+        "/etc/profile.d"
+      ]
     },
     {
       "num": "133",
@@ -1463,7 +1916,11 @@
       "scope": "/etc/passwd permissions",
       "criticality": "HIGH",
       "check_script": "RHEL7",
-      "match_pattern": "RULE106=(.*)"
+      "match_pattern": "RULE106=(.*)",
+      "remediation_risk": "safe",
+      "backup_paths": [
+        "/etc/passwd"
+      ]
     },
     {
       "num": "134",
@@ -1474,7 +1931,11 @@
       "scope": "/etc/passwd permissions",
       "criticality": "MEDIUM",
       "check_script": "RHEL7",
-      "match_pattern": "RULE1061=(.*)"
+      "match_pattern": "RULE1061=(.*)",
+      "remediation_risk": "safe",
+      "backup_paths": [
+        "/etc/passwd"
+      ]
     },
     {
       "num": "135",
@@ -1485,7 +1946,11 @@
       "scope": "/etc/shadow permissions",
       "criticality": "MEDIUM",
       "check_script": "RHEL7",
-      "match_pattern": "RULE107=(.*)"
+      "match_pattern": "RULE107=(.*)",
+      "remediation_risk": "safe",
+      "backup_paths": [
+        "/etc/shadow"
+      ]
     },
     {
       "num": "136",
@@ -1496,7 +1961,11 @@
       "scope": "/etc/shadow permissions",
       "criticality": "MEDIUM",
       "check_script": "RHEL7",
-      "match_pattern": "RULE1071=(.*)"
+      "match_pattern": "RULE1071=(.*)",
+      "remediation_risk": "safe",
+      "backup_paths": [
+        "/etc/shadow"
+      ]
     },
     {
       "num": "137",
@@ -1507,7 +1976,11 @@
       "scope": "/etc/group permissions",
       "criticality": "MEDIUM",
       "check_script": "RHEL7",
-      "match_pattern": "RULE108=(.*)"
+      "match_pattern": "RULE108=(.*)",
+      "remediation_risk": "safe",
+      "backup_paths": [
+        "/etc/group"
+      ]
     },
     {
       "num": "138",
@@ -1518,7 +1991,11 @@
       "scope": "/etc/group permissions",
       "criticality": "MEDIUM",
       "check_script": "RHEL7",
-      "match_pattern": "RULE1081=(.*)"
+      "match_pattern": "RULE1081=(.*)",
+      "remediation_risk": "safe",
+      "backup_paths": [
+        "/etc/group"
+      ]
     },
     {
       "num": "139",
@@ -1529,7 +2006,11 @@
       "scope": "/etc/gshadow permissions",
       "criticality": "LOW",
       "check_script": "RHEL7",
-      "match_pattern": "RULE109=(.*)"
+      "match_pattern": "RULE109=(.*)",
+      "remediation_risk": "safe",
+      "backup_paths": [
+        "/etc/gshadow"
+      ]
     },
     {
       "num": "140",
@@ -1540,7 +2021,11 @@
       "scope": "/etc/gshadow permissions",
       "criticality": "MEDIUM",
       "check_script": "RHEL7",
-      "match_pattern": "RULE1091=(.*)"
+      "match_pattern": "RULE1091=(.*)",
+      "remediation_risk": "safe",
+      "backup_paths": [
+        "/etc/gshadow"
+      ]
     },
     {
       "num": "141",
@@ -1551,7 +2036,11 @@
       "scope": "/etc/passwd- permissions",
       "criticality": "MEDIUM",
       "check_script": "RHEL7",
-      "match_pattern": "RULE110=(.*)"
+      "match_pattern": "RULE110=(.*)",
+      "remediation_risk": "safe",
+      "backup_paths": [
+        "/etc/passwd-"
+      ]
     },
     {
       "num": "142",
@@ -1562,7 +2051,11 @@
       "scope": "/etc/passwd- permissions",
       "criticality": "MEDIUM",
       "check_script": "RHEL7",
-      "match_pattern": "RULE1101=(.*)"
+      "match_pattern": "RULE1101=(.*)",
+      "remediation_risk": "safe",
+      "backup_paths": [
+        "/etc/passwd-"
+      ]
     },
     {
       "num": "143",
@@ -1573,7 +2066,12 @@
       "scope": "/etc/shadow- permissions",
       "criticality": "MEDIUM",
       "check_script": "RHEL7",
-      "match_pattern": "RULE111=(.*)"
+      "match_pattern": "RULE111=(.*)",
+      "remediation_risk": "safe",
+      "backup_paths": [
+        "/etc/shadow-",
+        "/etc/passwd-"
+      ]
     },
     {
       "num": "144",
@@ -1584,7 +2082,11 @@
       "scope": "/etc/shadow- permissions",
       "criticality": "MEDIUM",
       "check_script": "RHEL7",
-      "match_pattern": "RULE1111=(.*)"
+      "match_pattern": "RULE1111=(.*)",
+      "remediation_risk": "safe",
+      "backup_paths": [
+        "/etc/shadow-"
+      ]
     },
     {
       "num": "145",
@@ -1595,7 +2097,12 @@
       "scope": "/etc/group- permissions",
       "criticality": "MEDIUM",
       "check_script": "RHEL7",
-      "match_pattern": "RULE112=(.*)"
+      "match_pattern": "RULE112=(.*)",
+      "remediation_risk": "safe",
+      "backup_paths": [
+        "/etc/group-",
+        "/etc/shadow-"
+      ]
     },
     {
       "num": "146",
@@ -1606,7 +2113,11 @@
       "scope": "/etc/group- permissions",
       "criticality": "MEDIUM",
       "check_script": "RHEL7",
-      "match_pattern": "RULE1121=(.*)"
+      "match_pattern": "RULE1121=(.*)",
+      "remediation_risk": "safe",
+      "backup_paths": [
+        "/etc/group-"
+      ]
     },
     {
       "num": "147",
@@ -1617,7 +2128,11 @@
       "scope": "/etc/gshadow- permissions",
       "criticality": "LOW",
       "check_script": "RHEL7",
-      "match_pattern": "RULE113=(.*)"
+      "match_pattern": "RULE113=(.*)",
+      "remediation_risk": "safe",
+      "backup_paths": [
+        "/etc/gshadow-"
+      ]
     },
     {
       "num": "148",
@@ -1628,7 +2143,11 @@
       "scope": "/etc/gshadow- permissions",
       "criticality": "MEDIUM",
       "check_script": "RHEL7",
-      "match_pattern": "RULE1131=(.*)"
+      "match_pattern": "RULE1131=(.*)",
+      "remediation_risk": "safe",
+      "backup_paths": [
+        "/etc/gshadow-"
+      ]
     },
     {
       "num": "149",
@@ -1639,7 +2158,8 @@
       "scope": "World-writable permissions on all files",
       "criticality": "MEDIUM",
       "check_script": "RHEL7",
-      "match_pattern": "RULE114=(.*)"
+      "match_pattern": "RULE149=(.*)",
+      "remediation_risk": "safe"
     },
     {
       "num": "150",
@@ -1650,7 +2170,8 @@
       "scope": "Owner of all files",
       "criticality": "MEDIUM",
       "check_script": "RHEL7",
-      "match_pattern": "RULE115=(.*)"
+      "match_pattern": "RULE115=(.*)",
+      "remediation_risk": "safe"
     },
     {
       "num": "151",
@@ -1661,7 +2182,8 @@
       "scope": "Group ownership of all files",
       "criticality": "MEDIUM",
       "check_script": "RHEL7",
-      "match_pattern": "RULE1151=(.*)"
+      "match_pattern": "RULE1151=(.*)",
+      "remediation_risk": "safe"
     },
     {
       "num": "152",
@@ -1672,7 +2194,8 @@
       "scope": "SUID executable files",
       "criticality": "MEDIUM",
       "check_script": "RHEL7",
-      "match_pattern": "RULE116=(.*)"
+      "match_pattern": "RULE116=(.*)",
+      "remediation_risk": "safe"
     },
     {
       "num": "153",
@@ -1683,7 +2206,8 @@
       "scope": "SGID executable files",
       "criticality": "MEDIUM",
       "check_script": "RHEL7",
-      "match_pattern": "RULE117=(.*)"
+      "match_pattern": "RULE117=(.*)",
+      "remediation_risk": "safe"
     },
     {
       "num": "154",
@@ -1694,7 +2218,11 @@
       "scope": "Missing user password in /etc/shadow",
       "criticality": "MEDIUM",
       "check_script": "RHEL7",
-      "match_pattern": "RULE118=(.*)"
+      "match_pattern": "RULE118=(.*)",
+      "remediation_risk": "safe",
+      "backup_paths": [
+        "/etc/shadow"
+      ]
     },
     {
       "num": "155",
@@ -1705,7 +2233,11 @@
       "scope": "UID 0 parameter in /etc/passwd",
       "criticality": "MEDIUM",
       "check_script": "RHEL7",
-      "match_pattern": "RULE1181=(.*)"
+      "match_pattern": "RULE1181=(.*)",
+      "remediation_risk": "safe",
+      "backup_paths": [
+        "/etc/passwd"
+      ]
     },
     {
       "num": "156",
@@ -1716,7 +2248,8 @@
       "scope": "ps -A",
       "criticality": "LOW",
       "check_script": "RHEL7",
-      "match_pattern": "RULE128=(.*)"
+      "match_pattern": "RULE128=(.*)",
+      "remediation_risk": "safe"
     },
     {
       "num": "157",
@@ -1727,7 +2260,8 @@
       "scope": "ps -A",
       "criticality": "MEDIUM",
       "check_script": "RHEL7",
-      "match_pattern": "RULE6911=(.*)"
+      "match_pattern": "RULE6911=(.*)",
+      "remediation_risk": "service_restart"
     },
     {
       "num": "158",
@@ -1738,7 +2272,8 @@
       "scope": "ps -A",
       "criticality": "MEDIUM",
       "check_script": "RHEL7",
-      "match_pattern": "RULE6921=(.*)"
+      "match_pattern": "RULE6921=(.*)",
+      "remediation_risk": "service_restart"
     },
     {
       "num": "159",
@@ -1749,7 +2284,11 @@
       "scope": "Configuration in /etc/fstab",
       "criticality": "MEDIUM",
       "check_script": "RHEL7",
-      "match_pattern": "RULE162=(.*)"
+      "match_pattern": "RULE162=(.*)",
+      "remediation_risk": "reboot_required",
+      "backup_paths": [
+        "/etc/fstab"
+      ]
     },
     {
       "num": "160",
@@ -1760,7 +2299,11 @@
       "scope": "Configuration in /etc/fstab",
       "criticality": "MEDIUM",
       "check_script": "RHEL7",
-      "match_pattern": "RULE163=(.*)"
+      "match_pattern": "RULE163=(.*)",
+      "remediation_risk": "reboot_required",
+      "backup_paths": [
+        "/etc/fstab"
+      ]
     },
     {
       "num": "161",
@@ -1771,7 +2314,11 @@
       "scope": "Configuration in /etc/fstab",
       "criticality": "MEDIUM",
       "check_script": "RHEL7",
-      "match_pattern": "RULE164=(.*)"
+      "match_pattern": "RULE164=(.*)",
+      "remediation_risk": "reboot_required",
+      "backup_paths": [
+        "/etc/fstab"
+      ]
     },
     {
       "num": "162",
@@ -1782,7 +2329,8 @@
       "scope": "Parameters /lib/modules/5.15.0-60-generic/kernel/drivers/usb/storage/usb-storage.ko",
       "criticality": "MEDIUM",
       "check_script": "RHEL7",
-      "match_pattern": "RULE165=(.*)"
+      "match_pattern": "RULE165=(.*)",
+      "remediation_risk": "service_restart"
     },
     {
       "num": "163",
@@ -1793,7 +2341,12 @@
       "scope": "Parameters /etc/yum.conf /etc/yum.repos.d/*.repo",
       "criticality": "MEDIUM",
       "check_script": "RHEL7",
-      "match_pattern": "RULE166=(.*)"
+      "match_pattern": "RULE166=(.*)",
+      "remediation_risk": "safe",
+      "backup_paths": [
+        "/etc/yum.conf",
+        "/etc/yum.repos.d"
+      ]
     },
     {
       "num": "164",
@@ -1804,7 +2357,8 @@
       "scope": "Settings for unconfigured processes",
       "criticality": "MEDIUM",
       "check_script": "RHEL7",
-      "match_pattern": "RULE174=(.*)"
+      "match_pattern": "RULE174=(.*)",
+      "remediation_risk": "service_restart"
     },
     {
       "num": "165",
@@ -1815,7 +2369,8 @@
       "scope": "xorg-x11-server parameters",
       "criticality": "MEDIUM",
       "check_script": "RHEL7",
-      "match_pattern": "RULE183=(.*)"
+      "match_pattern": "RULE183=(.*)",
+      "remediation_risk": "safe"
     },
     {
       "num": "166",
@@ -1826,7 +2381,8 @@
       "scope": "nmcli radio all parameters",
       "criticality": "LOW",
       "check_script": "RHEL7",
-      "match_pattern": "RULE190=(.*)"
+      "match_pattern": "RULE190=(.*)",
+      "remediation_risk": "safe"
     },
     {
       "num": "167",
@@ -1837,7 +2393,12 @@
       "scope": "ipv6 iptables parameters and net.ipv4.conf.default.rp_filter = 1 in /etc/sysctl.conf and /etc/sysctl.d/99-sysctl.conf",
       "criticality": "MEDIUM",
       "check_script": "RHEL7",
-      "match_pattern": "RULE194=(.*)"
+      "match_pattern": "RULE194=(.*)",
+      "remediation_risk": "reboot_required",
+      "backup_paths": [
+        "/etc/sysctl.conf",
+        "/etc/sysctl.d/99-sysctl.conf"
+      ]
     },
     {
       "num": "168",
@@ -1848,7 +2409,8 @@
       "scope": "auditd parameters",
       "criticality": "MEDIUM",
       "check_script": "RHEL7",
-      "match_pattern": "RULE195=(.*)"
+      "match_pattern": "RULE195=(.*)",
+      "remediation_risk": "service_restart"
     },
     {
       "num": "169",
@@ -1859,7 +2421,11 @@
       "scope": "Parameters /etc/default/grub, GRUB_CMDLINE_LINUX=\"audit_backlog_limit=8192\"",
       "criticality": "LOW",
       "check_script": "RHEL7",
-      "match_pattern": "RULE196=(.*)"
+      "match_pattern": "RULE196=(.*)",
+      "remediation_risk": "reboot_required",
+      "backup_paths": [
+        "/etc/default/grub"
+      ]
     },
     {
       "num": "170",
@@ -1870,7 +2436,11 @@
       "scope": "/etc/audit/rules.d/*.rules parameters for date/time",
       "criticality": "LOW",
       "check_script": "RHEL7",
-      "match_pattern": "RULE197=(.*)"
+      "match_pattern": "RULE197=(.*)",
+      "remediation_risk": "service_restart",
+      "backup_paths": [
+        "/etc/audit/rules.d"
+      ]
     },
     {
       "num": "171",
@@ -1881,7 +2451,11 @@
       "scope": "Parameters in /etc/audit/rules.d/*.rules for /etc/{group,passwd,shadow,gshadow,oppaswd}",
       "criticality": "LOW",
       "check_script": "RHEL7",
-      "match_pattern": "RULE198=(.*)"
+      "match_pattern": "RULE198=(.*)",
+      "remediation_risk": "safe",
+      "backup_paths": [
+        "/etc/audit/rules.d"
+      ]
     },
     {
       "num": "172",
@@ -1892,7 +2466,11 @@
       "scope": "/etc/audit/rules.d/*.rules parameters",
       "criticality": "LOW",
       "check_script": "RHEL7",
-      "match_pattern": "RULE201=(.*)"
+      "match_pattern": "RULE201=(.*)",
+      "remediation_risk": "service_restart",
+      "backup_paths": [
+        "/etc/audit/rules.d"
+      ]
     },
     {
       "num": "173",
@@ -1903,7 +2481,11 @@
       "scope": "/etc/audit/rules.d/*.rules parameters for sudoers",
       "criticality": "LOW",
       "check_script": "RHEL7",
-      "match_pattern": "RULE203=(.*)"
+      "match_pattern": "RULE203=(.*)",
+      "remediation_risk": "service_restart",
+      "backup_paths": [
+        "/etc/audit/rules.d"
+      ]
     },
     {
       "num": "174",
@@ -1914,7 +2496,11 @@
       "scope": "/etc/audit/rules.d/*.rules parameters",
       "criticality": "LOW",
       "check_script": "RHEL7",
-      "match_pattern": "RULE204=(.*)"
+      "match_pattern": "RULE204=(.*)",
+      "remediation_risk": "safe",
+      "backup_paths": [
+        "/etc/audit/rules.d"
+      ]
     },
     {
       "num": "175",
@@ -1925,7 +2511,11 @@
       "scope": "/etc/audit/rules.d/*.rules parameters",
       "criticality": "LOW",
       "check_script": "RHEL7",
-      "match_pattern": "RULE205=(.*)"
+      "match_pattern": "RULE205=(.*)",
+      "remediation_risk": "reboot_required",
+      "backup_paths": [
+        "/etc/audit/rules.d"
+      ]
     },
     {
       "num": "176",
@@ -1936,7 +2526,8 @@
       "scope": "rsyslog package parameters",
       "criticality": "MEDIUM",
       "check_script": "RHEL7",
-      "match_pattern": "RULE206=(.*)"
+      "match_pattern": "RULE206=(.*)",
+      "remediation_risk": "service_restart"
     },
     {
       "num": "177",
@@ -1947,7 +2538,8 @@
       "scope": "One of the sudo or sudo-ldap packages when running dpkg-query -W",
       "criticality": "HIGH",
       "check_script": "RHEL7",
-      "match_pattern": "RULE208=(.*)"
+      "match_pattern": "RULE208=(.*)",
+      "remediation_risk": "safe"
     },
     {
       "num": "178",
@@ -1958,7 +2550,12 @@
       "scope": "Parameter in /etc/sudoers or in files in /etc/sudoers.d/",
       "criticality": "HIGH",
       "check_script": "RHEL7",
-      "match_pattern": "RULE209=(.*)"
+      "match_pattern": "RULE209=(.*)",
+      "remediation_risk": "safe",
+      "backup_paths": [
+        "/etc/sudoers",
+        "/etc/sudoers.d"
+      ]
     },
     {
       "num": "179",
@@ -1969,7 +2566,12 @@
       "scope": "Parameter in /etc/sudoers or in files in /etc/sudoers.d/",
       "criticality": "MEDIUM",
       "check_script": "RHEL7",
-      "match_pattern": "RULE210=(.*)"
+      "match_pattern": "RULE210=(.*)",
+      "remediation_risk": "safe",
+      "backup_paths": [
+        "/etc/sudoers",
+        "/etc/sudoers.d"
+      ]
     },
     {
       "num": "180",
@@ -1980,7 +2582,11 @@
       "scope": "/etc/ssh parameters",
       "criticality": "MEDIUM",
       "check_script": "RHEL7",
-      "match_pattern": "RULE211=(.*)"
+      "match_pattern": "RULE211=(.*)",
+      "remediation_risk": "safe",
+      "backup_paths": [
+        "/etc/ssh"
+      ]
     },
     {
       "num": "181",
@@ -1991,7 +2597,11 @@
       "scope": "/etc/ssh parameters",
       "criticality": "MEDIUM",
       "check_script": "RHEL7",
-      "match_pattern": "RULE212=(.*)"
+      "match_pattern": "RULE212=(.*)",
+      "remediation_risk": "safe",
+      "backup_paths": [
+        "/etc/ssh"
+      ]
     },
     {
       "num": "182",
@@ -2002,7 +2612,12 @@
       "scope": "Settings in /etc/ssh/sshd_config and /etc/hosts",
       "criticality": "MEDIUM",
       "check_script": "RHEL7",
-      "match_pattern": "RULE213=(.*)"
+      "match_pattern": "RULE213=(.*)",
+      "remediation_risk": "service_restart",
+      "backup_paths": [
+        "/etc/ssh/sshd_config",
+        "/etc/hosts"
+      ]
     },
     {
       "num": "183",
@@ -2013,7 +2628,12 @@
       "scope": "Settings in /etc/ssh/sshd_config and /etc/hosts",
       "criticality": "MEDIUM",
       "check_script": "RHEL7",
-      "match_pattern": "RULE214=(.*)"
+      "match_pattern": "RULE214=(.*)",
+      "remediation_risk": "service_restart",
+      "backup_paths": [
+        "/etc/ssh/sshd_config",
+        "/etc/hosts"
+      ]
     },
     {
       "num": "184",
@@ -2024,7 +2644,12 @@
       "scope": "Settings in /etc/ssh/sshd_config and /etc/hosts",
       "criticality": "MEDIUM",
       "check_script": "RHEL7",
-      "match_pattern": "RULE216=(.*)"
+      "match_pattern": "RULE216=(.*)",
+      "remediation_risk": "service_restart",
+      "backup_paths": [
+        "/etc/ssh/sshd_config",
+        "/etc/hosts"
+      ]
     },
     {
       "num": "185",
@@ -2035,7 +2660,12 @@
       "scope": "Settings in /etc/ssh/sshd_config and /etc/hosts",
       "criticality": "MEDIUM",
       "check_script": "RHEL7",
-      "match_pattern": "RULE217=(.*)"
+      "match_pattern": "RULE217=(.*)",
+      "remediation_risk": "service_restart",
+      "backup_paths": [
+        "/etc/ssh/sshd_config",
+        "/etc/hosts"
+      ]
     },
     {
       "num": "186",
@@ -2046,7 +2676,12 @@
       "scope": "Settings in /etc/passwd and /etc/login.defs",
       "criticality": "MEDIUM",
       "check_script": "RHEL7",
-      "match_pattern": "RULE223=(.*)"
+      "match_pattern": "RULE223=(.*)",
+      "remediation_risk": "safe",
+      "backup_paths": [
+        "/etc/passwd",
+        "/etc/login.defs"
+      ]
     },
     {
       "num": "187",
@@ -2057,7 +2692,11 @@
       "scope": "/etc/pam.d/su parameters",
       "criticality": "MEDIUM",
       "check_script": "RHEL7",
-      "match_pattern": "RULE226=(.*)"
+      "match_pattern": "RULE226=(.*)",
+      "remediation_risk": "safe",
+      "backup_paths": [
+        "/etc/pam.d/su"
+      ]
     },
     {
       "num": "188",
@@ -2068,7 +2707,12 @@
       "scope": "/etc/shadow parameters",
       "criticality": "HIGH",
       "check_script": "RHEL7",
-      "match_pattern": "RULE227=(.*)"
+      "match_pattern": "RULE227=(.*)",
+      "remediation_risk": "safe",
+      "backup_paths": [
+        "/etc/shadow",
+        "/etc/passwd"
+      ]
     },
     {
       "num": "189",
@@ -2079,7 +2723,12 @@
       "scope": "/etc/group and /etc/passwd parameters",
       "criticality": "MEDIUM",
       "check_script": "RHEL7",
-      "match_pattern": "RULE228=(.*)"
+      "match_pattern": "RULE228=(.*)",
+      "remediation_risk": "safe",
+      "backup_paths": [
+        "/etc/group",
+        "/etc/passwd"
+      ]
     },
     {
       "num": "190",
@@ -2090,7 +2739,12 @@
       "scope": "/etc/shadow and /etc/group parameters",
       "criticality": "HIGH",
       "check_script": "RHEL7",
-      "match_pattern": "RULE229=(.*)"
+      "match_pattern": "RULE229=(.*)",
+      "remediation_risk": "safe",
+      "backup_paths": [
+        "/etc/shadow",
+        "/etc/group"
+      ]
     },
     {
       "num": "191",
@@ -2101,7 +2755,11 @@
       "scope": "/etc/passwd parameters",
       "criticality": "HIGH",
       "check_script": "RHEL7",
-      "match_pattern": "RULE230=(.*)"
+      "match_pattern": "RULE230=(.*)",
+      "remediation_risk": "safe",
+      "backup_paths": [
+        "/etc/passwd"
+      ]
     },
     {
       "num": "192",
@@ -2112,7 +2770,11 @@
       "scope": "/etc/group parameters",
       "criticality": "HIGH",
       "check_script": "RHEL7",
-      "match_pattern": "RULE231=(.*)"
+      "match_pattern": "RULE231=(.*)",
+      "remediation_risk": "safe",
+      "backup_paths": [
+        "/etc/group"
+      ]
     },
     {
       "num": "193",
@@ -2123,7 +2785,11 @@
       "scope": "/etc/passwd parameters",
       "criticality": "HIGH",
       "check_script": "RHEL7",
-      "match_pattern": "RULE232=(.*)"
+      "match_pattern": "RULE232=(.*)",
+      "remediation_risk": "safe",
+      "backup_paths": [
+        "/etc/passwd"
+      ]
     },
     {
       "num": "194",
@@ -2134,7 +2800,8 @@
       "scope": "root environment parameters",
       "criticality": "HIGH",
       "check_script": "RHEL7",
-      "match_pattern": "RULE233=(.*)"
+      "match_pattern": "RULE233=(.*)",
+      "remediation_risk": "safe"
     },
     {
       "num": "195",
@@ -2145,7 +2812,11 @@
       "scope": "/etc/passwd parameters",
       "criticality": "MEDIUM",
       "check_script": "RHEL7",
-      "match_pattern": "RULE234=(.*)"
+      "match_pattern": "RULE234=(.*)",
+      "remediation_risk": "safe",
+      "backup_paths": [
+        "/etc/passwd"
+      ]
     },
     {
       "num": "196",
@@ -2156,7 +2827,11 @@
       "scope": "Parameters in /etc/default/grub, GRUB_CMDLINE_LINUX=\"audit=1\"",
       "criticality": "MEDIUM",
       "check_script": "RHEL7",
-      "match_pattern": "RULE238=(.*)"
+      "match_pattern": "RULE238=(.*)",
+      "remediation_risk": "reboot_required",
+      "backup_paths": [
+        "/etc/default/grub"
+      ]
     },
     {
       "num": "197",
@@ -2167,7 +2842,12 @@
       "scope": "/etc/audit/rules.d/*.rules settings for /var/run/{utmp,wtmp,btmp}",
       "criticality": "LOW",
       "check_script": "RHEL7",
-      "match_pattern": "RULE245=(.*)"
+      "match_pattern": "RULE245=(.*)",
+      "remediation_risk": "safe",
+      "backup_paths": [
+        "/etc/audit/rules.d",
+        "/var/run"
+      ]
     },
     {
       "num": "198",
@@ -2178,7 +2858,12 @@
       "scope": "Parameters in /etc/audit/rules.d/*.rules for /var/run/{lastlog,faillock}",
       "criticality": "LOW",
       "check_script": "RHEL7",
-      "match_pattern": "RULE246=(.*)"
+      "match_pattern": "RULE246=(.*)",
+      "remediation_risk": "safe",
+      "backup_paths": [
+        "/etc/audit/rules.d",
+        "/var/run"
+      ]
     },
     {
       "num": "199",
@@ -2189,7 +2874,11 @@
       "scope": "Parameters in /etc/audit/rules.d/*.rules for unlink,unlinkat,rename,renameat",
       "criticality": "LOW",
       "check_script": "RHEL7",
-      "match_pattern": "RULE247=(.*)"
+      "match_pattern": "RULE247=(.*)",
+      "remediation_risk": "safe",
+      "backup_paths": [
+        "/etc/audit/rules.d"
+      ]
     }
   ]
 }

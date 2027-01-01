@@ -11,7 +11,11 @@
       "scope": "Settings in files /etc/modprobe.d/*.conf",
       "criticality": "MEDIUM",
       "check_script": "Azure_linux",
-      "match_pattern": "RULE1=(.*)"
+      "match_pattern": "RULE1=(.*)",
+      "remediation_risk": "reboot_required",
+      "backup_paths": [
+        "/etc/modprobe.d"
+      ]
     },
     {
       "num": "2",
@@ -22,7 +26,11 @@
       "scope": "Settings in files /etc/modprobe.d/*.conf",
       "criticality": "MEDIUM",
       "check_script": "Azure_linux",
-      "match_pattern": "RULE2=(.*)"
+      "match_pattern": "RULE2=(.*)",
+      "remediation_risk": "reboot_required",
+      "backup_paths": [
+        "/etc/modprobe.d"
+      ]
     },
     {
       "num": "3",
@@ -33,7 +41,11 @@
       "scope": "Settings in files /etc/modprobe.d/*.conf",
       "criticality": "MEDIUM",
       "check_script": "Azure_linux",
-      "match_pattern": "RULE3=(.*)"
+      "match_pattern": "RULE3=(.*)",
+      "remediation_risk": "reboot_required",
+      "backup_paths": [
+        "/etc/modprobe.d"
+      ]
     },
     {
       "num": "4",
@@ -44,7 +56,11 @@
       "scope": "Settings in files /etc/modprobe.d/*.conf",
       "criticality": "MEDIUM",
       "check_script": "Azure_linux",
-      "match_pattern": "RULE4=(.*)"
+      "match_pattern": "RULE4=(.*)",
+      "remediation_risk": "reboot_required",
+      "backup_paths": [
+        "/etc/modprobe.d"
+      ]
     },
     {
       "num": "5",
@@ -55,7 +71,11 @@
       "scope": "Settings in files /etc/modprobe.d/*.conf",
       "criticality": "MEDIUM",
       "check_script": "Azure_linux",
-      "match_pattern": "RULE5=(.*)"
+      "match_pattern": "RULE5=(.*)",
+      "remediation_risk": "reboot_required",
+      "backup_paths": [
+        "/etc/modprobe.d"
+      ]
     },
     {
       "num": "6",
@@ -66,7 +86,12 @@
       "scope": "Settings in /etc/modprobe.d/*.conf, /etc/modules-load.d/*.conf",
       "criticality": "MEDIUM",
       "check_script": "Azure_linux",
-      "match_pattern": "RULE6=(.*)"
+      "match_pattern": "RULE6=(.*)",
+      "remediation_risk": "safe",
+      "backup_paths": [
+        "/etc/modprobe.d",
+        "/etc/modules-load.d"
+      ]
     },
     {
       "num": "7",
@@ -77,7 +102,11 @@
       "scope": "Settings in /etc/fstab or in systemd unit file tmp.mount",
       "criticality": "LOW",
       "check_script": "Azure_linux",
-      "match_pattern": "RULE7=(.*)"
+      "match_pattern": "RULE7=(.*)",
+      "remediation_risk": "reboot_required",
+      "backup_paths": [
+        "/etc/fstab"
+      ]
     },
     {
       "num": "8",
@@ -88,7 +117,11 @@
       "scope": "Settings in /etc/fstab",
       "criticality": "LOW",
       "check_script": "Azure_linux",
-      "match_pattern": "RULE8=(.*)"
+      "match_pattern": "RULE8=(.*)",
+      "remediation_risk": "reboot_required",
+      "backup_paths": [
+        "/etc/fstab"
+      ]
     },
     {
       "num": "9",
@@ -99,7 +132,11 @@
       "scope": "Settings in /etc/fstab",
       "criticality": "LOW",
       "check_script": "Azure_linux",
-      "match_pattern": "RULE9=(.*)"
+      "match_pattern": "RULE9=(.*)",
+      "remediation_risk": "reboot_required",
+      "backup_paths": [
+        "/etc/fstab"
+      ]
     },
     {
       "num": "10",
@@ -110,7 +147,11 @@
       "scope": "Settings in /etc/fstab",
       "criticality": "LOW",
       "check_script": "Azure_linux",
-      "match_pattern": "RULE10=(.*)"
+      "match_pattern": "RULE10=(.*)",
+      "remediation_risk": "reboot_required",
+      "backup_paths": [
+        "/etc/fstab"
+      ]
     },
     {
       "num": "11",
@@ -121,7 +162,11 @@
       "scope": "Settings in /etc/fstab",
       "criticality": "LOW",
       "check_script": "Azure_linux",
-      "match_pattern": "RULE11=(.*)"
+      "match_pattern": "RULE11=(.*)",
+      "remediation_risk": "reboot_required",
+      "backup_paths": [
+        "/etc/fstab"
+      ]
     },
     {
       "num": "12",
@@ -132,7 +177,11 @@
       "scope": "Settings in /etc/fstab",
       "criticality": "LOW",
       "check_script": "Azure_linux",
-      "match_pattern": "RULE12=(.*)"
+      "match_pattern": "RULE12=(.*)",
+      "remediation_risk": "reboot_required",
+      "backup_paths": [
+        "/etc/fstab"
+      ]
     },
     {
       "num": "13",
@@ -143,7 +192,13 @@
       "scope": "Settings in files /etc/yum.repos.d/*, /etc/dnf/dnf.conf; GPG keys in /etc/pki/rpm-gpg/",
       "criticality": "MEDIUM",
       "check_script": "Azure_linux",
-      "match_pattern": "RULE13=(.*)"
+      "match_pattern": "RULE13=(.*)",
+      "remediation_risk": "safe",
+      "backup_paths": [
+        "/etc/yum.repos.d",
+        "/etc/dnf/dnf.conf",
+        "/etc/pki/rpm-gpg"
+      ]
     },
     {
       "num": "14",
@@ -154,7 +209,12 @@
       "scope": "Settings in /etc/dnf/dnf.conf and files /etc/yum.repos.d/*.repo",
       "criticality": "MEDIUM",
       "check_script": "Azure_linux",
-      "match_pattern": "RULE14=(.*)"
+      "match_pattern": "RULE14=(.*)",
+      "remediation_risk": "safe",
+      "backup_paths": [
+        "/etc/dnf/dnf.conf",
+        "/etc/yum.repos.d"
+      ]
     },
     {
       "num": "15",
@@ -165,7 +225,12 @@
       "scope": "Settings in /etc/tdnf/tdnf.conf and /etc/yum.repos.d/*.repo",
       "criticality": "MEDIUM",
       "check_script": "Azure_linux",
-      "match_pattern": "RULE15=(.*)"
+      "match_pattern": "RULE15=(.*)",
+      "remediation_risk": "safe",
+      "backup_paths": [
+        "/etc/tdnf/tdnf.conf",
+        "/etc/yum.repos.d"
+      ]
     },
     {
       "num": "16",
@@ -176,7 +241,11 @@
       "scope": "Settings in files /etc/yum.repos.d/*.repo",
       "criticality": "MEDIUM",
       "check_script": "Azure_linux",
-      "match_pattern": "RULE16=(.*)"
+      "match_pattern": "RULE16=(.*)",
+      "remediation_risk": "safe",
+      "backup_paths": [
+        "/etc/yum.repos.d"
+      ]
     },
     {
       "num": "17",
@@ -187,7 +256,11 @@
       "scope": "sysctl, /etc/systemd/coredump.conf",
       "criticality": "MEDIUM",
       "check_script": "Azure_linux",
-      "match_pattern": "RULE17=(.*)"
+      "match_pattern": "RULE17=(.*)",
+      "remediation_risk": "reboot_required",
+      "backup_paths": [
+        "/etc/systemd/coredump.conf"
+      ]
     },
     {
       "num": "18",
@@ -198,7 +271,11 @@
       "scope": "sysctl, /etc/systemd/coredump.conf",
       "criticality": "MEDIUM",
       "check_script": "Azure_linux",
-      "match_pattern": "RULE18=(.*)"
+      "match_pattern": "RULE18=(.*)",
+      "remediation_risk": "reboot_required",
+      "backup_paths": [
+        "/etc/systemd/coredump.conf"
+      ]
     },
     {
       "num": "19",
@@ -209,7 +286,11 @@
       "scope": "sysctl, /etc/systemd/coredump.conf",
       "criticality": "MEDIUM",
       "check_script": "Azure_linux",
-      "match_pattern": "RULE19=(.*)"
+      "match_pattern": "RULE19=(.*)",
+      "remediation_risk": "reboot_required",
+      "backup_paths": [
+        "/etc/systemd/coredump.conf"
+      ]
     },
     {
       "num": "20",
@@ -220,7 +301,11 @@
       "scope": "Settings in file user.cfg in directory /boot/grub2/",
       "criticality": "HIGH",
       "check_script": "Azure_linux",
-      "match_pattern": "RULE20=(.*)"
+      "match_pattern": "RULE20=(.*)",
+      "remediation_risk": "reboot_required",
+      "backup_paths": [
+        "/boot/grub2"
+      ]
     },
     {
       "num": "21",
@@ -231,7 +316,11 @@
       "scope": "Access permissions for files in /boot/grub2/",
       "criticality": "HIGH",
       "check_script": "Azure_linux",
-      "match_pattern": "RULE21=(.*)"
+      "match_pattern": "RULE21=(.*)",
+      "remediation_risk": "reboot_required",
+      "backup_paths": [
+        "/boot/grub2"
+      ]
     },
     {
       "num": "22",
@@ -242,7 +331,13 @@
       "scope": "Files /etc/issue, /etc/issue.net, /etc/motd",
       "criticality": "MEDIUM",
       "check_script": "Azure_linux",
-      "match_pattern": "RULE22=(.*)"
+      "match_pattern": "RULE22=(.*)",
+      "remediation_risk": "safe",
+      "backup_paths": [
+        "/etc/issue",
+        "/etc/issue.net",
+        "/etc/motd"
+      ]
     },
     {
       "num": "23",
@@ -253,7 +348,13 @@
       "scope": "Files /etc/issue, /etc/issue.net, /etc/motd",
       "criticality": "MEDIUM",
       "check_script": "Azure_linux",
-      "match_pattern": "RULE23=(.*)"
+      "match_pattern": "RULE23=(.*)",
+      "remediation_risk": "safe",
+      "backup_paths": [
+        "/etc/issue",
+        "/etc/issue.net",
+        "/etc/motd"
+      ]
     },
     {
       "num": "24",
@@ -264,7 +365,13 @@
       "scope": "Files /etc/issue, /etc/issue.net, /etc/motd",
       "criticality": "MEDIUM",
       "check_script": "Azure_linux",
-      "match_pattern": "RULE24=(.*)"
+      "match_pattern": "RULE24=(.*)",
+      "remediation_risk": "service_restart",
+      "backup_paths": [
+        "/etc/issue",
+        "/etc/issue.net",
+        "/etc/motd"
+      ]
     },
     {
       "num": "25",
@@ -275,7 +382,8 @@
       "scope": "chrony package, chronyd.service",
       "criticality": "MEDIUM",
       "check_script": "Azure_linux",
-      "match_pattern": "RULE25=(.*)"
+      "match_pattern": "RULE25=(.*)",
+      "remediation_risk": "service_restart"
     },
     {
       "num": "26",
@@ -286,7 +394,12 @@
       "scope": "Files /etc/chrony.conf, /etc/chrony.d/*.conf",
       "criticality": "MEDIUM",
       "check_script": "Azure_linux",
-      "match_pattern": "RULE26=(.*)"
+      "match_pattern": "RULE26=(.*)",
+      "remediation_risk": "service_restart",
+      "backup_paths": [
+        "/etc/chrony.conf",
+        "/etc/chrony.d"
+      ]
     },
     {
       "num": "27",
@@ -297,7 +410,8 @@
       "scope": "xinetd package, xinetd.service",
       "criticality": "MEDIUM",
       "check_script": "Azure_linux",
-      "match_pattern": "RULE27=(.*)"
+      "match_pattern": "RULE27=(.*)",
+      "remediation_risk": "service_restart"
     },
     {
       "num": "28",
@@ -308,7 +422,8 @@
       "scope": "Packages xorg-x11-server-common, xorg-x11-server-Xorg",
       "criticality": "MEDIUM",
       "check_script": "Azure_linux",
-      "match_pattern": "RULE28=(.*)"
+      "match_pattern": "RULE28=(.*)",
+      "remediation_risk": "safe"
     },
     {
       "num": "29",
@@ -319,7 +434,8 @@
       "scope": "avahi package, avahi-daemon.socket and avahi-daemon.service services",
       "criticality": "MEDIUM",
       "check_script": "Azure_linux",
-      "match_pattern": "RULE29=(.*)"
+      "match_pattern": "RULE29=(.*)",
+      "remediation_risk": "service_restart"
     },
     {
       "num": "30",
@@ -330,7 +446,8 @@
       "scope": "cups package, cups.socket and cups.service services",
       "criticality": "MEDIUM",
       "check_script": "Azure_linux",
-      "match_pattern": "RULE30=(.*)"
+      "match_pattern": "RULE30=(.*)",
+      "remediation_risk": "service_restart"
     },
     {
       "num": "31",
@@ -341,7 +458,8 @@
       "scope": "kea* packages, kea-dhcp*.service",
       "criticality": "MEDIUM",
       "check_script": "Azure_linux",
-      "match_pattern": "RULE31=(.*)"
+      "match_pattern": "RULE31=(.*)",
+      "remediation_risk": "service_restart"
     },
     {
       "num": "32",
@@ -352,7 +470,8 @@
       "scope": "bind package, named.service",
       "criticality": "MEDIUM",
       "check_script": "Azure_linux",
-      "match_pattern": "RULE32=(.*)"
+      "match_pattern": "RULE32=(.*)",
+      "remediation_risk": "service_restart"
     },
     {
       "num": "33",
@@ -363,7 +482,8 @@
       "scope": "ftp, tnftp packages",
       "criticality": "MEDIUM",
       "check_script": "Azure_linux",
-      "match_pattern": "RULE33=(.*)"
+      "match_pattern": "RULE33=(.*)",
+      "remediation_risk": "safe"
     },
     {
       "num": "34",
@@ -374,7 +494,8 @@
       "scope": "Installed RPM packages and systemd services",
       "criticality": "MEDIUM",
       "check_script": "Azure_linux",
-      "match_pattern": "RULE34=(.*)"
+      "match_pattern": "RULE34=(.*)",
+      "remediation_risk": "service_restart"
     },
     {
       "num": "35",
@@ -385,7 +506,8 @@
       "scope": "Installed RPM packages and systemd services",
       "criticality": "MEDIUM",
       "check_script": "Azure_linux",
-      "match_pattern": "RULE35=(.*)"
+      "match_pattern": "RULE35=(.*)",
+      "remediation_risk": "service_restart"
     },
     {
       "num": "36",
@@ -396,7 +518,8 @@
       "scope": "Installed RPM packages and systemd services",
       "criticality": "MEDIUM",
       "check_script": "Azure_linux",
-      "match_pattern": "RULE36=(.*)"
+      "match_pattern": "RULE36=(.*)",
+      "remediation_risk": "service_restart"
     },
     {
       "num": "37",
@@ -407,7 +530,8 @@
       "scope": "Installed RPM packages and systemd services",
       "criticality": "MEDIUM",
       "check_script": "Azure_linux",
-      "match_pattern": "RULE37=(.*)"
+      "match_pattern": "RULE37=(.*)",
+      "remediation_risk": "service_restart"
     },
     {
       "num": "38",
@@ -418,7 +542,8 @@
       "scope": "Installed RPM packages and systemd services",
       "criticality": "MEDIUM",
       "check_script": "Azure_linux",
-      "match_pattern": "RULE38=(.*)"
+      "match_pattern": "RULE38=(.*)",
+      "remediation_risk": "service_restart"
     },
     {
       "num": "39",
@@ -429,7 +554,8 @@
       "scope": "Installed RPM packages and systemd services",
       "criticality": "MEDIUM",
       "check_script": "Azure_linux",
-      "match_pattern": "RULE39=(.*)"
+      "match_pattern": "RULE39=(.*)",
+      "remediation_risk": "service_restart"
     },
     {
       "num": "40",
@@ -440,7 +566,8 @@
       "scope": "Installed RPM packages and systemd services",
       "criticality": "MEDIUM",
       "check_script": "Azure_linux",
-      "match_pattern": "RULE40=(.*)"
+      "match_pattern": "RULE40=(.*)",
+      "remediation_risk": "service_restart"
     },
     {
       "num": "41",
@@ -451,7 +578,8 @@
       "scope": "Installed RPM packages and systemd services",
       "criticality": "MEDIUM",
       "check_script": "Azure_linux",
-      "match_pattern": "RULE41=(.*)"
+      "match_pattern": "RULE41=(.*)",
+      "remediation_risk": "service_restart"
     },
     {
       "num": "42",
@@ -462,7 +590,8 @@
       "scope": "Installed RPM packages and systemd services",
       "criticality": "MEDIUM",
       "check_script": "Azure_linux",
-      "match_pattern": "RULE42=(.*)"
+      "match_pattern": "RULE42=(.*)",
+      "remediation_risk": "service_restart"
     },
     {
       "num": "43",
@@ -473,7 +602,8 @@
       "scope": "Installed RPM packages and systemd services",
       "criticality": "MEDIUM",
       "check_script": "Azure_linux",
-      "match_pattern": "RULE43=(.*)"
+      "match_pattern": "RULE43=(.*)",
+      "remediation_risk": "service_restart"
     },
     {
       "num": "44",
@@ -484,7 +614,8 @@
       "scope": "Installed RPM packages and systemd services",
       "criticality": "MEDIUM",
       "check_script": "Azure_linux",
-      "match_pattern": "RULE44=(.*)"
+      "match_pattern": "RULE44=(.*)",
+      "remediation_risk": "service_restart"
     },
     {
       "num": "45",
@@ -495,7 +626,8 @@
       "scope": "Installed RPM packages and systemd services",
       "criticality": "MEDIUM",
       "check_script": "Azure_linux",
-      "match_pattern": "RULE45=(.*)"
+      "match_pattern": "RULE45=(.*)",
+      "remediation_risk": "service_restart"
     },
     {
       "num": "46",
@@ -506,7 +638,8 @@
       "scope": "Parameters: chrony package installation",
       "criticality": "MEDIUM",
       "check_script": "Azure_linux",
-      "match_pattern": "RULE46=(.*)"
+      "match_pattern": "RULE46=(.*)",
+      "remediation_risk": "service_restart"
     },
     {
       "num": "47",
@@ -517,7 +650,12 @@
       "scope": "Settings in /etc/chrony.conf and .sources files in /etc/sources.d/",
       "criticality": "MEDIUM",
       "check_script": "Azure_linux",
-      "match_pattern": "RULE47=(.*)"
+      "match_pattern": "RULE47=(.*)",
+      "remediation_risk": "service_restart",
+      "backup_paths": [
+        "/etc/chrony.conf",
+        "/etc/sources.d"
+      ]
     },
     {
       "num": "48",
@@ -528,7 +666,11 @@
       "scope": "Settings in /etc/sysconfig/chronyd",
       "criticality": "MEDIUM",
       "check_script": "Azure_linux",
-      "match_pattern": "RULE48=(.*)"
+      "match_pattern": "RULE48=(.*)",
+      "remediation_risk": "service_restart",
+      "backup_paths": [
+        "/etc/sysconfig/chronyd"
+      ]
     },
     {
       "num": "49",
@@ -539,7 +681,8 @@
       "scope": "RPM client packages",
       "criticality": "MEDIUM",
       "check_script": "Azure_linux",
-      "match_pattern": "RULE49=(.*)"
+      "match_pattern": "RULE49=(.*)",
+      "remediation_risk": "safe"
     },
     {
       "num": "50",
@@ -550,7 +693,8 @@
       "scope": "RPM client packages",
       "criticality": "MEDIUM",
       "check_script": "Azure_linux",
-      "match_pattern": "RULE50=(.*)"
+      "match_pattern": "RULE50=(.*)",
+      "remediation_risk": "service_restart"
     },
     {
       "num": "51",
@@ -561,7 +705,8 @@
       "scope": "RPM client packages",
       "criticality": "MEDIUM",
       "check_script": "Azure_linux",
-      "match_pattern": "RULE51=(.*)"
+      "match_pattern": "RULE51=(.*)",
+      "remediation_risk": "safe"
     },
     {
       "num": "52",
@@ -572,7 +717,8 @@
       "scope": "Parameters: ipv6 module state and disable_ipv6 sysctl parameters",
       "criticality": "MEDIUM",
       "check_script": "Azure_linux",
-      "match_pattern": "RULE52=(.*)"
+      "match_pattern": "RULE52=(.*)",
+      "remediation_risk": "reboot_required"
     },
     {
       "num": "53",
@@ -583,7 +729,11 @@
       "scope": "Settings in files /etc/modprobe.d/*.conf for wireless modules",
       "criticality": "MEDIUM",
       "check_script": "Azure_linux",
-      "match_pattern": "RULE53=(.*)"
+      "match_pattern": "RULE53=(.*)",
+      "remediation_risk": "safe",
+      "backup_paths": [
+        "/etc/modprobe.d"
+      ]
     },
     {
       "num": "54",
@@ -594,7 +744,8 @@
       "scope": "Settings: bluez package installation, bluetooth.service status",
       "criticality": "MEDIUM",
       "check_script": "Azure_linux",
-      "match_pattern": "RULE54=(.*)"
+      "match_pattern": "RULE54=(.*)",
+      "remediation_risk": "service_restart"
     },
     {
       "num": "55",
@@ -605,7 +756,8 @@
       "scope": "sysctl parameters (network)",
       "criticality": "MEDIUM",
       "check_script": "Azure_linux",
-      "match_pattern": "RULE55=(.*)"
+      "match_pattern": "RULE55=(.*)",
+      "remediation_risk": "reboot_required"
     },
     {
       "num": "56",
@@ -616,7 +768,8 @@
       "scope": "sysctl parameters (network)",
       "criticality": "MEDIUM",
       "check_script": "Azure_linux",
-      "match_pattern": "RULE56=(.*)"
+      "match_pattern": "RULE56=(.*)",
+      "remediation_risk": "reboot_required"
     },
     {
       "num": "57",
@@ -627,7 +780,8 @@
       "scope": "sysctl parameters (network)",
       "criticality": "MEDIUM",
       "check_script": "Azure_linux",
-      "match_pattern": "RULE57=(.*)"
+      "match_pattern": "RULE57=(.*)",
+      "remediation_risk": "reboot_required"
     },
     {
       "num": "58",
@@ -638,7 +792,8 @@
       "scope": "sysctl parameters (network)",
       "criticality": "MEDIUM",
       "check_script": "Azure_linux",
-      "match_pattern": "RULE58=(.*)"
+      "match_pattern": "RULE58=(.*)",
+      "remediation_risk": "reboot_required"
     },
     {
       "num": "59",
@@ -649,7 +804,8 @@
       "scope": "sysctl parameters (network)",
       "criticality": "MEDIUM",
       "check_script": "Azure_linux",
-      "match_pattern": "RULE59=(.*)"
+      "match_pattern": "RULE59=(.*)",
+      "remediation_risk": "reboot_required"
     },
     {
       "num": "60",
@@ -660,7 +816,8 @@
       "scope": "sysctl parameters (network)",
       "criticality": "MEDIUM",
       "check_script": "Azure_linux",
-      "match_pattern": "RULE60=(.*)"
+      "match_pattern": "RULE60=(.*)",
+      "remediation_risk": "reboot_required"
     },
     {
       "num": "61",
@@ -671,7 +828,8 @@
       "scope": "sysctl parameters (network)",
       "criticality": "MEDIUM",
       "check_script": "Azure_linux",
-      "match_pattern": "RULE61=(.*)"
+      "match_pattern": "RULE61=(.*)",
+      "remediation_risk": "reboot_required"
     },
     {
       "num": "62",
@@ -682,7 +840,8 @@
       "scope": "Parameters: firewalld package installation",
       "criticality": "MEDIUM",
       "check_script": "Azure_linux",
-      "match_pattern": "RULE62=(.*)"
+      "match_pattern": "RULE62=(.*)",
+      "remediation_risk": "safe"
     },
     {
       "num": "63",
@@ -693,7 +852,8 @@
       "scope": "nftables package, nftables.service, nft list ruleset output",
       "criticality": "MEDIUM",
       "check_script": "Azure_linux",
-      "match_pattern": "RULE63=(.*)"
+      "match_pattern": "RULE63=(.*)",
+      "remediation_risk": "service_restart"
     },
     {
       "num": "64",
@@ -704,7 +864,8 @@
       "scope": "firewalld package, firewalld.service",
       "criticality": "MEDIUM",
       "check_script": "Azure_linux",
-      "match_pattern": "RULE64=(.*)"
+      "match_pattern": "RULE64=(.*)",
+      "remediation_risk": "service_restart"
     },
     {
       "num": "65",
@@ -715,7 +876,12 @@
       "scope": "Permissions on /etc/ssh/sshd_config and .conf files in /etc/ssh/sshd_config.d/",
       "criticality": "HIGH",
       "check_script": "Azure_linux",
-      "match_pattern": "RULE65=(.*)"
+      "match_pattern": "RULE65=(.*)",
+      "remediation_risk": "service_restart",
+      "backup_paths": [
+        "/etc/ssh/sshd_config",
+        "/etc/ssh/sshd_config.d"
+      ]
     },
     {
       "num": "66",
@@ -726,7 +892,11 @@
       "scope": "SSH private key file permission parameters in /etc/ssh/",
       "criticality": "HIGH",
       "check_script": "Azure_linux",
-      "match_pattern": "RULE66=(.*)"
+      "match_pattern": "RULE66=(.*)",
+      "remediation_risk": "safe",
+      "backup_paths": [
+        "/etc/ssh"
+      ]
     },
     {
       "num": "67",
@@ -737,7 +907,11 @@
       "scope": "SSH public key file permission parameters in /etc/ssh/",
       "criticality": "HIGH",
       "check_script": "Azure_linux",
-      "match_pattern": "RULE67=(.*)"
+      "match_pattern": "RULE67=(.*)",
+      "remediation_risk": "safe",
+      "backup_paths": [
+        "/etc/ssh"
+      ]
     },
     {
       "num": "68",
@@ -748,7 +922,11 @@
       "scope": "Settings in /etc/ssh/sshd_config: AllowUsers, AllowGroups, DenyUsers, DenyGroups",
       "criticality": "HIGH",
       "check_script": "Azure_linux",
-      "match_pattern": "RULE68=(.*)"
+      "match_pattern": "RULE68=(.*)",
+      "remediation_risk": "service_restart",
+      "backup_paths": [
+        "/etc/ssh/sshd_config"
+      ]
     },
     {
       "num": "69",
@@ -759,7 +937,11 @@
       "scope": "Settings in /etc/ssh/sshd_config: Banner, and contents of the specified file",
       "criticality": "HIGH",
       "check_script": "Azure_linux",
-      "match_pattern": "RULE69=(.*)"
+      "match_pattern": "RULE69=(.*)",
+      "remediation_risk": "service_restart",
+      "backup_paths": [
+        "/etc/ssh/sshd_config"
+      ]
     },
     {
       "num": "70",
@@ -770,7 +952,12 @@
       "scope": "Settings in /etc/crypto-policies/back-ends/opensshserver.config or /etc/ssh/sshd_config: Ciphers",
       "criticality": "HIGH",
       "check_script": "Azure_linux",
-      "match_pattern": "RULE70=(.*)"
+      "match_pattern": "RULE70=(.*)",
+      "remediation_risk": "service_restart",
+      "backup_paths": [
+        "/etc/crypto-policies/back-ends/opensshserver.config",
+        "/etc/ssh/sshd_config"
+      ]
     },
     {
       "num": "71",
@@ -781,7 +968,11 @@
       "scope": "Settings in /etc/ssh/sshd_config: ClientAliveInterval, ClientAliveCountMax",
       "criticality": "HIGH",
       "check_script": "Azure_linux",
-      "match_pattern": "RULE71=(.*)"
+      "match_pattern": "RULE71=(.*)",
+      "remediation_risk": "service_restart",
+      "backup_paths": [
+        "/etc/ssh/sshd_config"
+      ]
     },
     {
       "num": "72",
@@ -792,7 +983,11 @@
       "scope": "Settings in /etc/ssh/sshd_config: DisableForwarding",
       "criticality": "HIGH",
       "check_script": "Azure_linux",
-      "match_pattern": "RULE72=(.*)"
+      "match_pattern": "RULE72=(.*)",
+      "remediation_risk": "service_restart",
+      "backup_paths": [
+        "/etc/ssh/sshd_config"
+      ]
     },
     {
       "num": "73",
@@ -803,7 +998,11 @@
       "scope": "Settings in /etc/ssh/sshd_config: GSSAPIAuthentication",
       "criticality": "HIGH",
       "check_script": "Azure_linux",
-      "match_pattern": "RULE73=(.*)"
+      "match_pattern": "RULE73=(.*)",
+      "remediation_risk": "service_restart",
+      "backup_paths": [
+        "/etc/ssh/sshd_config"
+      ]
     },
     {
       "num": "74",
@@ -814,7 +1013,8 @@
       "scope": "Parameters: sudo package installation",
       "criticality": "HIGH",
       "check_script": "Azure_linux",
-      "match_pattern": "RULE74=(.*)"
+      "match_pattern": "RULE74=(.*)",
+      "remediation_risk": "safe"
     },
     {
       "num": "75",
@@ -825,7 +1025,12 @@
       "scope": "Settings in files /etc/sudoers and /etc/sudoers.d/*: Defaults use_pty",
       "criticality": "HIGH",
       "check_script": "Azure_linux",
-      "match_pattern": "RULE75=(.*)"
+      "match_pattern": "RULE75=(.*)",
+      "remediation_risk": "safe",
+      "backup_paths": [
+        "/etc/sudoers",
+        "/etc/sudoers.d"
+      ]
     },
     {
       "num": "76",
@@ -836,7 +1041,12 @@
       "scope": "Settings in files /etc/sudoers and /etc/sudoers.d/*: Defaults logfile",
       "criticality": "HIGH",
       "check_script": "Azure_linux",
-      "match_pattern": "RULE76=(.*)"
+      "match_pattern": "RULE76=(.*)",
+      "remediation_risk": "safe",
+      "backup_paths": [
+        "/etc/sudoers",
+        "/etc/sudoers.d"
+      ]
     },
     {
       "num": "77",
@@ -847,7 +1057,12 @@
       "scope": "Settings in files /etc/sudoers and /etc/sudoers.d/*: tag NOPASSWD",
       "criticality": "HIGH",
       "check_script": "Azure_linux",
-      "match_pattern": "RULE77=(.*)"
+      "match_pattern": "RULE77=(.*)",
+      "remediation_risk": "safe",
+      "backup_paths": [
+        "/etc/sudoers",
+        "/etc/sudoers.d"
+      ]
     },
     {
       "num": "78",
@@ -858,7 +1073,11 @@
       "scope": "OpenSSH: /etc/ssh/sshd_config, sshd -T",
       "criticality": "MEDIUM",
       "check_script": "Azure_linux",
-      "match_pattern": "RULE78=(.*)"
+      "match_pattern": "RULE78=(.*)",
+      "remediation_risk": "service_restart",
+      "backup_paths": [
+        "/etc/ssh/sshd_config"
+      ]
     },
     {
       "num": "79",
@@ -869,7 +1088,12 @@
       "scope": "Settings in files /etc/sudoers and /etc/sudoers.d/*: timestamp_timeout",
       "criticality": "HIGH",
       "check_script": "Azure_linux",
-      "match_pattern": "RULE79=(.*)"
+      "match_pattern": "RULE79=(.*)",
+      "remediation_risk": "safe",
+      "backup_paths": [
+        "/etc/sudoers",
+        "/etc/sudoers.d"
+      ]
     },
     {
       "num": "80",
@@ -880,7 +1104,12 @@
       "scope": "Settings in /etc/pam.d/su: pam_wheel.so, and group in /etc/group",
       "criticality": "HIGH",
       "check_script": "Azure_linux",
-      "match_pattern": "RULE80=(.*)"
+      "match_pattern": "RULE80=(.*)",
+      "remediation_risk": "safe",
+      "backup_paths": [
+        "/etc/pam.d/su",
+        "/etc/group"
+      ]
     },
     {
       "num": "81",
@@ -891,7 +1120,11 @@
       "scope": "OpenSSH: /etc/ssh/sshd_config, sshd -T",
       "criticality": "MEDIUM",
       "check_script": "Azure_linux",
-      "match_pattern": "RULE81=(.*)"
+      "match_pattern": "RULE81=(.*)",
+      "remediation_risk": "service_restart",
+      "backup_paths": [
+        "/etc/ssh/sshd_config"
+      ]
     },
     {
       "num": "82",
@@ -902,7 +1135,11 @@
       "scope": "OpenSSH: /etc/ssh/sshd_config, sshd -T",
       "criticality": "MEDIUM",
       "check_script": "Azure_linux",
-      "match_pattern": "RULE82=(.*)"
+      "match_pattern": "RULE82=(.*)",
+      "remediation_risk": "service_restart",
+      "backup_paths": [
+        "/etc/ssh/sshd_config"
+      ]
     },
     {
       "num": "83",
@@ -913,7 +1150,11 @@
       "scope": "OpenSSH: /etc/ssh/sshd_config, sshd -T",
       "criticality": "MEDIUM",
       "check_script": "Azure_linux",
-      "match_pattern": "RULE83=(.*)"
+      "match_pattern": "RULE83=(.*)",
+      "remediation_risk": "service_restart",
+      "backup_paths": [
+        "/etc/ssh/sshd_config"
+      ]
     },
     {
       "num": "84",
@@ -924,7 +1165,11 @@
       "scope": "OpenSSH: /etc/ssh/sshd_config, sshd -T",
       "criticality": "MEDIUM",
       "check_script": "Azure_linux",
-      "match_pattern": "RULE84=(.*)"
+      "match_pattern": "RULE84=(.*)",
+      "remediation_risk": "service_restart",
+      "backup_paths": [
+        "/etc/ssh/sshd_config"
+      ]
     },
     {
       "num": "85",
@@ -935,7 +1180,11 @@
       "scope": "OpenSSH: /etc/ssh/sshd_config, sshd -T",
       "criticality": "MEDIUM",
       "check_script": "Azure_linux",
-      "match_pattern": "RULE85=(.*)"
+      "match_pattern": "RULE85=(.*)",
+      "remediation_risk": "service_restart",
+      "backup_paths": [
+        "/etc/ssh/sshd_config"
+      ]
     },
     {
       "num": "86",
@@ -946,7 +1195,11 @@
       "scope": "OpenSSH: /etc/ssh/sshd_config, sshd -T",
       "criticality": "MEDIUM",
       "check_script": "Azure_linux",
-      "match_pattern": "RULE86=(.*)"
+      "match_pattern": "RULE86=(.*)",
+      "remediation_risk": "service_restart",
+      "backup_paths": [
+        "/etc/ssh/sshd_config"
+      ]
     },
     {
       "num": "87",
@@ -957,7 +1210,11 @@
       "scope": "OpenSSH: /etc/ssh/sshd_config, sshd -T",
       "criticality": "MEDIUM",
       "check_script": "Azure_linux",
-      "match_pattern": "RULE87=(.*)"
+      "match_pattern": "RULE87=(.*)",
+      "remediation_risk": "service_restart",
+      "backup_paths": [
+        "/etc/ssh/sshd_config"
+      ]
     },
     {
       "num": "88",
@@ -968,7 +1225,11 @@
       "scope": "OpenSSH: /etc/ssh/sshd_config, sshd -T",
       "criticality": "MEDIUM",
       "check_script": "Azure_linux",
-      "match_pattern": "RULE88=(.*)"
+      "match_pattern": "RULE88=(.*)",
+      "remediation_risk": "service_restart",
+      "backup_paths": [
+        "/etc/ssh/sshd_config"
+      ]
     },
     {
       "num": "89",
@@ -979,7 +1240,11 @@
       "scope": "OpenSSH: /etc/ssh/sshd_config, sshd -T",
       "criticality": "MEDIUM",
       "check_script": "Azure_linux",
-      "match_pattern": "RULE89=(.*)"
+      "match_pattern": "RULE89=(.*)",
+      "remediation_risk": "service_restart",
+      "backup_paths": [
+        "/etc/ssh/sshd_config"
+      ]
     },
     {
       "num": "90",
@@ -990,7 +1255,11 @@
       "scope": "OpenSSH: /etc/ssh/sshd_config, sshd -T",
       "criticality": "MEDIUM",
       "check_script": "Azure_linux",
-      "match_pattern": "RULE90=(.*)"
+      "match_pattern": "RULE90=(.*)",
+      "remediation_risk": "service_restart",
+      "backup_paths": [
+        "/etc/ssh/sshd_config"
+      ]
     },
     {
       "num": "91",
@@ -1001,7 +1270,11 @@
       "scope": "OpenSSH: /etc/ssh/sshd_config, sshd -T",
       "criticality": "MEDIUM",
       "check_script": "Azure_linux",
-      "match_pattern": "RULE91=(.*)"
+      "match_pattern": "RULE91=(.*)",
+      "remediation_risk": "service_restart",
+      "backup_paths": [
+        "/etc/ssh/sshd_config"
+      ]
     },
     {
       "num": "92",
@@ -1012,7 +1285,11 @@
       "scope": "OpenSSH: /etc/ssh/sshd_config, sshd -T",
       "criticality": "MEDIUM",
       "check_script": "Azure_linux",
-      "match_pattern": "RULE92=(.*)"
+      "match_pattern": "RULE92=(.*)",
+      "remediation_risk": "service_restart",
+      "backup_paths": [
+        "/etc/ssh/sshd_config"
+      ]
     },
     {
       "num": "93",
@@ -1023,7 +1300,11 @@
       "scope": "OpenSSH: /etc/ssh/sshd_config, sshd -T",
       "criticality": "MEDIUM",
       "check_script": "Azure_linux",
-      "match_pattern": "RULE93=(.*)"
+      "match_pattern": "RULE93=(.*)",
+      "remediation_risk": "service_restart",
+      "backup_paths": [
+        "/etc/ssh/sshd_config"
+      ]
     },
     {
       "num": "94",
@@ -1034,7 +1315,12 @@
       "scope": "sudo, /etc/sudoers, /etc/sudoers.d/*",
       "criticality": "MEDIUM",
       "check_script": "Azure_linux",
-      "match_pattern": "RULE94=(.*)"
+      "match_pattern": "RULE94=(.*)",
+      "remediation_risk": "safe",
+      "backup_paths": [
+        "/etc/sudoers",
+        "/etc/sudoers.d"
+      ]
     },
     {
       "num": "95",
@@ -1045,7 +1331,12 @@
       "scope": "Files /etc/sudoers, /etc/sudoers.d/*",
       "criticality": "MEDIUM",
       "check_script": "Azure_linux",
-      "match_pattern": "RULE95=(.*)"
+      "match_pattern": "RULE95=(.*)",
+      "remediation_risk": "safe",
+      "backup_paths": [
+        "/etc/sudoers",
+        "/etc/sudoers.d"
+      ]
     },
     {
       "num": "96",
@@ -1056,7 +1347,12 @@
       "scope": "sudo, /etc/sudoers, /etc/sudoers.d/*",
       "criticality": "MEDIUM",
       "check_script": "Azure_linux",
-      "match_pattern": "RULE96=(.*)"
+      "match_pattern": "RULE96=(.*)",
+      "remediation_risk": "safe",
+      "backup_paths": [
+        "/etc/sudoers",
+        "/etc/sudoers.d"
+      ]
     },
     {
       "num": "97",
@@ -1067,7 +1363,11 @@
       "scope": "PAM, /etc/security/pwquality.conf, faillock",
       "criticality": "MEDIUM",
       "check_script": "Azure_linux",
-      "match_pattern": "RULE97=(.*)"
+      "match_pattern": "RULE97=(.*)",
+      "remediation_risk": "safe",
+      "backup_paths": [
+        "/etc/security/pwquality.conf"
+      ]
     },
     {
       "num": "98",
@@ -1078,7 +1378,11 @@
       "scope": "PAM, /etc/security/pwquality.conf, faillock",
       "criticality": "MEDIUM",
       "check_script": "Azure_linux",
-      "match_pattern": "RULE98=(.*)"
+      "match_pattern": "RULE98=(.*)",
+      "remediation_risk": "safe",
+      "backup_paths": [
+        "/etc/security/pwquality.conf"
+      ]
     },
     {
       "num": "99",
@@ -1089,7 +1393,11 @@
       "scope": "PAM, /etc/security/pwquality.conf, faillock",
       "criticality": "MEDIUM",
       "check_script": "Azure_linux",
-      "match_pattern": "RULE99=(.*)"
+      "match_pattern": "RULE99=(.*)",
+      "remediation_risk": "safe",
+      "backup_paths": [
+        "/etc/security/pwquality.conf"
+      ]
     },
     {
       "num": "100",
@@ -1100,7 +1408,11 @@
       "scope": "PAM, /etc/security/pwquality.conf, faillock",
       "criticality": "MEDIUM",
       "check_script": "Azure_linux",
-      "match_pattern": "RULE100=(.*)"
+      "match_pattern": "RULE100=(.*)",
+      "remediation_risk": "safe",
+      "backup_paths": [
+        "/etc/security/pwquality.conf"
+      ]
     },
     {
       "num": "101",
@@ -1111,7 +1423,13 @@
       "scope": "/etc/login.defs, /etc/shadow, /etc/passwd",
       "criticality": "MEDIUM",
       "check_script": "Azure_linux",
-      "match_pattern": "RULE101=(.*)"
+      "match_pattern": "RULE101=(.*)",
+      "remediation_risk": "safe",
+      "backup_paths": [
+        "/etc/login.defs",
+        "/etc/shadow",
+        "/etc/passwd"
+      ]
     },
     {
       "num": "102",
@@ -1122,7 +1440,13 @@
       "scope": "/etc/login.defs, /etc/shadow, /etc/passwd",
       "criticality": "MEDIUM",
       "check_script": "Azure_linux",
-      "match_pattern": "RULE102=(.*)"
+      "match_pattern": "RULE102=(.*)",
+      "remediation_risk": "safe",
+      "backup_paths": [
+        "/etc/login.defs",
+        "/etc/shadow",
+        "/etc/passwd"
+      ]
     },
     {
       "num": "103",
@@ -1133,7 +1457,13 @@
       "scope": "/etc/login.defs, /etc/shadow, /etc/passwd",
       "criticality": "MEDIUM",
       "check_script": "Azure_linux",
-      "match_pattern": "RULE103=(.*)"
+      "match_pattern": "RULE103=(.*)",
+      "remediation_risk": "safe",
+      "backup_paths": [
+        "/etc/login.defs",
+        "/etc/shadow",
+        "/etc/passwd"
+      ]
     },
     {
       "num": "104",
@@ -1144,7 +1474,13 @@
       "scope": "/etc/login.defs, /etc/shadow, /etc/passwd",
       "criticality": "MEDIUM",
       "check_script": "Azure_linux",
-      "match_pattern": "RULE104=(.*)"
+      "match_pattern": "RULE104=(.*)",
+      "remediation_risk": "safe",
+      "backup_paths": [
+        "/etc/login.defs",
+        "/etc/shadow",
+        "/etc/passwd"
+      ]
     },
     {
       "num": "105",
@@ -1155,7 +1491,13 @@
       "scope": "/etc/login.defs, /etc/shadow, /etc/passwd",
       "criticality": "MEDIUM",
       "check_script": "Azure_linux",
-      "match_pattern": "RULE105=(.*)"
+      "match_pattern": "RULE105=(.*)",
+      "remediation_risk": "safe",
+      "backup_paths": [
+        "/etc/login.defs",
+        "/etc/shadow",
+        "/etc/passwd"
+      ]
     },
     {
       "num": "106",
@@ -1166,7 +1508,13 @@
       "scope": "/etc/login.defs, /etc/shadow, /etc/passwd",
       "criticality": "MEDIUM",
       "check_script": "Azure_linux",
-      "match_pattern": "RULE106=(.*)"
+      "match_pattern": "RULE106=(.*)",
+      "remediation_risk": "safe",
+      "backup_paths": [
+        "/etc/login.defs",
+        "/etc/shadow",
+        "/etc/passwd"
+      ]
     },
     {
       "num": "107",
@@ -1177,7 +1525,13 @@
       "scope": "/etc/login.defs, /etc/shadow, /etc/passwd",
       "criticality": "MEDIUM",
       "check_script": "Azure_linux",
-      "match_pattern": "RULE107=(.*)"
+      "match_pattern": "RULE107=(.*)",
+      "remediation_risk": "safe",
+      "backup_paths": [
+        "/etc/login.defs",
+        "/etc/shadow",
+        "/etc/passwd"
+      ]
     },
     {
       "num": "108",
@@ -1188,7 +1542,13 @@
       "scope": "/etc/login.defs, /etc/shadow, /etc/passwd",
       "criticality": "MEDIUM",
       "check_script": "Azure_linux",
-      "match_pattern": "RULE108=(.*)"
+      "match_pattern": "RULE108=(.*)",
+      "remediation_risk": "safe",
+      "backup_paths": [
+        "/etc/login.defs",
+        "/etc/shadow",
+        "/etc/passwd"
+      ]
     },
     {
       "num": "109",
@@ -1199,7 +1559,11 @@
       "scope": "rsyslog, /etc/rsyslog.d",
       "criticality": "MEDIUM",
       "check_script": "Azure_linux",
-      "match_pattern": "RULE109=(.*)"
+      "match_pattern": "RULE109=(.*)",
+      "remediation_risk": "service_restart",
+      "backup_paths": [
+        "/etc/rsyslog.d"
+      ]
     },
     {
       "num": "110",
@@ -1210,7 +1574,11 @@
       "scope": "rsyslog, /etc/rsyslog.d",
       "criticality": "MEDIUM",
       "check_script": "Azure_linux",
-      "match_pattern": "RULE110=(.*)"
+      "match_pattern": "RULE110=(.*)",
+      "remediation_risk": "service_restart",
+      "backup_paths": [
+        "/etc/rsyslog.d"
+      ]
     },
     {
       "num": "111",
@@ -1221,7 +1589,11 @@
       "scope": "rsyslog, /etc/rsyslog.d",
       "criticality": "MEDIUM",
       "check_script": "Azure_linux",
-      "match_pattern": "RULE111=(.*)"
+      "match_pattern": "RULE111=(.*)",
+      "remediation_risk": "service_restart",
+      "backup_paths": [
+        "/etc/rsyslog.d"
+      ]
     },
     {
       "num": "112",
@@ -1232,7 +1604,12 @@
       "scope": "Files /etc/rsyslog.conf, /etc/rsyslog.d/*.conf",
       "criticality": "MEDIUM",
       "check_script": "Azure_linux",
-      "match_pattern": "RULE112=(.*)"
+      "match_pattern": "RULE112=(.*)",
+      "remediation_risk": "service_restart",
+      "backup_paths": [
+        "/etc/rsyslog.conf",
+        "/etc/rsyslog.d"
+      ]
     },
     {
       "num": "113",
@@ -1243,7 +1620,11 @@
       "scope": "Permissions on files in /var/log",
       "criticality": "MEDIUM",
       "check_script": "Azure_linux",
-      "match_pattern": "RULE113=(.*)"
+      "match_pattern": "RULE113=(.*)",
+      "remediation_risk": "service_restart",
+      "backup_paths": [
+        "/var/log"
+      ]
     },
     {
       "num": "114",
@@ -1254,7 +1635,11 @@
       "scope": "/etc/logrotate.conf",
       "criticality": "MEDIUM",
       "check_script": "Azure_linux",
-      "match_pattern": "RULE114=(.*)"
+      "match_pattern": "RULE114=(.*)",
+      "remediation_risk": "service_restart",
+      "backup_paths": [
+        "/etc/logrotate.conf"
+      ]
     },
     {
       "num": "115",
@@ -1265,7 +1650,11 @@
       "scope": "Access permission settings for the /etc/passwd file",
       "criticality": "HIGH",
       "check_script": "Azure_linux",
-      "match_pattern": "RULE115=(.*)"
+      "match_pattern": "RULE115=(.*)",
+      "remediation_risk": "safe",
+      "backup_paths": [
+        "/etc/passwd"
+      ]
     },
     {
       "num": "116",
@@ -1276,7 +1665,11 @@
       "scope": "Access permission settings for the /etc/passwd- file",
       "criticality": "HIGH",
       "check_script": "Azure_linux",
-      "match_pattern": "RULE116=(.*)"
+      "match_pattern": "RULE116=(.*)",
+      "remediation_risk": "safe",
+      "backup_paths": [
+        "/etc/passwd-"
+      ]
     },
     {
       "num": "117",
@@ -1287,7 +1680,11 @@
       "scope": "Access permission settings for the /etc/group file",
       "criticality": "HIGH",
       "check_script": "Azure_linux",
-      "match_pattern": "RULE117=(.*)"
+      "match_pattern": "RULE117=(.*)",
+      "remediation_risk": "safe",
+      "backup_paths": [
+        "/etc/group"
+      ]
     },
     {
       "num": "118",
@@ -1298,7 +1695,11 @@
       "scope": "Access permission settings for the /etc/group- file",
       "criticality": "HIGH",
       "check_script": "Azure_linux",
-      "match_pattern": "RULE118=(.*)"
+      "match_pattern": "RULE118=(.*)",
+      "remediation_risk": "safe",
+      "backup_paths": [
+        "/etc/group-"
+      ]
     },
     {
       "num": "119",
@@ -1309,7 +1710,11 @@
       "scope": "Access permission settings for the /etc/shadow file",
       "criticality": "HIGH",
       "check_script": "Azure_linux",
-      "match_pattern": "RULE119=(.*)"
+      "match_pattern": "RULE119=(.*)",
+      "remediation_risk": "safe",
+      "backup_paths": [
+        "/etc/shadow"
+      ]
     },
     {
       "num": "120",
@@ -1320,7 +1725,11 @@
       "scope": "Access permission settings for the /etc/shadow- file",
       "criticality": "HIGH",
       "check_script": "Azure_linux",
-      "match_pattern": "RULE120=(.*)"
+      "match_pattern": "RULE120=(.*)",
+      "remediation_risk": "safe",
+      "backup_paths": [
+        "/etc/shadow-"
+      ]
     },
     {
       "num": "121",
@@ -1331,7 +1740,11 @@
       "scope": "Access permission settings for the /etc/gshadow file",
       "criticality": "HIGH",
       "check_script": "Azure_linux",
-      "match_pattern": "RULE121=(.*)"
+      "match_pattern": "RULE121=(.*)",
+      "remediation_risk": "safe",
+      "backup_paths": [
+        "/etc/gshadow"
+      ]
     },
     {
       "num": "122",
@@ -1342,7 +1755,11 @@
       "scope": "Access permissions for /etc/gshadow-",
       "criticality": "HIGH",
       "check_script": "Azure_linux",
-      "match_pattern": "RULE122=(.*)"
+      "match_pattern": "RULE122=(.*)",
+      "remediation_risk": "safe",
+      "backup_paths": [
+        "/etc/gshadow-"
+      ]
     },
     {
       "num": "123",
@@ -1353,7 +1770,11 @@
       "scope": "Access permission settings for the /etc/shells file",
       "criticality": "HIGH",
       "check_script": "Azure_linux",
-      "match_pattern": "RULE123=(.*)"
+      "match_pattern": "RULE123=(.*)",
+      "remediation_risk": "safe",
+      "backup_paths": [
+        "/etc/shells"
+      ]
     },
     {
       "num": "124",
@@ -1364,7 +1785,11 @@
       "scope": "Access permission parameters for the /etc/security/opasswd file",
       "criticality": "HIGH",
       "check_script": "Azure_linux",
-      "match_pattern": "RULE124=(.*)"
+      "match_pattern": "RULE124=(.*)",
+      "remediation_risk": "safe",
+      "backup_paths": [
+        "/etc/security/opasswd"
+      ]
     },
     {
       "num": "125",
@@ -1375,7 +1800,8 @@
       "scope": "Permission parameters for all files and directories on the system",
       "criticality": "HIGH",
       "check_script": "Azure_linux",
-      "match_pattern": "RULE125=(.*)"
+      "match_pattern": "RULE125=(.*)",
+      "remediation_risk": "safe"
     },
     {
       "num": "126",
@@ -1386,7 +1812,11 @@
       "scope": "Local partitions (excluding /proc, /sys, /var/lib/kubelet during audit)",
       "criticality": "MEDIUM",
       "check_script": "Azure_linux",
-      "match_pattern": "RULE126=(.*)"
+      "match_pattern": "RULE126=(.*)",
+      "remediation_risk": "reboot_required",
+      "backup_paths": [
+        "/var/lib/kubelet"
+      ]
     },
     {
       "num": "127",
@@ -1397,7 +1827,11 @@
       "scope": "Parameters in the second column of /etc/passwd",
       "criticality": "HIGH",
       "check_script": "Azure_linux",
-      "match_pattern": "RULE127=(.*)"
+      "match_pattern": "RULE127=(.*)",
+      "remediation_risk": "safe",
+      "backup_paths": [
+        "/etc/passwd"
+      ]
     },
     {
       "num": "128",
@@ -1408,7 +1842,11 @@
       "scope": "Parameters in the second column of /etc/shadow",
       "criticality": "HIGH",
       "check_script": "Azure_linux",
-      "match_pattern": "RULE128=(.*)"
+      "match_pattern": "RULE128=(.*)",
+      "remediation_risk": "safe",
+      "backup_paths": [
+        "/etc/shadow"
+      ]
     },
     {
       "num": "129",
@@ -1419,7 +1857,12 @@
       "scope": "Parameters: GID in /etc/passwd and group existence in /etc/group",
       "criticality": "HIGH",
       "check_script": "Azure_linux",
-      "match_pattern": "RULE129=(.*)"
+      "match_pattern": "RULE129=(.*)",
+      "remediation_risk": "safe",
+      "backup_paths": [
+        "/etc/passwd",
+        "/etc/group"
+      ]
     },
     {
       "num": "130",
@@ -1430,7 +1873,11 @@
       "scope": "Parameters: UID in /etc/passwd",
       "criticality": "HIGH",
       "check_script": "Azure_linux",
-      "match_pattern": "RULE130=(.*)"
+      "match_pattern": "RULE130=(.*)",
+      "remediation_risk": "safe",
+      "backup_paths": [
+        "/etc/passwd"
+      ]
     },
     {
       "num": "131",
@@ -1441,7 +1888,11 @@
       "scope": "Parameters: GID in /etc/group",
       "criticality": "HIGH",
       "check_script": "Azure_linux",
-      "match_pattern": "RULE131=(.*)"
+      "match_pattern": "RULE131=(.*)",
+      "remediation_risk": "safe",
+      "backup_paths": [
+        "/etc/group"
+      ]
     },
     {
       "num": "132",
@@ -1452,7 +1903,11 @@
       "scope": "Parameters: usernames in /etc/passwd",
       "criticality": "HIGH",
       "check_script": "Azure_linux",
-      "match_pattern": "RULE132=(.*)"
+      "match_pattern": "RULE132=(.*)",
+      "remediation_risk": "safe",
+      "backup_paths": [
+        "/etc/passwd"
+      ]
     },
     {
       "num": "133",
@@ -1463,7 +1918,11 @@
       "scope": "Parameters: group names in /etc/group",
       "criticality": "HIGH",
       "check_script": "Azure_linux",
-      "match_pattern": "RULE133=(.*)"
+      "match_pattern": "RULE133=(.*)",
+      "remediation_risk": "safe",
+      "backup_paths": [
+        "/etc/group"
+      ]
     },
     {
       "num": "134",
@@ -1474,7 +1933,13 @@
       "scope": "/etc/passwd, /etc/shadow, /etc/group, home directories",
       "criticality": "MEDIUM",
       "check_script": "Azure_linux",
-      "match_pattern": "RULE134=(.*)"
+      "match_pattern": "RULE134=(.*)",
+      "remediation_risk": "safe",
+      "backup_paths": [
+        "/etc/passwd",
+        "/etc/shadow",
+        "/etc/group"
+      ]
     },
     {
       "num": "135",
@@ -1485,7 +1950,152 @@
       "scope": "Permission parameters for \"dot files\" (.bashrc, .profile, and others) in user home directories",
       "criticality": "HIGH",
       "check_script": "Azure_linux",
-      "match_pattern": "RULE135=(.*)"
+      "match_pattern": "RULE135=(.*)",
+      "remediation_risk": "safe"
+    },
+    {
+      "num": "136",
+      "requirement_id": "RULE136",
+      "title": "/tmp is a separate partition",
+      "explanation": "/tmp is a separate partition",
+      "impact": "This control reduces the host attack surface.",
+      "scope": "/tmp is a separate partition",
+      "criticality": "MEDIUM",
+      "check_script": "Azure_linux",
+      "match_pattern": "RULE136=(.*)",
+      "remediation_risk": "reboot_required"
+    },
+    {
+      "num": "137",
+      "requirement_id": "RULE137",
+      "title": "The nodev mount option is set on /tmp",
+      "explanation": "The nodev mount option is set on /tmp",
+      "impact": "This control reduces the host attack surface.",
+      "scope": "The nodev mount option is set on /tmp",
+      "criticality": "MEDIUM",
+      "check_script": "Azure_linux",
+      "match_pattern": "RULE137=(.*)",
+      "remediation_risk": "safe"
+    },
+    {
+      "num": "138",
+      "requirement_id": "RULE138",
+      "title": "The nosuid mount option is set on /tmp",
+      "explanation": "The nosuid mount option is set on /tmp",
+      "impact": "This control reduces the host attack surface.",
+      "scope": "The nosuid mount option is set on /tmp",
+      "criticality": "MEDIUM",
+      "check_script": "Azure_linux",
+      "match_pattern": "RULE138=(.*)",
+      "remediation_risk": "safe"
+    },
+    {
+      "num": "139",
+      "requirement_id": "RULE139",
+      "title": "The noexec mount option is set on /tmp",
+      "explanation": "The noexec mount option is set on /tmp",
+      "impact": "This control reduces the host attack surface.",
+      "scope": "The noexec mount option is set on /tmp",
+      "criticality": "MEDIUM",
+      "check_script": "Azure_linux",
+      "match_pattern": "RULE139=(.*)",
+      "remediation_risk": "safe"
+    },
+    {
+      "num": "140",
+      "requirement_id": "RULE140",
+      "title": "/dev/shm is a separate partition",
+      "explanation": "/dev/shm is a separate partition",
+      "impact": "This control reduces the host attack surface.",
+      "scope": "/dev/shm is a separate partition",
+      "criticality": "MEDIUM",
+      "check_script": "Azure_linux",
+      "match_pattern": "RULE140=(.*)",
+      "remediation_risk": "reboot_required"
+    },
+    {
+      "num": "141",
+      "requirement_id": "RULE141",
+      "title": "A separate partition exists for /home",
+      "explanation": "A separate partition exists for /home",
+      "impact": "This control reduces the host attack surface.",
+      "scope": "A separate partition exists for /home",
+      "criticality": "MEDIUM",
+      "check_script": "Azure_linux",
+      "match_pattern": "RULE141=(.*)",
+      "remediation_risk": "reboot_required"
+    },
+    {
+      "num": "142",
+      "requirement_id": "RULE142",
+      "title": "SSH idle timeout is configured",
+      "explanation": "SSH idle timeout is configured",
+      "impact": "This control reduces the host attack surface.",
+      "scope": "SSH idle timeout is configured",
+      "criticality": "MEDIUM",
+      "check_script": "Azure_linux",
+      "match_pattern": "RULE142=(.*)",
+      "remediation_risk": "safe"
+    },
+    {
+      "num": "143",
+      "requirement_id": "RULE143",
+      "title": "SSH warning banner is configured",
+      "explanation": "SSH warning banner is configured",
+      "impact": "This control reduces the host attack surface.",
+      "scope": "SSH warning banner is configured",
+      "criticality": "MEDIUM",
+      "check_script": "Azure_linux",
+      "match_pattern": "RULE143=(.*)",
+      "remediation_risk": "safe"
+    },
+    {
+      "num": "144",
+      "requirement_id": "RULE144",
+      "title": "Kernel ptrace scope is restricted",
+      "explanation": "Kernel ptrace scope is restricted",
+      "impact": "This control reduces the host attack surface.",
+      "scope": "Kernel ptrace scope is restricted",
+      "criticality": "MEDIUM",
+      "check_script": "Azure_linux",
+      "match_pattern": "RULE144=(.*)",
+      "remediation_risk": "safe"
+    },
+    {
+      "num": "145",
+      "requirement_id": "RULE145",
+      "title": "Core dumps are restricted",
+      "explanation": "Core dumps are restricted",
+      "impact": "This control reduces the host attack surface.",
+      "scope": "Core dumps are restricted",
+      "criticality": "MEDIUM",
+      "check_script": "Azure_linux",
+      "match_pattern": "RULE145=(.*)",
+      "remediation_risk": "safe"
+    },
+    {
+      "num": "146",
+      "requirement_id": "RULE146",
+      "title": "ASLR is enabled",
+      "explanation": "ASLR is enabled",
+      "impact": "This control reduces the host attack surface.",
+      "scope": "ASLR is enabled",
+      "criticality": "MEDIUM",
+      "check_script": "Azure_linux",
+      "match_pattern": "RULE146=(.*)",
+      "remediation_risk": "safe"
+    },
+    {
+      "num": "147",
+      "requirement_id": "RULE147",
+      "title": "IP forwarding is disabled",
+      "explanation": "IP forwarding is disabled",
+      "impact": "This control reduces the host attack surface.",
+      "scope": "IP forwarding is disabled",
+      "criticality": "MEDIUM",
+      "check_script": "Azure_linux",
+      "match_pattern": "RULE147=(.*)",
+      "remediation_risk": "safe"
     }
   ]
 }
